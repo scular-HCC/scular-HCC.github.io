@@ -60,7 +60,7 @@ footer: "DC Voltage Metrology — Stefan"
         Since the 2019 revision of the SI, the volt is realized through two fixed constants, the elementary charge \(e\) and the Planck constant \(h\).  The <strong>Josephson effect</strong> converts a microwave frequency \(f\) into a voltage using only those constants:
       </p>
       \[
-        V = n\,N\,\frac{f}{K_J}, \qquad K_J = \frac{2e}{h} = 483\,597.848\,416\,984\ \text{GHz/V (exact)}
+        V = n\,N\,\frac{f}{K_J}, \qquad K_J = \frac{2e}{h} = 483\,597.848\,416\,984\ldots\ \text{GHz/V}
       \]
       <p>
         where \(N\) is the number of junctions in a series array and \(n\) is the step number.  Because frequency can be measured extremely well, a Josephson voltage standard (JVS) is a <em>primary</em> realization of the volt, reproducible anywhere to a few parts in \(10^{10}\) or better.
@@ -143,6 +143,19 @@ footer: "DC Voltage Metrology — Stefan"
       <h3>Josephson Voltage Standards (JVS)</h3>
       <p>
         When a superconductor–insulator–superconductor (SIS) junction is irradiated with microwaves of frequency \(f\), its current–voltage curve develops constant-voltage <em>Shapiro steps</em> at \(V_n = n f / K_J\).  With \(f \approx 75\) GHz a single junction gives about 155 µV per step, so a series array of roughly 20,000 junctions biased on steps \(n = 1\) to \(3\) generates up to about 10 V.  The microwave frequency is locked to a cesium or GPS-disciplined 10 MHz reference with a relative uncertainty of about \(10^{-12}\) or better, so the frequency term is negligible.
+      </p>
+
+      <h4>The Josephson constant \(K_J\)</h4>
+      <table>
+        <tr><th>Quantity</th><th>Value</th><th>Status</th></tr>
+        <tr><td>Elementary charge \(e\)</td><td>\(1.602\,176\,634 \times 10^{-19}\) C</td><td>Exact (SI, 2019)</td></tr>
+        <tr><td>Planck constant \(h\)</td><td>\(6.626\,070\,15 \times 10^{-34}\) J·s</td><td>Exact (SI, 2019)</td></tr>
+        <tr><td>\(K_J = 2e/h\)</td><td>\(483\,597.848\,416\,984\ldots\) GHz/V</td><td>Exact since 20 May 2019 (ratio of exact constants; the decimal does not terminate)</td></tr>
+        <tr><td>\(K_{J\text{-}90}\)</td><td>\(483\,597.9\) GHz/V</td><td>Conventional value, used 1990 – 2019</td></tr>
+        <tr><td>\(1/K_J\)</td><td>\(\approx 2.067\,833\,848 \times 10^{-15}\) V/Hz (≈ 2.068 µV per GHz)</td><td>Voltage per junction per step per unit frequency</td></tr>
+      </table>
+      <p>
+        For example, a single junction on step \(n = 1\) at \(f = 75\) GHz gives \(V = f/K_J = 75 / 483\,597.848 \approx 155.09\ \mu\text{V}\).  The relative difference between the two values, \((K_{J\text{-}90} - K_J)/K_J \approx 1.067 \times 10^{-7}\), is the 0.107 µV/V shift described in <a href="#traceability">Traceability</a>.
       </p>
       <p>
         Conventional SIS arrays are strongly hysteretic.  Many stable steps exist at the same bias current, so the operator (or software) must <em>find</em> and <em>hold</em> the correct step, and the output can only be set to the voltages allowed by \(f\) and \(n\).
@@ -877,8 +890,8 @@ footer: "DC Voltage Metrology — Stefan"
         <tr><th>Term</th><th>Meaning</th></tr>
         <tr><td>JVS</td><td>Josephson Voltage Standard: an array of Josephson junctions that generates a voltage set by frequency and \(K_J\).</td></tr>
         <tr><td>PJVS</td><td>Programmable Josephson Voltage Standard: a JVS with independently biased segments that can be set to any voltage.</td></tr>
-        <tr><td>\(K_J\)</td><td>Josephson constant, \(2e/h\), exact since 2019.</td></tr>
-        <tr><td>\(K_{J\text{-}90}\)</td><td>Conventional value of \(K_J\) used from 1990 to 2019.</td></tr>
+        <tr><td>\(K_J\)</td><td>Josephson constant, \(2e/h = 483\,597.848\,416\,984\ldots\) GHz/V, exact since 2019.</td></tr>
+        <tr><td>\(K_{J\text{-}90}\)</td><td>Conventional value of \(K_J\), \(483\,597.9\) GHz/V, used from 1990 to 2019.</td></tr>
         <tr><td>Zener reference</td><td>Solid state dc voltage standard based on an oven-stabilized buried Zener diode.</td></tr>
         <tr><td>Standard cell</td><td>Electrochemical voltage standard (Weston cell), about 1.0186 V.</td></tr>
         <tr><td>Series-opposing</td><td>Two sources connected so their voltages subtract; the detector reads the difference.</td></tr>
@@ -903,7 +916,7 @@ footer: "DC Voltage Metrology — Stefan"
         <li>☐ Certificate states the value of \(K_J\) used and the coverage factor.</li>
       </ul>
 
-      <h3>Further reading</h3>
+      <h3>References</h3>
       <ul>
         <li>C. A. Hamilton, "Josephson voltage standards," <em>Review of Scientific Instruments</em>, vol. 71, no. 10, pp. 3611–3623, 2000.</li>
         <li>R. L. Kautz, "Noise, chaos, and the Josephson voltage standard," <em>Reports on Progress in Physics</em>, vol. 59, pp. 935–992, 1996.</li>

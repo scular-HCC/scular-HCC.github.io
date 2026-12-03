@@ -1,0 +1,848 @@
+---
+footer: "Optical and Fiber Optic Measurements — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optical and Fiber Optic Measurements</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 8em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc input[type=range] { width: 14em; vertical-align: middle; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+  <div class="section">
+    <h2>Optical and Fiber Optic Measurements</h2>
+    <div class="card">
+      <p>
+        Optical measurements use light, usually guided in optical fiber or in integrated waveguides, to measure physical quantities.  This page focuses on <strong>optical resonators</strong>: structures that store light at sharply defined wavelengths.  The resonant wavelength of a resonator depends on its optical length, so anything that changes the length or the refractive index (temperature, strain, pressure, the surrounding medium) shifts the resonance.  Measuring that shift precisely is the basis of many fiber optic sensors, including <a href="ac-dcdifference.html">photonic thermal converters</a> for ac-dc difference.
+      </p>
+      <p>
+        A resonator supports light only at wavelengths where a whole number of wavelengths fits in one round trip:
+      </p>
+      \[
+        m\,\lambda_m = n_{eff}\,L
+      \]
+      <p>
+        where \(m\) is an integer, \(n_{eff}\) is the effective refractive index of the guided mode, and \(L\) is the round-trip length.  A small change in \(n_{eff}\) or \(L\) produces a proportional change in \(\lambda_m\):
+      </p>
+      \[
+        \frac{\Delta\lambda}{\lambda} \approx \frac{\Delta n_{eff}}{n_g} + \frac{\Delta L}{L}
+      \]
+      <p>
+        where \(n_g\) is the group index.  The sharper the resonance, the smaller the shift that can be resolved.  This is why the <strong>quality factor</strong> \(Q\) and the measurement of the resonance center are the central topics of this page.
+      </p>
+      <div class="note">
+        <strong>Units.</strong>  At 1550 nm, 1 pm of wavelength equals about 125 MHz of optical frequency (\(\Delta\nu = c\,\Delta\lambda/\lambda^2\)).  Optical power is usually given in dBm: \(P_{dBm} = 10\log_{10}(P / 1\ \text{mW})\), so 0 dBm = 1 mW and −30 dBm = 1 µW.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#devices">Instruments and Components</a></li>
+        <li><a href="#resonators">Optical Resonators</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#sensing">Resonance-Based Sensing</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#sensor">Basis for a Fiber Optic Sensor</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#additional">Additional Information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Instruments and Components</h2>
+    <div class="card">
+      <ul>
+        <li>Light sources</li>
+          <ul>
+          <li>Tunable external-cavity diode lasers (narrow linewidth, step or continuous sweep)</li>
+          <li>Swept-wavelength lasers (fast, wide sweeps for spectra)</li>
+          <li>Broadband sources: superluminescent diodes (SLD), ASE sources</li>
+          <li>Distributed feedback (DFB) lasers (fixed wavelength, current/temperature tuned)</li>
+          </ul>
+        <li>Detectors and meters</li>
+          <ul>
+          <li>InGaAs photodiodes and optical power meters (900 nm to 1700 nm)</li>
+          <li>Balanced detectors for low-noise differential measurements</li>
+          <li>Optical spectrum analyzers (OSA)</li>
+          <li>Wavemeters (Michelson or Fizeau)</li>
+          </ul>
+        <li>Wavelength references</li>
+          <ul>
+          <li><a href="https://nist.gov/pml/applied-physics-division/products-services/wavelength-standard-reference-materials-srms">NIST wavelength SRMs</a>: acetylene (SRM 2517a, 1510 nm to 1540 nm) and hydrogen cyanide (SRM 2519a, about 1530 nm to 1565 nm) absorption cells</li>
+          <li>Reference interferometers (fiber Mach-Zehnder or etalon) for sweep linearization</li>
+          <li>Optical frequency combs</li>
+          </ul>
+        <li>Fiber components</li>
+          <ul>
+          <li>Single-mode fiber (SMF), polarization-maintaining (PM) fiber</li>
+          <li>Connectors (FC/PC, FC/APC), fusion splices</li>
+          <li>Couplers and splitters, circulators, isolators, polarization controllers, attenuators</li>
+          </ul>
+        <li>Resonators (see <a href="#resonators">Optical Resonators</a>)</li>
+          <ul>
+          <li>Fiber Bragg gratings, fiber Fabry–Pérot cavities, fiber ring resonators</li>
+          <li>Silicon and silicon nitride ring resonators, photonic crystal cavities</li>
+          <li>Whispering gallery mode (WGM) microspheres and microtoroids</li>
+          </ul>
+      </ul>
+
+      <h3>Optical fiber</h3>
+      <p>
+        Standard single-mode fiber has a germanium-doped silica core of about 8 µm to 9 µm diameter in a 125 µm silica cladding.  It carries a single mode above its cutoff wavelength (about 1260 nm), with a mode field diameter of about 10 µm and loss of about 0.2 dB/km at 1550 nm.  The 1550 nm band (C-band, 1530 nm to 1565 nm) is the most used for sensing because of the low loss and the wide availability of telecom lasers, detectors, and components.
+      </p>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Property</th><th>Typical value (SMF, 1550 nm)</th><th>Why it matters for measurements</th></tr>
+        <tr><td>Attenuation</td><td>~0.2 dB/km</td><td>Negligible in the lab; bends and connectors dominate.</td></tr>
+        <tr><td>Bend loss</td><td>Grows rapidly below ~15 mm to 30 mm bend radius</td><td>Moving or tightly coiled fiber changes the power reaching the detector.</td></tr>
+        <tr><td>Effective / group index</td><td>~1.447 / ~1.468</td><td>Sets the FSR and the conversion between length and wavelength.</td></tr>
+        <tr><td>Thermo-optic coefficient \(dn/dT\)</td><td>~1 × 10<sup>−5</sup> /K</td><td>Main source of temperature sensitivity in silica resonators.</td></tr>
+        <tr><td>Thermal expansion \(\alpha\)</td><td>~0.55 × 10<sup>−6</sup> /K</td><td>Smaller contribution to temperature sensitivity.</td></tr>
+        <tr><td>Birefringence</td><td>Small, random, changes with bends and twist</td><td>Polarization state drifts; resonances can split into two polarizations.</td></tr>
+        <tr><td>Connector back-reflection</td><td>PC: about −40 dB to −55 dB; APC (8° angle): below −60 dB</td><td>Reflections form unwanted Fabry–Pérot fringes that distort resonance shapes.  Use APC connectors.</td></tr>
+        <tr><td>Glass–air reflection</td><td>~4 % (−14.7 dB)</td><td>A cleaved fiber end is a partial mirror.</td></tr>
+      </table>
+      </div>
+
+      <h3>Tunable lasers</h3>
+      <p>
+        Most resonance measurements sweep a narrow-linewidth laser across the resonance and record the transmitted (or reflected) power.  The laser linewidth must be much narrower than the resonance: an external-cavity laser with a linewidth of 100 kHz (about 0.8 fm at 1550 nm) can resolve resonances with \(Q\) above \(10^8\).  The weak points of tunable lasers are the <em>absolute</em> wavelength accuracy (often a few pm) and the <em>linearity</em> of the sweep, which is why wavelength references are used alongside them.
+      </p>
+
+      <h3>Wavelength references</h3>
+      <p>
+        Molecular absorption lines are fixed by physics and do not drift.  NIST's SRM 2517a acetylene cell certifies the centers of 56 lines of the \(\nu_1 + \nu_3\) band of \(^{12}\text{C}_2\text{H}_2\) between 1510 nm and 1540 nm, and the hydrogen cyanide cell (SRM 2519a) covers the 1530 nm to 1565 nm region.  Recording one of these cells at the same time as the resonator gives an absolute wavelength scale.  A fiber Mach–Zehnder interferometer or etalon recorded at the same time gives evenly spaced fringes that linearize the sweep between the gas lines.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="resonators">
+    <h2>Optical Resonators</h2>
+    <div class="card">
+      <figure>
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sketches of a ring resonator coupled to a bus waveguide, a Fabry-Perot cavity, and a fiber Bragg grating">
+          <g font-size="12" fill="#0a3d62" stroke="#0a3d62" stroke-width="2" fill-opacity="1">
+            <!-- ring -->
+            <text x="110" y="20" text-anchor="middle" stroke="none" font-weight="bold">Ring resonator</text>
+            <circle cx="110" cy="85" r="45" fill="none"/>
+            <path d="M20,140 H200" fill="none"/>
+            <text x="25" y="160" stroke="none" font-size="11">in</text>
+            <text x="185" y="160" stroke="none" font-size="11">through</text>
+            <text x="110" y="90" text-anchor="middle" stroke="none" font-size="11">L = 2πr</text>
+            <text x="110" y="195" text-anchor="middle" stroke="none" font-size="11">coupling gap sets κ</text>
+            <!-- FP -->
+            <text x="320" y="20" text-anchor="middle" stroke="none" font-weight="bold">Fabry–Pérot cavity</text>
+            <rect x="250" y="50" width="10" height="80" fill="#0a3d62"/>
+            <rect x="380" y="50" width="10" height="80" fill="#0a3d62"/>
+            <path d="M225,90 H250 M390,90 H415" fill="none"/>
+            <path d="M265,80 H375 M375,100 H265" fill="none" stroke-dasharray="5 4"/>
+            <text x="320" y="150" text-anchor="middle" stroke="none" font-size="11">mirrors R₁, R₂; length d</text>
+            <text x="320" y="195" text-anchor="middle" stroke="none" font-size="11">round trip L = 2d</text>
+            <!-- FBG -->
+            <text x="540" y="20" text-anchor="middle" stroke="none" font-weight="bold">Fiber Bragg grating</text>
+            <rect x="460" y="75" width="160" height="30" fill="#eef3f9"/>
+            <g stroke-width="3">
+              <path d="M490,75 V105 M500,75 V105 M510,75 V105 M520,75 V105 M530,75 V105 M540,75 V105 M550,75 V105 M560,75 V105 M570,75 V105 M580,75 V105 M590,75 V105"/>
+            </g>
+            <text x="540" y="130" text-anchor="middle" stroke="none" font-size="11">period Λ</text>
+            <text x="540" y="195" text-anchor="middle" stroke="none" font-size="11">reflects λ<tspan baseline-shift="sub" font-size="9">B</tspan> = 2 n<tspan baseline-shift="sub" font-size="9">eff</tspan> Λ</text>
+          </g>
+        </svg>
+        <figcaption>Three common resonant structures used in fiber and integrated optics.</figcaption>
+      </figure>
+
+      <div class="tablewrap">
+      <table>
+        <tr><th>Type</th><th>Typical Q</th><th>FSR / bandwidth</th><th>Notes</th></tr>
+        <tr><td>Fiber Bragg grating (FBG)</td><td>~10<sup>3</sup> – 10<sup>4</sup> (single reflection peak)</td><td>Single peak, ~0.1 nm to 0.5 nm wide</td><td>Written into the fiber core with UV light.  Simple, robust, easy to multiplex.  Not a true cavity, but measured the same way.</td></tr>
+        <tr><td>Phase-shifted FBG / FBG Fabry–Pérot</td><td>10<sup>5</sup> – 10<sup>7</sup></td><td>Narrow transmission peak inside the grating band</td><td>A π phase shift or two gratings form a cavity with a much narrower feature.</td></tr>
+        <tr><td>Fiber Fabry–Pérot (extrinsic or intrinsic)</td><td>10<sup>3</sup> – 10<sup>6</sup></td><td>FSR \(\lambda^2/(2 n_g d)\)</td><td>Two reflectors (cleaved ends, coatings, gratings) in or at the end of a fiber.  Low finesse versions are common in pressure and temperature probes.</td></tr>
+        <tr><td>Fiber ring resonator</td><td>10<sup>6</sup> – 10<sup>9</sup></td><td>Small FSR (m-long loops: MHz)</td><td>A fiber loop closed with a coupler.  Very high Q, but large and sensitive to vibration.</td></tr>
+        <tr><td>Silicon ring / microring</td><td>10<sup>4</sup> – 10<sup>6</sup></td><td>FSR ~ 1 nm to 20 nm</td><td>Small, mass-producible; large thermo-optic coefficient (about 70 pm/K to 80 pm/K at 1550 nm).  The basis of NIST photonic thermometers.</td></tr>
+        <tr><td>Silicon nitride ring</td><td>10<sup>5</sup> – 10<sup>7</sup></td><td>FSR ~ 0.1 nm to 5 nm</td><td>Lower loss than silicon, smaller thermo-optic coefficient.</td></tr>
+        <tr><td>Photonic crystal cavity</td><td>10<sup>4</sup> – 10<sup>6</sup></td><td>Single mode in a band gap</td><td>Very small mode volume; strong response to local changes.</td></tr>
+        <tr><td>WGM microsphere / microtoroid</td><td>10<sup>7</sup> – 10<sup>9</sup></td><td>FSR ~ 1 nm (100 µm diameter)</td><td>Light circulates by total internal reflection at the surface.  Coupled with a tapered fiber or prism.  Extremely sharp resonances.</td></tr>
+      </table>
+      </div>
+      <p style="font-size: 0.9rem;">Typical ranges only; actual values depend strongly on design and fabrication.</p>
+
+      <h3>Ring resonators</h3>
+      <p>
+        Light in a bus waveguide (or fiber) couples partly into the ring through the gap between them.  At resonance the light in the ring builds up and interferes destructively with the light passing the coupler, producing a dip in the through-port transmission.  For an "all-pass" ring with self-coupling coefficient \(r\) (fraction of field that passes straight through the coupler) and single-pass amplitude transmission \(a\) (loss in the ring):
+      </p>
+      \[
+        T(\phi) = \frac{a^2 - 2ar\cos\phi + r^2}{1 - 2ar\cos\phi + (ar)^2}, \qquad \phi = \frac{2\pi\,n_{eff}\,L}{\lambda}
+      \]
+      <p>
+        Resonance occurs at \(\phi = 2\pi m\).  The depth of the dip depends on how the coupling compares with the loss:
+      </p>
+      <ul>
+        <li><strong>Under-coupled</strong> (\(r > a\)): loss is larger than coupling; shallow dip, linewidth set mainly by loss.</li>
+        <li><strong>Critically coupled</strong> (\(r = a\)): transmission falls to zero at resonance; maximum extinction.</li>
+        <li><strong>Over-coupled</strong> (\(r < a\)): coupling is larger than loss; shallow dip, broader resonance.</li>
+      </ul>
+      <p>
+        Under- and over-coupled rings can have the same dip depth, so the depth alone does not tell them apart.  The phase response (measured with an interferometer) or measurements with different gaps resolve the ambiguity.
+      </p>
+
+      <div class="calc" id="ringcalc">
+        <strong>All-pass ring transmission</strong><br />
+        <label>Self-coupling r</label> <input id="rg_r" type="range" min="0.80" max="0.999" step="0.001" value="0.97" /> <span id="rg_rv"></span><br />
+        <label>Round-trip amplitude a</label> <input id="rg_a" type="range" min="0.80" max="0.999" step="0.001" value="0.98" /> <span id="rg_av"></span><br />
+        <svg id="rg_svg" viewBox="0 0 520 200" style="width:100%;max-width:520px;background:#fff;border:1px solid #d5dde8;border-radius:6px;margin-top:6px">
+          <line x1="40" y1="170" x2="510" y2="170" stroke="#333"/>
+          <line x1="40" y1="20" x2="40" y2="170" stroke="#333"/>
+          <text x="275" y="192" font-size="11" text-anchor="middle" fill="#333">Round-trip phase φ (two resonances)</text>
+          <text x="34" y="24" font-size="10" text-anchor="end" fill="#555">1</text>
+          <text x="34" y="173" font-size="10" text-anchor="end" fill="#555">0</text>
+          <path id="rg_path" fill="none" stroke="#0a3d62" stroke-width="2"/>
+        </svg>
+        <div class="out" id="rg_out"></div>
+      </div>
+
+      <h3>Fabry–Pérot cavities</h3>
+      <p>
+        Two partially reflecting mirrors separated by a distance \(d\) form a Fabry–Pérot cavity.  Its transmission is given by the Airy function:
+      </p>
+      \[
+        T = \frac{1}{1 + F_c\,\sin^2(\phi/2)}, \qquad F_c = \frac{4R}{(1-R)^2}, \qquad \phi = \frac{4\pi n d}{\lambda}
+      \]
+      <p>
+        for equal mirror reflectance \(R\) and no internal loss.  The finesse is \(\mathcal{F} = \pi\sqrt{R}/(1-R)\).  Low-finesse fiber Fabry–Pérot sensors (reflectance of a few percent, from bare glass faces) give a nearly sinusoidal "two-beam" interference spectrum and are read by tracking the phase of the fringes rather than a sharp peak.
+      </p>
+
+      <h3>Fiber Bragg gratings</h3>
+      <p>
+        An FBG is a periodic change of the core refractive index with period \(\Lambda\), which reflects a narrow band centered on the Bragg wavelength \(\lambda_B = 2 n_{eff}\Lambda\).  The Bragg wavelength shifts with temperature (about 10 pm/K at 1550 nm) and strain (about 1.2 pm per microstrain), so an FBG measures both together; separating them needs a second, strain-free reference grating.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <figure>
+        <svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transmission spectrum with periodic Lorentzian dips, showing free spectral range and full width at half maximum">
+          <line x1="50" y1="200" x2="580" y2="200" stroke="#333" stroke-width="1.5"/>
+          <line x1="50" y1="20" x2="50" y2="200" stroke="#333" stroke-width="1.5"/>
+          <text x="315" y="240" font-size="13" text-anchor="middle" fill="#333">Wavelength λ</text>
+          <text x="18" y="110" font-size="13" text-anchor="middle" fill="#333" transform="rotate(-90 18 110)">Transmission</text>
+          <path d="M50,40 H150 C170,40 175,170 185,170 C195,170 200,40 220,40 H370 C390,40 395,170 405,170 C415,170 420,40 440,40 H580" fill="none" stroke="#0a3d62" stroke-width="2.5"/>
+          <line x1="185" y1="28" x2="405" y2="28" stroke="#b03a2e" stroke-width="1.5"/>
+          <line x1="185" y1="21" x2="185" y2="35" stroke="#b03a2e"/>
+          <line x1="405" y1="21" x2="405" y2="35" stroke="#b03a2e"/>
+          <text x="295" y="22" font-size="12" text-anchor="middle" fill="#b03a2e">FSR</text>
+          <line x1="173" y1="105" x2="197" y2="105" stroke="#1e8449" stroke-width="2"/>
+          <text x="165" y="109" font-size="12" fill="#1e8449" text-anchor="end">FWHM (δλ)</text>
+          <line x1="450" y1="40" x2="450" y2="170" stroke="#555" stroke-dasharray="4 4"/><line x1="405" y1="170" x2="455" y2="170" stroke="#555" stroke-dasharray="2 3"/>
+          <text x="458" y="110" font-size="12" fill="#555">extinction</text>
+          <text x="420" y="188" font-size="12" fill="#0a3d62">λ<tspan baseline-shift="sub" font-size="9">0</tspan></text>
+        </svg>
+        <figcaption>Through-port transmission of a resonator: resonances repeat every FSR; each has a width δλ (FWHM) and a depth (extinction).</figcaption>
+      </figure>
+
+      <h3>Resonance parameters</h3>
+      <table>
+        <tr><th>Parameter</th><th>Definition</th><th>Meaning</th></tr>
+        <tr><td>Resonant wavelength \(\lambda_0\)</td><td>\(m\lambda_0 = n_{eff}L\)</td><td>The quantity tracked by a sensor.</td></tr>
+        <tr><td>Free spectral range (FSR)</td><td>\(\Delta\lambda_{FSR} = \lambda^2 / (n_g L)\)</td><td>Spacing between resonances.  Sets the unambiguous measurement range.</td></tr>
+        <tr><td>Linewidth (FWHM)</td><td>\(\delta\lambda\), full width at half depth</td><td>Sharpness of the resonance.</td></tr>
+        <tr><td>Quality factor</td><td>\(Q = \lambda_0/\delta\lambda = \nu_0/\delta\nu\)</td><td>Energy stored versus energy lost per cycle.</td></tr>
+        <tr><td>Finesse</td><td>\(\mathcal{F} = \Delta\lambda_{FSR}/\delta\lambda\)</td><td>Number of round trips before the light decays (×2π).</td></tr>
+        <tr><td>Photon lifetime</td><td>\(\tau = Q/(2\pi\nu_0) = Q\lambda_0/(2\pi c)\)</td><td>Time for the stored energy to fall to 1/e.  Basis of ring-down measurement.</td></tr>
+        <tr><td>Extinction ratio</td><td>\(10\log_{10}(T_{max}/T_{min})\)</td><td>Depth of the dip; maximum at critical coupling.</td></tr>
+        <tr><td>Intrinsic and loaded Q</td><td>\(1/Q_L = 1/Q_i + 1/Q_c\)</td><td>Loaded Q (measured) combines internal loss (\(Q_i\)) and coupling (\(Q_c\)).</td></tr>
+      </table>
+
+      <h3>Lorentzian line shape</h3>
+      <p>
+        Near a single resonance the transmission dip is very nearly Lorentzian:
+      </p>
+      \[
+        T(\lambda) = T_0\left[1 - \frac{D}{1 + \left(\frac{2(\lambda - \lambda_0)}{\delta\lambda}\right)^2}\right]
+      \]
+      <p>
+        with depth \(D\), center \(\lambda_0\), and width \(\delta\lambda\).  Fitting this function to the measured spectrum gives \(\lambda_0\) and \(\delta\lambda\) together.  For an under-coupled resonator the intrinsic Q is
+      </p>
+      \[
+        Q_i = \frac{2\,Q_L}{1 + \sqrt{T_{min}}}
+      \]
+      <p>
+        (use \(1 - \sqrt{T_{min}}\) in the denominator if the resonator is over-coupled), where \(T_{min}\) is the normalized transmission at the dip.
+      </p>
+
+      <h3>How precisely can the center be found?</h3>
+      <p>
+        The center of a resonance can be located far more finely than its width.  For a fit with signal-to-noise ratio SNR (dip depth divided by rms noise) and \(N\) independent points across the resonance, a useful estimate is
+      </p>
+      \[
+        \sigma_{\lambda_0} \approx \frac{\delta\lambda}{\text{SNR}\,\sqrt{N}}
+      \]
+      <p>
+        For example, a resonance with \(\delta\lambda = 10\) pm (Q ≈ 155,000), SNR = 100, and 100 points gives \(\sigma_{\lambda_0} \approx 0.01\) pm = 10 fm.  This is why both <strong>high Q</strong> (narrow \(\delta\lambda\)) and <strong>high SNR</strong> are pursued.  In practice laser frequency noise, drift, and sweep nonlinearity usually limit performance before this estimate does.
+      </p>
+
+      <div class="calc" id="qcalc">
+        <strong>Resonator calculator</strong><br />
+        <label>Center wavelength λ<sub>0</sub> (nm)</label> <input id="q_l" type="number" value="1550" step="any" /><br />
+        <label>Linewidth FWHM δλ (pm)</label> <input id="q_w" type="number" value="10" step="any" /><br />
+        <label>Free spectral range (nm)</label> <input id="q_f" type="number" value="1.5" step="any" /><br />
+        <label>Group index n<sub>g</sub></label> <input id="q_n" type="number" value="1.468" step="any" /><br />
+        <label>Sensitivity dλ/dT (pm/K)</label> <input id="q_s" type="number" value="10" step="any" /><br />
+        <label>Center resolution σ<sub>λ0</sub> (fm)</label> <input id="q_r" type="number" value="10" step="any" /><br />
+        <div class="out" id="q_out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sensing">
+    <h2>Resonance-Based Sensing</h2>
+    <div class="card">
+      <p>
+        Any quantity that changes the optical length \(n_{eff}L\) shifts the resonance.  The measurement chain is always the same:
+      </p>
+      \[
+        \text{measurand} \;\rightarrow\; \Delta n_{eff},\ \Delta L \;\rightarrow\; \Delta\lambda_0 \;\rightarrow\; \text{measured spectrum}
+      \]
+
+      <h3>Temperature</h3>
+      <p>
+        Temperature changes both the refractive index (thermo-optic effect) and the length (thermal expansion):
+      </p>
+      \[
+        \frac{d\lambda_0}{dT} = \frac{\lambda_0}{n_g}\left(\frac{dn_{eff}}{dT} + n_{eff}\,\alpha\right)
+      \]
+      <div class="tablewrap">
+      <table>
+        <tr><th>Material / structure</th><th>\(dn/dT\) (per K)</th><th>Typical \(d\lambda/dT\) at 1550 nm</th></tr>
+        <tr><td>Silica fiber (FBG, fiber FP, fiber ring)</td><td>~1 × 10<sup>−5</sup></td><td>~10 pm/K</td></tr>
+        <tr><td>Silicon nitride waveguide</td><td>~2.5 × 10<sup>−5</sup></td><td>~20 pm/K</td></tr>
+        <tr><td>Silicon waveguide</td><td>~1.8 × 10<sup>−4</sup></td><td>~70 – 80 pm/K</td></tr>
+        <tr><td>Polymer-coated or polymer devices</td><td>~−1 × 10<sup>−4</sup> (negative)</td><td>Tens of pm/K, opposite sign possible</td></tr>
+      </table>
+      </div>
+      <p>
+        NIST's photonic thermometry work demonstrated that a silicon ring resonator (Xu, Hafezi, Fan, Taylor, Strouse, and Ahmed, 2014) resolved temperature differences of 1 mK, with a noise floor of about 80 µK in side-of-fringe operation.  NIST has since studied ring resonators, photonic crystal cavities, and Bragg gratings as possible replacements for resistance thermometers.
+      </p>
+
+      <h3>Strain and pressure</h3>
+      <p>
+        Strain \(\varepsilon\) stretches the resonator and changes the index through the photoelastic effect:
+      </p>
+      \[
+        \frac{\Delta\lambda}{\lambda} = (1 - p_e)\,\varepsilon, \qquad p_e \approx 0.22 \ \text{(silica)}
+      \]
+      <p>
+        giving about 1.2 pm per microstrain at 1550 nm.  Pressure sensors convert pressure into strain or into a change of cavity length (for example a diaphragm forming one mirror of a Fabry–Pérot cavity).
+      </p>
+
+      <h3>Refractive index and surface binding</h3>
+      <p>
+        The evanescent field of a ring, WGM resonator, or etched fiber extends into the surroundings, so a change in the surrounding index or a layer of molecules on the surface shifts the resonance.  This is the basis of label-free biosensors.
+      </p>
+
+      <h3>Readout methods</h3>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Method</th><th>How it works</th><th>Strengths</th><th>Limitations</th></tr>
+        <tr><td>Swept laser + fit</td><td>Sweep across the resonance; fit a Lorentzian (or the full model) to find \(\lambda_0\).</td><td>Measures center, width, and depth; robust; absolute with a gas cell.</td><td>Slower (sweep time); depends on sweep linearity.</td></tr>
+        <tr><td>Side-of-fringe</td><td>Fix the laser on the steep side of the resonance; changes in power indicate shifts.</td><td>Fast, very sensitive (used for the NIST 80 µK result).</td><td>Small range; sensitive to laser power and wavelength drift.</td></tr>
+        <tr><td>Laser locking (e.g. Pound–Drever–Hall)</td><td>A feedback loop keeps the laser locked to the resonance; the laser frequency is then measured.</td><td>Highest precision, continuous, wide range.</td><td>Complex; needs modulation and a frequency reference.</td></tr>
+        <tr><td>Broadband source + OSA or spectrometer</td><td>Measure the reflection or transmission spectrum with a spectrometer.</td><td>Simple, multiplexes many FBGs.</td><td>Resolution limited (~1 pm to 20 pm); suits low-Q devices.</td></tr>
+        <tr><td>Ring-down</td><td>Switch the light off quickly and measure the exponential decay time \(\tau\).</td><td>Gives Q directly, immune to laser linewidth.</td><td>Needs a fast detector and high Q (τ ≳ ns).</td></tr>
+        <tr><td>Phase (interferometric) readout</td><td>Track the phase of fringes from a low-finesse cavity.</td><td>Large dynamic range, absolute cavity length.</td><td>Needs broadband source or wide sweep.</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <div class="tablewrap">
+      <table>
+        <tr><th>Source</th><th>Effect</th><th>Mitigation</th></tr>
+        <tr><td>Laser wavelength error and drift</td><td>Shifts the apparent \(\lambda_0\) directly.</td><td>Record a gas cell or reference resonator at the same time; use a differential measurement.</td></tr>
+        <tr><td>Sweep nonlinearity</td><td>Distorts the wavelength axis; biases fits and widths.</td><td>Record a reference interferometer during the sweep and resample on its fringes.</td></tr>
+        <tr><td>Laser linewidth and frequency noise</td><td>Broadens high-Q resonances; adds noise to \(\lambda_0\).</td><td>Use a linewidth well below \(\delta\lambda\); average sweeps; lock to the resonance.</td></tr>
+        <tr><td>Probe power self-heating</td><td>Absorbed power heats the resonator and pulls the resonance; high-Q silicon resonances become triangular (thermal bistability), and the shape depends on sweep direction.</td><td>Use low probe power; check the result at two powers and both sweep directions.</td></tr>
+        <tr><td>Parasitic reflections (etalons)</td><td>Fringes from connectors, facets, and splices add a ripple that shifts the fitted center.</td><td>APC connectors, index matching, angled facets, isolators; fit the background.</td></tr>
+        <tr><td>Polarization</td><td>TE and TM modes have different resonances; a changing polarization changes the dip depth and apparent center.</td><td>Polarization controller or PM fiber; select one mode and keep fibers fixed.</td></tr>
+        <tr><td>Fiber movement and bends</td><td>Power and polarization change.</td><td>Tape fibers down; avoid tight bends; normalize transmission.</td></tr>
+        <tr><td>Ambient temperature</td><td>Every resonator is a thermometer; ambient drift looks like signal.</td><td>Temperature-controlled mount; a reference resonator in the same environment.</td></tr>
+        <tr><td>Strain and packaging stress</td><td>Mounting and adhesive change with temperature and time, shifting the resonance (cross-sensitivity, hysteresis).</td><td>Strain-free mounting; anneal and age devices; characterize hysteresis.</td></tr>
+        <tr><td>Detector nonlinearity and offset</td><td>Distorts the dip shape and depth.</td><td>Measure dark offset; stay in the linear range.</td></tr>
+        <tr><td>Fit model error</td><td>Asymmetric (Fano) resonances or split modes fitted with a single Lorentzian give a biased center.</td><td>Use the correct model; check residuals.</td></tr>
+        <tr><td>Mode splitting</td><td>Backscattering couples the clockwise and counterclockwise modes in rings, producing a doublet.</td><td>Fit a doublet model, or track a non-split mode.</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <figure>
+        <svg viewBox="0 0 660 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Measurement setup: tunable laser, isolator, polarization controller, splitter to reference arm with gas cell and interferometer, and to device under test, photodetectors and data acquisition">
+          <defs>
+            <marker id="oa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#0a3d62"/>
+            </marker>
+          </defs>
+          <g font-size="11" fill="#0a3d62" stroke="#0a3d62" stroke-width="1.8" text-anchor="middle">
+            <rect x="10" y="95" width="90" height="45" rx="6" fill="#eef3f9"/>
+            <text x="55" y="115" stroke="none">Tunable</text><text x="55" y="130" stroke="none">laser</text>
+            <rect x="125" y="100" width="70" height="35" rx="6" fill="#fff"/>
+            <text x="160" y="122" stroke="none">Isolator</text>
+            <rect x="220" y="100" width="80" height="35" rx="6" fill="#fff"/>
+            <text x="260" y="115" stroke="none">Polarization</text><text x="260" y="128" stroke="none">controller</text>
+            <rect x="325" y="100" width="60" height="35" rx="6" fill="#fff"/>
+            <text x="355" y="122" stroke="none">Splitter</text>
+            <rect x="420" y="20" width="110" height="40" rx="6" fill="#fff8e6" stroke="#f0a500"/>
+            <text x="475" y="37" stroke="none">Gas cell</text><text x="475" y="51" stroke="none">(HCN / C₂H₂)</text>
+            <rect x="420" y="98" width="110" height="40" rx="6" fill="#fff8e6" stroke="#f0a500"/>
+            <text x="475" y="115" stroke="none">Reference</text><text x="475" y="129" stroke="none">interferometer</text>
+            <rect x="420" y="176" width="110" height="40" rx="6" fill="#eef3f9"/>
+            <text x="475" y="193" stroke="none">Resonator</text><text x="475" y="207" stroke="none">(device under test)</text>
+            <rect x="560" y="20" width="40" height="40" rx="6" fill="#fff"/><text x="580" y="44" stroke="none">PD</text>
+            <rect x="560" y="98" width="40" height="40" rx="6" fill="#fff"/><text x="580" y="122" stroke="none">PD</text>
+            <rect x="560" y="176" width="40" height="40" rx="6" fill="#fff"/><text x="580" y="200" stroke="none">PD</text>
+            <rect x="615" y="20" width="40" height="196" rx="6" fill="#eef3f9"/>
+            <text x="635" y="115" stroke="none" transform="rotate(-90 635 118)">DAQ (simultaneous)</text>
+          </g>
+          <g stroke="#0a3d62" stroke-width="1.8" fill="none" marker-end="url(#oa)">
+            <path d="M100,117 H123"/>
+            <path d="M195,117 H218"/>
+            <path d="M300,117 H323"/>
+            <path d="M385,110 L418,40"/>
+            <path d="M385,117 H418"/>
+            <path d="M385,124 L418,196"/>
+            <path d="M530,40 H558"/>
+            <path d="M530,118 H558"/>
+            <path d="M530,196 H558"/>
+            <path d="M600,40 H613"/>
+            <path d="M600,118 H613"/>
+            <path d="M600,196 H613"/>
+          </g>
+        </svg>
+        <figcaption>Swept-laser resonance measurement with simultaneous absolute (gas cell) and relative (interferometer) wavelength references.</figcaption>
+      </figure>
+
+      <h3>Swept-laser transmission measurement</h3>
+      <ol>
+        <li><strong>Warm up</strong> the laser and detectors (at least 30 minutes); stabilize the resonator temperature.</li>
+        <li><strong>Set up</strong> the fiber path: isolator after the laser, APC connectors, fibers taped down.  Measure the detector dark offsets.</li>
+        <li><strong>Set the polarization</strong> to excite the desired mode (maximum extinction of the chosen resonance) and do not disturb the fibers afterward.</li>
+        <li><strong>Choose the probe power</strong>.  Sweep at two powers (for example a factor of 4 apart) and in both directions; if the resonance shape or center changes, reduce the power.</li>
+        <li><strong>Choose the sweep speed.</strong>  The time spent crossing the resonance must be long compared with the photon lifetime and the detector response; otherwise the dip is distorted ("ringing").</li>
+        <li><strong>Record</strong> the device, gas cell, and reference interferometer signals simultaneously.</li>
+        <li><strong>Linearize</strong> the wavelength axis using the interferometer fringes, and assign absolute wavelengths using the gas cell line centers.</li>
+        <li><strong>Normalize</strong> the transmission by the off-resonance baseline (fit a smooth background if there is ripple).</li>
+        <li><strong>Fit</strong> the resonance (Lorentzian, doublet, or the full ring/Fabry–Pérot model) to obtain \(\lambda_0\), \(\delta\lambda\), and depth.  Inspect the residuals.</li>
+        <li><strong>Repeat</strong> many sweeps; report the mean and the standard deviation of the mean, and plot \(\lambda_0\) versus time (an Allan deviation shows the best averaging time).</li>
+      </ol>
+
+      <h3>Measuring Q by ring-down</h3>
+      <ol>
+        <li>Tune the laser to the center of the resonance (or sweep through it rapidly).</li>
+        <li>Switch off the input quickly with an electro-optic or acousto-optic modulator (switching time much less than \(\tau\)).</li>
+        <li>Record the decay of the output with a fast detector and fit \(P(t) = P_0 e^{-t/\tau}\).</li>
+        <li>Compute \(Q = 2\pi\nu_0\tau\).  For example, \(\tau = 100\) ns at 1550 nm gives \(Q \approx 1.2 \times 10^8\).</li>
+      </ol>
+
+      <h3>Calibrating sensitivity</h3>
+      <ol>
+        <li>Place the resonator in a controlled environment (temperature bath, block calibrator, or strain stage) with a calibrated reference sensor (for example an SPRT or thermistor).</li>
+        <li>Step the measurand over the range of interest, waiting for equilibrium at each step, and measure \(\lambda_0\) at each step.</li>
+        <li>Fit \(\lambda_0\) versus the reference (linear or quadratic) and report the residuals.</li>
+        <li>Repeat going up and down to check for hysteresis, and over several days to check for drift.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>All instruments in known good condition, warmed up.</li>
+        <li>Stable temperature and low vibration.</li>
+        <li>Note: the laser's absolute wavelength does not need to be accurate if a gas cell or reference resonator is measured at the same time; its linewidth, sweep repeatability, and stability matter more.</li>
+      </ul>
+
+      <h3>Laser and detection</h3>
+      <ul>
+        <li>Laser linewidth much smaller than the resonance linewidth (at least 10 times smaller).</li>
+        <li>Optical isolator after the laser to prevent feedback from reflections.</li>
+        <li>Detectors with enough bandwidth for the sweep rate, operated in their linear range.</li>
+        <li>Simultaneous acquisition of all channels.</li>
+      </ul>
+
+      <h3>Fiber handling</h3>
+      <ul>
+        <li>Clean and inspect every connector before mating (fiber scope); dirt is the most common cause of loss and reflection.</li>
+        <li>APC connectors in the measurement path; fusion splices where possible.</li>
+        <li>Fibers fixed in place; bend radius kept above the manufacturer's minimum.</li>
+      </ul>
+
+      <h3>Environment</h3>
+      <ul>
+        <li>Resonator temperature controlled or monitored (a silicon ring shifts 80 pm per kelvin, which is many linewidths).</li>
+        <li>Enclosure to block air currents.</li>
+        <li>Vibration isolation for high-Q fiber rings and WGM resonators.</li>
+      </ul>
+
+      <div class="note">
+        <strong>Laser safety:</strong> 1550 nm light is invisible.  Fiber lasers and amplifiers can exceed eye-safe power.  Never look into a fiber or connector, and follow the laser safety classification of the source.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Major Uncertainty Components</p>
+      <ul>
+        <li>Wavelength reference (gas cell or reference resonator)</li>
+        <li>Sweep linearization</li>
+        <li>Fit of the resonance center (Type A)</li>
+        <li>Probe power self-heating</li>
+        <li>Parasitic fringes and polarization</li>
+        <li>Resonator temperature and environment</li>
+        <li>Sensitivity calibration (for converting \(\Delta\lambda\) to the measurand)</li>
+      </ul>
+
+      <h3>Combining</h3>
+      \[
+        u_c = \sqrt{\sum_i u_i^2}, \qquad U = k\,u_c
+      \]
+      <p>
+        When the result is a measurand (for example temperature) rather than a wavelength, each wavelength component is converted with the sensitivity: \(u(T) = u(\lambda_0) / (d\lambda/dT)\), and the uncertainty of the sensitivity itself is added.
+      </p>
+
+      <h3>Example uncertainty budget: resonance shift of a silica fiber resonator</h3>
+      <p>
+        An <strong>illustrative</strong> budget for measuring a <em>change</em> in resonance wavelength of a fiber resonator (\(\delta\lambda \approx 10\) pm, sensitivity 10 pm/K) with a swept laser and a simultaneously recorded reference resonator.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / basis</th><th>u (fm)</th><th>u (mK)</th></tr>
+        <tr><td>Fit of center, averaged sweeps (Type A)</td><td>Normal</td><td>5</td><td>0.5</td></tr>
+        <tr><td>Reference resonator / laser drift residual</td><td>Rectangular, a = 10 fm</td><td>5.8</td><td>0.58</td></tr>
+        <tr><td>Sweep linearization</td><td>Rectangular, a = 5 fm</td><td>2.9</td><td>0.29</td></tr>
+        <tr><td>Parasitic fringe ripple</td><td>Rectangular, a = 10 fm</td><td>5.8</td><td>0.58</td></tr>
+        <tr><td>Polarization variation</td><td>Rectangular, a = 5 fm</td><td>2.9</td><td>0.29</td></tr>
+        <tr><td>Probe power self-heating (change between measurements)</td><td>Rectangular, a = 3 fm</td><td>1.7</td><td>0.17</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty \(u_c\)</th><th>11</th><th>1.1</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 22 fm</th><th>≈ 2 mK</th></tr>
+      </table>
+      <p>
+        Converting to temperature adds the uncertainty of the sensitivity (for example 0.5 % of the measured change) and of the reference thermometer used to calibrate it.  For a <em>differential</em> sensor (see <a href="#sensor">Basis for a Fiber Optic Sensor</a>) the reference resonator term is largely replaced by the mismatch between the two resonators.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <h3>Wavelength and frequency</h3>
+      <p>
+        Optical wavelength is traceable to the SI second through frequency: \(\lambda = c/\nu\), with \(c\) exact.  The chain for most labs is:
+      </p>
+      <ol>
+        <li><strong>SI second</strong> (cesium) → <strong>optical frequency comb</strong>, which links radio frequencies to optical frequencies with essentially no added uncertainty.</li>
+        <li><strong>Molecular references:</strong> absorption lines of acetylene and hydrogen cyanide, measured against combs by NIST and certified in SRMs 2517a and 2519a.</li>
+        <li><strong>Wavemeters, OSAs, and tunable lasers</strong> calibrated against the gas lines.</li>
+        <li><strong>Sensor readings</strong> referenced to the gas cell or a calibrated wavemeter.</li>
+      </ol>
+
+      <h3>Optical power</h3>
+      <p>
+        Optical power is traceable to electrical units.  The primary standard is the <strong>cryogenic electrical substitution radiometer</strong>: an absorbing cavity is heated alternately by the optical beam and by electrical power, and the electrical power that gives the same temperature equals the optical power.  This is the same electrical substitution principle as the thermal converters on the <a href="ac-dcdifference.html">AC-DC Difference</a> page, and it ties optical power to the <a href="dc_voltage.html">volt</a> and the <a href="dc_resistance.html">ohm</a>.  Fiber power meters are calibrated against transfer detectors that are calibrated against the radiometer.
+      </p>
+
+      <h3>Temperature (for thermometric sensors)</h3>
+      <p>
+        A resonator used as a thermometer is calibrated against reference thermometers (SPRTs or thermistors) traceable to ITS-90.  The resonator wavelength need only be stable and repeatable; the temperature scale comes from the calibration.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="sensor">
+    <h2>Basis for a Fiber Optic Sensor</h2>
+    <div class="card">
+      <p>
+        This section collects the design considerations from this page for a resonance-based fiber optic sensor, such as a fiber-optic resonator used as the temperature-sensing element of a thermal converter.
+      </p>
+
+      <h3>The transduction chain</h3>
+      \[
+        \text{input (e.g. heater power)} \;\xrightarrow{\;R_{th}\;}\; \Delta T \;\xrightarrow{\;d\lambda/dT\;}\; \Delta\lambda_0 \;\xrightarrow{\;\text{readout}\;}\; \text{signal}
+      \]
+      <p>
+        The overall sensitivity is the product of the thermal resistance \(R_{th}\) (K/W) from the heat source to the resonator, the resonator's thermal sensitivity \(d\lambda/dT\), and the readout's ability to resolve \(\Delta\lambda_0\).  Each stage is a separate design choice.
+      </p>
+
+      <h3>Design choices</h3>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Choice</th><th>Trade-off</th></tr>
+        <tr><td>Resonator type</td><td>Silica fiber devices (FBG, phase-shifted FBG, fiber FP, ring) are robust and electrically insulating, with ~10 pm/K.  Silicon gives ~8× more sensitivity but is a semiconductor (electrical coupling, absorption at high power).</td></tr>
+        <tr><td>Q</td><td>Higher Q narrows the resonance and improves resolution, but increases sensitivity to laser noise, self-heating, and vibration, and reduces the range per linewidth.</td></tr>
+        <tr><td>FSR</td><td>Must exceed the full expected shift (plus margin) to avoid ambiguity between resonance orders.</td></tr>
+        <tr><td>Thermal mass and time constant</td><td>Small mass gives a fast response; for an ac-dc thermal converter, a long time constant reduces low-frequency thermal ripple (see the AC-DC page).</td></tr>
+        <tr><td>Electrical isolation</td><td>An all-dielectric optical readout removes the electrical connection between the sensing element and the instrument, which can reduce coupling and loading.</td></tr>
+        <tr><td>Readout</td><td>Swept laser + fit for absolute, wide-range work; side-of-fringe or locking for highest resolution of small changes.</td></tr>
+      </table>
+      </div>
+
+      <h3>Differential measurement</h3>
+      <figure>
+        <svg viewBox="0 0 620 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Differential sensor with sensing resonator and reference resonator interrogated by the same laser">
+          <defs>
+            <marker id="ob" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#0a3d62"/>
+            </marker>
+          </defs>
+          <g font-size="12" fill="#0a3d62" stroke="#0a3d62" stroke-width="1.8" text-anchor="middle">
+            <rect x="10" y="78" width="100" height="45" rx="6" fill="#eef3f9"/>
+            <text x="60" y="97" stroke="none">Tunable laser</text><text x="60" y="112" stroke="none" font-size="10">(common)</text>
+            <rect x="140" y="83" width="60" height="35" rx="6" fill="#fff"/>
+            <text x="170" y="105" stroke="none">Splitter</text>
+            <rect x="240" y="20" width="200" height="60" rx="8" fill="#fff8e6" stroke="#f0a500"/>
+            <text x="340" y="45" stroke="none">Sensing resonator λ<tspan baseline-shift="sub" font-size="9">S</tspan></text>
+            <text x="340" y="63" stroke="none" font-size="10">exposed to measurand (e.g. heater)</text>
+            <rect x="240" y="120" width="200" height="60" rx="8" fill="#eef3f9"/>
+            <text x="340" y="145" stroke="none">Reference resonator λ<tspan baseline-shift="sub" font-size="9">R</tspan></text>
+            <text x="340" y="163" stroke="none" font-size="10">same environment, no measurand</text>
+            <rect x="480" y="78" width="130" height="45" rx="6" fill="#fff"/>
+            <text x="545" y="97" stroke="none">Signal</text><text x="545" y="113" stroke="none">Δ = λ<tspan baseline-shift="sub" font-size="9">S</tspan> − λ<tspan baseline-shift="sub" font-size="9">R</tspan></text>
+          </g>
+          <g stroke="#0a3d62" stroke-width="1.8" fill="none" marker-end="url(#ob)">
+            <path d="M110,100 H138"/>
+            <path d="M200,95 L238,55"/>
+            <path d="M200,106 L238,148"/>
+            <path d="M440,50 L478,92"/>
+            <path d="M440,150 L478,110"/>
+          </g>
+        </svg>
+        <figcaption>Differential readout: one laser interrogates a sensing and a reference resonator; common-mode drifts cancel in the difference.</figcaption>
+      </figure>
+      <p>
+        Measuring a sensing resonator and a matched reference resonator with the same laser sweep, and taking the difference of their resonance wavelengths, cancels effects common to both:
+      </p>
+      \[
+        \Delta = \lambda_S - \lambda_R = \left(\frac{d\lambda}{dT}\right)\Delta T_{signal} + \underbrace{\left[\text{laser drift} + \text{ambient drift}\right]_S - \left[\ldots\right]_R}_{\approx\,0\ \text{if matched}}
+      \]
+      <ul>
+        <li><strong>Laser wavelength error</strong> cancels completely, because both resonances are measured on the same sweep.</li>
+        <li><strong>Ambient temperature drift</strong> cancels to the extent the two resonators have the same sensitivity and are at the same temperature.  The residual is \(\Delta T_{amb}\,(\partial\lambda_S/\partial T - \partial\lambda_R/\partial T)\), so the resonators should be matched and thermally coupled to a common mount.</li>
+        <li><strong>Ordering the measurement</strong> in a symmetric sequence (for example with the input off, on, off), just as in the ac-dc and dc voltage procedures, cancels linear drift of the difference.</li>
+        <li><strong>For an ac-dc thermal converter</strong> the sensing resonator is heated alternately by ac and dc (DC+, AC, DC−), and the resonance shift for each is compared.  The ac-dc difference is obtained from the shifts exactly as from thermocouple outputs on the <a href="ac-dcdifference.html">AC-DC Difference</a> page, with the resonance shift replacing the thermocouple voltage.  The response exponent \(n\) is then the exponent relating heater input to resonance shift.</li>
+      </ul>
+
+      <h3>Characterization checklist for a new sensor</h3>
+      <ul>
+        <li>☐ Q, FSR, extinction, and coupling regime of each resonator; polarization modes identified.</li>
+        <li>☐ Sensitivity \(d\lambda/dT\) (and to strain) measured against a reference; linearity and hysteresis checked.</li>
+        <li>☐ Self-heating: result independent of probe power and sweep direction.</li>
+        <li>☐ Noise floor and Allan deviation of \(\lambda_0\) (and of \(\lambda_S - \lambda_R\)).</li>
+        <li>☐ Thermal time constant and response to a step input.</li>
+        <li>☐ Long-term stability and drift of the resonance at constant conditions.</li>
+        <li>☐ Mounting and packaging effects (strain, adhesive, fiber attachment) evaluated.</li>
+        <li>☐ Uncertainty budget completed for the measurand.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History</h2>
+    <div class="card">
+      <h3>Interferometers and cavities (1880s – 1950s)</h3>
+      <p>
+        Michelson's interferometer (1880s) made length measurement in wavelengths of light possible, and Charles Fabry and Alfred Pérot built their multiple-beam interferometer in 1899.  From 1960 to 1983 the meter itself was defined by a wavelength of krypton-86 light.
+      </p>
+
+      <h3>Lasers and optical fiber (1960s – 1980s)</h3>
+      <p>
+        The laser (1960) provided coherent, narrow-band light.  Kao and Hockham proposed low-loss glass fiber for communication in 1966, and Corning produced fiber with less than 20 dB/km loss in 1970; by 1979 loss at 1550 nm reached about 0.2 dB/km.  Fiber sensors (fiber gyroscopes, interferometric sensors) followed in the 1970s and 1980s.  In 1983 the meter was redefined through the fixed speed of light.
+      </p>
+
+      <h3>Fiber Bragg gratings (1978 – 1990s)</h3>
+      <p>
+        Ken Hill and colleagues at the Communications Research Centre, Canada, discovered photosensitive gratings in fiber in 1978.  Side-writing with UV interference (Meltz, Morey, and Glenn, 1989) made FBGs practical, and they became the most widely used fiber sensor for temperature and strain.
+      </p>
+
+      <h3>Microresonators and integrated photonics (1990s – 2010s)</h3>
+      <p>
+        High-Q whispering gallery microspheres (1980s – 1990s) and on-chip microtoroids (2003) reached Q above \(10^8\).  Silicon photonics brought mass-produced ring resonators with large thermo-optic sensitivity.  Optical frequency combs (Hall and Hänsch, Nobel Prize 2005) made optical frequency measurement directly traceable to the SI second, and NIST certified acetylene and HCN wavelength references for the telecom band.
+      </p>
+
+      <h3>Photonic thermometry (2010s – present)</h3>
+      <p>
+        NIST's photonic thermometry program showed that silicon ring resonators can resolve millikelvin temperature changes, and explored photonic devices as possible replacements for resistance thermometers.  Optical readout of temperature is also being explored as a replacement for the thermocouple in thermal converters for ac-dc difference.
+      </p>
+
+      <h3>Timeline summary</h3>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1880s</td><td>Michelson interferometer</td></tr>
+        <tr><td>1899</td><td>Fabry–Pérot interferometer</td></tr>
+        <tr><td>1960</td><td>First laser; meter defined by krypton-86 wavelength</td></tr>
+        <tr><td>1966 – 1970</td><td>Low-loss optical fiber proposed and demonstrated</td></tr>
+        <tr><td>1978</td><td>Fiber Bragg gratings discovered</td></tr>
+        <tr><td>1983</td><td>Meter defined by the speed of light</td></tr>
+        <tr><td>1989</td><td>UV side-written FBGs</td></tr>
+        <tr><td>1990s – 2000s</td><td>WGM microresonators; silicon photonic rings; frequency combs</td></tr>
+        <tr><td>2014</td><td>NIST silicon ring resonator thermometer resolves 1 mK</td></tr>
+        <tr><td>2010s – present</td><td>Photonic thermometry; optical readout for thermal converters</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Q</td><td>Quality factor, \(\lambda_0/\delta\lambda\).</td></tr>
+        <tr><td>FSR</td><td>Free spectral range: spacing between adjacent resonances.</td></tr>
+        <tr><td>FWHM</td><td>Full width at half maximum (half depth) of a resonance.</td></tr>
+        <tr><td>Finesse</td><td>FSR divided by FWHM.</td></tr>
+        <tr><td>\(n_{eff}\), \(n_g\)</td><td>Effective index (phase) and group index of a guided mode.</td></tr>
+        <tr><td>FBG</td><td>Fiber Bragg grating.</td></tr>
+        <tr><td>WGM</td><td>Whispering gallery mode resonator.</td></tr>
+        <tr><td>Critical coupling</td><td>Coupling rate equal to loss rate; transmission dip reaches zero.</td></tr>
+        <tr><td>APC</td><td>Angled physical contact connector (8°), low back-reflection.</td></tr>
+        <tr><td>SMF</td><td>Single-mode fiber.</td></tr>
+        <tr><td>PM fiber</td><td>Polarization-maintaining fiber.</td></tr>
+        <tr><td>Side-of-fringe</td><td>Readout with the laser fixed on the slope of a resonance.</td></tr>
+        <tr><td>PDH</td><td>Pound–Drever–Hall laser locking technique.</td></tr>
+        <tr><td>Thermo-optic coefficient</td><td>\(dn/dT\), change of refractive index with temperature.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>H. Xu, M. Hafezi, J. Fan, J. M. Taylor, G. F. Strouse, Z. Ahmed, <a href="https://www.nist.gov/node/573801">"Ultra-sensitive chip-based photonic temperature sensor using ring resonator structures,"</a> <em>Optics Express</em>, vol. 22, 2014.</li>
+        <li>NIST, <a href="https://www.nist.gov/programs-projects/photonic-thermometry">Photonic Thermometry project</a>.</li>
+        <li>NIST, <a href="https://nist.gov/pml/applied-physics-division/products-services/wavelength-standard-reference-materials-srms">Wavelength Standard Reference Materials</a> (SRM 2517a acetylene, SRM 2519a hydrogen cyanide).</li>
+        <li>S. L. Gilbert, W. C. Swann, et al., <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication260-133e2.pdf"><em>Standard Reference Materials: SRM 2517a, Wavelength Reference Absorption Cell — Acetylene</em></a>, NIST SP 260-133.</li>
+        <li>W. Bogaerts et al., "Silicon microring resonators," <em>Laser &amp; Photonics Reviews</em>, vol. 6, pp. 47–73, 2012.</li>
+        <li>A. D. Kersey et al., "Fiber grating sensors," <em>Journal of Lightwave Technology</em>, vol. 15, no. 8, pp. 1442–1463, 1997.</li>
+        <li>K. J. Vahala, "Optical microcavities," <em>Nature</em>, vol. 424, pp. 839–846, 2003.</li>
+        <li>A. Yariv, "Universal relations for coupling of optical power between microresonators and dielectric waveguides," <em>Electronics Letters</em>, vol. 36, 2000.</li>
+        <li>E. D. Black, "An introduction to Pound–Drever–Hall laser frequency stabilization," <em>American Journal of Physics</em>, vol. 69, 2001.</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and characterization data of the particular devices, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ring transmission plot
+    (function () {
+      function draw() {
+        var r = parseFloat(document.getElementById("rg_r").value);
+        var a = parseFloat(document.getElementById("rg_a").value);
+        document.getElementById("rg_rv").textContent = r.toFixed(3);
+        document.getElementById("rg_av").textContent = a.toFixed(3);
+        var d = "", N = 600, Tmin = 1;
+        for (var i = 0; i <= N; i++) {
+          var phi = -Math.PI + 4 * Math.PI * i / N;
+          var c = Math.cos(phi);
+          var T = (a * a - 2 * a * r * c + r * r) / (1 - 2 * a * r * c + a * a * r * r);
+          if (T < Tmin) Tmin = T;
+          var x = 40 + 470 * i / N, y = 170 - 150 * T;
+          d += (i ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1);
+        }
+        document.getElementById("rg_path").setAttribute("d", d);
+        var regime = Math.abs(r - a) < 0.0015 ? "critically coupled" : (r > a ? "under-coupled" : "over-coupled");
+        var F = Math.PI * Math.sqrt(r * a) / (1 - r * a);
+        var er = Tmin > 0 ? (10 * Math.log10(1 / Tmin)).toFixed(1) + " dB" : "> 60 dB";
+        document.getElementById("rg_out").textContent = "Regime: " + regime + "  |  Extinction: " + er + "  |  Finesse ≈ " + F.toFixed(0);
+      }
+      ["rg_r", "rg_a"].forEach(function (id) { document.getElementById(id).addEventListener("input", draw); });
+      draw();
+    })();
+
+    // Resonator calculator
+    (function () {
+      function calc() {
+        var l = parseFloat(document.getElementById("q_l").value) * 1e-9;
+        var w = parseFloat(document.getElementById("q_w").value) * 1e-12;
+        var f = parseFloat(document.getElementById("q_f").value) * 1e-9;
+        var n = parseFloat(document.getElementById("q_n").value);
+        var s = parseFloat(document.getElementById("q_s").value) * 1e-12;
+        var res = parseFloat(document.getElementById("q_r").value) * 1e-15;
+        var out = document.getElementById("q_out");
+        if (!(l > 0 && w > 0 && f > 0 && n > 0 && s > 0 && res > 0)) { out.textContent = "Enter positive values."; return; }
+        var c = 299792458;
+        var Q = l / w, F = f / w, tau = Q * l / (2 * Math.PI * c);
+        var dnu = c * w / (l * l), L = l * l / (n * f);
+        var dT = res / s, rangeT = f / s;
+        function eng(x) { return x >= 1e-3 ? x.toPrecision(3) : x.toExponential(2); }
+        out.innerHTML = "Q = " + Q.toExponential(2) + " &nbsp;|&nbsp; Finesse = " + F.toFixed(0) +
+          " &nbsp;|&nbsp; Linewidth = " + (dnu / 1e6).toPrecision(3) + " MHz" +
+          "<br>Photon lifetime = " + (tau * 1e9).toPrecision(3) + " ns &nbsp;|&nbsp; Round-trip length L = " + (L * 1e3).toPrecision(3) + " mm" +
+          "<br>Temperature resolution = " + (dT * 1e3).toPrecision(3) + " mK &nbsp;|&nbsp; Range before next order (1 FSR) = " + rangeT.toPrecision(3) + " K";
+      }
+      ["q_l", "q_w", "q_f", "q_n", "q_s", "q_r"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", calc);
+      });
+      calc();
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

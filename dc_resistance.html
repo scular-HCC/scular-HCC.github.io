@@ -1,0 +1,809 @@
+---
+footer: "DC Resistance Metrology — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DC Resistance Metrology</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 14em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 8em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+  <div class="section">
+    <h2>DC Resistance Metrology</h2>
+    <div class="card">
+      <p>
+        DC resistance metrology is the measurement of resistance traceable to the SI ohm.  Together with <a href="dc_voltage.html">dc voltage</a>, resistance is the foundation of electrical calibration: from the volt and the ohm come current (Ohm's law), power, and, through <a href="ac-dcdifference.html">ac-dc difference</a>, the ac quantities.
+      </p>
+      <p>
+        Since the 2019 revision of the SI, the ohm is realized with the <strong>quantum Hall effect</strong>.  In a two-dimensional electron system at low temperature and high magnetic field, the Hall resistance is quantized in terms of the fixed constants \(h\) and \(e\):
+      </p>
+      \[
+        R_H = \frac{R_K}{i}, \qquad R_K = \frac{h}{e^2} = 25\,812.807\,459\,30\ldots\ \Omega
+      \]
+      <p>
+        where \(R_K\) is the von Klitzing constant and \(i\) is an integer (the plateau number).  On the \(i = 2\) plateau, used by most national labs, \(R_H \approx 12\,906.4\ \Omega\).  A quantum Hall resistance standard (QHR) reproduces this value anywhere to a few parts in \(10^{9}\) or better.
+      </p>
+      <p>
+        Resistance is unusual among electrical quantities because it is needed over an enormous range, about <strong>20 decades</strong>: from current shunts of 10 µΩ (\(10^{-5}\ \Omega\)) carrying hundreds of amps, to standards of 100 TΩ (\(10^{14}\ \Omega\)) carrying only 100 fA at 10 V.  The QHR value is carried from about 10 kΩ up and down that range by <strong>resistance scaling</strong>, and the effects that limit the measurement change completely from one end of the range to the other.  NIST describes this full range of calibration services, from \(10^{-5}\ \Omega\) to \(10^{12}\ \Omega\) and beyond, in Technical Note 1458 (Elmquist, Jarrett, Jones, Kraft, Shields, and Dziuba).
+      </p>
+      <div class="note">
+        <strong>Units.</strong>  Resistance uncertainties are usually written as fractions of the value: 1 µΩ/Ω = 1 ppm = \(10^{-6}\).  For very high resistance, % or parts in \(10^{4}\) are common.  Always say whether a figure is k = 1 or k = 2.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#devices">Resistance Standards and Instruments</a></li>
+        <li><a href="#levels">Effects at Each Resistance Level</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#methods">Measurement Methods</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History of Resistance Metrology</a></li>
+        <li><a href="#additional">Additional Information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Resistance Standards and Instruments</h2>
+    <div class="card">
+      <ul>
+        <li>Quantum Hall Resistance Standards (primary)</li>
+          <ul>
+          <li>GaAs/AlGaAs heterostructure devices, typically at 0.3 K to 1.5 K and 5 T to 12 T</li>
+          <li>Epitaxial graphene on SiC, including multi-element arrays developed at <a href="https://www.nist.gov/node/1651551">NIST</a> and other national labs</li>
+          </ul>
+        <li>Standard Resistors (maintenance and transfer)</li>
+          <ul>
+          <li>Thomas-type 1 Ω standards (double-walled, sealed, oil-filled)</li>
+          <li>Reichsanstalt-type and other low-value standards and current shunts (10 µΩ to 0.1 Ω)</li>
+          <li>Wire-wound standards, 1 Ω to 100 kΩ, for example ESI SR104 (10 kΩ) and Fluke 742A series</li>
+          <li>Film and glass-sealed resistors in shielded, guarded enclosures for 1 MΩ to 100 TΩ, including NIST-built high-value standards</li>
+          </ul>
+        <li>Transfer and Scaling Devices</li>
+          <ul>
+          <li>Hamon transfer standards (series-parallel networks), including NIST guarded Hamon standards up to 10 TΩ per step</li>
+          </ul>
+        <li>Bridges and Comparators</li>
+          <ul>
+          <li>Cryogenic current comparator (CCC) bridges</li>
+          <li>Direct current comparator (DCC) bridges</li>
+          <li>Wheatstone bridges, including the NIST adapted Wheatstone bridge for high resistance</li>
+          <li>Dual-source (active arm) bridges for high resistance</li>
+          </ul>
+        <li>Meters</li>
+          <ul>
+          <li>8½-digit DMMs (for example Keysight 3458A, Fluke 8508A / 8588A) for direct or ratio measurements</li>
+          <li>Micro-ohmmeters for low resistance</li>
+          <li>Electrometers, picoammeters, and teraohmmeters for high resistance</li>
+          </ul>
+      </ul>
+
+      <h3>Quantum Hall Resistance Standards</h3>
+      <p>
+        A Hall bar made from a two-dimensional electron gas is cooled to a few kelvin or below and placed in a strong magnetic field.  At certain field values the Hall resistance stays constant over a range of field (a <em>plateau</em>) while the longitudinal resistance along the bar falls to nearly zero.  On a plateau the Hall resistance equals \(R_K/i\) exactly, independent of the device's material, size, or shape.  A good QHR measurement checks the longitudinal resistance \(R_{xx}\) at the same time, because a nonzero \(R_{xx}\) means the device is not fully quantized.
+      </p>
+      <p>
+        <strong>GaAs devices</strong> have been the standard since the 1980s but need temperatures near 1 K and fields around 10 T, which means liquid helium and a large magnet.  <strong>Epitaxial graphene</strong> devices quantize at higher temperature (above about 2.5 K) and lower field (below about 5 T to 9 T depending on the device), which allows smaller cryocooler-based systems.  NIST and other labs have also built <strong>arrays</strong> of graphene Hall bars in series and parallel with superconducting interconnections, which produce quantized values other than 12.9 kΩ (for example near 1 kΩ, 100 Ω, or 1 MΩ) and so shorten the scaling chain.
+      </p>
+
+      <h3>Standard Resistors</h3>
+      <p>
+        The working representation of the ohm is kept in groups of standard resistors at decade values, calibrated against the QHR and against each other.  The construction changes with the value:
+      </p>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Range</th><th>Typical construction</th><th>Notes</th></tr>
+        <tr><td>10 µΩ – 0.1 Ω</td><td>Manganin or other low-TCR alloy strips or tubes, four-terminal, often oil-cooled</td><td>Current terminals carry large currents; potential terminals define the resistance.  Power coefficient matters.</td></tr>
+        <tr><td>1 Ω</td><td>Thomas-type: manganin wire, double-walled sealed can, in an oil bath</td><td>Very stable (parts in \(10^8\) per year possible) but with a large, parabolic temperature curve and a pressure coefficient.</td></tr>
+        <tr><td>10 Ω – 100 kΩ</td><td>Wire-wound (manganin, Evanohm), hermetically sealed, sometimes in oil</td><td>Best stability and lowest TCR; 10 kΩ standards are the main link to the QHR.</td></tr>
+        <tr><td>1 MΩ – 1 GΩ</td><td>Wire-wound (to about 10 MΩ), then metal film or thick film in a shielded case</td><td>Guarding becomes necessary; TCR and voltage coefficient rise.</td></tr>
+        <tr><td>10 GΩ – 100 TΩ</td><td>Thick-film or glass-encapsulated elements in shielded, guarded, sometimes hermetically sealed or temperature-controlled enclosures</td><td>Two-terminal with guard.  Large TCR and voltage coefficient; long settling times.  NIST builds its own standards at these levels.</td></tr>
+      </table>
+      </div>
+
+      <h3>Hamon Transfer Standards</h3>
+      <p>
+        A Hamon standard is a set of \(n\) nominally equal resistors that can be connected in series, in parallel, or in series-parallel.  If each resistor is close to its nominal value, the ratios between the connections are known far better than the individual resistors:
+      </p>
+      \[
+        R_{series} = n\,R, \qquad R_{parallel} = \frac{R}{n}, \qquad \frac{R_{series}}{R_{parallel}} = n^2\left(1 + O(\Delta^2)\right)
+      \]
+      <p>
+        where \(\Delta\) is the relative spread of the individual resistors.  With a spread of \(10^{-4}\), the ratio error is about \(10^{-8}\).  A 10-element Hamon standard gives a 100:1 ratio in one step; calibrating the parallel value carries the scale up two decades.  At high resistance the Hamon network must be <strong>guarded</strong>; NIST's Dean Jarrett developed guarded Hamon standards with interchangeable guard networks to keep leakage out of every connection, extending scaling from 1 MΩ up to 100 TΩ.
+      </p>
+
+      <h3>Bridges and Comparators</h3>
+      <p>
+        The <strong>CCC</strong> is the most accurate ratio device: two windings on a superconducting shield carry currents in the ratio of their turns, balanced by a SQUID detector, with ratio errors of parts in \(10^{10}\).  It is used to compare standard resistors with the QHR.  The room-temperature <strong>DCC</strong> uses magnetic modulators to balance ampere-turns and is the workhorse for ratios from about 1:1 to 100:1 in the 1 Ω to 100 kΩ range, and with high-current windings for shunts.  For high resistance, <strong>Wheatstone</strong> and <strong>dual-source</strong> bridges compare voltages instead of currents; they are described under <a href="#methods">Measurement Methods</a>.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="levels">
+    <h2>Effects at Each Resistance Level</h2>
+    <div class="card">
+      <p>
+        The physics that limits a resistance measurement changes across the range.  At the low end the problem is that the resistance being measured is smaller than the resistance of the leads and contacts, and the voltage across it is tiny.  In the middle, resistance standards are at their best and the effects are mainly temperature, power, and drift.  At the high end the problem is that the current is tiny, so any leakage, noise, or charge that flows in parallel with the resistor is significant.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Qualitative plot of best measurement uncertainty versus resistance, lowest near 1 ohm to 10 kilohm">
+          <line x1="60" y1="220" x2="570" y2="220" stroke="#333" stroke-width="1.5"/>
+          <line x1="60" y1="20" x2="60" y2="220" stroke="#333" stroke-width="1.5"/>
+          <text x="315" y="268" font-size="13" text-anchor="middle" fill="#333">Resistance (log scale)</text>
+          <text x="20" y="120" font-size="13" text-anchor="middle" fill="#333" transform="rotate(-90 20 120)">Relative uncertainty (log)</text>
+          <g font-size="11" fill="#555" text-anchor="middle">
+            <text x="75" y="238">10 µΩ</text>
+            <text x="150" y="238">1 mΩ</text>
+            <text x="225" y="238">0.1 Ω</text>
+            <text x="300" y="238">10 Ω</text>
+            <text x="375" y="238">1 kΩ</text>
+            <text x="450" y="238">1 MΩ</text>
+            <text x="510" y="238">1 GΩ</text>
+            <text x="560" y="238">100 TΩ</text>
+          </g>
+          <rect x="262" y="20" width="138" height="200" fill="#eaf6ee"/>
+          <path d="M 75 90 C 150 150, 220 185, 300 195 S 390 200, 420 192 S 500 150, 560 35" fill="none" stroke="#0a3d62" stroke-width="2.5"/>
+          <text x="331" y="40" font-size="12" fill="#1e8449" text-anchor="middle">QHR link</text>
+          <text x="331" y="55" font-size="12" fill="#1e8449" text-anchor="middle">(1 Ω – 10 kΩ)</text>
+          <text x="80" y="60" font-size="12" fill="#b03a2e">Leads, contacts,</text>
+          <text x="80" y="75" font-size="12" fill="#b03a2e">thermal EMF, heating</text>
+          <text x="440" y="80" font-size="12" fill="#b03a2e">Leakage, noise,</text>
+          <text x="440" y="95" font-size="12" fill="#b03a2e">settling, V-coefficient</text>
+        </svg>
+        <figcaption>Qualitative shape of the best achievable uncertainty versus resistance (not to scale).  Uncertainty is lowest near the QHR and grows toward both ends of the range.</figcaption>
+      </figure>
+
+      <h3>Very low resistance: 10 µΩ to 1 mΩ</h3>
+      <p>
+        These are current shunts and low-value standards used to measure large currents (1 A to several hundred A).  The voltage across them is small: 100 A through 10 µΩ gives only 1 mV, and a 1 mΩ standard at 1 A gives 1 mV.
+      </p>
+      <ul>
+        <li><strong>Four-terminal definition.</strong>  Lead and contact resistances are much larger than the resistor itself (a contact might be 100 µΩ to 1 mΩ).  The resistance is <em>defined</em> between the potential terminals, with the current entering and leaving through separate current terminals.  How the current spreads from the current terminals affects the potential at the voltage terminals, so a shunt must be used with the same current connections (or ones of the same geometry) as when it was calibrated.</li>
+        <li><strong>Thermal EMFs.</strong>  A 1 µV thermal EMF is 1000 µΩ/Ω of a 1 mV signal.  Current reversal is essential, and the reversal must be timed so thermal EMFs do not change between polarities.</li>
+        <li><strong>Peltier and Thomson effects.</strong>  Large currents through the junctions of dissimilar metals at the terminals pump heat in a direction that depends on polarity, producing temperature differences and EMFs that do not fully cancel on reversal.</li>
+        <li><strong>Self-heating and power coefficient.</strong>  Power \(P = I^2 R\) can be watts to hundreds of watts in a shunt.  The resistor's temperature rises and its value changes with current (the <em>power coefficient</em>, or load coefficient).  Shunts are often oil- or water-cooled and are calibrated at the current at which they will be used.</li>
+        <li><strong>Current-dependent and time-dependent behavior.</strong>  At high current the shunt takes minutes to reach thermal equilibrium; readings must wait for it.</li>
+        <li><strong>Methods.</strong>  DCC bridges with high-current ratio windings (for example 100:1 or 1000:1), scaled from 1 Ω; or a current source with two DMMs measuring the shunt voltage and the voltage across a reference shunt in series.</li>
+        <li><strong>Typical best uncertainty:</strong> a few µΩ/Ω to tens of µΩ/Ω.</li>
+      </ul>
+
+      <h3>Low resistance: 1 mΩ to 1 Ω</h3>
+      <ul>
+        <li><strong>Four-terminal connection</strong> is still required; lead resistance and contact resistance are still a significant fraction of the value.</li>
+        <li><strong>Thermal EMFs</strong> remain important.  At 1 Ω with 100 mA the signal is 100 mV, so a 0.1 µV EMF is 1 µΩ/Ω.</li>
+        <li><strong>Temperature coefficient.</strong>  Thomas-type 1 Ω standards have a parabolic temperature curve \(R(T) = R_{25}[1 + \alpha(T-25) + \beta(T-25)^2]\) with a turning point near the bath temperature.  They are kept in oil baths controlled to about ±0.01 °C (NIST uses 25 °C oil baths).</li>
+        <li><strong>Pressure coefficient.</strong>  The sealed can of a Thomas-type standard flexes with barometric pressure, which strains the wire.  Corrections of a few parts in \(10^9\) per hPa are typical.</li>
+        <li><strong>Power coefficient.</strong>  Measuring current must be low enough that self-heating is negligible, or the standard must be calibrated at its working current.</li>
+        <li><strong>Methods.</strong>  CCC or DCC against 10 Ω, 100 Ω, or directly against the QHR via a scaling chain.</li>
+        <li><strong>Typical best uncertainty:</strong> about 0.05 µΩ/Ω to 1 µΩ/Ω at 1 Ω.</li>
+      </ul>
+
+      <h3>Mid-range: 1 Ω to 100 kΩ</h3>
+      <p>
+        This is the best-measured part of the range, because it contains the link to the QHR (12.9 kΩ) and because wire-wound standards are at their most stable here.
+      </p>
+      <ul>
+        <li><strong>Four-terminal</strong> connections below about 1 kΩ; above that, two-terminal or four-terminal with careful lead compensation.</li>
+        <li><strong>Temperature coefficient</strong> is the main correction.  Modern sealed standards have \(\alpha\) below 1 µΩ/Ω/°C, but must still be kept in an oil or air bath and corrected to the reference temperature.</li>
+        <li><strong>Long-term drift.</strong>  Good standards drift by a fraction of a µΩ/Ω per year, usually linearly.  A drift model (like that used for Zeners on the <a href="dc_voltage.html">DC Voltage</a> page) predicts the value between calibrations.</li>
+        <li><strong>Humidity.</strong>  Unsealed standards absorb moisture in their insulation and change value with humidity; hermetically sealed standards are much less sensitive.</li>
+        <li><strong>Transport.</strong>  Mechanical shock and temperature cycling during shipping can shift a standard; allow time to recover.</li>
+        <li><strong>Methods.</strong>  CCC against the QHR (national labs), DCC bridges, and direct ratio measurement with an 8½-digit DMM.</li>
+        <li><strong>Typical best uncertainty:</strong> about 0.01 µΩ/Ω to 0.1 µΩ/Ω at national labs.</li>
+      </ul>
+
+      <h3>High resistance: 100 kΩ to 1 GΩ</h3>
+      <p>
+        Leakage begins to matter here.  A 1 GΩ resistor at 10 V carries 10 nA; an insulation path of \(10^{14}\ \Omega\) in parallel with it is a 10 µΩ/Ω error.
+      </p>
+      <ul>
+        <li><strong>Guarding.</strong>  Above about 1 MΩ, standards are two-terminal with a <em>guard</em> terminal connected to a shield around the resistor element.  The guard is driven at (or near) the potential of the measuring terminals so no current flows through the insulation.  Guarded measurements are described under <a href="#concepts">General Concepts</a>.</li>
+        <li><strong>Insulation resistance</strong> of terminals, cables, and switches must be orders of magnitude higher than the resistor.  PTFE and clean, dry surfaces are essential.</li>
+        <li><strong>Voltage coefficient.</strong>  Film resistors change value with the applied voltage, typically parts per million per volt at this level.  The measurement voltage must be reported, and the standard used at the voltage at which it was calibrated.</li>
+        <li><strong>Temperature coefficient</strong> rises to several µΩ/Ω/°C or more for film resistors.</li>
+        <li><strong>Methods.</strong>  DCC bridges with high-resistance ranges, Hamon scaling from 100 kΩ, Wheatstone bridges, and DMM-based ratio measurements.</li>
+        <li><strong>Typical best uncertainty:</strong> about 1 µΩ/Ω to 10 µΩ/Ω.</li>
+      </ul>
+
+      <h3>Very high resistance: 1 GΩ to 100 TΩ</h3>
+      <p>
+        This is the area of Dean Jarrett's work at NIST, which extended NIST's services to 10 TΩ and 100 TΩ.  At 10 V, a 100 TΩ resistor carries only 100 fA, about 600,000 electrons per second.
+      </p>
+      <ul>
+        <li><strong>Leakage</strong> dominates every design decision.  Every node that is not at guard potential must be insulated to well above \(10^{15}\ \Omega\).  NIST's guarded Hamon standards and bridges use guard networks around every element and every switch.</li>
+        <li><strong>Settling time and dielectric absorption.</strong>  Cable and stray capacitances are charged through teraohms, so time constants are seconds to minutes, and dielectric absorption in insulators adds slow tails lasting tens of minutes to hours.  Jarrett and Kraft characterized these settling times for NIST's 10 TΩ and 100 TΩ standards.</li>
+        <li><strong>Voltage coefficient</strong> can reach tens of µΩ/Ω per volt.  Standards are measured at several voltages (for example 10 V, 100 V, 1000 V), and both the bridge and the standard's coefficient must be evaluated.</li>
+        <li><strong>Temperature coefficient</strong> is large (tens to hundreds of µΩ/Ω/°C), so standards are kept in temperature-controlled enclosures.</li>
+        <li><strong>Noise.</strong>  Johnson noise \(v_n = \sqrt{4 k_B T R\,\Delta f}\) grows with \(\sqrt{R}\): at 1 TΩ it is about 130 µV in a 1 Hz bandwidth.  Detector current noise, triboelectric noise from cable movement, and electrostatic pickup from people moving nearby are all significant.</li>
+        <li><strong>Humidity</strong> changes surface leakage and some resistor elements directly.</li>
+        <li><strong>Methods.</strong>  Dual-source (active arm) bridges, the NIST adapted Wheatstone bridge, electrometer or teraohmmeter V/I methods, and guarded Hamon scaling.  NIST automated its 1 TΩ to 100 TΩ measurements with a dual-source bridge and an XY positioning system that connects the standards.</li>
+        <li><strong>Typical best uncertainty:</strong> tens of µΩ/Ω at 1 TΩ, rising to about 0.1 % at 100 TΩ.  A NIST–AIST comparison of 10 TΩ and 100 TΩ standards agreed within 80 µΩ/Ω and 500 µΩ/Ω respectively.</li>
+      </ul>
+
+      <h3>Summary by level</h3>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Range</th><th>Connection</th><th>Dominant effects</th><th>Typical methods</th><th>Best uncertainty (order of magnitude)</th></tr>
+        <tr><td>10 µΩ – 1 mΩ</td><td>Four-terminal</td><td>Contacts, current distribution, thermal EMF, Peltier, self-heating</td><td>High-current DCC, reference shunt + DMMs</td><td>1 – 50 µΩ/Ω</td></tr>
+        <tr><td>1 mΩ – 1 Ω</td><td>Four-terminal</td><td>Thermal EMF, temperature and pressure coefficient, power coefficient</td><td>DCC, CCC</td><td>0.05 – 5 µΩ/Ω</td></tr>
+        <tr><td>1 Ω – 100 kΩ</td><td>Four- or two-terminal</td><td>Temperature coefficient, drift, humidity</td><td>CCC with QHR, DCC, DMM ratio</td><td>0.01 – 0.1 µΩ/Ω</td></tr>
+        <tr><td>100 kΩ – 1 GΩ</td><td>Two-terminal + guard</td><td>Leakage, voltage coefficient, temperature coefficient</td><td>DCC, Hamon, Wheatstone, DMM ratio</td><td>1 – 10 µΩ/Ω</td></tr>
+        <tr><td>1 GΩ – 100 TΩ</td><td>Two-terminal + guard</td><td>Leakage, settling, dielectric absorption, noise, voltage coefficient</td><td>Dual-source bridge, adapted Wheatstone, guarded Hamon, electrometer</td><td>10 µΩ/Ω – 0.1 %</td></tr>
+      </table>
+      </div>
+      <p style="font-size: 0.9rem;">Uncertainties are representative of national labs (k = 2), not published values for any lab.  See NIST TN 1458 and the KCDB for actual values.</p>
+
+      <div class="calc" id="rcalc">
+        <strong>Signal and noise at a resistance level</strong><br />
+        <label>Resistance R (ohms)</label> <input id="rc_r" type="number" value="1e12" step="any" /><br />
+        <label>Applied voltage V (volts)</label> <input id="rc_v" type="number" value="10" step="any" /><br />
+        <label>Bandwidth Δf (Hz)</label> <input id="rc_b" type="number" value="1" step="any" /><br />
+        <label>Insulation leakage path R<sub>L</sub> (ohms)</label> <input id="rc_l" type="number" value="1e16" step="any" /><br />
+        <div class="out" id="rc_out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <div class="tablewrap">
+      <table>
+        <tr><th>Source</th><th>Most important at</th><th>Description</th></tr>
+        <tr><td>Lead and contact resistance</td><td>Low R</td><td>Adds directly to a two-terminal measurement.  Removed by four-terminal connections.</td></tr>
+        <tr><td>Thermal EMFs</td><td>Low R</td><td>Thermoelectric voltages at dissimilar-metal junctions.  Cancelled (if constant) by current reversal.</td></tr>
+        <tr><td>Self-heating / power coefficient</td><td>Low R, high current</td><td>\(I^2R\) heating changes the value.  Measure at low power or at the working current.</td></tr>
+        <tr><td>Temperature coefficient</td><td>All levels</td><td>Small for wire-wound standards, large for film and thick-film resistors.  Control and correct.</td></tr>
+        <tr><td>Pressure and humidity</td><td>1 Ω, unsealed standards</td><td>Sealed cans flex with pressure; insulation absorbs moisture.</td></tr>
+        <tr><td>Drift</td><td>All levels</td><td>Long-term change of value, usually linear.  Predict with a drift model.</td></tr>
+        <tr><td>Leakage</td><td>High R</td><td>Insulation in parallel with the resistor or with the bridge arms.  Removed by guarding.</td></tr>
+        <tr><td>Voltage coefficient</td><td>High R</td><td>Value depends on applied voltage.  Report the voltage; measure at several voltages.</td></tr>
+        <tr><td>Settling and dielectric absorption</td><td>High R</td><td>Long time constants; readings taken too early are biased.</td></tr>
+        <tr><td>Noise and interference</td><td>Very low and very high R</td><td>Johnson noise, detector noise, triboelectric and electrostatic pickup.</td></tr>
+        <tr><td>Ratio device error</td><td>All levels</td><td>Error of the bridge or DMM ratio.  Checked by Hamon standards, interchange, and closure tests.</td></tr>
+      </table>
+      </div>
+
+      <h3>Current reversal</h3>
+      <p>
+        Measuring with current in both directions and averaging removes constant thermal EMFs and detector offsets:
+      </p>
+      \[
+        R = \frac{V_{+} - V_{-}}{I_{+} - I_{-}}
+      \]
+      <p>
+        As on the <a href="dc_voltage.html">DC Voltage</a> page, use a symmetric sequence (+, −, −, +) so that a linear drift also cancels.  Reversal does not cancel a thermal EMF that changes with current direction (Peltier heating), so keep the current low or the reversal fast.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>Two-terminal, four-terminal, and guarded connections</h3>
+      <figure>
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-terminal connection and two-terminal guarded connection">
+          <g font-size="12" fill="#0a3d62" stroke="#0a3d62" stroke-width="2">
+            <!-- four terminal -->
+            <text x="150" y="20" text-anchor="middle" stroke="none" font-weight="bold">Four-terminal (low R)</text>
+            <path d="M40,70 H100" fill="none"/>
+            <path d="M100,70 l8,-10 l8,20 l8,-20 l8,20 l8,-20 l8,20 l8,-10 H200" fill="none"/>
+            <path d="M200,70 H260" fill="none"/>
+            <circle cx="40" cy="70" r="5" fill="#fff"/><circle cx="260" cy="70" r="5" fill="#fff"/>
+            <text x="40" y="58" text-anchor="middle" stroke="none" font-size="11">I+</text>
+            <text x="260" y="58" text-anchor="middle" stroke="none" font-size="11">I−</text>
+            <path d="M100,70 V130 H90" fill="none"/>
+            <path d="M200,70 V130 H210" fill="none"/>
+            <circle cx="90" cy="130" r="5" fill="#fff"/><circle cx="210" cy="130" r="5" fill="#fff"/>
+            <text x="90" y="152" text-anchor="middle" stroke="none" font-size="11">V+</text>
+            <text x="210" y="152" text-anchor="middle" stroke="none" font-size="11">V−</text>
+            <text x="150" y="185" text-anchor="middle" stroke="none" font-size="11">R defined between the V terminals</text>
+            <!-- guarded -->
+            <text x="480" y="20" text-anchor="middle" stroke="none" font-weight="bold">Two-terminal guarded (high R)</text>
+            <rect x="380" y="40" width="200" height="90" rx="8" fill="#eef3f9" stroke-dasharray="6 4"/>
+            <path d="M350,85 H430" fill="none"/>
+            <path d="M430,85 l8,-10 l8,20 l8,-20 l8,20 l8,-20 l8,20 l8,-10 H530" fill="none"/>
+            <path d="M530,85 H610" fill="none"/>
+            <circle cx="350" cy="85" r="5" fill="#fff"/><circle cx="610" cy="85" r="5" fill="#fff"/>
+            <text x="350" y="73" text-anchor="middle" stroke="none" font-size="11">H</text>
+            <text x="610" y="73" text-anchor="middle" stroke="none" font-size="11">L</text>
+            <path d="M480,130 V175" fill="none"/>
+            <circle cx="480" cy="180" r="5" fill="#fff"/>
+            <text x="480" y="200" text-anchor="middle" stroke="none" font-size="11">Guard (shield)</text>
+            <text x="480" y="122" text-anchor="middle" stroke="none" font-size="10">insulation leaks to guard, not across R</text>
+          </g>
+        </svg>
+        <figcaption>Left: four-terminal connection removes lead and contact resistance.  Right: a guard shield intercepts leakage current so it does not flow through the measured path.</figcaption>
+      </figure>
+      <p>
+        In a <strong>four-terminal</strong> connection the current flows through one pair of terminals and the voltage is sensed at another pair, so no current flows in the voltage leads and their resistance does not matter.  In a <strong>guarded</strong> connection, insulation from the high terminal goes to a guard conductor instead of to the low terminal.  If the guard is held at the same potential as the low terminal (or as the detector input), the leakage current flows to the guard and is not measured.
+      </p>
+
+      <h3>Ratio measurement</h3>
+      <p>
+        Nearly all precise resistance measurements are <strong>ratios</strong> between an unknown \(R_X\) and a known standard \(R_S\):
+      </p>
+      \[
+        R_X = r\,R_S
+      \]
+      <p>
+        The ratio \(r\) is established by the bridge (turns ratio in a current comparator, voltage ratio in a Wheatstone or dual-source bridge, or the ratio of two DMM readings).  As with voltage comparisons, a 1:1 comparison is easiest because many ratio errors cancel; the hard part is establishing ratios like 10:1 and 100:1 to step through the decades.
+      </p>
+
+      <h3>Resistance scaling</h3>
+      <p>
+        Starting from the QHR (or a 10 kΩ or 100 Ω standard calibrated against it), the scale is carried up and down in steps of 10:1 or 100:1:
+      </p>
+      \[
+        R_K/2 \;\rightarrow\; 10\ \text{k}\Omega \;\rightarrow\; 1\ \text{k}\Omega \;\rightarrow\; 100\ \Omega \;\rightarrow\; 10\ \Omega \;\rightarrow\; 1\ \Omega \;\rightarrow\; \ldots \;\rightarrow\; 10\ \mu\Omega
+      \]
+      \[
+        10\ \text{k}\Omega \;\rightarrow\; 100\ \text{k}\Omega \;\rightarrow\; 1\ \text{M}\Omega \;\rightarrow\; \ldots \;\rightarrow\; 1\ \text{T}\Omega \;\rightarrow\; 10\ \text{T}\Omega \;\rightarrow\; 100\ \text{T}\Omega
+      \]
+      <p>
+        Each step adds uncertainty, which is why uncertainty rises toward both ends of the range.  Ratio errors are checked with Hamon standards (whose series/parallel ratio is known independently), by interchanging the standards in the bridge, and by closure: measuring 1:10, 10:100, and 1:100 and confirming that the product of the first two equals the third.
+      </p>
+
+      <h3>Temperature correction</h3>
+      \[
+        R(T) = R(T_0)\left[1 + \alpha\,(T - T_0) + \beta\,(T - T_0)^2\right]
+      \]
+      <p>
+        \(\alpha\) and \(\beta\) are measured for each standard (from the manufacturer or by measuring at several bath temperatures).  The standard's temperature must be measured, not assumed from the bath setpoint.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="methods">
+    <h2>Measurement Methods</h2>
+    <div class="card">
+      <h3>Cryogenic current comparator (CCC)</h3>
+      <p>
+        Two windings with \(N_1\) and \(N_2\) turns pass through a superconducting toroidal shield.  Currents \(I_1\) and \(I_2\) flow through the two resistors and the two windings.  The shield forces the net ampere-turns to show up as a magnetic flux detected by a SQUID; at balance \(N_1 I_1 = N_2 I_2\).  Then with the voltages across the resistors compared by a nanovoltmeter,
+      </p>
+      \[
+        \frac{R_X}{R_S} = \frac{N_X}{N_S}\,(1 + \text{small detector correction})
+      \]
+      <p>
+        Ratio errors are parts in \(10^{10}\) or less, which is why the CCC is used to compare standards with the QHR.  CCCs need liquid helium or a cryocooler and careful operation.  NIST has used CCCs for resistance scaling since the early 1990s (Dziuba and Elmquist) and has developed CCCs for the 10 kΩ to 1 GΩ range.
+      </p>
+
+      <h3>Direct current comparator (DCC)</h3>
+      <p>
+        The DCC works on the same ampere-turn balance principle at room temperature, using a magnetic modulator to detect the flux.  It reaches parts in \(10^8\) for ratios near 1:1 and 10:1 and is widely used in calibration labs from 1 mΩ to about 100 MΩ.  With high-current windings (or a range extender), DCCs calibrate shunts at currents of hundreds of amps.
+      </p>
+
+      <h3>DMM ratio and direct measurement</h3>
+      <p>
+        An 8½-digit DMM can compare two resistors of nominally equal (or decade-related) value by measuring each in turn, in its ohms function or by measuring the voltage across each with a common current.  Measuring the standard and the unknown alternately (ABBA) cancels most of the DMM's gain error, leaving its linearity and short-term stability.  This approach reaches about 1 µΩ/Ω at 1:1 between about 1 Ω and 100 kΩ.
+      </p>
+
+      <h3>Wheatstone bridge (high resistance)</h3>
+      <p>
+        In a Wheatstone bridge, the unknown and the standard form one side of the bridge and two ratio arms form the other side.  At balance \(R_X / R_S = R_A / R_B\).  NIST uses an <strong>adapted Wheatstone bridge</strong> for high resistance in which the ratio arms are replaced by programmable voltage sources or well-characterized resistors, and the whole bridge is guarded.  Oe and co-workers compared the NMIJ (Japan) traveling dual-source bridge with the NIST adapted Wheatstone bridge from 10 MΩ to 100 TΩ, with excellent agreement over the full range.
+      </p>
+
+      <h3>Dual-source (active arm) bridge</h3>
+      <figure>
+        <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-source bridge with two voltage sources, standard and unknown resistors, and a detector at the junction">
+          <g font-size="12" fill="#0a3d62" stroke="#0a3d62" stroke-width="2">
+            <rect x="20" y="40" width="110" height="45" rx="6" fill="#eef3f9"/>
+            <text x="75" y="60" text-anchor="middle" stroke="none">Source V<tspan baseline-shift="sub" font-size="9">S</tspan></text>
+            <text x="75" y="76" text-anchor="middle" stroke="none" font-size="10">(e.g. −10 V)</text>
+            <rect x="20" y="140" width="110" height="45" rx="6" fill="#eef3f9"/>
+            <text x="75" y="160" text-anchor="middle" stroke="none">Source V<tspan baseline-shift="sub" font-size="9">X</tspan></text>
+            <text x="75" y="176" text-anchor="middle" stroke="none" font-size="10">(e.g. +100 V)</text>
+            <path d="M130,62 H200" fill="none"/>
+            <path d="M200,62 l8,-10 l8,20 l8,-20 l8,20 l8,-20 l8,20 l8,-10 H300 V100" fill="none"/>
+            <text x="250" y="40" text-anchor="middle" stroke="none">R<tspan baseline-shift="sub" font-size="9">S</tspan> (1 TΩ)</text>
+            <path d="M130,162 H200" fill="none"/>
+            <path d="M200,162 l8,-10 l8,20 l8,-20 l8,20 l8,-20 l8,20 l8,-10 H300 V125" fill="none"/>
+            <text x="250" y="200" text-anchor="middle" stroke="none">R<tspan baseline-shift="sub" font-size="9">X</tspan> (10 TΩ)</text>
+            <circle cx="300" cy="112" r="5" fill="#fff"/>
+            <path d="M305,112 H380" fill="none"/>
+            <rect x="380" y="90" width="150" height="45" rx="6" fill="#fff"/>
+            <text x="455" y="110" text-anchor="middle" stroke="none">Detector</text>
+            <text x="455" y="126" text-anchor="middle" stroke="none" font-size="10">electrometer, null</text>
+          </g>
+        </svg>
+        <figcaption>Dual-source bridge.  The sources are adjusted (or their ratio set) so the current through the detector is zero.</figcaption>
+      </figure>
+      <p>
+        Two programmable dc sources of opposite polarity drive the standard and the unknown into a common node.  At balance no current flows into the detector, so the currents in the two resistors are equal and opposite:
+      </p>
+      \[
+        \frac{V_X}{R_X} + \frac{V_S}{R_S} = 0 \quad\Rightarrow\quad R_X = -R_S\,\frac{V_X}{V_S}
+      \]
+      <p>
+        The ratio comes from the voltage ratio of the sources, which can be calibrated against a dc voltage standard, so a 10:1 or 100:1 step can be made with an accurately known ratio.  The detector node is at virtual ground, which keeps leakage from it small.  Jarrett's <strong>dual-balance</strong> design at NIST adds a third source and a second detector to balance the guard network, so that leakage paths in the guard are also nulled; this design is analyzed for the 10 TΩ and 100 TΩ decades.
+      </p>
+
+      <h3>Electrometer and teraohmmeter (V/I) methods</h3>
+      <p>
+        A known voltage is applied and the current is measured with an electrometer or picoammeter: \(R = V/I\).  Commercial teraohmmeters combine the source and ammeter.  These are simpler and faster than bridges, but are limited by the accuracy of the current measurement (typically 0.01 % to 1 % depending on range).  NIST has used a digital teraohmmeter as a transfer device to pass high-resistance values from its primary standards to customers' secondary standards.
+      </p>
+
+      <h3>Low-resistance methods</h3>
+      <p>
+        Shunts are usually measured by passing the same current through the unknown and a reference shunt in series, and measuring both voltages (with two DMMs or one DMM switched between them):
+      </p>
+      \[
+        R_X = R_S\,\frac{V_X}{V_S}
+      \]
+      <p>
+        Because the same current flows in both, its value and stability cancel.  A DCC with a high-current range extender gives the same result with a current ratio instead.  Micro-ohmmeters (four-terminal with current reversal) are used for routine low-resistance measurements at about 0.01 % to 0.1 %.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Comparing two standard resistors (1 Ω to 100 kΩ)</h3>
+      <ol>
+        <li><strong>Stabilize.</strong>  Place both standards in the bath (oil or air) for at least a day; measure the temperature of each standard with a calibrated thermometer.</li>
+        <li><strong>Connect.</strong>  Four-terminal connections with low-thermal copper leads; shields and guards to a single point.</li>
+        <li><strong>Choose the current.</strong>  Low enough that self-heating is negligible (or equal to the current at which the standard was calibrated), high enough for a good signal.  Many bridges use about 1 mA at 1 kΩ, 100 µA at 10 kΩ, or a fixed power of about 1 mW or less.</li>
+        <li><strong>Measure</strong> with current reversal in a symmetric sequence; wait for settling after each reversal.</li>
+        <li><strong>Interchange.</strong>  Swap the positions of \(R_X\) and \(R_S\) in the bridge and repeat.  The average removes ratio offsets of a 1:1 bridge.</li>
+        <li><strong>Correct</strong> each standard to its reference temperature (and pressure, for 1 Ω standards) and propagate the coefficient uncertainties.</li>
+      </ol>
+
+      <h3>Calibrating against the QHR</h3>
+      <ol>
+        <li>Cool the QHR device and set the magnetic field to the center of the \(i = 2\) plateau.  Check the plateau width by sweeping the field.</li>
+        <li>Measure the longitudinal resistance \(R_{xx}\) at the same current; it must be negligible (for example below a few parts in \(10^{9}\) of \(R_H\)).</li>
+        <li>Check the contact resistances and use a measuring current well below the breakdown current of the device.</li>
+        <li>Compare \(R_H\) with a 100 Ω or 10 kΩ standard using a CCC, with current reversal.</li>
+        <li>Repeat at both magnetic field directions and average.</li>
+      </ol>
+
+      <h3>Shunt calibration (10 µΩ to 0.1 Ω)</h3>
+      <ol>
+        <li>Mount the shunt with the current connections it will be used with, or the same geometry as specified on its certificate.</li>
+        <li>Apply cooling (oil or forced air) as specified.</li>
+        <li>Raise the current gradually and wait for thermal equilibrium (minutes at high current); monitor the shunt temperature.</li>
+        <li>Measure at the working current(s) with reversal; record the power coefficient by measuring at several currents.</li>
+      </ol>
+
+      <h3>High-resistance measurement (1 GΩ to 100 TΩ)</h3>
+      <ol>
+        <li><strong>Prepare.</strong>  Standards in temperature-controlled, shielded enclosures; humidity logged; cables guarded (triaxial) and fixed in place so they do not move.</li>
+        <li><strong>Check leakage.</strong>  Measure with the unknown disconnected (open circuit) to see the bridge's own leakage and offset current.</li>
+        <li><strong>Apply voltage and wait.</strong>  Allow settling after every voltage change; at 10 TΩ and above this can be many minutes.  Plot the reading against time to see when it has settled.</li>
+        <li><strong>Reverse.</strong>  Measure with both polarities to cancel offset currents and thermal EMFs in the detector circuit.</li>
+        <li><strong>Measure at several voltages</strong> to determine the voltage coefficient; report the value at the stated voltage.</li>
+        <li><strong>Minimize disturbance.</strong>  Avoid moving near the setup during readings; electrostatic charge on a person can disturb a femtoampere measurement.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>All instruments in known good condition.</li>
+        <li>Stable temperature, and for the best work, oil or air baths for the standards.</li>
+        <li>Note: in a 1:1 comparison with interchange, the bridge or DMM does not need a high-accuracy calibration, but its linearity, ratio, and noise should be verified.</li>
+      </ul>
+
+      <h3>Environment</h3>
+      <ul>
+        <li>Laboratory temperature typically (23 ± 1) °C; oil baths at 25 °C controlled to about ±0.01 °C for the best standards.</li>
+        <li>Humidity 35 % to 50 % RH; low humidity is especially important for high resistance.</li>
+        <li>Barometric pressure logged for 1 Ω standards.</li>
+        <li>Low vibration and electrostatic disturbance for high-resistance work.</li>
+      </ul>
+
+      <h3>Standards</h3>
+      <ul>
+        <li>Calibrated at intervals, with a drift model and control chart for each.</li>
+        <li>Temperature (and, where relevant, pressure and power) coefficients known.</li>
+        <li>Kept at a stable temperature; not exposed to overload, shock, or condensation.</li>
+      </ul>
+
+      <h3>Connections</h3>
+      <ul>
+        <li>Low-thermal copper leads and terminals for low and mid-range resistance; clean, tight four-terminal connections.</li>
+        <li>PTFE-insulated, guarded triaxial cables for high resistance; cables fixed in place.</li>
+        <li>One ground point; guards connected consistently.</li>
+      </ul>
+
+      <div class="note">
+        <strong>Protect the standards:</strong> never exceed the rated power or voltage of a standard resistor.  A shunt overheated or a high-value standard over-voltaged may shift permanently.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Major Uncertainty Components</p>
+      <ul>
+        <li>Reference standard (certificate and drift)</li>
+        <li>Ratio device (bridge, DMM)</li>
+        <li>Temperature correction</li>
+        <li>Repeatability</li>
+        <li>Leakage (high resistance)</li>
+        <li>Voltage or power coefficient</li>
+        <li>Thermal EMFs (low resistance)</li>
+      </ul>
+
+      <h3>Combining</h3>
+      \[
+        u_c = \sqrt{\sum_i u_i^2}, \qquad U = k\,u_c
+      \]
+      <p>
+        As on the other metrology pages, components are converted to standard uncertainties following the GUM, combined by root-sum-of-squares, and expanded with \(k = 2\).  Rectangular limits \(\pm a\) give \(u = a/\sqrt{3}\).
+      </p>
+
+      <h3>Example uncertainty budget: 10 kΩ secondary lab</h3>
+      <p>
+        An <strong>illustrative</strong> budget for a secondary lab calibrating a customer 10 kΩ standard by 1:1 comparison with its own reference 10 kΩ (calibrated at a national lab), using a DCC bridge with interchange, in an air bath at 23 °C.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / value basis</th><th>u (µΩ/Ω, k = 1)</th></tr>
+        <tr><td>Reference certificate</td><td>Normal, U = 0.2 (k = 2)</td><td>0.10</td></tr>
+        <tr><td>Reference drift since calibration</td><td>Rectangular, a = 0.2</td><td>0.12</td></tr>
+        <tr><td>Reference temperature correction</td><td>Rectangular, a = 0.05</td><td>0.03</td></tr>
+        <tr><td>Customer standard temperature correction</td><td>Rectangular, a = 0.1</td><td>0.06</td></tr>
+        <tr><td>Bridge ratio (after interchange)</td><td>Rectangular, a = 0.05</td><td>0.03</td></tr>
+        <tr><td>Repeatability (Type A)</td><td>Normal, s = 0.03</td><td>0.03</td></tr>
+        <tr><td>Leakage and thermal EMF</td><td>Rectangular, a = 0.02</td><td>0.01</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty \(u_c\)</th><th>0.18</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>0.4 µΩ/Ω</th></tr>
+      </table>
+
+      <h3>Example uncertainty budget: 1 TΩ</h3>
+      <p>
+        An <strong>illustrative</strong> budget for a 1 TΩ standard measured at 100 V against a 100 GΩ reference with a dual-source bridge.  Note how different the dominant terms are from the 10 kΩ case.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / value basis</th><th>u (µΩ/Ω, k = 1)</th></tr>
+        <tr><td>100 GΩ reference (certificate + drift)</td><td>Normal, U = 30 (k = 2)</td><td>15</td></tr>
+        <tr><td>Source voltage ratio (10:1)</td><td>Normal, from calibration</td><td>5</td></tr>
+        <tr><td>Leakage in bridge and guard network</td><td>Rectangular, a = 10</td><td>5.8</td></tr>
+        <tr><td>Settling / dielectric absorption</td><td>Rectangular, a = 10</td><td>5.8</td></tr>
+        <tr><td>Voltage coefficient (difference from stated voltage)</td><td>Rectangular, a = 5</td><td>2.9</td></tr>
+        <tr><td>Temperature correction</td><td>Rectangular, a = 10</td><td>5.8</td></tr>
+        <tr><td>Detector offset and noise (Type A)</td><td>Normal, s = 8</td><td>8</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty \(u_c\)</th><th>21</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 40 µΩ/Ω</th></tr>
+      </table>
+
+      <h3>Typical magnitudes across the range</h3>
+      <table>
+        <tr><th>Value</th><th>National lab (best)</th><th>Secondary lab (typical)</th></tr>
+        <tr><td>10 µΩ – 1 mΩ</td><td>2 – 50 µΩ/Ω</td><td>20 – 200 µΩ/Ω</td></tr>
+        <tr><td>1 Ω</td><td>0.05 – 0.2 µΩ/Ω</td><td>0.5 – 2 µΩ/Ω</td></tr>
+        <tr><td>10 kΩ</td><td>0.02 – 0.1 µΩ/Ω</td><td>0.3 – 2 µΩ/Ω</td></tr>
+        <tr><td>1 MΩ</td><td>0.5 – 2 µΩ/Ω</td><td>2 – 10 µΩ/Ω</td></tr>
+        <tr><td>1 GΩ</td><td>5 – 20 µΩ/Ω</td><td>20 – 100 µΩ/Ω</td></tr>
+        <tr><td>1 TΩ</td><td>30 – 100 µΩ/Ω</td><td>0.02 – 0.2 %</td></tr>
+        <tr><td>100 TΩ</td><td>0.05 – 0.5 %</td><td>0.5 – 2 %</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Expanded uncertainty (k = 2).  Representative ranges for teaching, not published values; see NIST TN 1458 and the KCDB for actual capabilities.</p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <p>Traceability of resistance for most labs goes to the calibration certificate of their reference standards, which shows the link to a national lab.</p>
+      <p>At NIST the U.S. ohm is based on the quantum Hall effect and maintained through working reference groups of standards at each decade, as described in TN 1458.</p>
+
+      <h3>Traceability chain</h3>
+      <ol>
+        <li><strong>SI ohm:</strong> realized with a QHR (GaAs or graphene), \(R_H = R_K/i\).</li>
+        <li><strong>Primary comparison:</strong> the QHR is compared with 100 Ω and 10 kΩ standards using a CCC.</li>
+        <li><strong>Scaling:</strong> CCC, DCC, and Hamon standards carry the value to every decade from 10 µΩ to 100 TΩ.</li>
+        <li><strong>Working reference groups</strong> at each decade maintain the scale between QHR measurements.</li>
+        <li><strong>Customer standards</strong> are calibrated against the working groups; they in turn calibrate the lab's meters, calibrators, and shunts.</li>
+      </ol>
+
+      <h3>The 2019 SI redefinition</h3>
+      <p>
+        From 1990 to 2019, labs used the conventional value \(R_{K\text{-}90} = 25\,812.807\ \Omega\).  Since 20 May 2019, \(R_K = h/e^2\) is exact through the fixed values of \(h\) and \(e\):
+      </p>
+      <table>
+        <tr><th>Quantity</th><th>Value</th><th>Status</th></tr>
+        <tr><td>\(R_K = h/e^2\)</td><td>\(25\,812.807\,459\,30\ldots\ \Omega\)</td><td>Exact since 2019 (the decimal does not terminate)</td></tr>
+        <tr><td>\(R_K/2\) (\(i = 2\) plateau)</td><td>\(12\,906.403\,729\,65\ldots\ \Omega\)</td><td>Exact</td></tr>
+        <tr><td>\(R_{K\text{-}90}\)</td><td>\(25\,812.807\ \Omega\)</td><td>Conventional value, 1990 – 2019</td></tr>
+      </table>
+      <p>
+        The relative difference \((R_K - R_{K\text{-}90})/R_{K\text{-}90} \approx 1.78 \times 10^{-8}\), so resistance values expressed in SI ohms are about 0.018 µΩ/Ω <em>smaller</em> than the same resistances expressed in \(\Omega_{90}\).  This is below the uncertainty of most calibrations but is visible at national labs.
+      </p>
+
+      <h3>International agreement</h3>
+      <p>
+        National labs demonstrate agreement through comparisons in the <a href="https://www.bipm.org/kcdb/">BIPM key comparison database (KCDB)</a>: on-site comparisons of QHR systems with the BIPM's traveling QHR (BIPM.EM-K12), comparisons of 1 Ω and 10 kΩ standards (for example BIPM.EM-K13), and comparisons of high-value standards such as CCEM-K2 (10 MΩ and 1 GΩ).  For the highest values, bilateral comparisons are used; NIST and AIST (Japan) compared 10 TΩ and 100 TΩ standards and agreed within 80 µΩ/Ω and 500 µΩ/Ω.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of Resistance Metrology</h2>
+    <div class="card">
+      <h3>Wire and mercury standards (1860s – 1940s)</h3>
+      <p>
+        The British Association (BA) unit of resistance of the 1860s was the first widely used resistance standard, realized in coils of platinum-silver and other alloys.  Because wire coils could drift, the international ohm adopted at the 1908 London conference was defined by a column of mercury of specified length and mass at 0 °C, with practical work done with wire-wound copies.  The alloy manganin (copper, manganese, nickel), with a low temperature coefficient and low thermal EMF against copper, became the material of choice for standard resistors.
+      </p>
+
+      <h3>Thomas standards and the absolute ohm (1930s – 1960s)</h3>
+      <p>
+        At NBS (now NIST), J. L. Thomas developed the double-walled, sealed 1 Ω standard in the early 1930s.  Thomas-type standards were so stable that groups of them maintained the U.S. ohm for decades.  In 1948 the international units were replaced by absolute units, and the international ohm was found to be about 1.000 49 absolute ohms.  The value of the ohm was linked to the mechanical units through absolute measurements, and from the 1960s through the <strong>calculable (Thompson–Lampard) capacitor</strong>, whose capacitance depends only on a length.
+      </p>
+
+      <h3>Comparators and Hamon scaling (1950s – 1970s)</h3>
+      <p>
+        B. V. Hamon described his series-parallel transfer standard in 1954, which made accurate decade scaling possible.  The direct current comparator was developed at the National Research Council of Canada (Kusters, MacMartin and others) in the 1960s, and the cryogenic current comparator (Harvey, 1972) brought ratio errors to parts in \(10^{10}\).
+      </p>
+
+      <h3>The quantum Hall effect (1980 – 1990)</h3>
+      <p>
+        Klaus von Klitzing discovered the quantum Hall effect in 1980 (Nobel Prize 1985).  National labs quickly built QHR systems using silicon MOSFET and then GaAs/AlGaAs devices, and compared them with their standard resistor groups through CCCs.  On 1 January 1990, labs adopted the conventional value \(R_{K\text{-}90} = 25\,812.807\ \Omega\), bringing national ohms into agreement at the level of parts in \(10^8\).
+      </p>
+
+      <h3>High resistance at NIST (1990s – 2010s)</h3>
+      <p>
+        At NIST, Dean Jarrett and colleagues built guarded Hamon transfer standards (1 MΩ to 1 TΩ, then 10 TΩ per step), the dual-balance high resistance bridge, and automated dual-source bridge systems, extending NIST's calibration services to 10 TΩ and 100 TΩ.  Comparisons with other national labs, including NMIJ/AIST, confirmed agreement at these extreme values.
+      </p>
+
+      <h3>Graphene and the revised SI (2010s – present)</h3>
+      <p>
+        Epitaxial graphene on SiC was shown to give precise quantization at higher temperature and lower field than GaAs, opening the way to simpler, cryocooler-based QHR systems.  NIST and other labs developed graphene arrays with superconducting interconnections that produce quantized values at decades other than 12.9 kΩ.  On 20 May 2019, the SI was redefined; \(R_K = h/e^2\) became exact and \(R_{K\text{-}90}\) was retired.
+      </p>
+
+      <h3>Timeline summary</h3>
+      <table>
+        <tr><th>Period</th><th>Development</th><th>Typical best uncertainty (1 Ω – 10 kΩ)</th></tr>
+        <tr><td>1860s – 1900s</td><td>BA unit; wire coil standards</td><td>~0.1 %</td></tr>
+        <tr><td>1908</td><td>International ohm (mercury column)</td><td>~10 µΩ/Ω</td></tr>
+        <tr><td>1930s</td><td>Thomas-type 1 Ω standards</td><td>~1 µΩ/Ω (stability)</td></tr>
+        <tr><td>1948</td><td>Absolute ohm</td><td>~1 – 10 µΩ/Ω</td></tr>
+        <tr><td>1950s – 1970s</td><td>Hamon scaling; DCC; CCC; calculable capacitor</td><td>~0.1 – 1 µΩ/Ω</td></tr>
+        <tr><td>1980</td><td>Quantum Hall effect discovered</td><td>—</td></tr>
+        <tr><td>1990</td><td>\(R_{K\text{-}90}\) adopted worldwide</td><td>~0.01 µΩ/Ω (QHR comparisons)</td></tr>
+        <tr><td>1990s – 2010s</td><td>NIST guarded Hamon and dual-source bridges extend scale to 100 TΩ</td><td>(0.1 % at 100 TΩ)</td></tr>
+        <tr><td>2010s – present</td><td>Graphene QHR and QHR arrays</td><td>Parts in \(10^9\)</td></tr>
+        <tr><td>2019</td><td>Revised SI; \(R_K\) exact</td><td>QHR is the SI ohm</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate and the uncertainty column shows broad orders of magnitude.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>QHR</td><td>Quantum Hall Resistance standard.</td></tr>
+        <tr><td>\(R_K\)</td><td>von Klitzing constant, \(h/e^2 = 25\,812.807\,459\,30\ldots\ \Omega\), exact since 2019.</td></tr>
+        <tr><td>\(R_{K\text{-}90}\)</td><td>Conventional value of \(R_K\), \(25\,812.807\ \Omega\), used from 1990 to 2019.</td></tr>
+        <tr><td>\(R_{xx}\)</td><td>Longitudinal resistance of a Hall bar; near zero on a well-quantized plateau.</td></tr>
+        <tr><td>CCC</td><td>Cryogenic Current Comparator: superconducting ratio device with a SQUID detector.</td></tr>
+        <tr><td>DCC</td><td>Direct Current Comparator: room-temperature ampere-turn ratio bridge.</td></tr>
+        <tr><td>Hamon standard</td><td>Series-parallel resistor network with an intrinsically known \(n^2\) ratio.</td></tr>
+        <tr><td>Four-terminal</td><td>Separate current and voltage terminals; removes lead and contact resistance.</td></tr>
+        <tr><td>Guard</td><td>Conductor held at the measuring potential to intercept leakage current.</td></tr>
+        <tr><td>Power coefficient</td><td>Change of resistance with dissipated power (self-heating).</td></tr>
+        <tr><td>Voltage coefficient</td><td>Change of resistance with applied voltage, important for high resistance.</td></tr>
+        <tr><td>Shunt</td><td>Low-value four-terminal resistor used to measure current.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>R. E. Elmquist, D. G. Jarrett, G. R. Jones Jr., M. E. Kraft, S. H. Shields, R. F. Dziuba, <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1458.pdf"><em>NIST Measurement Service for DC Standard Resistors</em></a>, NIST Technical Note 1458, 2003.</li>
+        <li>R. F. Dziuba, R. E. Elmquist, et al., <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1298.pdf"><em>NIST Measurement Service for DC Standard Resistors</em></a>, NIST Technical Note 1298, 1992.</li>
+        <li>D. G. Jarrett, "Evaluation of guarded high-resistance Hamon transfer standards," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 48, no. 2, 1999.</li>
+        <li>D. G. Jarrett, "Analysis of a dual-balance high resistance bridge at 10 TΩ," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 50, no. 2, 2001.</li>
+        <li>D. G. Jarrett, "A 10 TΩ per step Hamon transfer standard," CPEM 2002.</li>
+        <li>D. G. Jarrett, A. Muniz-Mercado, M. E. Kraft, "Automation of 1 TΩ to 100 TΩ measurements at NIST," CPEM 2008 (<a href="https://www.nist.gov/node/706861">NIST record</a>).</li>
+        <li>D. G. Jarrett, M. E. Kraft, I. Castro, B. Degler, M. Evans, high resistance traceability using a digital teraohmmeter as a transfer standard, 2008 (<a href="https://www.nist.gov/node/622531">NIST record</a>).</li>
+        <li>D. G. Jarrett, A. Dupree, "Next generation guarded Hamon transfer standards for high resistance," CPEM 2010 (<a href="https://www.nist.gov/publications/next-generation-guarded-hamon-transfer-standards-high-resistance">NIST record</a>).</li>
+        <li>D. G. Jarrett, M. E. Kraft, <a href="https://www.nist.gov/publications/10-tohm-and-100-tohm-high-resistance-measurements-nist">"10 TΩ and 100 TΩ high resistance measurements at NIST,"</a> 2013.</li>
+        <li>D. G. Jarrett, E. O'Brien, M. E. Kraft, <a href="https://www.nist.gov/publications/100-tohm-guarded-hamon-transfer-standard">"100 TΩ guarded Hamon transfer standard,"</a> CPEM 2014.</li>
+        <li>NIST–AIST comparison of 10 TΩ and 100 TΩ standards, 2018 (<a href="https://www.nist.gov/node/1308986">NIST record</a>).</li>
+        <li>T. Oe et al., <a href="https://www.nist.gov/publications/precise-high-resistance-comparison-between-nmij-traveling-dual-source-bridge-and-nist">"Precise high resistance comparison between the NMIJ traveling dual source bridge and NIST adapted Wheatstone bridge,"</a> <em>Metrologia</em> 59, 2022.</li>
+        <li>R. F. Dziuba, R. E. Elmquist, <a href="https://www.nist.gov/node/654786">"Improvements in resistance scaling at NIST using cryogenic current comparators,"</a> <em>IEEE Transactions on Instrumentation and Measurement</em>, 1993.</li>
+        <li>M. Kruskopf, A. F. Rigosi, R. E. Elmquist, et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7047890">graphene quantum Hall arrays with superconducting, crossover-free interconnections</a>, 2019.</li>
+        <li>A. R. Panna et al., <a href="https://www.nist.gov/node/1651551">graphene quantum Hall parallel arrays near 1000 Ω</a>, <em>Physical Review B</em>, 2021.</li>
+        <li>M. Kruskopf, R. E. Elmquist, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6463316">review of epitaxial graphene for quantum resistance metrology</a>.</li>
+        <li>B. V. Hamon, "A 1–100 Ω build-up resistor for the calibration of standard resistors," <em>Journal of Scientific Instruments</em>, 1954.</li>
+        <li>BIPM Key Comparison Database, <a href="https://www.bipm.org/kcdb/">resistance comparisons and CMCs</a>.</li>
+        <li>Keithley Instruments, <em>Low Level Measurements Handbook</em> (guarding, leakage, high resistance and low resistance techniques).</li>
+        <li>Fluke Corporation, <em>Calibration: Philosophy in Practice</em> (chapters on resistance).</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and characterization data of the particular standards, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Signal and noise calculator
+    (function () {
+      function fmt(x, unit) {
+        var p = [["T",1e12],["G",1e9],["M",1e6],["k",1e3],["",1],["m",1e-3],["µ",1e-6],["n",1e-9],["p",1e-12],["f",1e-15],["a",1e-18]];
+        var a = Math.abs(x);
+        for (var i = 0; i < p.length; i++) { if (a >= p[i][1]) return (x / p[i][1]).toPrecision(3) + " " + p[i][0] + unit; }
+        return x.toExponential(2) + " " + unit;
+      }
+      function calc() {
+        var r = parseFloat(document.getElementById("rc_r").value);
+        var v = parseFloat(document.getElementById("rc_v").value);
+        var b = parseFloat(document.getElementById("rc_b").value);
+        var l = parseFloat(document.getElementById("rc_l").value);
+        var out = document.getElementById("rc_out");
+        if (!(r > 0) || !(v > 0) || !(b > 0) || !(l > 0)) { out.textContent = "Enter positive values."; return; }
+        var k = 1.380649e-23, T = 296.15;
+        var i = v / r, p = v * v / r;
+        var vn = Math.sqrt(4 * k * T * r * b);
+        var lerr = r / l;               // relative error of parallel leakage
+        out.innerHTML = "Current: " + fmt(i, "A") + " &nbsp;|&nbsp; Power: " + fmt(p, "W") +
+          "<br>Johnson noise: " + fmt(vn, "V") + " rms (" + (vn / v * 1e6).toPrecision(3) + " µV/V of the applied voltage)" +
+          "<br>Error from unguarded leakage path: " + (lerr * 1e6).toPrecision(3) + " µΩ/Ω";
+      }
+      ["rc_r", "rc_v", "rc_b", "rc_l"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", calc);
+      });
+      calc();
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>
