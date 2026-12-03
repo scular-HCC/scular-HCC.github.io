@@ -1,0 +1,405 @@
+---
+footer: "Current, Power and Energy — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Current, Power and Energy Metrology</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 14em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 8em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Current, Power and Energy Metrology</h2>
+    <div class="card">
+      <p>
+        Electrical power and energy are the quantities that are bought and sold: every utility meter, power analyzer, and efficiency test depends on them.  For a periodic voltage \(v(t)\) and current \(i(t)\), the active power is the average of their product over a whole number of periods,
+      </p>
+      \[
+        P = \frac{1}{T}\int_0^T v(t)\,i(t)\,dt
+      \]
+      <p>
+        and for sinusoids of RMS values \(V\) and \(I\) with phase angle \(\varphi\) between them,
+      </p>
+      \[
+        P = V I \cos\varphi, \qquad Q = V I \sin\varphi, \qquad S = V I = \sqrt{P^2 + Q^2}, \qquad \text{PF} = \frac{P}{S}
+      \]
+      <p>
+        where \(Q\) is reactive power (var), \(S\) apparent power (VA), and PF the power factor.  Energy is power integrated over time, \(E = \int P\,dt\), in joules or watt-hours.
+      </p>
+      <p>
+        Power metrology combines three things: an accurate voltage measurement (<a href="dc_voltage.html">DC Voltage</a>, <a href="ac-dcdifference.html">AC-DC Difference</a>), an accurate current measurement (shunts and transformers), and an accurate <strong>phase</strong> between them.  At low power factor the phase error dominates everything else.  This page also covers dc and ac current, since current is half of every power measurement.
+      </p>
+      <div class="note">
+        <strong>Units.</strong>  Power errors are often expressed relative to apparent power, in µW/VA, so that a single number applies at any power factor.  An error of 100 µW/VA at PF = 0.5 is 200 µW/W of the active power.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#devices">Current and Power Standards and Instruments</a></li>
+        <li><a href="#current">DC and AC Current</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History of Power and Energy Metrology</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Current and Power Standards and Instruments</h2>
+    <div class="card">
+      <ul>
+        <li>Primary and reference power standards</li>
+          <ul>
+          <li>National lab sampling wattmeters, including systems referenced to programmable Josephson voltage standards</li>
+          <li>Reference power standards and power calibrators (for example Radian RD-series, Fluke 6105A / 6100B, Zera COM3003)</li>
+          <li>Phantom (virtual) power sources: separate, phase-locked voltage and current sources</li>
+          </ul>
+        <li>Current standards and transducers</li>
+          <ul>
+          <li>DC and ac-dc current shunts (see <a href="dc_resistance.html">DC Resistance</a> and <a href="ac-dcdifference.html#current">AC-DC Current Transfer</a>)</li>
+          <li>Transconductance amplifiers (calibrator-driven current sources to 100 A and above)</li>
+          <li>Current transformers (CTs), two-stage CTs, and compensated current comparators</li>
+          <li>Zero-flux (fluxgate) current transducers (DCCTs) for dc and ac current to thousands of amps</li>
+          <li>Rogowski coils and Hall-effect sensors for wide-range and transient current</li>
+          <li>Electrometers and capacitor-charging current sources for picoamp and femtoamp currents</li>
+          </ul>
+        <li>Voltage transducers</li>
+          <ul>
+          <li>Inductive and resistive dividers; voltage transformers (VTs); capacitive dividers for high voltage</li>
+          </ul>
+        <li>Power and energy instruments</li>
+          <ul>
+          <li>Power analyzers (precision sampling wattmeters)</li>
+          <li>Reference watt-hour standards and electricity meter test systems</li>
+          <li>Power quality analyzers (harmonics, flicker, unbalance)</li>
+          </ul>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="current">
+    <h2>DC and AC Current</h2>
+    <div class="card">
+      <p>
+        Since 2019 the ampere is defined by fixing the elementary charge \(e\), so a current is a flow of a counted number of elementary charges per second.  In practice, current is almost always measured through Ohm's law, \(I = V/R\), with a calibrated voltmeter across a calibrated shunt.  The best method depends on the level:
+      </p>
+      <table>
+        <tr><th>Range</th><th>Typical method</th><th>Main limitations</th></tr>
+        <tr><td>Below 1 nA</td><td>Electrometer, or a reference current from a capacitor charged by a voltage ramp, \(I = C\,dV/dt\)</td><td>Leakage, noise, dielectric absorption, settling (see <a href="dc_resistance.html#levels">high resistance</a>)</td></tr>
+        <tr><td>1 nA – 1 A</td><td>Standard resistor and DVM; calibrator current function</td><td>Burden voltage, leakage at low current, thermal EMF</td></tr>
+        <tr><td>1 A – 100 A</td><td>Shunt and DVM; transconductance amplifier as source</td><td>Shunt self-heating and power coefficient, thermal EMF, contact resistance</td></tr>
+        <tr><td>Above 100 A</td><td>DCCT (dc), current comparator or CT (ac), high-current shunt</td><td>Magnetic coupling, heating, conductor position</td></tr>
+      </table>
+      <p>
+        At ac, a shunt must also have a small, known ac-dc difference and phase angle.  The shunt time constant \(\tau = L/R\) sets both: the phase angle is \(\varphi \approx \omega\tau\) and the change in magnitude is about \((\omega\tau)^2/2\), so the phase error is first order while the magnitude error is second order.  A 100 A shunt with \(\tau = 10\) ns has a negligible magnitude change at 60 Hz (about \(10^{-11}\)) but a phase angle of 3.8 µrad.  This is why power standards specify shunt phase angles carefully.  Shunt design and ac-dc current comparisons are covered on the <a href="ac-dcdifference.html#current">AC-DC Difference</a> page.
+      </p>
+      <h3>Current comparators and instrument transformers</h3>
+      <p>
+        For large ac currents, a current transformer produces a secondary current in a nominal ratio to the primary, \(I_2 \approx I_1 N_1/N_2\).  Its errors are expressed as a <strong>ratio error</strong> and a <strong>phase displacement</strong>, which depend on the burden (the load on the secondary) and on the current.  The compensated current comparator, developed at NRC Canada, balances ampere-turns on a magnetic core with a detection winding (the ac counterpart of the dc current comparator on the <a href="dc_resistance.html#methods">DC Resistance</a> page) and calibrates CTs to parts per million.  Revenue-metering CTs and VTs are specified in accuracy classes (for example 0.1, 0.2, 0.3, 0.5) in IEEE C57.13 and IEC 61869.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>Phasors and the power triangle</h3>
+      <figure>
+        <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Voltage and current phasors and the power triangle">
+          <defs><marker id="ar4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0a3d62"/></marker>
+                <marker id="ar5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b03a2e"/></marker></defs>
+          <g stroke-width="2.2" fill="none">
+            <line x1="60" y1="150" x2="280" y2="150" stroke="#0a3d62" marker-end="url(#ar4)"/>
+            <line x1="60" y1="150" x2="200" y2="70" stroke="#b03a2e" marker-end="url(#ar5)"/>
+            <path d="M120,150 A60,60 0 0,0 112,121" stroke="#555" stroke-width="1.2"/>
+            <line x1="370" y1="170" x2="580" y2="170" stroke="#0a3d62"/>
+            <line x1="580" y1="170" x2="580" y2="50" stroke="#1e8449"/>
+            <line x1="370" y1="170" x2="580" y2="50" stroke="#b03a2e"/>
+          </g>
+          <g font-size="13" fill="#0a3d62">
+            <text x="285" y="155">V</text><text x="205" y="68" fill="#b03a2e">I</text><text x="128" y="138" fill="#555">φ</text>
+            <text x="475" y="190" text-anchor="middle">P = VI cos φ (W)</text>
+            <text x="590" y="115" fill="#1e8449">Q = VI sin φ (var)</text>
+            <text x="440" y="100" fill="#b03a2e" text-anchor="end">S = VI (VA)</text>
+          </g>
+          <text x="170" y="205" font-size="12" fill="#555" text-anchor="middle">Phasors (current leading shown)</text>
+          <text x="475" y="212" font-size="12" fill="#555" text-anchor="middle">Power triangle</text>
+        </svg>
+        <figcaption>Voltage and current phasors and the corresponding power triangle.</figcaption>
+      </figure>
+
+      <h3>The effect of phase error</h3>
+      <p>
+        If the measured phase angle has an error \(\Delta\varphi\) (from the current shunt, transformer, divider, or sampling timing), the active power changes by
+      </p>
+      \[
+        \frac{\Delta P}{S} \approx -\sin\varphi\,\Delta\varphi, \qquad \frac{\Delta P}{P} \approx -\tan\varphi\,\Delta\varphi
+      \]
+      <p>
+        At unity power factor (\(\varphi = 0\)) a phase error has almost no effect, but at PF = 0.5 a 100 µrad error is 87 µW/VA, or 173 µW/W of the active power, and as PF approaches zero the relative error in \(P\) becomes unbounded.  Power standards are therefore always tested at several power factors (1, 0.5 lagging, 0.5 leading, and 0).
+      </p>
+
+      <div class="calc" id="pcalc">
+        <strong>Power and phase-error calculator</strong><br />
+        <label>Voltage V (V RMS)</label> <input id="p_v" type="number" value="120" step="any" /><br />
+        <label>Current I (A RMS)</label> <input id="p_i" type="number" value="5" step="any" /><br />
+        <label>Phase angle φ (degrees)</label> <input id="p_phi" type="number" value="60" step="any" /><br />
+        <label>Phase error Δφ (µrad)</label> <input id="p_dphi" type="number" value="100" step="any" /><br />
+        <div class="out" id="p_out"></div>
+      </div>
+
+      <h3>Sampling power measurement</h3>
+      <p>
+        Modern power standards digitize the voltage and current simultaneously and compute
+      </p>
+      \[
+        P = \frac{1}{N}\sum_{k=1}^{N} v_k\,i_k
+      \]
+      <p>
+        over an integer number of periods (coherent sampling), or with windowing when the sampling is not synchronized.  The digitizers' gains are calibrated at dc, so the result is traceable to the dc volt; frequency-dependent gain and phase errors of the digitizers and transducers are measured and corrected.  National labs reference the voltage channel directly to a programmable Josephson voltage standard, and use the same data to compute harmonics and power quality parameters.
+      </p>
+
+      <h3>Energy</h3>
+      <p>
+        An electricity meter is tested by comparing the energy it registers (usually as output pulses, each worth a fixed number of watt-hours) with a reference standard over the same interval, at several currents, voltages, and power factors.  Because energy is power times time, the reference's time base and the gating of the pulse counts also enter the result.  Revenue meters are specified by accuracy class (for example ANSI C12.20 class 0.2 and 0.5, IEC 62053-22 class 0.2 S and 0.5 S).
+      </p>
+
+      <h3>Non-sinusoidal waveforms</h3>
+      <p>
+        With harmonics present, the active power is the sum of the powers at each harmonic, \(P = \sum_h V_h I_h \cos\varphi_h\), and the RMS values include all harmonics.  Power factor then differs from \(\cos\varphi_1\).  Instruments must have enough bandwidth and phase accuracy at the harmonic frequencies; harmonic measurement methods are standardized in IEC 61000-4-7 and power quality measurement in IEC 61000-4-30.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <table>
+        <tr><th>Source</th><th>Description</th><th>Mitigation</th></tr>
+        <tr><td>Phase error of current shunt or CT</td><td>Inductance of the shunt or magnetizing current of the CT shifts the current phase.</td><td>Low-τ shunts; calibrated phase angles; correct at each frequency.</td></tr>
+        <tr><td>Divider / VT ratio and phase</td><td>Voltage channel errors, including capacitance in high-value dividers.</td><td>Calibrated dividers; guarded construction; correct in software.</td></tr>
+        <tr><td>Channel timing (skew)</td><td>A time offset \(\Delta t\) between channels is a phase error \(\omega\,\Delta t\): 1 µs at 60 Hz is 377 µrad.</td><td>Simultaneous sampling; measure skew with a common signal applied to both channels.</td></tr>
+        <tr><td>Crosstalk and magnetic coupling</td><td>High current induces voltages in the voltage channel and leads.</td><td>Separate and twist leads; coaxial or twisted current cables; test with current on and voltage zero.</td></tr>
+        <tr><td>Self-heating and level dependence</td><td>Shunt and transformer errors change with current and time.</td><td>Allow equilibrium; calibrate at the working currents.</td></tr>
+        <tr><td>Burden</td><td>CT and VT errors depend on the load connected to the secondary.</td><td>Calibrate at the burden used in service.</td></tr>
+        <tr><td>Harmonics and bandwidth</td><td>Errors grow at harmonic frequencies; aliasing in sampling instruments.</td><td>Anti-alias filtering, coherent sampling, characterized frequency response.</td></tr>
+        <tr><td>Source stability</td><td>Amplitude and phase drift of calibrator outputs.</td><td>Warm-up; simultaneous measurement of reference and test.</td></tr>
+        <tr><td>Ground loops and common mode</td><td>Currents in ground paths add to the measured current; common-mode voltage on floating channels.</td><td>Single-point grounding; check common-mode rejection.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Calibrating a power analyzer with a reference standard</h3>
+      <ol>
+        <li><strong>Warm up</strong> the source, reference standard, and analyzer for the times in their manuals (often an hour or more).</li>
+        <li><strong>Connect</strong> the voltage circuits of the reference and the analyzer in parallel, and their current circuits in series, so both measure the same voltage and current.  Keep current cables twisted and away from voltage leads.</li>
+        <li><strong>Check zero</strong> and crosstalk: current on with voltage at zero, and voltage on with current at zero; both should read near zero power.</li>
+        <li><strong>Measure</strong> at the test points: each voltage and current range, at PF = 1, 0.5 lagging, 0.5 leading, and 0, at the frequencies of interest (for example 50 Hz, 60 Hz, 400 Hz, and harmonics).</li>
+        <li><strong>Record</strong> the reference and analyzer readings simultaneously over a fixed integration time; repeat several times.</li>
+        <li><strong>Calculate</strong> the error of the analyzer in W (and in µW/VA), and compare with its specification.  Also check voltage, current, and phase readings separately.</li>
+      </ol>
+      <h3>Testing an electricity meter</h3>
+      <ol>
+        <li>Connect the meter and the reference watt-hour standard to the same voltage and current, with the meter's pulse output to the test system's counter.</li>
+        <li>Run each test point long enough to accumulate enough pulses for the required resolution.</li>
+        <li>Error (%) = (energy registered by the meter − reference energy) / reference energy × 100, at each load point specified by the meter standard.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>All instruments in known good condition and warmed up.</li>
+        <li>Temperature (23 ± 1) °C or as specified by the reference standard; allow equilibrium of shunts at high current.</li>
+        <li>Current cables rated for the current, kept short, twisted, and away from voltage leads; tight, clean terminals.</li>
+        <li>Phase-stable sources with low distortion, or a reference that measures the actual waveform.</li>
+        <li>Single-point grounding; awareness of common-mode voltages on floating channels.</li>
+      </ul>
+      <div class="note">
+        <strong>Safety:</strong>  power calibrations combine line voltages and high currents.  Never open a CT secondary while primary current flows (dangerous voltages appear across it), use rated test leads and terminals, and de-energize before reconnecting.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Components are evaluated and combined as described on the <a href="uncertainty.html">Measurement Uncertainty</a> page.</p>
+      <h3>Example uncertainty budget: power analyzer at 120 V, 5 A, 60 Hz</h3>
+      <p>An illustrative budget for a secondary lab calibrating a power analyzer against its reference power standard, in µW/VA.</p>
+      <table>
+        <tr><th>Component</th><th>Basis</th><th>u, PF = 1</th><th>u, PF = 0.5</th></tr>
+        <tr><td>Reference standard (certificate)</td><td>Normal, U = 50 / 70 µW/VA (k = 2)</td><td>25</td><td>35</td></tr>
+        <tr><td>Reference drift since calibration</td><td>Rectangular, a = 20</td><td>11.5</td><td>11.5</td></tr>
+        <tr><td>Repeatability (Type A)</td><td>Normal, s/√n</td><td>5</td><td>8</td></tr>
+        <tr><td>Resolution of the analyzer</td><td>Rectangular, a = 5</td><td>2.9</td><td>2.9</td></tr>
+        <tr><td>Temperature effect</td><td>Rectangular, a = 10</td><td>5.8</td><td>5.8</td></tr>
+        <tr><td>Crosstalk, connections (phase-related at PF 0.5)</td><td>Rectangular, a = 10 / 20</td><td>5.8</td><td>11.5</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty \(u_c\)</th><th>29</th><th>40</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 59 µW/VA</th><th>≈ 80 µW/VA</th></tr>
+      </table>
+      <h3>Typical magnitudes</h3>
+      <table>
+        <tr><th>Level (50/60 Hz, PF = 1)</th><th>Typical expanded uncertainty (k = 2)</th></tr>
+        <tr><td>National lab sampling or Josephson-referenced wattmeter</td><td>5 – 20 µW/VA</td></tr>
+        <tr><td>Reference power standard, secondary lab</td><td>50 – 100 µW/VA</td></tr>
+        <tr><td>Precision power analyzer in use</td><td>0.02 % – 0.1 % of reading</td></tr>
+        <tr><td>Revenue meter</td><td>0.2 % – 0.5 % (accuracy class)</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Representative ranges, not published values.  Uncertainties grow at low power factor, at high frequency, and at high current.</p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <ol>
+        <li><strong>Voltage:</strong> Josephson standards (dc and programmable), ac-dc transfer, and calibrated dividers and VTs (<a href="dc_voltage.html">DC Voltage</a>, <a href="ac-dcdifference.html">AC-DC Difference</a>).</li>
+        <li><strong>Current:</strong> quantum Hall resistance through resistance scaling to shunts; ac-dc current transfer; current comparators for transformer ratios (<a href="dc_resistance.html">DC Resistance</a>).</li>
+        <li><strong>Phase:</strong> calculable shunts and dividers, and timing traceable to the second.</li>
+        <li><strong>Power:</strong> national lab sampling wattmeters combine the above; reference power standards are calibrated against them.</li>
+        <li><strong>Energy:</strong> power multiplied by time from a calibrated time base; meters calibrated against reference watt-hour standards.</li>
+      </ol>
+      <p>International agreement is shown through CCEM key comparisons of ac power (for example CCEM-K5), published in the BIPM KCDB.</p>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of Power and Energy Metrology</h2>
+    <div class="card">
+      <p>
+        Wilhelm Weber's electrodynamometer (1846), with a moving coil carrying the current in the field of a fixed coil, responded to the product of two currents and became the basis of the dynamometer wattmeter.  The spread of ac power in the 1880s brought the need to bill for energy: Oliver Shallenberger's ac watt-hour meter (1888) and the later induction meter remained the standard revenue meter for about a century.  Instrument transformers allowed meters to measure high voltages and currents.
+      </p>
+      <p>
+        In the 20th century, national labs maintained power standards with electrodynamometers and then thermal and electronic wattmeters (time-division multipliers).  At NRC Canada, Kusters, Moore, and Miljanic developed the current comparator in the 1960s, which made transformer calibrations to parts per million possible.  In 1974 R. S. Turgel at NBS described a digital sampling wattmeter, and sampling methods have since become the basis of power standards.  Since the 2000s, national labs have referenced sampling wattmeters directly to programmable Josephson voltage standards, and electronic meters with digital communication have replaced induction meters.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1846</td><td>Weber's electrodynamometer</td></tr>
+        <tr><td>1888</td><td>Shallenberger ac watt-hour meter</td></tr>
+        <tr><td>Early 1900s</td><td>Induction watt-hour meters and instrument transformers become standard</td></tr>
+        <tr><td>1960s</td><td>Compensated current comparator (NRC Canada)</td></tr>
+        <tr><td>1970s – 1980s</td><td>Time-division and digital sampling wattmeters (NBS, others)</td></tr>
+        <tr><td>1990s – 2000s</td><td>Electronic revenue meters; power quality standards (IEC 61000-4-30)</td></tr>
+        <tr><td>2000s – present</td><td>PJVS-referenced sampling power standards</td></tr>
+        <tr><td>2019</td><td>Revised SI: ampere defined by fixing \(e\)</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Active power \(P\)</td><td>Average of \(v(t)\,i(t)\), in watts.</td></tr>
+        <tr><td>Reactive power \(Q\)</td><td>\(VI\sin\varphi\), in var.</td></tr>
+        <tr><td>Apparent power \(S\)</td><td>\(VI\), in VA.</td></tr>
+        <tr><td>Power factor</td><td>\(P/S\); equals \(\cos\varphi\) for pure sinusoids.</td></tr>
+        <tr><td>µW/VA</td><td>Power error relative to apparent power.</td></tr>
+        <tr><td>CT / VT</td><td>Current / voltage (instrument) transformer.</td></tr>
+        <tr><td>Burden</td><td>Load connected to an instrument transformer's secondary.</td></tr>
+        <tr><td>Current comparator</td><td>Ampere-turn balance device for accurate current ratios.</td></tr>
+        <tr><td>DCCT</td><td>Zero-flux (fluxgate) dc current transducer.</td></tr>
+        <tr><td>Phantom power</td><td>Test power from separate voltage and current sources, so no real power is dissipated.</td></tr>
+        <tr><td>Coherent sampling</td><td>Sampling an exact integer number of signal periods.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>R. S. Turgel, "Digital wattmeter using a sampling method," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 23, no. 4, 1974.</li>
+        <li>W. J. M. Moore, P. N. Miljanic, <em>The Current Comparator</em>, IEE / Peter Peregrinus, 1988.</li>
+        <li>IEEE C57.13, <em>Standard Requirements for Instrument Transformers</em>; IEC 61869 series, <em>Instrument transformers</em>.</li>
+        <li>ANSI C12.20, <em>Electricity Meters — 0.1, 0.2, and 0.5 Accuracy Classes</em>; IEC 62053-22.</li>
+        <li>IEC 61000-4-7 (harmonics measurement) and IEC 61000-4-30 (power quality measurement methods).</li>
+        <li>NIST, power and energy metrology program and calibration services (NIST SP 250 series).</li>
+        <li>BIPM Key Comparison Database, ac power comparisons (for example CCEM-K5) and CMCs.</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and calibration data of the particular instruments, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Power and phase-error calculator
+    (function () {
+      function v(id) { return parseFloat(document.getElementById(id).value); }
+      function calc() {
+        var V = v("p_v"), I = v("p_i"), phi = v("p_phi") * Math.PI / 180, d = v("p_dphi") * 1e-6;
+        var out = document.getElementById("p_out");
+        if (!(V > 0 && I > 0) || isNaN(phi) || isNaN(d)) { out.textContent = "Enter V > 0, I > 0, φ and Δφ."; return; }
+        var S = V * I, P = S * Math.cos(phi), Q = S * Math.sin(phi);
+        var dPS = -Math.sin(phi) * d * 1e6;
+        var s = "P = " + P.toPrecision(5) + " W,  Q = " + Q.toPrecision(5) + " var,  S = " + S.toPrecision(5) + " VA,  PF = " + Math.cos(phi).toFixed(4) +
+                "<br />Phase error effect: ΔP/S = " + dPS.toPrecision(3) + " µW/VA";
+        if (Math.abs(Math.cos(phi)) > 1e-6) s += ",  ΔP/P = " + (dPS / Math.cos(phi)).toPrecision(3) + " µW/W,  ΔP = " + (dPS * 1e-6 * S * 1000).toPrecision(3) + " mW";
+        else s += ",  ΔP/P undefined at PF = 0";
+        out.innerHTML = s;
+      }
+      ["p_v", "p_i", "p_phi", "p_dphi"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

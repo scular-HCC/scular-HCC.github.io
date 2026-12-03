@@ -1,0 +1,377 @@
+---
+footer: "Quality Systems — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quality Systems and Measurement Assurance</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 14em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 8em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Quality Systems and Measurement Assurance</h2>
+    <div class="card">
+      <p>
+        A calibration is only useful if others can trust it.  Quality systems provide that trust: documented procedures, competent staff, controlled equipment and environment, valid uncertainty evaluations, and evidence that results stay correct over time.  For calibration laboratories the governing standard is <strong>ISO/IEC 17025</strong>, <em>General requirements for the competence of testing and calibration laboratories</em> (current edition 2017).  Accreditation bodies assess labs against it, and international arrangements make an accredited calibration accepted across borders.
+      </p>
+      <p>
+        <strong>Measurement assurance</strong> is the technical side of quality: check standards, control charts, interlaboratory comparisons, and calibration intervals that show, with data, that a measurement process is in control and that its stated uncertainty is realistic.
+      </p>
+      <div class="tip">
+        This page ties the others together: the uncertainty budgets on the <a href="uncertainty.html">Measurement Uncertainty</a> page, the drift models on the <a href="dc_voltage.html">DC Voltage</a> page, and the decision rules on the <a href="instrument_calibration.html">Instrument Calibration</a> page are all requirements of a quality system.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#framework">Standards and Organizations</a></li>
+        <li><a href="#assurance">Measurement Assurance</a></li>
+        <li><a href="#intervals">Calibration Intervals</a></li>
+        <li><a href="#procedure">Quality Procedures</a></li>
+        <li><a href="#uncertainty">Uncertainty and CMCs</a></li>
+        <li><a href="#traceability">Metrological Traceability</a></li>
+        <li><a href="#history">History of Laboratory Quality Systems</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="framework">
+    <h2>Standards and Organizations</h2>
+    <div class="card">
+      <ul>
+        <li>Standards for laboratories</li>
+          <ul>
+          <li>ISO/IEC 17025:2017 — competence of testing and calibration laboratories</li>
+          <li>ANSI/NCSL Z540.3 — calibration of measuring and test equipment (U.S.)</li>
+          <li>ISO/IEC 17043 — proficiency testing providers</li>
+          <li>ISO 9001 — general quality management systems (organization-wide)</li>
+          </ul>
+        <li>Accreditation and recognition</li>
+          <ul>
+          <li>Accreditation bodies, for example A2LA, ANAB, NVLAP (NIST) in the U.S.</li>
+          <li>ILAC Mutual Recognition Arrangement: acceptance of accredited results between member accreditation bodies</li>
+          <li>CIPM Mutual Recognition Arrangement (CIPM MRA): acceptance of national lab calibrations, based on key comparisons and CMCs in the BIPM KCDB</li>
+          </ul>
+        <li>Guidance documents</li>
+          <ul>
+          <li>ILAC P10 (metrological traceability), ILAC P14 (uncertainty in calibration), ILAC-G8 (decision rules), ILAC-G24 / OIML D 10 (calibration intervals)</li>
+          <li>NCSL International recommended practices (RP-1 intervals, RP-12 uncertainty)</li>
+          <li>JCGM guides: GUM, VIM, JCGM 106</li>
+          </ul>
+      </ul>
+
+      <h3>Structure of ISO/IEC 17025:2017</h3>
+      <table>
+        <tr><th>Clause</th><th>Topic</th><th>Key points for a calibration lab</th></tr>
+        <tr><td>4</td><td>General requirements</td><td>Impartiality and confidentiality.</td></tr>
+        <tr><td>5</td><td>Structural requirements</td><td>Legal entity, defined scope of activities, management responsibility.</td></tr>
+        <tr><td>6</td><td>Resource requirements</td><td>Personnel competence (6.2), facilities and environment (6.3), equipment (6.4), metrological traceability (6.5), externally provided products and services (6.6).</td></tr>
+        <tr><td>7</td><td>Process requirements</td><td>Review of requests, selection and validation of methods (7.2), sampling, handling of items, technical records, evaluation of measurement uncertainty (7.6), ensuring the validity of results (7.7), reporting results including statements of conformity and decision rules (7.8), complaints, nonconforming work.</td></tr>
+        <tr><td>8</td><td>Management system requirements</td><td>Document and record control, risks and opportunities, improvement, corrective action, internal audits, management review.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="assurance">
+    <h2>Measurement Assurance</h2>
+    <div class="card">
+      <h3>Check standards and control charts</h3>
+      <p>
+        A <strong>check standard</strong> is a stable artifact (a Zener, a resistor, a thermal converter) measured regularly with the same process used for customers.  Its results are plotted on a <strong>control chart</strong>.  If the process is in control, the points scatter randomly around a center line within limits set at about ±3 standard deviations; a point outside the limits, or a pattern such as a run of points on one side, signals a problem before it affects customers.
+      </p>
+      <figure>
+        <svg viewBox="0 10 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Control chart of a check standard">
+          <g stroke="#ccc"><line x1="50" y1="40" x2="620" y2="40"/><line x1="50" y1="180" x2="620" y2="180"/></g>
+          <line x1="50" y1="110" x2="620" y2="110" stroke="#0a3d62" stroke-width="1.5"/>
+          <g stroke="#b03a2e" stroke-dasharray="6,4"><line x1="50" y1="40" x2="620" y2="40"/><line x1="50" y1="180" x2="620" y2="180"/></g>
+          <g stroke="#f0a500" stroke-dasharray="3,3"><line x1="50" y1="63" x2="620" y2="63"/><line x1="50" y1="157" x2="620" y2="157"/></g>
+          <polyline fill="none" stroke="#0a3d62" stroke-width="1.5" points="70,104 95,121 120,98 145,115 170,95 195,124 220,108 245,92 270,118 295,101 320,126 345,99 370,112 395,96 420,119 445,105 470,88 495,80 520,72 545,66 570,52 595,28"/>
+          <g fill="#0a3d62"><circle cx="70" cy="104" r="3"/><circle cx="95" cy="121" r="3"/><circle cx="120" cy="98" r="3"/><circle cx="145" cy="115" r="3"/><circle cx="170" cy="95" r="3"/><circle cx="195" cy="124" r="3"/><circle cx="220" cy="108" r="3"/><circle cx="245" cy="92" r="3"/><circle cx="270" cy="118" r="3"/><circle cx="295" cy="101" r="3"/><circle cx="320" cy="126" r="3"/><circle cx="345" cy="99" r="3"/><circle cx="370" cy="112" r="3"/><circle cx="395" cy="96" r="3"/><circle cx="420" cy="119" r="3"/><circle cx="445" cy="105" r="3"/><circle cx="470" cy="88" r="3"/><circle cx="495" cy="80" r="3"/><circle cx="520" cy="72" r="3"/><circle cx="545" cy="66" r="3"/><circle cx="570" cy="52" r="3"/></g>
+          <circle cx="595" cy="28" r="4" fill="#b03a2e"/>
+          <g font-size="11" fill="#555">
+            <text x="45" y="44" text-anchor="end">+3σ</text><text x="45" y="67" text-anchor="end">+2σ</text><text x="45" y="114" text-anchor="end">mean</text><text x="45" y="161" text-anchor="end">−2σ</text><text x="45" y="184" text-anchor="end">−3σ</text>
+            <text x="335" y="205" text-anchor="middle">measurement date →</text>
+            <text x="330" y="30" fill="#b03a2e" text-anchor="middle">trend, then out of control →</text>
+          </g>
+        </svg>
+        <figcaption>A check standard's control chart.  The trend that starts near the middle is a warning well before the point that crosses the 3σ limit.</figcaption>
+      </figure>
+      <p>
+        Common rules for signalling a problem (from the Western Electric rules) include: one point beyond 3σ; two of three consecutive points beyond 2σ on the same side; and a run of seven or more points on one side of the center line, or steadily rising or falling.  For standards with known drift, the center line is the drift model's prediction rather than a constant.
+      </p>
+      <p>
+        The standard deviation from the control chart is also the best estimate of the process's long-term repeatability, which belongs in the uncertainty budget.  If the chart's scatter is larger than the budget's Type A term, the budget is too optimistic.
+      </p>
+
+      <h3>Measurement assurance programs</h3>
+      <p>
+        In a measurement assurance program (MAP), a national lab sends a calibrated transfer standard (for example a group of Zeners or resistors) to a lab, which measures it as an unknown with its own process; the national lab then compares the result with its own value.  This tests the whole measurement process, not just the lab's reference standards.  NBS/NIST ran MAPs for voltage, resistance, mass, and other quantities from the 1970s.
+      </p>
+
+      <h3>Proficiency testing and interlaboratory comparisons</h3>
+      <p>
+        In proficiency testing, a provider circulates an artifact among labs and compares each lab's result \(x_{lab}\) with a reference value \(x_{ref}\).  For calibration labs the usual statistic is the normalized error
+      </p>
+      \[
+        E_n = \frac{x_{lab} - x_{ref}}{\sqrt{U_{lab}^2 + U_{ref}^2}}
+      \]
+      <p>
+        with \(|E_n| \le 1\) satisfactory and \(|E_n| > 1\) unsatisfactory.  A lab whose \(|E_n|\) values are always much smaller than 1 may be overstating its uncertainty; one with values above 1 is either in error or understating it.  ISO/IEC 17025 requires labs to take part in proficiency testing or other comparisons where available (clause 7.7.2).
+      </p>
+      <div class="calc" id="encalc">
+        <strong>E<sub>n</sub> calculator</strong><br />
+        <label>Lab result</label> <input id="en_x" type="number" value="10.0000052" step="any" />
+        <label style="min-width:6em">U<sub>lab</sub> (k = 2)</label> <input id="en_ux" type="number" value="0.0000020" step="any" /><br />
+        <label>Reference value</label> <input id="en_r" type="number" value="10.0000040" step="any" />
+        <label style="min-width:6em">U<sub>ref</sub> (k = 2)</label> <input id="en_ur" type="number" value="0.0000005" step="any" /><br />
+        <div class="out" id="en_out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="intervals">
+    <h2>Calibration Intervals</h2>
+    <div class="card">
+      <p>
+        A calibration interval should be long enough to be economical and short enough that instruments are still in tolerance when they come back.  The usual measure is the <strong>in-tolerance probability</strong> (measurement reliability) at the end of the interval: the fraction of instruments found in tolerance (as-found) at recall.  Targets of 85 % to 95 % are common.
+      </p>
+      <p>
+        Interval methods, described in NCSLI RP-1 and ILAC-G24 / OIML D 10, range from simple to statistical:
+      </p>
+      <ul>
+        <li><strong>Simple response (staircase) methods:</strong> lengthen the interval after an in-tolerance result and shorten it after an out-of-tolerance result.</li>
+        <li><strong>Control chart and drift methods:</strong> predict when the instrument's drift will reach its tolerance limit, as with the Zener drift model on the <a href="dc_voltage.html#uncertainty">DC Voltage</a> page.</li>
+        <li><strong>Statistical (reliability model) methods:</strong> fit a model of in-tolerance probability versus time to the as-found history of a population of similar instruments.</li>
+      </ul>
+      <p>
+        The simplest reliability model assumes a constant out-of-tolerance rate, so the in-tolerance probability after time \(t\) is \(R(t) = e^{-\lambda t}\).  If a fraction \(R_{obs}\) is found in tolerance at the current interval \(I\), then \(\lambda = -\ln(R_{obs})/I\), and the interval that meets a target reliability \(R^*\) is
+      </p>
+      \[
+        I^* = I\,\frac{\ln R^*}{\ln R_{obs}}
+      \]
+      <div class="calc" id="intcalc">
+        <strong>Interval adjustment (exponential model)</strong><br />
+        <label>Current interval I (months)</label> <input id="iv_i" type="number" value="12" step="any" /><br />
+        <label>Instruments returned</label> <input id="iv_n" type="number" value="40" step="1" /><br />
+        <label>Found in tolerance (as-found)</label> <input id="iv_k" type="number" value="34" step="1" /><br />
+        <label>Target reliability R* (%)</label> <input id="iv_t" type="number" value="90" step="any" /><br />
+        <div class="out" id="iv_out"></div>
+      </div>
+      <p style="font-size: 0.9rem;">
+        The exponential model is a teaching simplification; with small samples the observed reliability is itself uncertain, so changes should be made in limited steps and confirmed with more data.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Quality Procedures</h2>
+    <div class="card">
+      <h3>Handling an out-of-tolerance (OOT) condition</h3>
+      <ol>
+        <li><strong>Record</strong> the as-found data and the size of the error relative to the tolerance.</li>
+        <li><strong>Notify</strong> the customer (for a customer instrument), or the lab's quality manager (for a lab standard).</li>
+        <li><strong>Evaluate the impact:</strong> identify every measurement or calibration made with the instrument since its last in-tolerance calibration, and decide whether any result could have been wrong by more than its stated uncertainty.</li>
+        <li><strong>Act:</strong> recall or recalibrate affected items if needed; document the evaluation.</li>
+        <li><strong>Prevent:</strong> investigate the cause, and consider shortening the interval or adding intermediate checks.</li>
+      </ol>
+      <h3>Contents of a calibration certificate (ISO/IEC 17025, 7.8)</h3>
+      <ul>
+        <li>Title, unique identification, lab name and address, customer, and the item calibrated.</li>
+        <li>Method used, date of calibration, and environmental conditions that affect the results.</li>
+        <li>Results with units, and the measurement uncertainty (with coverage factor or probability).</li>
+        <li>Evidence of metrological traceability.</li>
+        <li>As-found and as-left results where adjustment was made.</li>
+        <li>Statements of conformity, if given, with the decision rule used.</li>
+        <li>Authorization of the person releasing the certificate.</li>
+      </ul>
+      <h3>Internal audits and management review</h3>
+      <p>
+        The lab audits its own system at planned intervals, including witnessing actual calibrations, and management reviews the results of audits, proficiency tests, complaints, corrective actions, and changes.  Accreditation assessments repeat this externally, typically every one to two years with a full reassessment on a longer cycle.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty and CMCs</h2>
+    <div class="card">
+      <p>
+        An accredited lab's <strong>scope of accreditation</strong> lists its <strong>Calibration and Measurement Capabilities (CMCs)</strong>: for each quantity and range, the smallest uncertainty the lab can achieve in routine calibrations for customers.  ILAC P14 requires that the CMC include the contribution of the best existing device to be calibrated, and that the uncertainty reported on a certificate be at least the CMC, plus the contributions of the actual customer item (its resolution, stability, noise).
+      </p>
+      <table>
+        <tr><th>Quantity</th><th>Where it appears</th><th>What it includes</th></tr>
+        <tr><td>CMC</td><td>Scope of accreditation; KCDB for national labs</td><td>The lab's process and standards with the best existing device as the item</td></tr>
+        <tr><td>Reported uncertainty</td><td>Calibration certificate</td><td>CMC plus the actual item's contributions; never smaller than the CMC</td></tr>
+        <tr><td>Uncertainty in use</td><td>The customer's own measurements</td><td>Calibration uncertainty plus drift, environment, and use conditions at the customer's site</td></tr>
+      </table>
+      <p>
+        Measurement assurance data support the CMC: check-standard control charts confirm the repeatability term, proficiency testing confirms the total, and calibration history of reference standards confirms the drift term.  See <a href="uncertainty.html">Measurement Uncertainty</a> for how budgets are built.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Metrological Traceability</h2>
+    <div class="card">
+      <p>
+        The VIM defines metrological traceability as the property of a measurement result whereby the result can be related to a reference through a documented unbroken chain of calibrations, each contributing to the measurement uncertainty.  ILAC P10 states how accredited labs demonstrate it: by calibrations from
+      </p>
+      <ol>
+        <li>a national metrology institute whose service is covered by the CIPM MRA (with CMCs in the KCDB), or</li>
+        <li>an accredited calibration lab whose accreditation body is a signatory of the ILAC MRA, with the calibration within its scope, or</li>
+        <li>in specific cases where neither is available, other documented routes (for example certified reference materials or intrinsic standards with suitable evidence).</li>
+      </ol>
+      <p>
+        A certificate that shows a traceable result must state the uncertainty; a calibration without an uncertainty does not provide traceability.  An instrument "traceable to NIST" is not a meaningful claim by itself: the <em>result</em> is traceable, through a specific chain, with a specific uncertainty.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of Laboratory Quality Systems</h2>
+    <div class="card">
+      <p>
+        The U.S. National Bureau of Standards was founded in 1901 to provide measurement standards for industry.  After World War II, military procurement drove formal calibration requirements: MIL-Q-9858 (1959) for quality programs and MIL-STD-45662 (1960) for calibration systems.  The National Conference of Standards Laboratories (now NCSL International) was founded in 1961.  NBS developed measurement assurance programs in the 1970s, built on control charts and check standards (Cameron, Croarkin, and others).
+      </p>
+      <p>
+        ISO Guide 25 (1978, revised 1982 and 1990) set the first international requirements for laboratory competence.  NVLAP was established in 1976 and A2LA in 1978.  ISO 9000 (1987) brought quality management systems to industry generally.  ISO/IEC 17025 replaced Guide 25 in 1999, with revisions in 2005 and 2017 (the last adding risk-based thinking and explicit decision rules).  The CIPM MRA (1999) and ILAC MRA (2000) created worldwide acceptance of calibration results.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1901</td><td>National Bureau of Standards founded (NIST since 1988)</td></tr>
+        <tr><td>1959 – 1960</td><td>MIL-Q-9858 and MIL-STD-45662</td></tr>
+        <tr><td>1961</td><td>National Conference of Standards Laboratories (NCSL) founded</td></tr>
+        <tr><td>1970s</td><td>NBS measurement assurance programs</td></tr>
+        <tr><td>1976 / 1978</td><td>NVLAP and A2LA established</td></tr>
+        <tr><td>1978</td><td>ISO Guide 25</td></tr>
+        <tr><td>1987</td><td>ISO 9000 series</td></tr>
+        <tr><td>1993</td><td>GUM published</td></tr>
+        <tr><td>1999</td><td>ISO/IEC 17025 first edition; CIPM MRA signed</td></tr>
+        <tr><td>2000</td><td>ILAC MRA signed</td></tr>
+        <tr><td>2006</td><td>ANSI/NCSL Z540.3</td></tr>
+        <tr><td>2017</td><td>ISO/IEC 17025 third edition</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Accreditation</td><td>Third-party recognition of a lab's competence for a defined scope.</td></tr>
+        <tr><td>Scope of accreditation</td><td>The quantities, ranges, and CMCs for which a lab is accredited.</td></tr>
+        <tr><td>CMC</td><td>Calibration and Measurement Capability.</td></tr>
+        <tr><td>Check standard</td><td>Stable artifact measured regularly to monitor a process.</td></tr>
+        <tr><td>Control chart</td><td>Plot of check-standard results with statistical control limits.</td></tr>
+        <tr><td>MAP</td><td>Measurement assurance program.</td></tr>
+        <tr><td>Proficiency testing</td><td>Comparison of a lab's results with a reference value by a provider.</td></tr>
+        <tr><td>\(E_n\)</td><td>Normalized error; \(|E_n| \le 1\) is satisfactory.</td></tr>
+        <tr><td>In-tolerance probability</td><td>Fraction of instruments found within tolerance at recall.</td></tr>
+        <tr><td>OOT</td><td>Out of tolerance.</td></tr>
+        <tr><td>CIPM MRA / ILAC MRA</td><td>International arrangements for mutual acceptance of national lab and accredited lab results.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>ISO/IEC 17025:2017, <em>General requirements for the competence of testing and calibration laboratories</em>.</li>
+        <li>ISO/IEC 17043, <em>Conformity assessment — General requirements for proficiency testing</em>.</li>
+        <li>ILAC P10, <em>ILAC Policy on Metrological Traceability of Measurement Results</em>.</li>
+        <li>ILAC P14, <em>ILAC Policy for Measurement Uncertainty in Calibration</em>.</li>
+        <li>ILAC-G8, <em>Guidelines on Decision Rules and Statements of Conformity</em>.</li>
+        <li>ILAC-G24 / OIML D 10, <em>Guidelines for the determination of calibration intervals of measuring instruments</em>.</li>
+        <li>NCSL International, RP-1, <em>Establishment and Adjustment of Calibration Intervals</em>.</li>
+        <li>ANSI/NCSL Z540.3-2006, <em>Requirements for the Calibration of Measuring and Test Equipment</em>.</li>
+        <li>C. Croarkin, <em>Measurement Assurance Programs, Part II: Development and Implementation</em>, NBS Special Publication 676-II, 1985.</li>
+        <li>NIST/SEMATECH, <em>e-Handbook of Statistical Methods</em> (control charts, Section 2 on measurement process characterization).</li>
+        <li>JCGM 200:2012, <em>International vocabulary of metrology</em> (VIM).</li>
+      </ul>
+      <div class="note">
+        Clause numbers refer to ISO/IEC 17025:2017.  Standards are revised periodically; always work from the current edition.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // En calculator
+    (function () {
+      function v(id) { return parseFloat(document.getElementById(id).value); }
+      function calc() {
+        var x = v("en_x"), ux = v("en_ux"), r = v("en_r"), ur = v("en_ur");
+        var out = document.getElementById("en_out");
+        if ([x, ux, r, ur].some(isNaN) || !(ux > 0 || ur > 0)) { out.textContent = "Enter both results and their expanded uncertainties."; return; }
+        var en = (x - r) / Math.sqrt(ux * ux + ur * ur);
+        out.textContent = "x_lab − x_ref = " + (x - r).toPrecision(3) + ",  En = " + en.toFixed(2) + "  →  " + (Math.abs(en) <= 1 ? "satisfactory (|En| ≤ 1)" : "unsatisfactory (|En| > 1)");
+      }
+      ["en_x", "en_ux", "en_r", "en_ur"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+
+    // Interval adjustment (exponential reliability model)
+    (function () {
+      function v(id) { return parseFloat(document.getElementById(id).value); }
+      function calc() {
+        var I = v("iv_i"), n = v("iv_n"), k = v("iv_k"), t = v("iv_t") / 100;
+        var out = document.getElementById("iv_out");
+        if (!(I > 0 && n > 0 && k >= 0 && k <= n && t > 0 && t < 1)) { out.textContent = "Enter I > 0, returned > 0, 0 ≤ in tolerance ≤ returned, 0 < target < 100 %."; return; }
+        var R = k / n;
+        if (R >= 1) { out.textContent = "Observed reliability 100 %: the model cannot estimate a rate; consider lengthening the interval in a limited step."; return; }
+        if (R <= 0) { out.textContent = "No instruments in tolerance: shorten the interval substantially and investigate."; return; }
+        var lam = -Math.log(R) / I, Inew = Math.log(t) / -lam;
+        out.textContent = "Observed reliability " + (R * 100).toFixed(1) + " %,  λ = " + lam.toFixed(4) + " per month  →  interval for " +
+          (t * 100).toFixed(0) + " % target ≈ " + Inew.toFixed(1) + " months (" + (Inew > I ? "lengthen" : "shorten") + ")";
+      }
+      ["iv_i", "iv_n", "iv_k", "iv_t"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

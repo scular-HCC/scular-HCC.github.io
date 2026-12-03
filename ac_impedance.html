@@ -1,0 +1,451 @@
+---
+footer: "AC Impedance Metrology — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC Impedance Metrology</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 14em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 8em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>AC Impedance Metrology</h2>
+    <div class="card">
+      <p>
+        AC impedance metrology is the measurement of resistance, capacitance, and inductance with alternating current, traceable to the SI.  At ac, a component is described by its complex impedance
+      </p>
+      \[
+        Z = R + jX, \qquad X_L = \omega L, \qquad X_C = -\frac{1}{\omega C}, \qquad \omega = 2\pi f
+      \]
+      <p>
+        or its admittance \(Y = 1/Z = G + jB\).  A real capacitor or inductor is never purely reactive: it also has loss, described by the <strong>dissipation factor</strong> \(D = \tan\delta\) (for capacitors) or the <strong>quality factor</strong> \(Q = 1/D\) (for inductors).  Capacitance and inductance standards are used to calibrate LCR meters, impedance analyzers, and capacitance bridges, and they underpin measurements of dielectric materials, sensors, and power-system components.
+      </p>
+      <p>
+        Impedance metrology is closely tied to the other electrical pages.  The farad is realized either with a <strong>calculable capacitor</strong>, whose capacitance depends only on a length and the electric constant, or from the <strong>quantum Hall effect</strong> through a quadrature bridge that links capacitance to resistance (see <a href="dc_resistance.html">DC Resistance</a>).  The henry is derived from capacitance and resistance through ac bridges.  Resistors used at ac need a known <a href="ac-dcdifference.html">ac-dc difference</a> of their own, which is why calculable ac resistors are part of the chain.
+      </p>
+      <div class="note">
+        <strong>Units.</strong>  Capacitance uncertainties are given as fractions of the value (µF/F = ppm), and dissipation factor as an absolute value (for example \(D = 10^{-5}\)).  Always state the frequency, the measurement voltage, and the terminal definition (two-, three-, four-terminal, or four-terminal-pair) along with the result.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#devices">Impedance Standards and Instruments</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History of AC Impedance Metrology</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Impedance Standards and Instruments</h2>
+    <div class="card">
+      <ul>
+        <li>Primary standards (national labs)</li>
+          <ul>
+          <li>Calculable cross capacitors (Thompson–Lampard), typically 0.2 pF to 1 pF</li>
+          <li>AC quantum Hall resistance standards and calculable ac resistors (coaxial, bifilar, quadrifilar)</li>
+          </ul>
+        <li>Capacitance standards</li>
+          <ul>
+          <li>Fused-silica dielectric standards (10 pF, 100 pF), temperature controlled, for example Andeen-Hagerling AH11A</li>
+          <li>Nitrogen-filled air or gas dielectric standards (General Radio 1404 series, 10 pF to 1000 pF)</li>
+          <li>Mica and ceramic standards for 1 nF to 1 µF; decade capacitors</li>
+          </ul>
+        <li>Inductance standards</li>
+          <ul>
+          <li>Toroidal and solenoid air-core standards (for example General Radio 1482 series, 50 µH to 10 H)</li>
+          <li>Decade inductors and mutual inductors</li>
+          </ul>
+        <li>Bridges and meters</li>
+          <ul>
+          <li>Transformer ratio-arm bridges and inductive voltage dividers (IVDs)</li>
+          <li>Ultra-precision capacitance bridges (for example Andeen-Hagerling AH2700A)</li>
+          <li>Coaxial four-terminal-pair bridges, quadrature bridges, and digital or Josephson impedance bridges at national labs</li>
+          <li>LCR meters and impedance analyzers (for example Keysight E4980A, E4990A)</li>
+          </ul>
+      </ul>
+
+      <h3>Capacitance standards</h3>
+      <table>
+        <tr><th>Type</th><th>Values</th><th>Strengths</th><th>Limitations</th></tr>
+        <tr><td>Fused-silica, oven controlled</td><td>10 pF, 100 pF</td><td>Best stability (better than 1 µF/F per year), low D, small temperature coefficient</td><td>Expensive; small values only</td></tr>
+        <tr><td>Gas (nitrogen) dielectric</td><td>1 pF – 1000 pF</td><td>Low loss, low frequency dependence</td><td>Temperature coefficient of tens of µF/F per °C; pressure-sensitive if not sealed</td></tr>
+        <tr><td>Mica</td><td>1 nF – 1 µF</td><td>Good stability for the value range</td><td>Dielectric absorption; frequency dependence; D around \(10^{-4}\)</td></tr>
+        <tr><td>Ceramic / film decades</td><td>pF – µF</td><td>Convenient working standards</td><td>Larger drift, voltage and temperature coefficients</td></tr>
+      </table>
+
+      <h3>Inductance standards</h3>
+      <p>
+        Inductors are the most difficult passive standards: the winding has resistance, capacitance between turns, and a magnetic field that couples to anything nearby.  Toroidal windings confine the field and reduce coupling.  The value changes with frequency because of the self-capacitance (the inductor has a self-resonance), so a standard is only specified over a limited frequency range.  For the best work, inductance is often measured in terms of capacitance and resistance rather than kept on inductor artifacts.
+      </p>
+
+      <h3>Inductive voltage dividers</h3>
+      <p>
+        An IVD is a tapped autotransformer wound on a high-permeability toroidal core.  Because the voltage per turn is the same for every turn, the ratio is set by turn counts, and two-stage designs reach ratio errors of parts in \(10^8\) or better at audio frequencies.  IVDs and ratio transformers are to ac impedance what current comparators are to dc resistance: the source of accurate ratios.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>Equivalent circuits and dissipation factor</h3>
+      <figure>
+        <svg viewBox="0 -10 620 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Series and parallel equivalent circuits of a lossy capacitor">
+          <g fill="none" stroke="#0a3d62" stroke-width="2">
+            <line x1="30" y1="80" x2="80" y2="80"/>
+            <polyline points="80,80 88,68 100,92 112,68 124,92 136,68 144,80"/>
+            <line x1="144" y1="80" x2="190" y2="80"/>
+            <line x1="190" y1="58" x2="190" y2="102"/><line x1="202" y1="58" x2="202" y2="102"/>
+            <line x1="202" y1="80" x2="260" y2="80"/>
+            <line x1="360" y1="80" x2="400" y2="80"/><line x1="560" y1="80" x2="600" y2="80"/>
+            <line x1="400" y1="40" x2="400" y2="120"/><line x1="560" y1="40" x2="560" y2="120"/>
+            <line x1="400" y1="40" x2="450" y2="40"/>
+            <polyline points="450,40 456,28 468,52 480,28 492,52 504,28 510,40"/>
+            <line x1="510" y1="40" x2="560" y2="40"/>
+            <line x1="400" y1="120" x2="474" y2="120"/><line x1="474" y1="98" x2="474" y2="142"/><line x1="486" y1="98" x2="486" y2="142"/><line x1="486" y1="120" x2="560" y2="120"/>
+          </g>
+          <g font-size="13" fill="#0a3d62" text-anchor="middle">
+            <text x="112" y="115">R<tspan font-size="10" dy="3">s</tspan></text>
+            <text x="196" y="125">C<tspan font-size="10" dy="3">s</tspan></text>
+            <text x="145" y="160">Series: D = ωC<tspan font-size="10" dy="3">s</tspan><tspan dy="-3">R</tspan><tspan font-size="10" dy="3">s</tspan></text>
+            <text x="480" y="14">R<tspan font-size="10" dy="3">p</tspan></text>
+            <text x="480" y="160">Parallel: D = 1/(ωC<tspan font-size="10" dy="3">p</tspan><tspan dy="-3">R</tspan><tspan font-size="10" dy="3">p</tspan><tspan dy="-3">)</tspan></text>
+          </g>
+        </svg>
+        <figcaption>The same lossy capacitor described by a series or a parallel equivalent circuit.  Both give the same \(D\) at one frequency.</figcaption>
+      </figure>
+      <p>
+        A lossy capacitor can be modeled with a series resistance \(R_s\) or a parallel resistance \(R_p\).  The two models are equivalent at one frequency, and the values convert as
+      </p>
+      \[
+        D = \omega C_s R_s = \frac{1}{\omega C_p R_p}, \qquad C_s = C_p\,(1 + D^2)
+      \]
+      <p>
+        For a good capacitor \(D\) is small (\(10^{-5}\) to \(10^{-3}\)), so \(C_s\) and \(C_p\) differ by only \(D^2\), which is negligible.  For an inductor the quality factor is \(Q = \omega L_s / R_s\), and \(L_s = L_p\,Q^2/(1+Q^2)\), so at low \(Q\) the series and parallel inductance differ significantly.  An LCR meter reports whichever model you select, so always record which one was used.
+      </p>
+
+      <div class="calc" id="zcalc">
+        <strong>Reactance and loss calculator</strong><br />
+        <label>Frequency f (Hz)</label> <input id="z_f" type="number" value="1000" step="any" /><br />
+        <label>Capacitance C (pF)</label> <input id="z_c" type="number" value="1000" step="any" />
+        <label style="min-width:6em">D</label> <input id="z_d" type="number" value="0.0001" step="any" /><br />
+        <label>Inductance L (mH)</label> <input id="z_l" type="number" value="10" step="any" />
+        <label style="min-width:6em">R<sub>s</sub> (Ω)</label> <input id="z_r" type="number" value="2" step="any" /><br />
+        <div class="out" id="z_out"></div>
+      </div>
+
+      <h3>Terminal definitions</h3>
+      <p>
+        At ac, the value of an impedance depends on exactly how its terminals are defined, because leads, stray capacitance to ground, and mutual inductance between leads all add to the measured value.
+      </p>
+      <table>
+        <tr><th>Definition</th><th>How it works</th><th>Typical use</th></tr>
+        <tr><td>Two-terminal</td><td>Impedance between two terminals, including leads and stray capacitance.</td><td>Large capacitors, rough measurements.</td></tr>
+        <tr><td>Three-terminal (guarded)</td><td>A shield (ground or guard) intercepts stray capacitance from each terminal, so only the direct capacitance between the two terminals is measured.</td><td>Small capacitors (pF), where stray capacitance would dominate.</td></tr>
+        <tr><td>Four-terminal</td><td>Separate current and voltage terminals, as in dc resistance.</td><td>Low impedances (resistors, large capacitors).</td></tr>
+        <tr><td>Four-terminal-pair</td><td>Four coaxial ports; the outer conductors carry return currents equal and opposite to the inner ones, so magnetic fields cancel and the definition holds to high frequency.</td><td>Precision LCR meters and national lab bridges over the full impedance range.</td></tr>
+      </table>
+
+      <h3>Transformer ratio-arm bridge</h3>
+      <p>
+        Most precision impedance comparisons use a ratio transformer or IVD to produce two voltages \(V_1\) and \(V_2\) in an accurately known ratio.  The two impedances are driven by these voltages into a common detector node; at balance the currents cancel:
+      </p>
+      \[
+        V_1\,Y_1 + V_2\,Y_2 = 0 \quad\Rightarrow\quad \frac{Y_X}{Y_S} = -\frac{V_S}{V_X}
+      \]
+      <p>
+        The detector node is at virtual ground, so stray capacitance from the node to ground carries no current, and capacitance from the drive terminals to ground only loads the low-impedance transformer.  This is why ratio-arm bridges measure three-terminal capacitance accurately.  A small in-phase injection balances the loss (conductance) part, which gives \(D\) at the same time.
+      </p>
+
+      <h3>Quadrature bridge: linking capacitance and resistance</h3>
+      <p>
+        Capacitance and resistance can be compared directly at the frequency where their impedances are equal in magnitude, \(\omega R C = 1\).  A <strong>quadrature bridge</strong> uses this to compare two capacitors with two resistors; for example, at \(\omega = 10^4\) rad/s (about 1592 Hz), 100 kΩ resistors match 1000 pF capacitors.  This is the step that connects the dc ohm (quantum Hall effect) to the farad, and it requires resistors whose ac value is calculable from their geometry.
+      </p>
+
+      <h3>The calculable capacitor</h3>
+      <p>
+        The Thompson–Lampard theorem states that for any cylindrical arrangement of four electrodes, the two cross capacitances per unit length, \(C_1'\) and \(C_2'\), satisfy
+      </p>
+      \[
+        e^{-\pi C_1'/\varepsilon_0} + e^{-\pi C_2'/\varepsilon_0} = 1, \qquad C' = \frac{\varepsilon_0 \ln 2}{\pi} \approx 1.953\,549\ \text{pF/m}\ \ (\text{symmetric case})
+      \]
+      <p>
+        Only the <em>change</em> in length of the electrodes needs to be measured (by laser interferometry), using a movable guard electrode, so the capacitance follows from a length and \(\varepsilon_0\).  A movement of about 10 cm gives roughly 0.2 pF.  Calculable capacitors at NIST, NMI Australia, NPL, and BIPM have uncertainties of parts in \(10^8\), and were used to measure the von Klitzing constant before 2019.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <table>
+        <tr><th>Source</th><th>Most important for</th><th>Description and mitigation</th></tr>
+        <tr><td>Stray capacitance</td><td>Small capacitance, high impedance</td><td>Capacitance from leads and terminals to ground or to each other adds directly to a two-terminal reading.  Use three-terminal or four-terminal-pair definitions and coaxial leads.</td></tr>
+        <tr><td>Lead impedance and mutual inductance</td><td>Low impedance, large capacitance, small inductance</td><td>Series inductance and resistance of the leads add to the reading.  Use four-terminal-pair connections and correct with open/short/load compensation.</td></tr>
+        <tr><td>Cable length and frequency</td><td>Above about 100 kHz</td><td>Cables act as transmission lines and transform the impedance.  Set the meter's cable-length correction and keep cables the length used at calibration.</td></tr>
+        <tr><td>Frequency dependence of the standard</td><td>All</td><td>Inductor self-resonance, dielectric dispersion in capacitors, skin effect in resistors.  Use a standard only within its characterized frequency range.</td></tr>
+        <tr><td>Temperature coefficient</td><td>Gas, mica, ceramic capacitors; inductors</td><td>From a few µF/F per °C (fused silica, controlled) to hundreds (ceramic).  Control or record the temperature.</td></tr>
+        <tr><td>Voltage dependence</td><td>Ceramic capacitors, iron-core inductors</td><td>Value changes with the applied voltage.  Report the measurement voltage and match it in use.</td></tr>
+        <tr><td>Dielectric absorption</td><td>Mica, film capacitors</td><td>Slow polarization makes the value depend on frequency and history.</td></tr>
+        <tr><td>Magnetic coupling</td><td>Inductors; low-impedance bridges</td><td>Fields from nearby equipment, transformers, and the measuring leads induce voltages.  Use toroids, shielding, and twisted or coaxial leads; keep positions fixed.</td></tr>
+        <tr><td>Ground loops and detector bandwidth</td><td>All bridges</td><td>Mains pickup and harmonics at the detector.  Single-point grounding, coaxial current equalizers (chokes), and phase-sensitive detection.</td></tr>
+      </table>
+      <div class="tip">
+        <strong>Open, short, and load correction.</strong>  An LCR meter removes fixture and lead effects by measuring with the test terminals open (stray admittance), shorted (residual impedance), and, for the best accuracy, with a known load.  The correction is only valid for the exact fixture, cable length, and frequency at which it was done, so repeat it whenever any of these change.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Comparing two capacitance standards (1:1)</h3>
+      <ol>
+        <li><strong>Stabilize.</strong>  Allow temperature-controlled standards to reach equilibrium (a day or more after power-up); record the temperature of uncontrolled standards.</li>
+        <li><strong>Connect</strong> both standards to the bridge with the same coaxial leads and the same terminal definition (three-terminal or four-terminal-pair) used for their calibrations.</li>
+        <li><strong>Measure</strong> the reference and the unknown alternately (A B B A) at the stated frequency and voltage.  Balance both capacitance and loss.</li>
+        <li><strong>Interchange</strong> the standards between the bridge ports and repeat, so that bridge ratio errors cancel in the average.</li>
+        <li><strong>Correct</strong> each standard to its reference temperature and apply any lead corrections from the certificates.</li>
+        <li><strong>Repeat</strong> at each frequency of interest; capacitance standards are usually calibrated at 1 kHz and 1.592 kHz, and often at 100 Hz and 10 kHz.</li>
+      </ol>
+
+      <h3>Calibrating an LCR meter</h3>
+      <ol>
+        <li>Warm up the meter for the time in its manual and perform its internal self-test.</li>
+        <li>Perform open/short (and load, if used) correction with the fixture or cables that will be used.</li>
+        <li>Measure calibrated capacitance, inductance, and resistance standards at the specified test frequencies, levels, and measurement models (series or parallel).</li>
+        <li>For capacitors, record both \(C\) and \(D\); for inductors, \(L\) and \(Q\) (or \(R_s\)).  The loss readings are checked against the standards' calibrated values, because a phase error in the meter shows up as an error in \(D\) and \(Q\).</li>
+        <li>Compare results with the meter's specification (see <a href="instrument_calibration.html">Instrument Calibration</a>), which is usually given as a function of impedance, frequency, level, and integration time.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>All instruments in known good condition and warmed up.</li>
+        <li>Temperature (23 ± 1) °C, with standards in their own temperature-controlled enclosures where applicable.</li>
+        <li>Relative humidity below about 50 %, since moisture changes surface leakage and the loss of capacitors.</li>
+        <li>Coaxial leads of known length; the same leads used for calibration and use where possible.</li>
+        <li>Single-point grounding and fixed positions of leads and standards (stray capacitance and coupling change when cables move).</li>
+        <li>Low magnetic interference near inductance measurements.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Components are evaluated and combined as described on the <a href="uncertainty.html">Measurement Uncertainty</a> page.</p>
+      <h3>Example uncertainty budget: 1000 pF at 1 kHz</h3>
+      <p>
+        An illustrative budget for a secondary lab calibrating a customer 1000 pF gas-dielectric standard by 1:1 comparison with its reference 1000 pF standard on a precision capacitance bridge, three-terminal definition.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / basis</th><th>u (µF/F, k = 1)</th></tr>
+        <tr><td>Reference standard certificate</td><td>Normal, U = 2 (k = 2)</td><td>1.00</td></tr>
+        <tr><td>Reference drift since calibration</td><td>Rectangular, a = 1</td><td>0.58</td></tr>
+        <tr><td>Temperature correction (both standards)</td><td>Rectangular, a = 0.5</td><td>0.29</td></tr>
+        <tr><td>Bridge ratio and linearity (after interchange)</td><td>Rectangular, a = 1</td><td>0.58</td></tr>
+        <tr><td>Lead and terminal corrections</td><td>Rectangular, a = 0.5</td><td>0.29</td></tr>
+        <tr><td>Repeatability (Type A)</td><td>Normal, s/√n</td><td>0.30</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty \(u_c\)</th><th>1.4</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 2.8 µF/F</th></tr>
+      </table>
+
+      <h3>Typical magnitudes</h3>
+      <table>
+        <tr><th>Measurement (1 kHz)</th><th>Typical expanded uncertainty (k = 2)</th></tr>
+        <tr><td>Calculable capacitor, national lab</td><td>Parts in \(10^8\)</td></tr>
+        <tr><td>10 pF fused-silica standard, national lab</td><td>0.1 – 0.5 µF/F</td></tr>
+        <tr><td>1000 pF standard, secondary lab</td><td>2 – 10 µF/F</td></tr>
+        <tr><td>Inductance standard, secondary lab</td><td>50 – 200 µH/H</td></tr>
+        <tr><td>LCR meter, basic accuracy</td><td>0.05 % – 0.1 %</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Representative ranges, not published values; see the KCDB for each lab's capabilities.</p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <figure>
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two traceability routes for the farad">
+          <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0a3d62"/></marker></defs>
+          <g font-size="12" text-anchor="middle" fill="#0a3d62">
+            <rect x="20" y="20" width="160" height="44" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="100" y="40">Quantum Hall (dc)</text><text x="100" y="56">R<tspan font-size="9" dy="3">K</tspan><tspan dy="-3"> = h/e²</tspan></text>
+            <rect x="240" y="20" width="160" height="44" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="320" y="40">Calculable ac resistor</text><text x="320" y="56">ac-dc difference known</text>
+            <rect x="460" y="20" width="160" height="44" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="540" y="40">Quadrature bridge</text><text x="540" y="56">ωRC = 1</text>
+            <rect x="20" y="150" width="160" height="44" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="100" y="170">Calculable capacitor</text><text x="100" y="186">length + ε₀</text>
+            <rect x="240" y="150" width="160" height="44" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="320" y="170">10 pF, 100 pF, 1000 pF</text><text x="320" y="186">ratio bridges</text>
+            <rect x="460" y="150" width="160" height="44" rx="6" fill="#e9f5ec" stroke="#1e8449"/><text x="540" y="170">Working standards,</text><text x="540" y="186">LCR meters, henry</text>
+          </g>
+          <g stroke="#0a3d62" stroke-width="1.6" marker-end="url(#ar)" fill="none">
+            <line x1="180" y1="42" x2="238" y2="42"/><line x1="400" y1="42" x2="458" y2="42"/>
+            <path d="M540,64 C540,110 320,100 320,148"/>
+            <line x1="180" y1="172" x2="238" y2="172"/><line x1="400" y1="172" x2="458" y2="172"/>
+          </g>
+          <text x="150" y="112" font-size="11" fill="#555" text-anchor="middle">either route realizes the farad</text>
+        </svg>
+        <figcaption>The farad can be realized from the quantum Hall effect through a quadrature bridge (top) or from the calculable capacitor (bottom).  Agreement between the two routes was a key test of the quantum Hall effect.</figcaption>
+      </figure>
+      <ol>
+        <li><strong>SI realization:</strong> calculable capacitor, or quantum Hall resistance plus calculable ac resistors and a quadrature bridge.  Some national labs also use the quantum Hall effect directly at ac.</li>
+        <li><strong>Capacitance scale:</strong> 10 pF and 100 pF standards, then 1 nF to 1 µF by transformer ratio-arm bridges.</li>
+        <li><strong>Inductance:</strong> by Maxwell–Wien bridges (\(L = R_1 R_2 C\)) from capacitance and resistance, or by resonance methods.</li>
+        <li><strong>Working standards and instruments:</strong> calibrated by secondary labs, which in turn calibrate LCR meters.</li>
+      </ol>
+      <p>
+        International agreement is shown through CCEM key comparisons of 10 pF and 100 pF capacitance standards (for example CCEM-K4) and of inductance, published in the BIPM KCDB.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of AC Impedance Metrology</h2>
+    <div class="card">
+      <p>
+        AC bridges developed alongside telegraphy, telephony, and radio.  Maxwell described a bridge for comparing inductance with capacitance and resistance in the 1870s, and Max Wien (1891) and others extended bridge methods to audio frequencies.  The Schering bridge (1920) made precise loss measurements on high-voltage insulation possible.  Alan Blumlein's transformer ratio-arm bridge (1928) replaced resistive ratio arms with a tapped transformer, the basis of nearly every precision capacitance bridge since.
+      </p>
+      <p>
+        In 1956 A. M. Thompson and D. G. Lampard, at the National Standards Laboratory of Australia, published the theorem that made a capacitor calculable from one length.  Calculable capacitors built in the 1960s and 1970s gave the first realizations of the ohm and farad from length, through the quadrature bridge.  Four-terminal-pair coaxial bridge techniques, developed by Cutkosky at NBS and by Kibble, Rayner, and others at NPL, extended accurate measurements to the full impedance range.  Since the 2000s, national labs have measured the quantum Hall effect directly at ac and built digital and Josephson-referenced impedance bridges that synthesize their ratio voltages electronically.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1870s</td><td>Maxwell's inductance bridge</td></tr>
+        <tr><td>1891</td><td>Wien bridge</td></tr>
+        <tr><td>1920</td><td>Schering bridge for capacitance and loss</td></tr>
+        <tr><td>1928</td><td>Blumlein transformer ratio-arm bridge</td></tr>
+        <tr><td>1956</td><td>Thompson–Lampard theorem (calculable capacitor)</td></tr>
+        <tr><td>1960s – 1970s</td><td>Calculable capacitors and quadrature bridges at national labs; four-terminal-pair techniques</td></tr>
+        <tr><td>1980s – 1990s</td><td>Calculable capacitor measurements of the von Klitzing constant</td></tr>
+        <tr><td>2000s – present</td><td>AC quantum Hall effect; digital and Josephson impedance bridges</td></tr>
+        <tr><td>2019</td><td>Revised SI: the farad and henry follow from \(h\), \(e\), and the second</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Impedance \(Z\)</td><td>Complex ratio of voltage to current, \(R + jX\).</td></tr>
+        <tr><td>Admittance \(Y\)</td><td>\(1/Z = G + jB\).</td></tr>
+        <tr><td>Dissipation factor \(D\)</td><td>Loss tangent, \(\tan\delta\): ratio of loss to stored energy per radian.</td></tr>
+        <tr><td>Quality factor \(Q\)</td><td>\(1/D\); for an inductor \(\omega L_s/R_s\).</td></tr>
+        <tr><td>IVD</td><td>Inductive voltage divider: tapped transformer with an accurately known ratio.</td></tr>
+        <tr><td>Ratio-arm bridge</td><td>Bridge using a ratio transformer to compare impedances.</td></tr>
+        <tr><td>Four-terminal-pair</td><td>Coaxial definition of impedance with four ports and equal, opposite currents in inner and outer conductors.</td></tr>
+        <tr><td>Calculable capacitor</td><td>Thompson–Lampard cross capacitor whose value follows from a length and \(\varepsilon_0\).</td></tr>
+        <tr><td>Quadrature bridge</td><td>Bridge comparing resistance and capacitance at \(\omega RC = 1\).</td></tr>
+        <tr><td>Open/short/load correction</td><td>LCR meter compensation for fixture and lead residuals.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>B. P. Kibble, G. H. Rayner, <em>Coaxial AC Bridges</em>, Adam Hilger, 1984.</li>
+        <li>S. Awan, B. Kibble, J. Schurr, <em>Coaxial Electrical Circuits for Interference-Free Measurements</em>, IET, 2011.</li>
+        <li>A. M. Thompson, D. G. Lampard, "A new theorem in electrostatics and its application to calculable standards of capacitance," <em>Nature</em>, vol. 177, p. 888, 1956.</li>
+        <li>R. D. Cutkosky, "Techniques for comparing four-terminal-pair admittance standards," <em>Journal of Research of the NBS</em>, vol. 74C, 1970.</li>
+        <li>A. Jeffery, R. E. Elmquist, et al., "NIST comparison of the quantized Hall resistance and the realization of the SI ohm through the calculable capacitor," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 46, no. 2, 1997.</li>
+        <li>J. Schurr, J. Kučera, K. Pierz, B. P. Kibble, "The quantum Hall impedance standard," <em>Metrologia</em>, vol. 48, 2011.</li>
+        <li>Keysight Technologies, <em>Impedance Measurement Handbook</em>.</li>
+        <li>BIPM Key Comparison Database, capacitance and inductance comparisons (for example CCEM-K4) and CMCs.</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and characterization data of the particular standards, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Reactance and loss calculator
+    (function () {
+      function v(id) { return parseFloat(document.getElementById(id).value); }
+      function eng(x, unit) {
+        var a = Math.abs(x), p = [[1e9,"G"],[1e6,"M"],[1e3,"k"],[1,""],[1e-3,"m"],[1e-6,"µ"],[1e-9,"n"],[1e-12,"p"]];
+        for (var i = 0; i < p.length; i++) if (a >= p[i][0]) return (x / p[i][0]).toPrecision(4) + " " + p[i][1] + unit;
+        return x.toExponential(3) + " " + unit;
+      }
+      function calc() {
+        var f = v("z_f"), C = v("z_c") * 1e-12, D = v("z_d"), L = v("z_l") * 1e-3, R = v("z_r");
+        var out = document.getElementById("z_out");
+        if (!(f > 0)) { out.textContent = "Enter f > 0."; return; }
+        var w = 2 * Math.PI * f, s = [];
+        if (C > 0 && D >= 0) {
+          var Xc = 1 / (w * C);
+          s.push("Capacitor: |X_C| = " + eng(Xc, "Ω") + ", R_s = " + eng(D * Xc, "Ω") + ", R_p = " + (D > 0 ? eng(Xc / D, "Ω") : "∞") +
+                 ", (C_s − C_p)/C = " + (D * D).toExponential(2));
+        }
+        if (L > 0 && R >= 0) {
+          var XL = w * L, Q = R > 0 ? XL / R : Infinity;
+          s.push("Inductor: X_L = " + eng(XL, "Ω") + ", Q = " + (isFinite(Q) ? Q.toPrecision(4) : "∞") +
+                 (isFinite(Q) ? ", L_p = " + eng(L * (1 + Q * Q) / (Q * Q), "H") : ""));
+        }
+        out.innerHTML = s.join("<br />");
+      }
+      ["z_f", "z_c", "z_d", "z_l", "z_r"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

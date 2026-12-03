@@ -77,6 +77,7 @@ footer: "AC-DC Difference — Stefan"
         <li><a href="#frdc">Fast-Reversed DC (FRDC)</a></li>
         <li><a href="#procedure">Measurement Procedure</a></li>
         <li><a href="#current">AC-DC Current Transfer</a></li>
+        <li><a href="#rf">AC-DC Difference and RF Power</a></li>
         <li><a href="#requirements">Requirements</a></li>
         <li><a href="#uncertainty">Uncertainty</a></li>
         <li><a href="#traceability">Traceability</a></li>
@@ -144,7 +145,7 @@ footer: "AC-DC Difference — Stefan"
       <ul>
         <li><strong>Silicon membrane:</strong> the heater and thermocouples sit on a thin dielectric membrane etched into a silicon chip, which gives good thermal isolation and high sensitivity.  These perform very well at low and audio frequencies.  At high frequencies, the semiconducting silicon frame causes capacitive coupling and losses.</li>
         <li><strong>Crystalline quartz:</strong> using an insulating quartz chip instead of silicon removes the conductive substrate and its losses.  This greatly improves high-frequency performance.  Crystalline quartz is fragile, however, and chips crack easily during fabrication and use.</li>
-        <li><strong>Fused silica:</strong> amorphous fused silica (SiO<sub>2</sub>) keeps the excellent dielectric properties of quartz (low permittivity and very low dielectric loss) and is much more robust.  Fused silica MJTCs have been built in bifilar and coaxial heater designs, including 50 Ω versions with on-chip input resistors for RF systems.  They are aimed at ac voltage up to 100 MHz and ac current up to 1 MHz, with reported good performance from 10 Hz to 100 MHz and inputs from about 1 V to 30 V depending on design.  The NIST SRI 6002 standard reference instrument is a bifilar MJTC on fused silica.</li>
+        <li><strong>Fused silica:</strong> amorphous fused silica (SiO<sub>2</sub>) keeps the excellent dielectric properties of quartz (low permittivity and very low dielectric loss) and is much more robust.  Fused silica MJTCs have been built in bifilar and coaxial heater designs, including 50 Ω versions with on-chip input resistors for RF systems (used, for example, to calibrate RF thermistor mounts below 100 MHz; see <a href="#rf">AC-DC Difference and RF Power</a>).  They are aimed at ac voltage up to 100 MHz and ac current up to 1 MHz, with reported good performance from 10 Hz to 100 MHz and inputs from about 1 V to 30 V depending on design.  The NIST SRI 6002 standard reference instrument is a bifilar MJTC on fused silica.</li>
       </ul>
 
       <h3>Solid State Converters</h3>
@@ -561,7 +562,7 @@ footer: "AC-DC Difference — Stefan"
         \delta_I = \frac{I_{ac} - I_{dc}}{I_{dc}}
       \]
       <p>
-        where \(I_{ac}\) and \(I_{dc}\) (the average of both polarities) give the same converter output.  It is expressed in µA/A.  Current transfer is needed to calibrate ac current ranges of calibrators, DMMs, transconductance amplifiers, and power analyzers, from milliamps to 100 A and above.
+        where \(I_{ac}\) and \(I_{dc}\) (the average of both polarities) give the same converter output.  It is expressed in µA/A.  Current transfer is needed to calibrate ac current ranges of calibrators, DMMs, transconductance amplifiers, and power analyzers, from milliamps to 100 A and above (see <a href="power.html">Current, Power and Energy</a>).
       </p>
 
       <h3>Sources of ac-dc difference in shunts</h3>
@@ -638,6 +639,26 @@ footer: "AC-DC Difference — Stefan"
       <div class="note">
         <strong>Practical points for high current:</strong> torque terminals consistently, let shunts reach thermal equilibrium after each change of current (minutes at tens of amps), route current cables as twisted or coaxial pairs away from the voltage leads, and never exceed a shunt's rated current or the heater rating of a TCC.
       </div>
+    </div>
+  </div>
+
+   <div class="section" id="rf">
+    <h2>AC-DC Difference and RF Power</h2>
+    <div class="card">
+      <p>
+        Thermal converters and RF power sensors work on the same principle.  A thermal converter compares the heating of an ac voltage with that of a dc voltage; a <strong>thermistor mount</strong> compares the heating of RF power with that of dc power, using a bridge that keeps the thermistor at constant resistance (dc substitution).  The two fields meet at radio frequencies.
+      </p>
+      <p>
+        <strong>Below about 100 MHz, thermistor mounts are calibrated against ac-dc standards.</strong>  The thermistor mount and a high-frequency thermal voltage converter are connected to a coaxial tee, as in an ac-dc comparison.  The converter measures the RF voltage \(V\) at the tee in terms of dc, using its known ac-dc difference, and the RF power absorbed by the mount follows from \(P_{abs} = V^2\,\text{Re}(Y_L)\), where \(Y_L\) is the mount's measured input admittance.  The mount's bridge gives the substituted dc power \(P_{sub}\), and the ratio \(\eta_e = P_{sub}/P_{abs}\) is its effective efficiency.  Above about 100 MHz, the effective efficiency is measured with a microcalorimeter instead.
+      </p>
+      <ul>
+        <li>Power goes as \(V^2\), so the converter's ac-dc uncertainty counts twice: 100 µV/V of ac-dc uncertainty is 200 µW/W (0.02 %) in power.</li>
+        <li>The 50 Ω fused-silica MJTCs described under <a href="#devices">AC-DC Difference Devices</a>, designed for frequencies up to 100 MHz, suit this coaxial, 50 Ω measurement.</li>
+        <li>The calibrated thermistor mounts then become the reference for working RF power sensors, and for the 50 MHz, 1 mW reference outputs of power meters.</li>
+      </ul>
+      <p>
+        The method, uncertainty, and the microcalorimeter are described on the <a href="rf_power.html#acdc">RF and Microwave Power</a> page.
+      </p>
     </div>
   </div>
 
@@ -811,6 +832,7 @@ footer: "AC-DC Difference — Stefan"
         <li><strong>Primary ac-dc standards:</strong> MJTCs and specially built converters whose ac-dc difference is determined by calculation, by modeling of individual error sources, and by intercomparison of different designs.</li>
         <li><strong>Step-up / step-down:</strong> the primary standards work at a limited range of voltage (around a few volts).  To cover higher voltages, converters of adjacent ranges are compared at a voltage both can accept, and the known value is carried up range by range (the step-up process).  A similar process with micropotentiometers or resistive dividers carries values down to millivolts.  Current is built up the same way, from thermoelements at a few milliamps through a series of shunts to 100 A (see <a href="#current">AC-DC Current Transfer</a>).</li>
         <li><strong>Working standards:</strong> national lab working standards are calibrated against the primary group and used for customer calibrations.</li>
+        <li><strong>RF power:</strong> below about 100 MHz, ac-dc standards calibrate the thermistor mounts that are the reference for RF power (see <a href="#rf">AC-DC Difference and RF Power</a> and <a href="rf_power.html">RF and Microwave Power</a>).</li>
         <li><strong>Customer standards:</strong> the lab's transfer standard (e.g. an SJTC set or solid state standard) is calibrated at the national lab and in turn used to calibrate the lab's calibrators and meters.</li>
       </ol>
 

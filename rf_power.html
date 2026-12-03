@@ -1,0 +1,467 @@
+---
+footer: "RF and Microwave Power — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RF and Microwave Power Metrology</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 14em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 8em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>RF and Microwave Power Metrology</h2>
+    <div class="card">
+      <p>
+        At radio and microwave frequencies, <strong>power</strong> is the fundamental quantity.  Voltage and current are not uniquely defined in a waveguide and are hard to measure at a single point on a coaxial line, but the power carried by a wave is well defined and can be measured by its heating effect.  RF power meters are used to calibrate signal generators, attenuators, receivers, and communication and radar systems, from kilohertz to well over 100 GHz.
+      </p>
+      <p>
+        The primary method is the same idea as <a href="ac-dcdifference.html">ac-dc difference</a>: <strong>dc substitution</strong>.  A temperature-sensitive resistor (a <em>thermistor</em> or <em>bolometer</em>) absorbs the RF power, and a bridge reduces the dc power in the same element to keep its temperature, and therefore its resistance, constant.  The reduction in dc power equals the RF power absorbed, apart from small differences that are measured and corrected.  The dc power is traceable to the volt and the ohm (<a href="dc_voltage.html">DC Voltage</a>, <a href="dc_resistance.html">DC Resistance</a>).
+      </p>
+      <div class="tip">
+        <strong>The link to ac-dc difference.</strong>  Below about 100 MHz, thermistor mounts are calibrated against <a href="ac-dcdifference.html">ac-dc standards</a>: the RF voltage at the mount is measured with thermal voltage converters of known ac-dc difference.  Above that frequency, thermistor mounts are calibrated with a microcalorimeter.  Thermal converters and thermistor mounts are both heating-effect transfer standards, one comparing ac voltage to dc voltage and the other comparing RF power to dc power.  See <a href="#acdc">Calibration Below 100 MHz</a>.
+      </div>
+      <div class="note">
+        <strong>Units.</strong>  RF power is usually given in dBm: \(P_{dBm} = 10\log_{10}(P/1\ \text{mW})\), so 0 dBm = 1 mW and +10 dBm = 10 mW.  Small changes convert as 0.1 dB ≈ 2.33 %, and 1 % ≈ 0.043 dB.  Thermistor mounts work best around 1 mW (0 dBm).
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#devices">RF Power Standards and Instruments</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#acdc">Calibration Below 100 MHz (AC-DC Link)</a></li>
+        <li><a href="#microcal">The Microcalorimeter</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History of RF Power Metrology</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>RF Power Standards and Instruments</h2>
+    <div class="card">
+      <ul>
+        <li>Primary standards (national labs)</li>
+          <ul>
+          <li>Coaxial microcalorimeters (Type N, 3.5 mm, 2.4 mm, and smaller connectors) and waveguide microcalorimeters</li>
+          <li>Thermal voltage converters and 50 Ω fused-silica MJTCs for calibration below 100 MHz (see <a href="ac-dcdifference.html">AC-DC Difference</a>)</li>
+          <li>Flow calorimeters for high power (watts to kilowatts)</li>
+          </ul>
+        <li>Thermistor mounts and bridges</li>
+          <ul>
+          <li>Coaxial and waveguide thermistor mounts (operating resistance typically 100 Ω or 200 Ω)</li>
+          <li>Self-balancing dc substitution bridges: NIST Type IV bridge, Tegam 1830A / 1806A, and the earlier HP 432A</li>
+          </ul>
+        <li>Working power sensors</li>
+          <ul>
+          <li>Thermocouple sensors (true average power, about −30 dBm to +20 dBm)</li>
+          <li>Diode sensors (fast and sensitive, down to about −70 dBm, square law only at low level)</li>
+          <li>Peak and pulse power sensors</li>
+          </ul>
+        <li>Supporting equipment</li>
+          <ul>
+          <li>Vector network analyzers (VNAs) for reflection coefficient</li>
+          <li>Two-resistor power splitters and directional couplers for sensor comparisons</li>
+          <li>Calibrated attenuators, low-reflection adapters, and torque wrenches</li>
+          </ul>
+      </ul>
+
+      <h3>Thermistor mounts</h3>
+      <p>
+        A thermistor mount contains a small bead thermistor (or a pair of beads) terminating a coaxial or waveguide line, designed to absorb nearly all incident RF power with low reflection.  The thermistor is biased with dc to a fixed operating resistance (for example 200 Ω).  Most mounts also have a second, compensating thermistor that is thermally coupled to the first but sees no RF, so that changes in ambient temperature can be removed.  Thermistor mounts are slow and limited to about 10 mW, but they are the most accurate transfer standards because their response is defined by dc power, not by a calibration curve.
+      </p>
+
+      <h3>Thermocouple and diode sensors</h3>
+      <p>
+        Thermocouple sensors measure the temperature rise of a terminating resistor with thin-film thermocouples.  Diode sensors rectify the RF and respond to the square of the voltage only at low power (below about −20 dBm); above that they become peak-responding and need linearity correction.  Both are calibrated in terms of a <strong>calibration factor</strong> at each frequency, by comparison with a thermistor-mount standard, and both rely on the power meter's 50 MHz, 1 mW reference output to set their absolute level.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>DC substitution</h3>
+      <figure>
+        <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DC substitution with a self-balancing thermistor bridge">
+          <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0a3d62"/></marker></defs>
+          <g font-size="12" fill="#0a3d62" text-anchor="middle">
+            <rect x="20" y="70" width="110" height="50" rx="6" fill="#fdecea" stroke="#b03a2e"/><text x="75" y="92">RF source</text><text x="75" y="108">P<tspan font-size="9" dy="3">RF</tspan></text>
+            <rect x="200" y="55" width="150" height="80" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="275" y="80">Thermistor mount</text><text x="275" y="98">held at R₀</text><text x="275" y="116">(e.g. 200 Ω)</text>
+            <rect x="430" y="55" width="180" height="80" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="520" y="80">Self-balancing bridge</text><text x="520" y="98">adjusts dc bias</text><text x="520" y="116">to keep R = R₀</text>
+            <text x="520" y="175">read V₁ (RF off) and V₂ (RF on)</text>
+          </g>
+          <g stroke="#0a3d62" stroke-width="1.8" fill="none">
+            <line x1="130" y1="95" x2="198" y2="95" stroke="#b03a2e" marker-end="url(#ar2)"/>
+            <line x1="350" y1="85" x2="428" y2="85" marker-end="url(#ar2)"/>
+            <line x1="428" y1="110" x2="352" y2="110" marker-end="url(#ar2)"/>
+            <line x1="520" y1="135" x2="520" y2="160"/>
+          </g>
+          <text x="390" y="78" font-size="11" fill="#555" text-anchor="middle">R error</text>
+          <text x="390" y="128" font-size="11" fill="#555" text-anchor="middle">dc bias</text>
+        </svg>
+        <figcaption>The bridge keeps the thermistor at constant resistance.  When RF is applied, it removes an equal amount of dc power.</figcaption>
+      </figure>
+      <p>
+        With \(V_1\) the dc voltage across the thermistor with RF off and \(V_2\) with RF on, the <strong>substituted power</strong> is
+      </p>
+      \[
+        P_{sub} = \frac{V_1^2 - V_2^2}{R_0}
+      \]
+      <p>
+        Because only dc voltages and a resistance are measured, \(P_{sub}\) is traceable to the volt and the ohm with very small uncertainty.  The relation between \(P_{sub}\) and the RF power is described by two quantities:
+      </p>
+      \[
+        \eta_e = \frac{P_{sub}}{P_{abs}}, \qquad K_b = \frac{P_{sub}}{P_{inc}} = \eta_e\left(1 - |\Gamma_L|^2\right)
+      \]
+      <ul>
+        <li><strong>Effective efficiency</strong> \(\eta_e\): the fraction of the RF power absorbed by the mount (\(P_{abs}\)) that is measured as substituted dc power.  It is less than 1 because some RF power is lost in the mount's walls, connector, and dielectric, and because RF and dc heat the thermistor bead slightly differently (the dc substitution error).</li>
+        <li><strong>Calibration factor</strong> \(K_b\): the ratio of substituted power to <em>incident</em> power \(P_{inc}\), which also includes the power reflected by the mount, \(|\Gamma_L|^2\).</li>
+      </ul>
+      <p>
+        Calibrating a thermistor mount means determining \(\eta_e\) (or \(K_b\)) at each frequency.  Typical values are 0.95 to 0.99 at low frequency, falling at the highest frequencies of the connector type.
+      </p>
+
+      <h3>Reflection and mismatch</h3>
+      <p>
+        When a source with reflection coefficient \(\Gamma_g\) drives a load with \(\Gamma_L\), the power delivered depends on both, through the mismatch factor
+      </p>
+      \[
+        M = \frac{\left(1 - |\Gamma_g|^2\right)\left(1 - |\Gamma_L|^2\right)}{\left|1 - \Gamma_g\Gamma_L\right|^2}
+      \]
+      <p>
+        If only the magnitudes are known, the phase of \(\Gamma_g\Gamma_L\) is unknown and the term \(|1 - \Gamma_g\Gamma_L|^2\) lies between \((1 \pm |\Gamma_g||\Gamma_L|)^2\).  The resulting <strong>mismatch uncertainty</strong> has limits of about \(\pm 2|\Gamma_g||\Gamma_L|\) and a U-shaped distribution (divide by \(\sqrt{2}\); see <a href="uncertainty.html">Measurement Uncertainty</a>).  Mismatch is often the largest term in an RF power budget.  It can be reduced by measuring the complex reflection coefficients with a VNA and correcting, or by using a source with very low effective \(\Gamma_g\) (a leveled two-resistor splitter or a coupler).
+      </p>
+      <p>
+        Reflection is often specified as VSWR: \(\text{VSWR} = (1 + |\Gamma|)/(1 - |\Gamma|)\), and return loss \(= -20\log_{10}|\Gamma|\) dB.
+      </p>
+
+      <div class="calc" id="mmcalc">
+        <strong>Mismatch and dBm calculator</strong><br />
+        <label>Source |Γ<sub>g</sub>| (or VSWR &gt; 1)</label> <input id="mm_g" type="number" value="0.05" step="any" /><br />
+        <label>Load |Γ<sub>L</sub>| (or VSWR &gt; 1)</label> <input id="mm_l" type="number" value="0.1" step="any" /><br />
+        <label>Power (dBm)</label> <input id="mm_p" type="number" value="0" step="any" /><br />
+        <div class="out" id="mm_out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="acdc">
+    <h2>Calibration Below 100 MHz (AC-DC Link)</h2>
+    <div class="card">
+      <p>
+        Microcalorimeters are designed for microwave frequencies.  At frequencies below about 100 MHz, the line from the connector to the thermistor is short compared with a wavelength, and the RF voltage at the mount's input can be measured directly with a thermal voltage converter whose <a href="ac-dcdifference.html">ac-dc difference</a> is known.  The thermistor mounts are therefore calibrated against ac-dc standards in this range.
+      </p>
+      <figure>
+        <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Calibrating a thermistor mount with a thermal voltage converter on a tee">
+          <defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0a3d62"/></marker></defs>
+          <g font-size="12" fill="#0a3d62" text-anchor="middle">
+            <rect x="20" y="75" width="120" height="50" rx="6" fill="#fdecea" stroke="#b03a2e"/><text x="80" y="97">RF source</text><text x="80" y="113">f &lt; 100 MHz</text>
+            <circle cx="260" cy="100" r="10" fill="#0a3d62"/><text x="250" y="140" text-anchor="end">tee (reference plane)</text>
+            <rect x="380" y="20" width="230" height="50" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="495" y="41">Thermal voltage converter</text><text x="495" y="57">δ known from ac-dc standards</text>
+            <rect x="380" y="130" width="230" height="50" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="495" y="151">Thermistor mount + bridge</text><text x="495" y="167">P<tspan font-size="9" dy="3">sub</tspan><tspan dy="-3"> = (V₁² − V₂²)/R₀</tspan></text>
+          </g>
+          <g stroke="#0a3d62" stroke-width="1.8" fill="none">
+            <line x1="140" y1="100" x2="250" y2="100" marker-end="url(#ar3)"/>
+            <polyline points="260,90 260,45 378,45" marker-end="url(#ar3)"/>
+            <polyline points="260,110 260,155 378,155" marker-end="url(#ar3)"/>
+          </g>
+          <text x="320" y="38" font-size="11" fill="#555" text-anchor="middle">V<tspan font-size="8" dy="3">RF</tspan></text>
+        </svg>
+        <figcaption>Below about 100 MHz the RF voltage at the tee is measured with a thermal voltage converter of known ac-dc difference, and the thermistor mount's substituted power is compared with \(V^2\,\text{Re}(Y_L)\).</figcaption>
+      </figure>
+      <h3>Principle</h3>
+      <p>
+        The thermal voltage converter and the thermistor mount are connected to the same tee, as in an ac-dc comparison.  The converter measures the RMS voltage \(V\) at the reference plane in terms of dc, using its known ac-dc difference \(\delta\).  The power absorbed by the mount is then
+      </p>
+      \[
+        P_{abs} = V^2\,\text{Re}(Y_L) = \frac{V^2\,\text{Re}(Z_L)}{|Z_L|^2}
+      \]
+      <p>
+        where \(Z_L\) (or \(Y_L\)) is the input impedance of the thermistor mount at that frequency, measured with an impedance analyzer or VNA (see <a href="ac_impedance.html">AC Impedance</a>).  For a well-matched 50 Ω mount, \(P_{abs} \approx V^2/50\ \Omega\).  The effective efficiency follows as \(\eta_e = P_{sub}/P_{abs}\).
+      </p>
+      <h3>Why ac-dc standards are the right reference here</h3>
+      <ul>
+        <li>The ac-dc difference of thermal converters is known with uncertainties of µV/V at audio frequencies and tens to hundreds of µV/V at 1 MHz to 100 MHz, far smaller than the 0.1 % level needed for RF power.</li>
+        <li>Power depends on the square of voltage, so the relative uncertainty of the voltage counts twice: \(u(P)/P = 2\,u(V)/V\).  An ac-dc uncertainty of 100 µV/V contributes 200 µW/W (0.02 %) to the power.</li>
+        <li>High-frequency thermal converters, including the 50 Ω fused-silica MJTCs designed for RF use up to 100 MHz (see <a href="ac-dcdifference.html#devices">AC-DC Difference Devices</a>), are built for exactly this coaxial, 50 Ω environment.</li>
+        <li>The result links the RF power scale directly to the Josephson volt and quantum Hall ohm through the ac-dc chain, independently of the microcalorimeter.  Where the two methods overlap, their agreement is a check on both.</li>
+      </ul>
+      <h3>Main uncertainty components</h3>
+      <ul>
+        <li>AC-DC difference of the voltage converter at the frequency used (counted twice for power).</li>
+        <li>Impedance of the thermistor mount, \(\text{Re}(Y_L)\), from the impedance measurement.</li>
+        <li>Tee and reference-plane effects: the voltage at the converter's input differs slightly from the voltage at the mount's input; reduced by interchanging the devices on the tee.</li>
+        <li>Substituted power: the bridge voltage measurements and \(R_0\).</li>
+        <li>Thermistor-mount drift and ambient temperature effects during the measurement.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="microcal">
+    <h2>The Microcalorimeter</h2>
+    <div class="card">
+      <p>
+        Above about 100 MHz, the effective efficiency of a thermistor mount is measured with a <strong>microcalorimeter</strong>.  The mount is placed inside a thermally isolated enclosure, with a thermopile measuring the temperature rise of the mount body relative to a reference.  When RF power is applied, the mount's bridge measures the substituted power \(P_{sub}\), while the thermopile measures the <em>total</em> heating of the mount, including the RF power lost in its walls and connector, which the bridge does not see.  Comparing the thermopile response to RF with its response to an equal amount of dc power gives the RF power lost outside the thermistor, \(P_{loss}\), and therefore
+      </p>
+      \[
+        \eta_e = \frac{P_{sub}}{P_{abs}} = \frac{P_{sub}}{P_{sub} + P_{loss}}
+      \]
+      <p>
+        A correction factor accounts for heat generated in the input line between the calorimeter's reference plane and the mount; it is evaluated with additional measurements (for example with a short or a flush termination in place of the mount).  NIST and other national labs operate coaxial microcalorimeters covering roughly 50 MHz to 50 GHz and beyond, and waveguide microcalorimeters to well above 100 GHz.
+      </p>
+      <div class="note">
+        The details of the microcalorimeter equation differ between designs; the form above shows the idea.  Consult the national lab's publications for the exact model and corrections.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <table>
+        <tr><th>Source</th><th>Description</th><th>Mitigation</th></tr>
+        <tr><td>Mismatch</td><td>Unknown phase of \(\Gamma_g\Gamma_L\) changes the delivered power.</td><td>Low-Γ sources (splitter, leveled coupler); measure complex Γ with a VNA and correct.</td></tr>
+        <tr><td>Connector repeatability</td><td>Each connection changes Γ and loss slightly.</td><td>Clean and gauge connectors; use a calibrated torque wrench; repeat connections and include the scatter.</td></tr>
+        <tr><td>DC substitution error</td><td>RF and dc heat the thermistor bead in slightly different places.</td><td>Included in the effective efficiency determined at the national lab.</td></tr>
+        <tr><td>Thermistor drift and ambient temperature</td><td>The mount's zero drifts with room temperature.</td><td>Compensating thermistor; thermal lagging; measure zero before and after.</td></tr>
+        <tr><td>Bridge instrumentation</td><td>Error in \(V_1\), \(V_2\), and \(R_0\).</td><td>Calibrated DVM; NIST Type IV-style bridges allow direct dc measurement.</td></tr>
+        <tr><td>Sensor linearity</td><td>Diode sensors deviate from square law at higher power.</td><td>Calibrate linearity separately; stay in the square-law region for comparisons.</td></tr>
+        <tr><td>Harmonics and spurious signals</td><td>Thermal sensors measure total power; diode sensors respond differently to harmonics.</td><td>Low-pass filters on the source; check source spectrum.</td></tr>
+        <tr><td>Cable flexure</td><td>Moving test cables changes loss and phase.</td><td>Fixed, phase-stable cables; do not move cables between reference and test measurements.</td></tr>
+        <tr><td>Reference oscillator</td><td>The power meter's 50 MHz, 1 mW reference sets the absolute level of working sensors.</td><td>Calibrate the reference output regularly (often with a thermistor mount, below 100 MHz).</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Calibrating a power sensor by comparison (splitter method)</h3>
+      <ol>
+        <li><strong>Prepare.</strong>  Warm up the source, the power meters, and the thermistor bridge (an hour or more); let the thermistor mounts stabilize at room temperature.</li>
+        <li><strong>Inspect and clean</strong> all connectors; check pin depth with a connector gauge.  Use a torque wrench for every connection.</li>
+        <li><strong>Connect</strong> a two-resistor power splitter to the source.  Put a monitor sensor on one output and the standard (calibrated thermistor mount) on the other.</li>
+        <li><strong>Zero</strong> the bridge and meters with RF off.  Apply RF at about 1 mW and record the ratio of the standard's substituted power to the monitor reading.</li>
+        <li><strong>Replace</strong> the standard with the sensor under test, without disturbing the monitor side, and record its reading relative to the monitor.</li>
+        <li><strong>Calculate</strong> \(K_{T} = K_{S}\,\dfrac{(P_T/P_M)}{(P_S/P_M)}\), including mismatch corrections (or uncertainties) from the measured reflection coefficients of the splitter output and both sensors.</li>
+        <li><strong>Repeat</strong> with reconnections, and at each frequency.  Report the calibration factor (and reflection coefficient) at each frequency.</li>
+      </ol>
+      <h3>Calibrating a thermistor mount below 100 MHz</h3>
+      <ol>
+        <li>Connect the thermistor mount and a high-frequency thermal voltage converter to a precision coaxial tee.</li>
+        <li>Measure the mount's input impedance at each frequency with an impedance analyzer or VNA.</li>
+        <li>At each frequency, apply RF at a level that gives about 1 mW to the mount and record the converter output and the bridge voltages \(V_1\), \(V_2\).</li>
+        <li>Determine \(V\) from the converter output using its dc calibration and ac-dc difference, following the usual sequence (DC+, AC, DC−) as on the <a href="ac-dcdifference.html#procedure">AC-DC Difference</a> page.</li>
+        <li>Compute \(P_{abs}\), \(P_{sub}\), and \(\eta_e\).  Interchange the mount and converter on the tee and repeat to evaluate tee asymmetry.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>All instruments in known good condition and warmed up.</li>
+        <li>Stable temperature, (23 ± 1) °C, with no drafts on thermistor mounts.</li>
+        <li>Connector gauges, calibrated torque wrenches, and connector cleaning supplies; connectors inspected before every use.</li>
+        <li>VNA (or reflectometer) for reflection coefficients of all devices.</li>
+        <li>Low-reflection splitters, couplers, and adapters; adapters characterized if used.</li>
+        <li>For calibration below 100 MHz: thermal voltage converters with known ac-dc difference at the frequencies used, and a precision coaxial tee.</li>
+      </ul>
+      <div class="note">
+        <strong>Protect the standards:</strong>  thermistor mounts are destroyed by more than about 10 mW to 30 mW (check the rating), and by electrostatic discharge.  Ground yourself, turn RF off when connecting, and never apply power before the bridge is connected and balanced.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Components are evaluated and combined as described on the <a href="uncertainty.html">Measurement Uncertainty</a> page.  Mismatch terms use the U-shaped distribution.</p>
+      <h3>Example uncertainty budget: sensor calibration factor at 1 GHz</h3>
+      <p>
+        An illustrative budget for a secondary lab calibrating a thermocouple power sensor against its thermistor-mount standard with a two-resistor splitter (effective \(|\Gamma_g| = 0.02\)), standard \(|\Gamma_S| = 0.05\), sensor under test \(|\Gamma_T| = 0.10\), mismatch not corrected.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / basis</th><th>u (%, k = 1)</th></tr>
+        <tr><td>Standard calibration factor (certificate)</td><td>Normal, U = 0.6 % (k = 2)</td><td>0.30</td></tr>
+        <tr><td>Standard drift since calibration</td><td>Rectangular, a = 0.2 %</td><td>0.12</td></tr>
+        <tr><td>Mismatch, standard (2 × 0.02 × 0.05)</td><td>U-shaped, a = 0.2 %</td><td>0.14</td></tr>
+        <tr><td>Mismatch, sensor under test (2 × 0.02 × 0.10)</td><td>U-shaped, a = 0.4 %</td><td>0.28</td></tr>
+        <tr><td>Power meter / bridge instrumentation</td><td>Rectangular, a = 0.1 %</td><td>0.06</td></tr>
+        <tr><td>Linearity (level difference)</td><td>Rectangular, a = 0.1 %</td><td>0.06</td></tr>
+        <tr><td>Connector repeatability</td><td>Normal, s = 0.1 %</td><td>0.10</td></tr>
+        <tr><td>Repeatability (Type A)</td><td>Normal, s/√n</td><td>0.05</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty \(u_c\)</th><th>0.47</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 0.94 % (0.04 dB)</th></tr>
+      </table>
+      <p>
+        Measuring the complex reflection coefficients and correcting for mismatch would remove most of the two mismatch terms, which together contribute nearly as much as the standard itself.
+      </p>
+      <h3>Typical magnitudes</h3>
+      <table>
+        <tr><th>Measurement</th><th>Typical expanded uncertainty (k = 2)</th></tr>
+        <tr><td>Thermistor mount, national lab (microcalorimeter or ac-dc method), Type N, low GHz</td><td>0.2 % – 0.6 %</td></tr>
+        <tr><td>Thermistor mount or sensor, secondary lab</td><td>0.6 % – 1.5 %</td></tr>
+        <tr><td>Working power sensor in use, including meter and mismatch</td><td>2 % – 5 %</td></tr>
+        <tr><td>Millimeter-wave (above 50 GHz)</td><td>1 % – 5 % and above</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Representative ranges, not published values; see the KCDB and NIST SP 250 for actual capabilities.  Uncertainty grows with frequency.</p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <ol>
+        <li><strong>DC power:</strong> \(P_{sub}\) is traceable to the Josephson volt and quantum Hall ohm (<a href="dc_voltage.html">DC Voltage</a>, <a href="dc_resistance.html">DC Resistance</a>).</li>
+        <li><strong>Effective efficiency of primary thermistor mounts:</strong> by the microcalorimeter above about 100 MHz, and by thermal voltage converters of known ac-dc difference below about 100 MHz (<a href="ac-dcdifference.html">AC-DC Difference</a>).</li>
+        <li><strong>Transfer standards:</strong> thermistor mounts calibrated at the national lab and sent to customers.</li>
+        <li><strong>Working sensors:</strong> thermocouple and diode sensors calibrated by comparison with thermistor mounts; reflection coefficients traceable through VNA calibration standards (dimensionally characterized air lines and terminations).</li>
+        <li><strong>Instruments:</strong> signal generators, attenuators, and receivers calibrated with the working sensors.</li>
+      </ol>
+      <p>
+        International agreement is shown through CCEM key comparisons of RF power (for example CCEM.RF-K8 for coaxial thermistor mounts), published in the BIPM KCDB.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of RF Power Metrology</h2>
+    <div class="card">
+      <p>
+        Samuel Langley invented the bolometer in 1880 to measure infrared radiation from the Sun.  During and after World War II, radar development created the need for accurate microwave power measurement, and barretters (fine wires) and then bead thermistors in bridge circuits became the standard method, using dc substitution.  At the National Bureau of Standards, G. F. Engen developed the microcalorimeter (late 1950s) and the theory of thermistor mount efficiency, and self-balancing bridges culminated in the NBS Type IV bridge (1970s), which allowed the substituted power to be measured directly with a dc voltmeter.
+      </p>
+      <p>
+        Engen and Hoer's six-port reflectometer and the TRL (thru-reflect-line) calibration (1979) made accurate reflection measurements, and therefore mismatch corrections, routine.  Thermocouple and diode sensors (1970s – 1980s) became the everyday working instruments, calibrated against thermistor mounts.  Coaxial microcalorimeters were extended to 50 GHz and beyond with smaller connectors, and waveguide systems to millimeter-wave frequencies.  Below 100 MHz, the ac-dc difference chain continues to provide the reference for thermistor mounts.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1880</td><td>Langley's bolometer</td></tr>
+        <tr><td>1940s</td><td>Barretter and thermistor bridges for radar power measurement</td></tr>
+        <tr><td>Late 1950s</td><td>NBS microcalorimeter (Engen)</td></tr>
+        <tr><td>1970s</td><td>NBS Type IV self-balancing dc substitution bridge; six-port reflectometer</td></tr>
+        <tr><td>1979</td><td>TRL calibration for network analyzers</td></tr>
+        <tr><td>1970s – 1980s</td><td>Thermocouple and diode power sensors become working standards</td></tr>
+        <tr><td>1990s – 2010s</td><td>Coaxial microcalorimeters to 50 GHz and beyond; waveguide to millimeter waves</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Thermistor mount</td><td>RF termination containing a temperature-sensitive resistor used for dc substitution.</td></tr>
+        <tr><td>DC substitution</td><td>Measuring RF power by the equal reduction of dc power that keeps a sensor at constant temperature.</td></tr>
+        <tr><td>\(\eta_e\)</td><td>Effective efficiency: substituted power divided by absorbed RF power.</td></tr>
+        <tr><td>\(K_b\)</td><td>Calibration factor: substituted (or indicated) power divided by incident power.</td></tr>
+        <tr><td>\(\Gamma\)</td><td>Reflection coefficient (complex).</td></tr>
+        <tr><td>VSWR</td><td>Voltage standing wave ratio, \((1+|\Gamma|)/(1-|\Gamma|)\).</td></tr>
+        <tr><td>Mismatch uncertainty</td><td>Uncertainty from unknown phase of \(\Gamma_g\Gamma_L\); limits about \(\pm 2|\Gamma_g||\Gamma_L|\).</td></tr>
+        <tr><td>Microcalorimeter</td><td>Calorimeter that measures the effective efficiency of a thermistor mount.</td></tr>
+        <tr><td>dBm</td><td>Power in decibels relative to 1 mW.</td></tr>
+        <tr><td>VNA</td><td>Vector network analyzer.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>G. F. Engen, <em>Microwave Circuit Theory and Foundations of Microwave Metrology</em>, Peter Peregrinus / IEE, 1992.</li>
+        <li>A. Fantom, <em>Radio Frequency and Microwave Power Measurement</em>, Peter Peregrinus / IEE, 1990.</li>
+        <li>Keysight Technologies, <em>Fundamentals of RF and Microwave Power Measurements</em>, Application Note 1449 (parts 1 – 4).</li>
+        <li>G. F. Engen, C. A. Hoer, "Thru-reflect-line: an improved technique for calibrating the dual six-port automatic network analyzer," <em>IEEE Transactions on Microwave Theory and Techniques</em>, vol. 27, no. 12, 1979.</li>
+        <li>N. T. Larsen, "A new self-balancing dc-substitution RF power meter," <em>IEEE Transactions on Instrumentation and Measurement</em>, 1976 (NBS Type IV bridge).</li>
+        <li>NIST, RF power calibration services, NIST Special Publication 250 series.</li>
+        <li>T. E. Lipe, J. R. Kinard, D. B. Novotny, "New high-frequency MJTCs of novel design on fused silica substrates," CPEM 2012 (see <a href="ac-dcdifference.html#additional">AC-DC Difference references</a>).</li>
+        <li>BIPM Key Comparison Database, RF power comparisons (for example CCEM.RF-K8) and CMCs.</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and calibration data of the particular devices, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mismatch and dBm calculator
+    (function () {
+      function gam(x) { return x > 1 ? (x - 1) / (x + 1) : x; }
+      function calc() {
+        var g = gam(parseFloat(document.getElementById("mm_g").value));
+        var l = gam(parseFloat(document.getElementById("mm_l").value));
+        var p = parseFloat(document.getElementById("mm_p").value);
+        var out = document.getElementById("mm_out");
+        if (!(g >= 0 && g < 1 && l >= 0 && l < 1)) { out.textContent = "Enter |Γ| from 0 to 1, or VSWR > 1."; return; }
+        var up = 1 / Math.pow(1 - g * l, 2), dn = 1 / Math.pow(1 + g * l, 2);
+        var s = "|Γg| = " + g.toFixed(4) + ", |ΓL| = " + l.toFixed(4) +
+          "  →  mismatch limits " + ((dn - 1) * 100).toFixed(3) + " % to +" + ((up - 1) * 100).toFixed(3) + " % (" +
+          (10 * Math.log10(dn)).toFixed(4) + " dB to +" + (10 * Math.log10(up)).toFixed(4) + " dB); " +
+          "u (U-shaped) ≈ " + (2 * g * l * 100 / Math.SQRT2).toFixed(3) + " %; power lost to reflection at load " + (l * l * 100).toFixed(2) + " %";
+        if (!isNaN(p)) {
+          var mw = Math.pow(10, p / 10);
+          s += "<br />" + p + " dBm = " + (mw >= 1 ? mw.toPrecision(4) + " mW" : (mw * 1000).toPrecision(4) + " µW") +
+               ";  into 50 Ω: " + (Math.sqrt(mw * 1e-3 * 50) * 1000).toPrecision(4) + " mV RMS";
+        }
+        document.getElementById("mm_out").innerHTML = s;
+      }
+      ["mm_g", "mm_l", "mm_p"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>
