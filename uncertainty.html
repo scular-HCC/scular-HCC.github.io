@@ -1,0 +1,596 @@
+---
+footer: "Measurement Uncertainty — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Measurement Uncertainty</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 14em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input, .calc select { padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    .calc button { background: #0a3d62; color: #fff; border: none; border-radius: 5px; padding: 5px 12px; margin: 6px 6px 0 0; cursor: pointer; font-size: 0.9rem; }
+    .calc button:hover { background: #1e6091; }
+    #bb_table input { width: 5em; }
+    #bb_table select { width: 9.5em; }
+    #bb_table input.name { width: 11em; }
+    #bb_table td, #bb_table th { padding: 4px 6px; background: #fff; }
+    #bb_table th { background: #eef3f9; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+  <div class="section">
+    <h2>Measurement Uncertainty</h2>
+    <div class="card">
+      <p>
+        No measurement is exact.  The <strong>uncertainty</strong> of a measurement is a number that describes how well the result is known: the range of values that could reasonably be attributed to the quantity being measured.  A result without an uncertainty cannot be compared with a specification, with another lab's result, or with a later measurement, so every calibration certificate and every result on these metrology pages carries one.
+      </p>
+      <p>
+        The internationally agreed method is the <em>Guide to the Expression of Uncertainty in Measurement</em> (GUM, JCGM 100:2008).  In outline:
+      </p>
+      <ol>
+        <li>Write a <strong>measurement model</strong> that gives the result \(y\) as a function of the input quantities \(x_1, x_2, \ldots\).</li>
+        <li>Evaluate a <strong>standard uncertainty</strong> \(u(x_i)\) for each input, by statistics (Type A) or by other means (Type B).</li>
+        <li><strong>Combine</strong> them, weighted by how strongly each input affects the result, into a combined standard uncertainty \(u_c(y)\).</li>
+        <li>Multiply by a <strong>coverage factor</strong> \(k\) to get an expanded uncertainty \(U = k\,u_c\) with a stated level of confidence (usually about 95 %, \(k \approx 2\)).</li>
+        <li><strong>Report</strong> the result as \(y \pm U\) with \(k\) and the confidence level stated.</li>
+      </ol>
+      <p>
+        This page is the shared reference for the uncertainty budgets on the <a href="ac-dcdifference.html">AC-DC Difference</a>, <a href="dc_voltage.html">DC Voltage</a>, <a href="dc_resistance.html">DC Resistance</a>, <a href="temperature.html">Temperature</a>, and <a href="optical.html">Optical</a> pages.
+      </p>
+      <div class="note">
+        <strong>Error versus uncertainty.</strong>  The <em>error</em> is the difference between the result and the true value, which is never known.  Known errors are <em>corrected</em>.  The <em>uncertainty</em> describes what remains unknown after correction, including the uncertainty of the corrections themselves.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#model">The Measurement Model</a></li>
+        <li><a href="#typea">Type A Evaluation</a></li>
+        <li><a href="#typeb">Type B Evaluation</a></li>
+        <li><a href="#combining">Combining Uncertainties</a></li>
+        <li><a href="#expanded">Expanded Uncertainty and Coverage</a></li>
+        <li><a href="#budget">Building an Uncertainty Budget</a></li>
+        <li><a href="#example">Worked Example</a></li>
+        <li><a href="#conformity">Decision Rules and Conformity</a></li>
+        <li><a href="#montecarlo">Monte Carlo Method</a></li>
+        <li><a href="#mistakes">Common Mistakes</a></li>
+        <li><a href="#history">History of Uncertainty</a></li>
+        <li><a href="#additional">Additional Information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="model">
+    <h2>The Measurement Model</h2>
+    <div class="card">
+      <p>
+        The measurement model is the equation that gives the result from everything that influences it:
+      </p>
+      \[
+        y = f(x_1, x_2, \ldots, x_N)
+      \]
+      <p>
+        The inputs include the raw readings, the values of the reference standards, and <em>corrections</em> for every effect that matters, even when the best estimate of the correction is zero.  A zero correction with an uncertainty is how an effect such as leakage or a thermal EMF enters the budget.
+      </p>
+      <p>
+        For example, a Zener compared with a reference (from the <a href="dc_voltage.html">DC Voltage</a> page):
+      </p>
+      \[
+        V_X = V_R + \overline{\Delta V} + c_T\,(T - T_0) + \delta_{leak} + \delta_{EMF}
+      \]
+
+      <h3>Sensitivity coefficients</h3>
+      <p>
+        Each input affects the result by an amount set by the partial derivative of the model, the <strong>sensitivity coefficient</strong>:
+      </p>
+      \[
+        c_i = \frac{\partial f}{\partial x_i}
+      \]
+      <p>
+        In the example above \(c = 1\) for \(V_R\), \(\overline{\Delta V}\), \(\delta_{leak}\), and \(\delta_{EMF}\), and \(c = c_T\) for the temperature.  The contribution of each input to the result's uncertainty is \(|c_i|\,u(x_i)\).  Sensitivity coefficients also convert units: on the <a href="optical.html">Optical</a> page a wavelength uncertainty in fm becomes a temperature uncertainty in mK through \(c = 1/(d\lambda/dT)\).
+      </p>
+      <p>
+        When the derivative is hard to write down, find it numerically: change \(x_i\) by a small amount \(\Delta x_i\) and observe \(\Delta y\), so \(c_i \approx \Delta y / \Delta x_i\).  This is exactly how the response exponent \(n\) is measured on the AC-DC page.
+      </p>
+
+      <h3>Relative form</h3>
+      <p>
+        For a model that is a product or quotient, \(y = x_1^{a} x_2^{b} \cdots\), it is easier to work in relative uncertainties:
+      </p>
+      \[
+        \left(\frac{u_c(y)}{|y|}\right)^2 = \sum_i \left(p_i\,\frac{u(x_i)}{|x_i|}\right)^2
+      \]
+      <p>
+        where \(p_i\) is the exponent of \(x_i\).  This is why most budgets on these pages are in µV/V, µΩ/Ω, or ppm.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="typea">
+    <h2>Type A Evaluation</h2>
+    <div class="card">
+      <p>
+        A Type A uncertainty is evaluated by statistics from repeated observations.  For \(n\) independent readings \(q_k\):
+      </p>
+      \[
+        \bar q = \frac{1}{n}\sum_{k=1}^{n} q_k, \qquad s = \sqrt{\frac{1}{n-1}\sum_{k=1}^{n}(q_k - \bar q)^2}, \qquad u(\bar q) = \frac{s}{\sqrt n}
+      \]
+      <p>
+        \(s\) is the experimental standard deviation (the scatter of single readings) and \(u(\bar q) = s/\sqrt{n}\) is the standard deviation of the mean, the standard uncertainty of the average.  It has \(\nu = n - 1\) degrees of freedom.
+      </p>
+
+      <h3>When readings are not independent</h3>
+      <p>
+        The \(1/\sqrt{n}\) improvement only holds when the readings are independent.  Readings taken quickly from a slowly drifting or 1/f-noise source are correlated, and \(s/\sqrt{n}\) then <em>underestimates</em> the uncertainty.  Ways to deal with this:
+      </p>
+      <ul>
+        <li>Average readings into blocks long enough to be independent, and use the scatter of the block means.</li>
+        <li>Use the <strong>Allan deviation</strong> (see the <a href="dc_voltage.html#errors">DC Voltage</a> page) to find the averaging time beyond which averaging no longer helps, and use the Allan deviation at that time.</li>
+        <li>Estimate an effective number of independent samples from the autocorrelation of the data.</li>
+      </ul>
+
+      <h3>Pooled standard deviation</h3>
+      <p>
+        If a measurement is repeated routinely, a better estimate of \(s\) comes from pooling many past sets (for example from a check standard's control chart):
+      </p>
+      \[
+        s_p = \sqrt{\frac{\sum_j \nu_j s_j^2}{\sum_j \nu_j}}
+      \]
+      <p>
+        with \(\sum \nu_j\) degrees of freedom.  A single day's measurement of \(m\) readings then has \(u = s_p/\sqrt{m}\), with many more degrees of freedom than the day's data alone.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="typeb">
+    <h2>Type B Evaluation</h2>
+    <div class="card">
+      <p>
+        A Type B uncertainty is evaluated by any means other than statistics of the current data: calibration certificates, manufacturer specifications, handbook values, previous measurements, or experience.  The information is turned into a standard uncertainty by assuming a probability distribution.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sketches of normal, rectangular, triangular and U-shaped distributions">
+          <g font-size="12" fill="#0a3d62" text-anchor="middle">
+            <g transform="translate(20,0)">
+              <line x1="0" y1="130" x2="130" y2="130" stroke="#333"/>
+              <path d="M5,129 C35,128 45,30 65,30 C85,30 95,128 125,129" fill="#eef3f9" stroke="#0a3d62" stroke-width="2"/>
+              <text x="65" y="155">Normal</text><text x="65" y="172" font-size="11">u = U / k</text>
+            </g>
+            <g transform="translate(180,0)">
+              <line x1="0" y1="130" x2="130" y2="130" stroke="#333"/>
+              <rect x="20" y="60" width="90" height="70" fill="#eef3f9" stroke="#0a3d62" stroke-width="2"/>
+              <text x="20" y="145" font-size="10">−a</text><text x="110" y="145" font-size="10">+a</text>
+              <text x="65" y="160">Rectangular</text><text x="65" y="176" font-size="11">u = a / √3</text>
+            </g>
+            <g transform="translate(340,0)">
+              <line x1="0" y1="130" x2="130" y2="130" stroke="#333"/>
+              <path d="M20,130 L65,40 L110,130 Z" fill="#eef3f9" stroke="#0a3d62" stroke-width="2"/>
+              <text x="20" y="145" font-size="10">−a</text><text x="110" y="145" font-size="10">+a</text>
+              <text x="65" y="160">Triangular</text><text x="65" y="176" font-size="11">u = a / √6</text>
+            </g>
+            <g transform="translate(500,0)">
+              <line x1="0" y1="130" x2="130" y2="130" stroke="#333"/>
+              <path d="M20,130 L20,35 C30,100 45,115 65,115 C85,115 100,100 110,35 L110,130 Z" fill="#eef3f9" stroke="#0a3d62" stroke-width="2"/>
+              <text x="20" y="145" font-size="10">−a</text><text x="110" y="145" font-size="10">+a</text>
+              <text x="65" y="160">U-shaped</text><text x="65" y="176" font-size="11">u = a / √2</text>
+            </g>
+          </g>
+        </svg>
+        <figcaption>Common distributions for Type B evaluations and the divisor that converts each to a standard uncertainty.</figcaption>
+      </figure>
+
+      <table>
+        <tr><th>Distribution</th><th>Use it when</th><th>Standard uncertainty</th></tr>
+        <tr><td>Normal</td><td>A calibration certificate gives \(U\) with a coverage factor \(k\) (or a confidence level).</td><td>\(u = U/k\)</td></tr>
+        <tr><td>Rectangular</td><td>Only limits \(\pm a\) are known and any value between them is equally likely: specifications, display resolution, a correction not applied.</td><td>\(u = a/\sqrt{3}\)</td></tr>
+        <tr><td>Triangular</td><td>Values near the center are more likely than near the limits.</td><td>\(u = a/\sqrt{6}\)</td></tr>
+        <tr><td>U-shaped (arcsine)</td><td>The quantity spends most of its time near the limits: a sinusoidal temperature cycle, RF mismatch.</td><td>\(u = a/\sqrt{2}\)</td></tr>
+      </table>
+
+      <h3>Common Type B sources</h3>
+      <ul>
+        <li><strong>Calibration certificate</strong> of a reference standard: \(u = U/k\).  If only a confidence level is stated (for example 95 %), assume \(k = 2\) unless degrees of freedom are given.</li>
+        <li><strong>Drift since calibration:</strong> from the standard's history (a drift model and its prediction uncertainty), or a rectangular limit.</li>
+        <li><strong>Manufacturer specification</strong> (for example ±(0.5 ppm of reading + 0.05 ppm of range)): rectangular with \(a\) equal to the specification.</li>
+        <li><strong>Resolution</strong> of a display with digit size \(d\): rectangular with \(a = d/2\), so \(u = d/\sqrt{12}\).  Usually negligible when the readings scatter by more than a digit.</li>
+        <li><strong>Environmental effects:</strong> coefficient × possible range of the influence (for example 0.1 µV/V/°C × ±1 °C, rectangular).</li>
+        <li><strong>Uncorrected effects:</strong> leakage, thermal EMF, loading, settling: estimated from tests, given as limits.</li>
+      </ul>
+      <div class="tip">
+        <strong>Type A and Type B are not "random" and "systematic."</strong>  The labels only say <em>how</em> the uncertainty was evaluated.  Both are expressed as standard deviations and combined the same way.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="combining">
+    <h2>Combining Uncertainties</h2>
+    <div class="card">
+      <h3>Uncorrelated inputs</h3>
+      <p>
+        When the inputs are independent, the combined standard uncertainty is the root-sum-of-squares of the contributions:
+      </p>
+      \[
+        u_c(y) = \sqrt{\sum_{i=1}^{N} c_i^2\,u^2(x_i)}
+      \]
+      <p>
+        Because the contributions add in squares, the largest one or two dominate.  A component one third the size of the largest adds only about 5 % to the total.  This tells you where to spend effort: improving a small component does almost nothing.
+      </p>
+
+      <h3>Correlated inputs</h3>
+      <p>
+        When two inputs share a common cause (the same reference standard, the same thermometer, the same room temperature), their errors are correlated and a covariance term is added:
+      </p>
+      \[
+        u_c^2(y) = \sum_i c_i^2 u^2(x_i) + 2\sum_{i \lt j} c_i c_j\,u(x_i)\,u(x_j)\,r(x_i, x_j)
+      \]
+      <p>
+        where \(r\) is the correlation coefficient (−1 to +1).  Correlation can increase or decrease the total.  A difference measurement such as the ac-dc comparison or a 1:1 resistance comparison takes advantage of this: effects common to both arms appear with opposite signs and cancel.  The ensemble of Zeners on the DC Voltage page is a case where correlation <em>limits</em> the benefit of averaging.
+      </p>
+      <div class="note">
+        A common shortcut is to avoid correlation by rewriting the model: instead of two readings that share an error, include the shared effect once as its own input.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="expanded">
+    <h2>Expanded Uncertainty and Coverage</h2>
+    <div class="card">
+      <p>
+        The combined standard uncertainty corresponds to about 68 % confidence for a normal distribution.  The <strong>expanded uncertainty</strong> gives a wider interval with higher confidence:
+      </p>
+      \[
+        U = k\,u_c(y), \qquad \text{result: } y \pm U
+      \]
+      <p>
+        \(k = 2\) gives about 95 % confidence when the combined distribution is close to normal and there are enough degrees of freedom.  When a large Type A component has few degrees of freedom, \(k\) must be larger.
+      </p>
+
+      <h3>Effective degrees of freedom</h3>
+      <p>
+        The Welch–Satterthwaite formula estimates the effective degrees of freedom of \(u_c\):
+      </p>
+      \[
+        \nu_{eff} = \frac{u_c^4(y)}{\displaystyle\sum_i \frac{\left(c_i u(x_i)\right)^4}{\nu_i}}
+      \]
+      <p>
+        Type B components evaluated from reliable limits are usually given \(\nu = \infty\) (they drop out of the sum).  \(k\) is then taken from the Student t-distribution for \(\nu_{eff}\):
+      </p>
+      <table>
+        <tr><th>\(\nu_{eff}\)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>8</td><td>10</td><td>20</td><td>50</td><td>∞</td></tr>
+        <tr><th>\(k\) (95.45 %)</th><td>13.97</td><td>4.53</td><td>3.31</td><td>2.87</td><td>2.65</td><td>2.52</td><td>2.37</td><td>2.28</td><td>2.13</td><td>2.05</td><td>2.00</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Values from GUM Table G.2 for a coverage probability of 95.45 %.</p>
+
+      <h3>Reporting</h3>
+      <ul>
+        <li>State the result, the expanded uncertainty, the coverage factor, and the confidence level: "10.000 012 3 V ± 2.0 µV (k = 2, approximately 95 % confidence)."</li>
+        <li>Give the uncertainty to two significant figures, and round the result to the same decimal place.</li>
+        <li>Say whether the uncertainty is absolute or relative.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="budget">
+    <h2>Building an Uncertainty Budget</h2>
+    <div class="card">
+      <p>
+        An uncertainty budget is a table that lists every input, its value or limit, its distribution and divisor, its sensitivity coefficient, and its contribution.  It makes the evaluation transparent and shows which components dominate.
+      </p>
+      <ol>
+        <li>Write the measurement model and list every input, including zero-value corrections.</li>
+        <li>For each input, record the information available (certificate, specification, data) and choose a distribution.</li>
+        <li>Convert to a standard uncertainty with the divisor.</li>
+        <li>Find the sensitivity coefficient and multiply.</li>
+        <li>Combine by root-sum-of-squares (add covariance terms where needed).</li>
+        <li>Find \(\nu_{eff}\), choose \(k\), and compute \(U\).</li>
+        <li>Check: Is any component double-counted (for example source stability already in the repeatability)?  Does the result agree with check standards and comparisons?</li>
+      </ol>
+
+      <div class="calc" id="bbcalc">
+        <strong>Uncertainty budget builder</strong>
+        <p style="margin: 6px 0; font-size: 0.9rem;">Enter each component.  "Value" is U (for normal), the half-width a (for rectangular, triangular, U-shaped), or s/√n already computed (for Type A).  Use ∞ or leave degrees of freedom blank for Type B.</p>
+        <div class="tablewrap">
+        <table id="bb_table">
+          <thead>
+            <tr><th>Component</th><th>Value</th><th>Distribution</th><th>k (normal)</th><th>Sensitivity c</th><th>Degrees of freedom</th><th>u<sub>i</sub> = |c|·u</th><th></th></tr>
+          </thead>
+          <tbody id="bb_body"></tbody>
+        </table>
+        </div>
+        <button type="button" id="bb_add">Add component</button>
+        <button type="button" id="bb_example">Load worked example</button>
+        <button type="button" id="bb_clear">Clear</button>
+        <div class="out" id="bb_out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="example">
+    <h2>Worked Example</h2>
+    <div class="card">
+      <p>
+        Measuring the 10 V output of a dc source with an 8½-digit DMM.  The DMM's 24-hour specification on the 10 V range is ±(0.5 µV/V of reading + 0.05 µV/V of range), its temperature coefficient is 0.15 µV/V per °C outside a ±1 °C band (the lab is within 2 °C), and ten readings have a standard deviation of 0.5 µV.
+      </p>
+      \[
+        V = V_{read} + \delta_{spec} + \delta_{T} + \delta_{res}
+      \]
+      <table>
+        <tr><th>Component</th><th>Type</th><th>Basis</th><th>Divisor</th><th>\(u_i\) (µV)</th><th>\(\nu_i\)</th></tr>
+        <tr><td>Repeatability</td><td>A</td><td>s = 0.5 µV, n = 10</td><td>√10</td><td>0.16</td><td>9</td></tr>
+        <tr><td>DMM 24 h specification</td><td>B</td><td>a = 5.0 + 0.5 = 5.5 µV</td><td>√3</td><td>3.18</td><td>∞</td></tr>
+        <tr><td>Temperature effect</td><td>B</td><td>a = 0.15 µV/V/°C × 1 °C × 10 V = 1.5 µV</td><td>√3</td><td>0.87</td><td>∞</td></tr>
+        <tr><td>Resolution (10 nV digit)</td><td>B</td><td>a = 5 nV</td><td>√3</td><td>0.003</td><td>∞</td></tr>
+        <tr><th colspan="4">Combined standard uncertainty \(u_c\)</th><th>3.30</th><th>\(\nu_{eff}\) ≈ 1.7 × 10<sup>6</sup></th></tr>
+        <tr><th colspan="4">Expanded uncertainty \(U\) (k = 2)</th><th>6.6 µV</th><th>(0.66 µV/V)</th></tr>
+      </table>
+      <p>
+        The DMM specification dominates; the repeatability, although it is the only thing that was actually measured, hardly matters.  To do better, the DMM would be used only as a <em>comparator</em> against a calibrated 10 V reference (as on the <a href="dc_voltage.html">DC Voltage</a> page), which removes the specification term and replaces it with the reference's much smaller certificate uncertainty.  Use <strong>Load worked example</strong> in the budget builder above to see these numbers.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="conformity">
+    <h2>Decision Rules and Conformity</h2>
+    <div class="card">
+      <p>
+        A calibration often ends with a decision: is the instrument within its specification?  The uncertainty affects that decision.  If a reading is close to the tolerance limit, the true value could be on either side.
+      </p>
+      <figure>
+        <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Measurement results with uncertainty intervals relative to a tolerance limit">
+          <g font-size="12" fill="#0a3d62">
+            <line x1="30" y1="120" x2="570" y2="120" stroke="#333"/>
+            <rect x="30" y="20" width="400" height="100" fill="#eaf6ee"/>
+            <rect x="430" y="20" width="140" height="100" fill="#fdecea"/>
+            <line x1="430" y1="15" x2="430" y2="130" stroke="#b03a2e" stroke-width="2"/>
+            <text x="430" y="148" text-anchor="middle" fill="#b03a2e">Tolerance limit</text>
+            <text x="230" y="40" text-anchor="middle" fill="#1e8449">In tolerance</text>
+            <text x="500" y="40" text-anchor="middle" fill="#b03a2e">Out</text>
+            <g stroke="#0a3d62" stroke-width="2">
+              <line x1="220" y1="80" x2="300" y2="80"/><circle cx="260" cy="80" r="5" fill="#0a3d62"/>
+              <line x1="380" y1="80" x2="460" y2="80"/><circle cx="420" cy="80" r="5" fill="#0a3d62"/>
+              <line x1="420" y1="100" x2="500" y2="100"/><circle cx="460" cy="100" r="5" fill="#0a3d62"/>
+            </g>
+            <text x="260" y="70" text-anchor="middle" font-size="11">pass</text>
+            <text x="400" y="66" text-anchor="middle" font-size="11">conditional</text>
+            <text x="505" y="90" font-size="11">fail</text>
+          </g>
+        </svg>
+        <figcaption>When the uncertainty interval straddles the limit, the decision depends on the agreed decision rule.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Test uncertainty ratio (TUR):</strong> the tolerance of the instrument being calibrated divided by the expanded uncertainty of the calibration.  A TUR of at least 4:1 has long been the rule of thumb.</li>
+        <li><strong>Probability of false accept (PFA):</strong> the chance that an out-of-tolerance instrument is passed.  ANSI/NCSL Z540.3 requires PFA of no more than 2 % (or a TUR of at least 4:1).</li>
+        <li><strong>Guard banding:</strong> tightening the acceptance limit by some fraction of \(U\) so that a pass carries a lower risk of being wrong.</li>
+        <li><strong>Decision rules</strong> must be agreed with the customer and stated on the certificate (ISO/IEC 17025, ILAC-G8, JCGM 106).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="montecarlo">
+    <h2>Monte Carlo Method</h2>
+    <div class="card">
+      <p>
+        The root-sum-of-squares method assumes the model is close to linear over the range of the uncertainties and that the result is close to normally distributed.  When these assumptions fail (a strongly nonlinear model, one dominant rectangular component, a quantity near a physical limit such as zero), GUM Supplement 1 (JCGM 101:2008) describes a <strong>Monte Carlo</strong> method:
+      </p>
+      <ol>
+        <li>Assign a probability distribution to each input.</li>
+        <li>Draw a random value from each distribution and compute \(y\) from the model.</li>
+        <li>Repeat \(10^5\) to \(10^6\) times.</li>
+        <li>The standard deviation of the \(y\) values is \(u(y)\); the shortest interval containing 95 % of them is the coverage interval.</li>
+      </ol>
+      <p>
+        Monte Carlo needs only the model and a computer, and it is a good check on a conventional budget.  If the two disagree, the conventional budget's assumptions are not valid.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="mistakes">
+    <h2>Common Mistakes</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Double counting:</strong> including source stability as a Type B term when it already appears in the repeatability.</li>
+        <li><strong>Using \(s\) instead of \(s/\sqrt{n}\)</strong> (or the reverse).  The repeatability of the <em>mean</em> is \(s/\sqrt{n}\), but if the customer will use a single reading, \(s\) is appropriate.</li>
+        <li><strong>Treating correlated readings as independent</strong> and dividing by \(\sqrt{n}\) of hundreds of fast readings.</li>
+        <li><strong>Forgetting the reference standard's drift</strong> since its calibration date.</li>
+        <li><strong>Leaving out an uncorrected effect</strong> because its best estimate is zero.</li>
+        <li><strong>Mixing units:</strong> adding µV and µV/V, or ppm of reading and ppm of range, without converting.</li>
+        <li><strong>Mixing k = 1 and k = 2:</strong> using a certificate's expanded \(U\) as a standard uncertainty.</li>
+        <li><strong>Ignoring the instrument used by the customer:</strong> the calibration uncertainty is not the uncertainty of the customer's later measurement.</li>
+        <li><strong>Never checking:</strong> a budget should be validated with check standards, control charts, and interlaboratory comparisons (normalized error \(E_n = |x_{lab} - x_{ref}| / \sqrt{U_{lab}^2 + U_{ref}^2} \le 1\)).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of Uncertainty</h2>
+    <div class="card">
+      <p>
+        Through most of the 20th century, labs reported "errors" and "accuracy" in many different ways: random and systematic errors combined linearly by some, in quadrature by others, at different confidence levels.  Results from different labs could not be compared reliably.
+      </p>
+      <p>
+        In 1977 the CIPM asked the BIPM to address the problem.  A working group produced Recommendation INC-1 (1980), which introduced the Type A / Type B classification and combination of standard uncertainties in quadrature; the CIPM adopted it in 1981.  The full method was published in 1993 as the <em>Guide to the Expression of Uncertainty in Measurement</em>, by seven international organizations (BIPM, IEC, IFCC, ISO, IUPAC, IUPAP, OIML).  NIST adopted it for its own results in NIST Technical Note 1297 (Taylor and Kuyatt, 1994).
+      </p>
+      <p>
+        The Joint Committee for Guides in Metrology (JCGM), formed in 1997, now maintains the GUM (JCGM 100:2008) and its supplements: the Monte Carlo method (JCGM 101:2008), models with several outputs (JCGM 102:2011), and conformity assessment (JCGM 106:2012).  NIST Technical Note 1900 (Possolo, 2015) gives a simple guide with modern examples, including Monte Carlo and Bayesian methods.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1977</td><td>CIPM asks the BIPM to address the lack of agreement on uncertainty</td></tr>
+        <tr><td>1980</td><td>Recommendation INC-1: Type A and Type B, quadrature combination</td></tr>
+        <tr><td>1993</td><td>GUM published (corrected 1995)</td></tr>
+        <tr><td>1994</td><td>NIST TN 1297 adopts the GUM approach</td></tr>
+        <tr><td>2008</td><td>JCGM 100:2008 (GUM) and JCGM 101:2008 (Monte Carlo)</td></tr>
+        <tr><td>2012</td><td>JCGM 106 (conformity assessment); VIM 3rd edition (JCGM 200:2012)</td></tr>
+        <tr><td>2015</td><td>NIST TN 1900, simple guide with Monte Carlo and Bayesian examples</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Measurand</td><td>The quantity intended to be measured.</td></tr>
+        <tr><td>Standard uncertainty \(u\)</td><td>Uncertainty expressed as a standard deviation.</td></tr>
+        <tr><td>Combined standard uncertainty \(u_c\)</td><td>Standard uncertainty of the result, from all inputs.</td></tr>
+        <tr><td>Expanded uncertainty \(U\)</td><td>\(k\,u_c\); defines an interval with a stated coverage probability.</td></tr>
+        <tr><td>Coverage factor \(k\)</td><td>Multiplier giving the expanded uncertainty, usually 2.</td></tr>
+        <tr><td>Sensitivity coefficient \(c_i\)</td><td>\(\partial f / \partial x_i\): how strongly an input affects the result.</td></tr>
+        <tr><td>Type A / Type B</td><td>Evaluation by statistics / by other means.</td></tr>
+        <tr><td>Degrees of freedom \(\nu\)</td><td>A measure of how well an uncertainty itself is known.</td></tr>
+        <tr><td>TUR</td><td>Test uncertainty ratio.</td></tr>
+        <tr><td>PFA</td><td>Probability of false accept.</td></tr>
+        <tr><td>\(E_n\)</td><td>Normalized error used to judge agreement in comparisons.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>JCGM 100:2008, <a href="https://www.bipm.org/en/committees/jc/jcgm/publications"><em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em></a> (GUM).</li>
+        <li>JCGM 101:2008, <em>Supplement 1 to the GUM — Propagation of distributions using a Monte Carlo method</em>.</li>
+        <li>JCGM 102:2011, <em>Supplement 2 to the GUM — Extension to any number of output quantities</em>.</li>
+        <li>JCGM 106:2012, <em>The role of measurement uncertainty in conformity assessment</em>.</li>
+        <li>JCGM 200:2012, <em>International vocabulary of metrology</em> (VIM), 3rd edition.</li>
+        <li>B. N. Taylor, C. E. Kuyatt, <em>Guidelines for Evaluating and Expressing the Uncertainty of NIST Measurement Results</em>, NIST Technical Note 1297, 1994.</li>
+        <li>A. Possolo, <em>Simple Guide for Evaluating and Expressing the Uncertainty of NIST Measurement Results</em>, NIST Technical Note 1900, 2015.</li>
+        <li>EA-4/02 M, <em>Evaluation of the Uncertainty of Measurement in Calibration</em>, European co-operation for Accreditation.</li>
+        <li>ILAC-P14, <em>ILAC Policy for Measurement Uncertainty in Calibration</em>; ILAC-G8, <em>Guidelines on Decision Rules and Statements of Conformity</em>.</li>
+        <li>ANSI/NCSL Z540.3, <em>Requirements for the Calibration of Measuring and Test Equipment</em>.</li>
+        <li>ISO/IEC 17025, <em>General requirements for the competence of testing and calibration laboratories</em>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Uncertainty budget builder
+    (function () {
+      var body = document.getElementById("bb_body");
+      var divisors = { normal: null, rect: Math.sqrt(3), tri: Math.sqrt(6), ushape: Math.SQRT2, typea: 1 };
+      var tTable = [[1,13.97],[2,4.53],[3,3.31],[4,2.87],[5,2.65],[6,2.52],[7,2.43],[8,2.37],[9,2.32],[10,2.28],[12,2.23],[15,2.18],[20,2.13],[30,2.09],[50,2.05],[100,2.025]];
+      function kFor(nu) {
+        if (!isFinite(nu) || nu > 100) return 2.0;
+        if (nu <= 1) return 13.97;
+        for (var i = 1; i < tTable.length; i++) {
+          if (nu <= tTable[i][0]) {
+            var a = tTable[i-1], b = tTable[i], f = (1/nu - 1/a[0]) / (1/b[0] - 1/a[0]);
+            return a[1] + f * (b[1] - a[1]);
+          }
+        }
+        return 2.0;
+      }
+      function addRow(d) {
+        d = d || { name: "", value: "", dist: "rect", k: 2, c: 1, nu: "" };
+        var tr = document.createElement("tr");
+        tr.innerHTML =
+          '<td><input class="name" type="text"></td>' +
+          '<td><input class="val" type="number" step="any"></td>' +
+          '<td><select class="dist"><option value="normal">Normal (U, k)</option><option value="rect">Rectangular (a)</option><option value="tri">Triangular (a)</option><option value="ushape">U-shaped (a)</option><option value="typea">Type A (s/√n)</option></select></td>' +
+          '<td><input class="k" type="number" step="any"></td>' +
+          '<td><input class="c" type="number" step="any"></td>' +
+          '<td><input class="nu" type="text" placeholder="∞"></td>' +
+          '<td class="ui"></td>' +
+          '<td><button type="button" class="del" title="Remove">✕</button></td>';
+        tr.querySelector(".name").value = d.name;
+        tr.querySelector(".val").value = d.value;
+        tr.querySelector(".dist").value = d.dist;
+        tr.querySelector(".k").value = d.k;
+        tr.querySelector(".c").value = d.c;
+        tr.querySelector(".nu").value = d.nu;
+        tr.querySelector(".del").addEventListener("click", function () { tr.remove(); calc(); });
+        tr.querySelectorAll("input,select").forEach(function (el) { el.addEventListener("input", calc); });
+        body.appendChild(tr);
+        calc();
+      }
+      function calc() {
+        var sum2 = 0, sum4 = 0, rows = body.querySelectorAll("tr"), contrib = [];
+        rows.forEach(function (tr) {
+          var v = parseFloat(tr.querySelector(".val").value);
+          var dist = tr.querySelector(".dist").value;
+          var k = parseFloat(tr.querySelector(".k").value);
+          var c = parseFloat(tr.querySelector(".c").value);
+          var nuTxt = tr.querySelector(".nu").value.trim();
+          var nu = (nuTxt === "" || nuTxt === "∞" || nuTxt.toLowerCase() === "inf") ? Infinity : parseFloat(nuTxt);
+          tr.querySelector(".k").disabled = dist !== "normal";
+          var cell = tr.querySelector(".ui");
+          if (isNaN(v) || isNaN(c)) { cell.textContent = ""; return; }
+          var div = dist === "normal" ? (k > 0 ? k : NaN) : divisors[dist];
+          var ui = Math.abs(c) * Math.abs(v) / div;
+          if (isNaN(ui)) { cell.textContent = "?"; return; }
+          cell.textContent = ui.toPrecision(3);
+          sum2 += ui * ui;
+          if (isFinite(nu) && nu > 0) sum4 += Math.pow(ui, 4) / nu;
+          contrib.push([tr.querySelector(".name").value || "(unnamed)", ui]);
+        });
+        var out = document.getElementById("bb_out");
+        if (!contrib.length) { out.textContent = "Add components to build a budget."; return; }
+        var uc = Math.sqrt(sum2);
+        var nuEff = sum4 > 0 ? Math.pow(uc, 4) / sum4 : Infinity;
+        var k = kFor(nuEff);
+        contrib.sort(function (a, b) { return b[1] - a[1]; });
+        var pct = uc > 0 ? (100 * contrib[0][1] * contrib[0][1] / sum2).toFixed(0) : "0";
+        out.innerHTML = "Combined standard uncertainty u<sub>c</sub> = " + uc.toPrecision(3) +
+          " &nbsp;|&nbsp; ν<sub>eff</sub> = " + (!isFinite(nuEff) ? "∞" : nuEff > 1000 ? "&gt; 1000" : nuEff.toFixed(1)) +
+          " &nbsp;|&nbsp; k = " + k.toFixed(2) +
+          " &nbsp;|&nbsp; Expanded uncertainty U = " + (k * uc).toPrecision(3) +
+          "<br>Largest component: " + contrib[0][0] + " (" + pct + " % of the variance)";
+      }
+      document.getElementById("bb_add").addEventListener("click", function () { addRow(); });
+      document.getElementById("bb_clear").addEventListener("click", function () { body.innerHTML = ""; calc(); });
+      document.getElementById("bb_example").addEventListener("click", function () {
+        body.innerHTML = "";
+        addRow({ name: "Repeatability (µV)", value: 0.158, dist: "typea", k: 2, c: 1, nu: 9 });
+        addRow({ name: "DMM 24 h specification (µV)", value: 5.5, dist: "rect", k: 2, c: 1, nu: "" });
+        addRow({ name: "Temperature effect (µV)", value: 1.5, dist: "rect", k: 2, c: 1, nu: "" });
+        addRow({ name: "Resolution (µV)", value: 0.005, dist: "rect", k: 2, c: 1, nu: "" });
+      });
+      addRow({ name: "Reference standard", value: 1, dist: "normal", k: 2, c: 1, nu: "" });
+      addRow({ name: "Repeatability", value: 0.3, dist: "typea", k: 2, c: 1, nu: 9 });
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

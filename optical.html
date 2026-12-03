@@ -148,7 +148,7 @@ footer: "Optical and Fiber Optic Measurements — Stefan"
         <tr><td>Thermal expansion \(\alpha\)</td><td>~0.55 × 10<sup>−6</sup> /K</td><td>Smaller contribution to temperature sensitivity.</td></tr>
         <tr><td>Birefringence</td><td>Small, random, changes with bends and twist</td><td>Polarization state drifts; resonances can split into two polarizations.</td></tr>
         <tr><td>Connector back-reflection</td><td>PC: about −40 dB to −55 dB; APC (8° angle): below −60 dB</td><td>Reflections form unwanted Fabry–Pérot fringes that distort resonance shapes.  Use APC connectors.</td></tr>
-        <tr><td>Glass–air reflection</td><td>~4 % (−14.7 dB)</td><td>A cleaved fiber end is a partial mirror.</td></tr>
+        <tr><td>Glass–air reflection</td><td>~3.4 % (−14.7 dB)</td><td>A cleaved fiber end is a partial mirror.</td></tr>
       </table>
       </div>
 
@@ -209,7 +209,7 @@ footer: "Optical and Fiber Optic Measurements — Stefan"
         <tr><td>Silicon ring / microring</td><td>10<sup>4</sup> – 10<sup>6</sup></td><td>FSR ~ 1 nm to 20 nm</td><td>Small, mass-producible; large thermo-optic coefficient (about 70 pm/K to 80 pm/K at 1550 nm).  The basis of NIST photonic thermometers.</td></tr>
         <tr><td>Silicon nitride ring</td><td>10<sup>5</sup> – 10<sup>7</sup></td><td>FSR ~ 0.1 nm to 5 nm</td><td>Lower loss than silicon, smaller thermo-optic coefficient.</td></tr>
         <tr><td>Photonic crystal cavity</td><td>10<sup>4</sup> – 10<sup>6</sup></td><td>Single mode in a band gap</td><td>Very small mode volume; strong response to local changes.</td></tr>
-        <tr><td>WGM microsphere / microtoroid</td><td>10<sup>7</sup> – 10<sup>9</sup></td><td>FSR ~ 1 nm (100 µm diameter)</td><td>Light circulates by total internal reflection at the surface.  Coupled with a tapered fiber or prism.  Extremely sharp resonances.</td></tr>
+        <tr><td>WGM microsphere / microtoroid</td><td>10<sup>7</sup> – 10<sup>9</sup></td><td>FSR ~ 5 nm (100 µm diameter); ~1 nm at 500 µm</td><td>Light circulates by total internal reflection at the surface.  Coupled with a tapered fiber or prism.  Extremely sharp resonances.</td></tr>
       </table>
       </div>
       <p style="font-size: 0.9rem;">Typical ranges only; actual values depend strongly on design and fabrication.</p>
@@ -296,7 +296,7 @@ footer: "Optical and Fiber Optic Measurements — Stefan"
         <tr><td>Free spectral range (FSR)</td><td>\(\Delta\lambda_{FSR} = \lambda^2 / (n_g L)\)</td><td>Spacing between resonances.  Sets the unambiguous measurement range.</td></tr>
         <tr><td>Linewidth (FWHM)</td><td>\(\delta\lambda\), full width at half depth</td><td>Sharpness of the resonance.</td></tr>
         <tr><td>Quality factor</td><td>\(Q = \lambda_0/\delta\lambda = \nu_0/\delta\nu\)</td><td>Energy stored versus energy lost per cycle.</td></tr>
-        <tr><td>Finesse</td><td>\(\mathcal{F} = \Delta\lambda_{FSR}/\delta\lambda\)</td><td>Number of round trips before the light decays (×2π).</td></tr>
+        <tr><td>Finesse</td><td>\(\mathcal{F} = \Delta\lambda_{FSR}/\delta\lambda\)</td><td>About \(2\pi\) times the number of round trips before the stored energy decays to 1/e.</td></tr>
         <tr><td>Photon lifetime</td><td>\(\tau = Q/(2\pi\nu_0) = Q\lambda_0/(2\pi c)\)</td><td>Time for the stored energy to fall to 1/e.  Basis of ring-down measurement.</td></tr>
         <tr><td>Extinction ratio</td><td>\(10\log_{10}(T_{max}/T_{min})\)</td><td>Depth of the dip; maximum at critical coupling.</td></tr>
         <tr><td>Intrinsic and loaded Q</td><td>\(1/Q_L = 1/Q_i + 1/Q_c\)</td><td>Loaded Q (measured) combines internal loss (\(Q_i\)) and coupling (\(Q_c\)).</td></tr>
@@ -500,7 +500,7 @@ footer: "Optical and Fiber Optic Measurements — Stefan"
 
       <h3>Calibrating sensitivity</h3>
       <ol>
-        <li>Place the resonator in a controlled environment (temperature bath, block calibrator, or strain stage) with a calibrated reference sensor (for example an SPRT or thermistor).</li>
+        <li>Place the resonator in a controlled environment (temperature bath, block calibrator, or strain stage) with a calibrated reference sensor (for example an SPRT or thermistor; see <a href="temperature.html">Temperature Metrology</a>).</li>
         <li>Step the measurand over the range of interest, waiting for equilibrium at each step, and measure \(\lambda_0\) at each step.</li>
         <li>Fit \(\lambda_0\) versus the reference (linear or quadratic) and report the residuals.</li>
         <li>Repeat going up and down to check for hysteresis, and over several days to check for drift.</li>
@@ -564,7 +564,7 @@ footer: "Optical and Fiber Optic Measurements — Stefan"
         u_c = \sqrt{\sum_i u_i^2}, \qquad U = k\,u_c
       \]
       <p>
-        When the result is a measurand (for example temperature) rather than a wavelength, each wavelength component is converted with the sensitivity: \(u(T) = u(\lambda_0) / (d\lambda/dT)\), and the uncertainty of the sensitivity itself is added.
+        When the result is a measurand (for example temperature) rather than a wavelength, each wavelength component is converted with the sensitivity: \(u(T) = u(\lambda_0) / (d\lambda/dT)\), and the uncertainty of the sensitivity itself is added.  The general method is described on the <a href="uncertainty.html">Measurement Uncertainty</a> page.
       </p>
 
       <h3>Example uncertainty budget: resonance shift of a silica fiber resonator</h3>
@@ -609,7 +609,7 @@ footer: "Optical and Fiber Optic Measurements — Stefan"
 
       <h3>Temperature (for thermometric sensors)</h3>
       <p>
-        A resonator used as a thermometer is calibrated against reference thermometers (SPRTs or thermistors) traceable to ITS-90.  The resonator wavelength need only be stable and repeatable; the temperature scale comes from the calibration.
+        A resonator used as a thermometer is calibrated against reference thermometers (SPRTs or thermistors) traceable to ITS-90; see <a href="temperature.html">Temperature Metrology</a>.  The resonator wavelength need only be stable and repeatable; the temperature scale comes from the calibration.
       </p>
     </div>
   </div>

@@ -490,7 +490,7 @@ footer: "DC Resistance Metrology — Stefan"
     <div class="card">
       <h3>Comparing two standard resistors (1 Ω to 100 kΩ)</h3>
       <ol>
-        <li><strong>Stabilize.</strong>  Place both standards in the bath (oil or air) for at least a day; measure the temperature of each standard with a calibrated thermometer.</li>
+        <li><strong>Stabilize.</strong>  Place both standards in the bath (oil or air) for at least a day; measure the temperature of each standard with a calibrated thermometer (see <a href="temperature.html">Temperature Metrology</a>).</li>
         <li><strong>Connect.</strong>  Four-terminal connections with low-thermal copper leads; shields and guards to a single point.</li>
         <li><strong>Choose the current.</strong>  Low enough that self-heating is negligible (or equal to the current at which the standard was calibrated), high enough for a good signal.  Many bridges use about 1 mA at 1 kΩ, 100 µA at 10 kΩ, or a fixed power of about 1 mW or less.</li>
         <li><strong>Measure</strong> with current reversal in a symmetric sequence; wait for settling after each reversal.</li>
@@ -583,7 +583,7 @@ footer: "DC Resistance Metrology — Stefan"
         u_c = \sqrt{\sum_i u_i^2}, \qquad U = k\,u_c
       \]
       <p>
-        As on the other metrology pages, components are converted to standard uncertainties following the GUM, combined by root-sum-of-squares, and expanded with \(k = 2\).  Rectangular limits \(\pm a\) give \(u = a/\sqrt{3}\).
+        As on the other metrology pages, components are converted to standard uncertainties following the GUM (see <a href="uncertainty.html">Measurement Uncertainty</a>), combined by root-sum-of-squares, and expanded with \(k = 2\).  Rectangular limits \(\pm a\) give \(u = a/\sqrt{3}\).
       </p>
 
       <h3>Example uncertainty budget: 10 kΩ secondary lab</h3>
@@ -661,7 +661,7 @@ footer: "DC Resistance Metrology — Stefan"
         <tr><td>\(R_{K\text{-}90}\)</td><td>\(25\,812.807\ \Omega\)</td><td>Conventional value, 1990 – 2019</td></tr>
       </table>
       <p>
-        The relative difference \((R_K - R_{K\text{-}90})/R_{K\text{-}90} \approx 1.78 \times 10^{-8}\), so resistance values expressed in SI ohms are about 0.018 µΩ/Ω <em>smaller</em> than the same resistances expressed in \(\Omega_{90}\).  This is below the uncertainty of most calibrations but is visible at national labs.
+        The relative difference \((R_K - R_{K\text{-}90})/R_{K\text{-}90} \approx 1.78 \times 10^{-8}\), so resistance values expressed in SI ohms are about 0.018 µΩ/Ω <em>larger</em> than the same resistances expressed in \(\Omega_{90}\).  This is below the uncertainty of most calibrations but is visible at national labs.
       </p>
 
       <h3>International agreement</h3>

@@ -11,6 +11,34 @@ footer: "Metrology — Stefan"
     <!-- Link to shared stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .card ol, .card ul { text-align: left; }
+    .pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 10px; }
+    .pagecard { border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; text-align: left; background: #f7f9fc; }
+    .pagecard h3 { margin: 0 0 6px 0; font-size: 1.1rem; }
+    .pagecard p { margin: 0; font-size: 0.93rem; }
+    .pagecard a { text-decoration: none; color: #0a3d62; }
+    .pagecard a:hover { text-decoration: underline; }
+    svg a rect { cursor: pointer; }
+    svg a:hover rect { filter: brightness(0.92); }
+  </style>
+
 </head>
 
 <body>
@@ -21,14 +49,152 @@ footer: "Metrology — Stefan"
   <div class="section">
     <h2>Metrology</h2>
     <div class="card">
-      <p>Notes on electrical metrology: the science of measurement and the traceability of electrical quantities to the SI.</p>
+      <p>
+        Metrology is the science of measurement: how quantities are defined, how they are realized and maintained as standards, how values are passed from those standards to everyday instruments (<strong>traceability</strong>), and how well each step is known (<strong>uncertainty</strong>).  These pages focus on electrical and related measurements, from the quantum standards at national labs to the calibration of instruments, and on photonic sensors for measurement.
+      </p>
+    </div>
 
+    <h2>The SI Since 2019</h2>
+    <div class="card">
+      <p>
+        On 20 May 2019 the International System of Units (SI) was redefined so that every unit is based on fixed values of seven defining constants.  Measurements no longer depend on physical artifacts; any lab can, in principle, realize the units from the constants.
+      </p>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Constant</th><th>Symbol</th><th>Exact value</th><th>Defines / used here for</th></tr>
+        <tr><td>Hyperfine transition frequency of cesium-133</td><td>\(\Delta\nu_{Cs}\)</td><td>9 192 631 770 Hz</td><td>Second; frequency of the Josephson microwaves and optical combs</td></tr>
+        <tr><td>Speed of light in vacuum</td><td>\(c\)</td><td>299 792 458 m/s</td><td>Meter; optical wavelength from frequency</td></tr>
+        <tr><td>Planck constant</td><td>\(h\)</td><td>6.626 070 15 × 10<sup>−34</sup> J·s</td><td>Kilogram; with \(e\), the volt and ohm</td></tr>
+        <tr><td>Elementary charge</td><td>\(e\)</td><td>1.602 176 634 × 10<sup>−19</sup> C</td><td>Ampere</td></tr>
+        <tr><td>Boltzmann constant</td><td>\(k_B\)</td><td>1.380 649 × 10<sup>−23</sup> J/K</td><td>Kelvin</td></tr>
+        <tr><td>Avogadro constant</td><td>\(N_A\)</td><td>6.022 140 76 × 10<sup>23</sup> mol<sup>−1</sup></td><td>Mole</td></tr>
+        <tr><td>Luminous efficacy of 540 THz radiation</td><td>\(K_{cd}\)</td><td>683 lm/W</td><td>Candela</td></tr>
+      </table>
+      </div>
+      <p>
+        For electrical metrology the key consequence is that the two quantum electrical constants are now exact:
+      </p>
+      \[
+        K_J = \frac{2e}{h} = 483\,597.848\,416\,984\ldots\ \text{GHz/V}, \qquad R_K = \frac{h}{e^2} = 25\,812.807\,459\,30\ldots\ \Omega
+      \]
+      <p>
+        so the Josephson effect realizes the volt and the quantum Hall effect realizes the ohm directly in SI units.
+      </p>
+    </div>
+
+    <h2>How the Pages Connect</h2>
+    <div class="card">
+      <figure>
+        <svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Traceability map: defining constants lead to quantum standards and to each metrology page; click a box to open the page">
+          <defs>
+            <marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#0a3d62"/>
+            </marker>
+          </defs>
+          <g font-size="12" text-anchor="middle">
+            <!-- constants row -->
+            <rect x="20" y="15" width="150" height="46" rx="8" fill="#0a3d62"/>
+            <text x="95" y="35" fill="#fff" font-weight="bold">Δν<tspan baseline-shift="sub" font-size="9">Cs</tspan>, c</text>
+            <text x="95" y="52" fill="#fff" font-size="11">second, meter</text>
+            <rect x="305" y="15" width="150" height="46" rx="8" fill="#0a3d62"/>
+            <text x="380" y="35" fill="#fff" font-weight="bold">h, e</text>
+            <text x="380" y="52" fill="#fff" font-size="11">K<tspan baseline-shift="sub" font-size="8">J</tspan> = 2e/h, R<tspan baseline-shift="sub" font-size="8">K</tspan> = h/e²</text>
+            <rect x="590" y="15" width="150" height="46" rx="8" fill="#0a3d62"/>
+            <text x="665" y="35" fill="#fff" font-weight="bold">k<tspan baseline-shift="sub" font-size="9">B</tspan></text>
+            <text x="665" y="52" fill="#fff" font-size="11">kelvin</text>
+
+            <!-- page boxes (links) -->
+            <a href="dc_voltage.html">
+              <rect x="220" y="110" width="150" height="56" rx="8" fill="#eef3f9" stroke="#0a3d62" stroke-width="2"/>
+              <text x="295" y="133" fill="#0a3d62" font-weight="bold">DC Voltage</text>
+              <text x="295" y="151" fill="#0a3d62" font-size="11">Josephson → Zeners</text>
+            </a>
+            <a href="dc_resistance.html">
+              <rect x="390" y="110" width="150" height="56" rx="8" fill="#eef3f9" stroke="#0a3d62" stroke-width="2"/>
+              <text x="465" y="133" fill="#0a3d62" font-weight="bold">DC Resistance</text>
+              <text x="465" y="151" fill="#0a3d62" font-size="11">quantum Hall → scaling</text>
+            </a>
+            <a href="ac-dcdifference.html">
+              <rect x="305" y="215" width="150" height="56" rx="8" fill="#eef3f9" stroke="#0a3d62" stroke-width="2"/>
+              <text x="380" y="238" fill="#0a3d62" font-weight="bold">AC-DC Difference</text>
+              <text x="380" y="256" fill="#0a3d62" font-size="11">dc volt and ohm → ac</text>
+            </a>
+            <a href="optical.html">
+              <rect x="20" y="215" width="170" height="56" rx="8" fill="#eef3f9" stroke="#0a3d62" stroke-width="2"/>
+              <text x="105" y="238" fill="#0a3d62" font-weight="bold">Optical / Fiber Optic</text>
+              <text x="105" y="256" fill="#0a3d62" font-size="11">wavelength, power, resonators</text>
+            </a>
+            <a href="temperature.html">
+              <rect x="590" y="215" width="150" height="56" rx="8" fill="#eef3f9" stroke="#0a3d62" stroke-width="2"/>
+              <text x="665" y="238" fill="#0a3d62" font-weight="bold">Temperature</text>
+              <text x="665" y="256" fill="#0a3d62" font-size="11">ITS-90, thermometers</text>
+            </a>
+            <rect x="200" y="320" width="360" height="46" rx="8" fill="#fff8e6" stroke="#f0a500" stroke-width="2"/>
+            <text x="380" y="340" fill="#0a3d62" font-weight="bold">Photonic thermal converter / fiber optic sensor</text>
+            <text x="380" y="357" fill="#0a3d62" font-size="11">resonator thermometry applied to ac-dc transfer</text>
+            <a href="uncertainty.html">
+              <rect x="20" y="390" width="720" height="40" rx="8" fill="#eaf6ee" stroke="#2e9e5b" stroke-width="2"/>
+              <text x="380" y="415" fill="#1e6b3e" font-weight="bold">Measurement Uncertainty: the method used on every page</text>
+            </a>
+          </g>
+          <g stroke="#0a3d62" stroke-width="1.8" fill="none" marker-end="url(#ma)">
+            <path d="M350,61 L300,108"/>
+            <path d="M410,61 L460,108"/>
+            <path d="M95,61 L100,213"/>
+            <path d="M665,61 V213"/>
+            <path d="M295,166 L360,213"/>
+            <path d="M465,166 L400,213"/>
+            <path d="M170,45 C230,70 250,90 270,108" stroke-dasharray="5 4"/>
+            <path d="M380,271 V318"/>
+            <path d="M105,271 L270,318"/>
+            <path d="M665,271 L490,318"/>
+            <path d="M305,250 C260,250 230,250 192,250" stroke-dasharray="5 4"/>
+          </g>
+          <g font-size="10" fill="#555">
+            <text x="240" y="62" text-anchor="middle">frequency</text>
+            <text x="250" y="244" text-anchor="middle">optical power by</text>
+            <text x="250" y="266" text-anchor="middle">electrical substitution</text>
+          </g>
+        </svg>
+        <figcaption>Click a box to open the page.  Solid arrows show the main traceability path; dashed arrows show supporting links.</figcaption>
+      </figure>
       <ul>
-        <li><a href="ac-dcdifference.html">AC-DC Difference</a></li>
-        <li><a href="dc_voltage.html">DC Voltage Metrology</a></li>
-        <li><a href="dc_resistance.html">DC Resistance Metrology</a></li>
-        <li><a href="optical.html">Optical and Fiber Optic Measurements</a></li>
+        <li>The <strong>second</strong> sets the microwave frequency of a Josephson standard, so the volt depends on it.  It also sets optical frequency and therefore wavelength.</li>
+        <li>The <strong>volt</strong> (Josephson) and <strong>ohm</strong> (quantum Hall) give dc current and power, and through thermal converters, the ac quantities.</li>
+        <li><strong>Optical power</strong> is traceable to electrical power by electrical substitution, the same heating-effect principle as a thermal converter.</li>
+        <li><strong>Temperature</strong> is used everywhere: correcting standards, and as the quantity actually sensed by thermal converters and photonic resonators.</li>
+        <li>These lines meet in the <strong>photonic thermal converter</strong>, where a resonator thermometer replaces the thermocouple of an ac-dc transfer standard.</li>
       </ul>
+    </div>
+
+    <h2>Pages</h2>
+    <div class="card">
+      <div class="pages">
+        <div class="pagecard">
+          <h3><a href="uncertainty.html">Measurement Uncertainty</a></h3>
+          <p>The GUM method: measurement models, Type A and B, combining, coverage, budgets (with an interactive budget builder), decision rules, and Monte Carlo.</p>
+        </div>
+        <div class="pagecard">
+          <h3><a href="dc_voltage.html">DC Voltage</a></h3>
+          <p>Josephson and programmable Josephson standards, Zener references, comparisons, leakage, ensembles of Zeners, and uncertainty.</p>
+        </div>
+        <div class="pagecard">
+          <h3><a href="dc_resistance.html">DC Resistance</a></h3>
+          <p>Quantum Hall standards and resistance scaling, with the effects that dominate at each level from 10 µΩ shunts to 100 TΩ standards.</p>
+        </div>
+        <div class="pagecard">
+          <h3><a href="ac-dcdifference.html">AC-DC Difference</a></h3>
+          <p>Thermal transfer standards for voltage and current, measurement procedures, the response exponent, uncertainty, and history.</p>
+        </div>
+        <div class="pagecard">
+          <h3><a href="temperature.html">Temperature</a></h3>
+          <p>The kelvin and ITS-90, SPRTs, PRTs, thermistors, thermocouples, calibration by comparison, and calibrating photonic thermometers.</p>
+        </div>
+        <div class="pagecard">
+          <h3><a href="optical.html">Optical and Fiber Optic</a></h3>
+          <p>Fiber and resonator measurements: Q, FSR, readout methods, wavelength references, and the basis for a resonance-based fiber optic sensor.</p>
+        </div>
+      </div>
     </div>
   </div>
 

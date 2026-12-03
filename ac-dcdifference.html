@@ -29,6 +29,11 @@ footer: "AC-DC Difference — Stefan"
     .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
     .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; }
     .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 14em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 8em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
     @media (max-width: 600px) { .toc ul { columns: 1; } }
   </style>
 
@@ -46,7 +51,7 @@ footer: "AC-DC Difference — Stefan"
         AC-DC Difference is a measurement used to determine the thermal equivalence between DC and AC values.  This is most accurately done using a thermal transfer standard (TTS) which can take on many forms.
       </p>
       <p>
-        The root-mean-square (RMS) value of an ac signal is defined by its heating effect: an ac voltage has an RMS value of 1 V when it dissipates the same average power in a resistor as 1 V dc.  DC voltage and current can be measured very accurately, all the way back to quantum standards (the Josephson voltage standard and the quantum Hall resistance standard).  AC quantities are much harder to measure directly.  A thermal converter bridges this gap: it lets us compare an ac signal to a known dc signal by their heating effect, so the accuracy of dc measurements can be "transferred" to ac.
+        The root-mean-square (RMS) value of an ac signal is defined by its heating effect: an ac voltage has an RMS value of 1 V when it dissipates the same average power in a resistor as 1 V dc.  DC voltage and current can be measured very accurately, all the way back to quantum standards (the <a href="dc_voltage.html">Josephson voltage standard</a> and the <a href="dc_resistance.html">quantum Hall resistance standard</a>).  AC quantities are much harder to measure directly.  A thermal converter bridges this gap: it lets us compare an ac signal to a known dc signal by their heating effect, so the accuracy of dc measurements can be "transferred" to ac.
       </p>
       <p>
         No real transfer device is perfect, so the ac and dc inputs that give the same output are never exactly equal.  The ac-dc difference, \(\delta\), quantifies this imperfection:
@@ -69,7 +74,9 @@ footer: "AC-DC Difference — Stefan"
         <li><a href="#errors">Sources of AC-DC Difference</a></li>
         <li><a href="#concepts">General Concepts</a></li>
         <li><a href="#n-exponent">Measuring the Response Exponent n</a></li>
+        <li><a href="#frdc">Fast-Reversed DC (FRDC)</a></li>
         <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#current">AC-DC Current Transfer</a></li>
         <li><a href="#requirements">Requirements</a></li>
         <li><a href="#uncertainty">Uncertainty</a></li>
         <li><a href="#traceability">Traceability</a></li>
@@ -103,6 +110,13 @@ footer: "AC-DC Difference — Stefan"
 			<ul>
 			<li><a href="https://www.fluke.com/en-us/product/calibration-tools/electrical-calibration/electrical-standards/792a">Fluke 792A</a></li>
 			<li>Fluke 5790A / 5790B AC Measurement Standard</li>
+			</ul>
+        <li>Thermal Current Converters and AC-DC Current Shunts</li>
+			<ul>
+			<li>Thermoelements used directly as current converters (up to their rated heater current, typically 5 mA to 10 mA)</li>
+			<li>Fluke A40 / A40A current shunts (used with the 540B and 792A)</li>
+			<li>Fluke A40B current shunts (1 mA to 100 A, used with the 792A)</li>
+			<li>Coaxial, cage-type, and disk-type shunts developed at national labs for currents to 100 A and frequencies to 100 kHz</li>
 			</ul>
 
         <li>Photonics Based</li>
@@ -138,9 +152,21 @@ footer: "AC-DC Difference — Stefan"
         Solid state transfer standards replace the vacuum thermoelement with an integrated RMS sensor (heater resistors and temperature-sensing transistors on a chip) and electronic feedback.  They have a much larger and more convenient output (e.g. 2 V full scale on the 792A), much better overload tolerance, and faster settling.  They are the workhorse of most commercial calibration labs.  Their ac-dc difference is larger and less stable than a good MJTC, so they need regular calibration.
       </p>
 
+      <h3>Thermal Current Converters and Shunts</h3>
+      <p>
+        For current, the converter must carry the current being measured.  A thermoelement on its own is a thermal current converter (TCC) up to its rated heater current, typically 5 mA to 10 mA.  Higher currents are measured in one of two ways:
+      </p>
+      <ul>
+        <li><strong>Thermoelement with a parallel shunt:</strong> the classic TCC.  The shunt carries most of the current and the thermoelement heater carries a fixed fraction.</li>
+        <li><strong>Shunt followed by a voltage converter:</strong> a four-terminal ac-dc shunt produces a voltage (typically a fraction of a volt to about 1 V) that is measured by a TVC, MJTC, or solid state transfer standard.  The ac-dc difference of the combination is the sum of the shunt's and the voltage converter's contributions.  This is the arrangement used with the Fluke A40B shunts and 792A.</li>
+      </ul>
+      <p>
+        Current measurements and shunt design are covered in <a href="#current">AC-DC Current Transfer</a> below.
+      </p>
+
       <h3>Photonic Based</h3>
       <p>
-        Photonic thermometry replaces the thermocouple with an optical temperature sensor (for example a silicon photonic ring resonator whose resonant wavelength shifts with temperature).  Optical readout isolates the measurement electrically from the heater circuit, which is attractive for reducing coupling and for very high frequencies.  This is an active research area.
+        Photonic thermometry replaces the thermocouple with an optical temperature sensor (for example a silicon photonic ring resonator whose resonant wavelength shifts with temperature).  Optical readout isolates the measurement electrically from the heater circuit, which is attractive for reducing coupling and for very high frequencies.  This is an active research area; resonator types, readout, and sensor design are covered on the <a href="optical.html">Optical and Fiber Optic Measurements</a> page.
       </p>
     </div>
   </div>
@@ -430,6 +456,71 @@ footer: "AC-DC Difference — Stefan"
     </div>
   </div>
 
+  <div class="section" id="frdc">
+    <h2>Fast-Reversed DC (FRDC)</h2>
+    <div class="card">
+      <p>
+        Fast-reversed dc is a square-wave-like signal whose polarity switches rapidly between +V and −V (typically at reversal rates from below 1 Hz up to a few hundred Hz) with very fast, clean transitions.  Because the heating power \(V^2/R\) is the same in both polarities, an ideal FRDC signal delivers <em>constant</em> power to the heater, exactly like dc, but it reverses direction as ac does.  This makes it a tool for separating the error sources of a thermal converter.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Waveforms of slow dc reversal, fast-reversed dc, and ac">
+          <g font-size="12" fill="#0a3d62">
+            <line x1="40" y1="55" x2="620" y2="55" stroke="#ccc"/>
+            <line x1="40" y1="120" x2="620" y2="120" stroke="#ccc"/>
+            <line x1="40" y1="185" x2="620" y2="185" stroke="#ccc"/>
+            <text x="35" y="59" text-anchor="end">DC±</text>
+            <text x="35" y="124" text-anchor="end">FRDC</text>
+            <text x="35" y="189" text-anchor="end">AC</text>
+            <path d="M50,40 H330 V70 H610" fill="none" stroke="#0a3d62" stroke-width="2.2"/>
+            <text x="190" y="32" text-anchor="middle" font-size="11">DC+ (minutes)</text>
+            <text x="470" y="88" text-anchor="middle" font-size="11">DC− (minutes)</text>
+            <path d="M50,105 H85 V135 H120 V105 H155 V135 H190 V105 H225 V135 H260 V105 H295 V135 H330 V105 H365 V135 H400 V105 H435 V135 H470 V105 H505 V135 H540 V105 H575 V135 H610" fill="none" stroke="#b03a2e" stroke-width="2.2"/>
+            <path id="acwave" fill="none" stroke="#1e8449" stroke-width="2.2"/>
+          </g>
+        </svg>
+        <figcaption>Slow dc reversal (top), fast-reversed dc (middle), and ac (bottom).  FRDC has the constant heating power of dc and the frequent reversal of ac.</figcaption>
+      </figure>
+
+      <h3>Why it works</h3>
+      <p>
+        With dc, the Thomson and Peltier effects move heat along the heater and at the junctions in a direction that depends on the current direction, so each dc polarity produces a slightly different temperature profile and output.  Averaging DC+ and DC− removes the first-order effect but not all of it, and the remaining part appears as an ac-dc difference at low frequency.  When the current reverses quickly, the temperature profile cannot follow and these thermoelectric heat flows average out, as they do with ac.
+      </p>
+      <p>
+        FRDC isolates this effect because it reverses like ac but has none of ac's other complications: no thermal ripple (the power is constant), and at these low rates no reactance, skin effect, or dielectric loss.  The thermoelectric contribution is therefore
+      </p>
+      \[
+        \delta_{TE} \approx \frac{Q_{FRDC} - Q_{DC}}{Q_{DC}}, \qquad Q_{DC} = \frac{Q_{DC+} + Q_{DC-}}{2}
+      \]
+      <p>
+        where the inputs \(Q\) are those giving the same converter output.  Measuring at several reversal rates shows how the effect fades as reversal gets faster.
+      </p>
+
+      <h3>Uses</h3>
+      <ul>
+        <li><strong>Evaluating thermoelectric errors of MJTCs.</strong>  PTB measurements of planar MJTCs with reversal rates from 0.5 Hz to 200 Hz showed thermoelectric effects below 0.2 µV/V; NIST characterization with an FRDC source found thermoelectric errors of about 1 µV/V to 2 µV/V for the devices studied.</li>
+        <li><strong>Low-frequency ac-dc difference of primary standards.</strong>  At low frequencies the ac-dc difference of an MJTC is mainly thermoelectric effects plus thermal ripple.  FRDC measures the first directly, and the second can be calculated from the heater's thermal time constant, so the low-frequency ac-dc difference can be determined without relying on another ac-dc standard.</li>
+        <li><strong>Checking new converter designs,</strong> including photonic and other converters, for thermoelectric or polarity-dependent behavior.</li>
+      </ul>
+
+      <h3>Requirements for an FRDC source</h3>
+      <ul>
+        <li><strong>Equal amplitudes</strong> in the two polarities; any asymmetry is a dc offset that changes the heating power.</li>
+        <li><strong>Fast transitions</strong> compared with the half-period and with the heater's thermal time constant.  During each transition the power drops, so the mean power is reduced roughly in proportion to the ratio of transition time to half-period.  This deficit must be made negligible or corrected.</li>
+        <li><strong>Stable amplitude</strong> during the measurement, and the ability to switch between FRDC, slow dc reversal, and ac in the same sequence.</li>
+        <li><strong>Low noise and no overshoot,</strong> since ringing at each edge adds heating that dc does not have.</li>
+      </ul>
+
+      <h3>Procedure</h3>
+      <ol>
+        <li>Connect the converter as for a normal ac-dc measurement, with the FRDC source available in place of (or alongside) the ac source.</li>
+        <li>Run a sequence such as DC+, FRDC, DC−, FRDC, DC+, adjusting the FRDC amplitude so its output is close to the dc output.</li>
+        <li>Compute \(\delta_{TE}\) as above (using the response exponent \(n\) exactly as in the ac-dc calculation).</li>
+        <li>Repeat at several reversal rates to confirm that the result is independent of rate in the range used.</li>
+      </ol>
+    </div>
+  </div>
+
   <div class="section" id="procedure">
     <h2>Measurement Procedure</h2>
     <div class="card">
@@ -457,6 +548,96 @@ footer: "AC-DC Difference — Stefan"
       <p>
         The ac-dc difference is defined at a specific point, the <strong>reference plane</strong>, which is normally the center of the tee.  At high frequencies the two arms of the tee are not perfectly identical and the voltage at each converter's input differs slightly from the voltage at the center.  A common check is to swap the standard and the test converter between the arms of the tee and repeat the measurement; the difference indicates the tee asymmetry.  Calibration results are only valid with the same connector type and tee arrangement used when the standard was calibrated (commonly Type N, GR874, or UHF connectors).
       </p>
+    </div>
+  </div>
+
+  <div class="section" id="current">
+    <h2>AC-DC Current Transfer</h2>
+    <div class="card">
+      <p>
+        AC-DC current difference is defined the same way as for voltage, with current as the input:
+      </p>
+      \[
+        \delta_I = \frac{I_{ac} - I_{dc}}{I_{dc}}
+      \]
+      <p>
+        where \(I_{ac}\) and \(I_{dc}\) (the average of both polarities) give the same converter output.  It is expressed in µA/A.  Current transfer is needed to calibrate ac current ranges of calibrators, DMMs, transconductance amplifiers, and power analyzers, from milliamps to 100 A and above.
+      </p>
+
+      <h3>Sources of ac-dc difference in shunts</h3>
+      <p>
+        An ideal shunt has the same resistance at ac and dc.  A real shunt has some series inductance \(L\) and stray capacitance, so its impedance is approximately \(Z = R(1 + j\omega\tau)\) with time constant \(\tau = L/R\).  The magnitude of the output voltage then changes with frequency by about
+      </p>
+      \[
+        \frac{|Z| - R}{R} \approx \frac{(\omega\tau)^2}{2}
+      \]
+      <p>
+        This is second order in \(\omega\tau\), so a shunt with a small time constant has a very small ac-dc difference.  For example, \(\tau = 1\) ns at 100 kHz gives about 0.2 µA/A, but \(\tau = 10\) ns gives about 20 µA/A.  Shunt designs therefore aim for the smallest possible time constant.  Other effects are:
+      </p>
+      <ul>
+        <li><strong>Skin and proximity effects</strong> in the resistive elements and conductors, which raise the ac resistance at high frequency.</li>
+        <li><strong>Eddy currents</strong> induced in nearby metal by the shunt's magnetic field.</li>
+        <li><strong>Capacitance and dielectric loss</strong>, especially in high-value (low-current) shunts.</li>
+        <li><strong>Thermoelectric effects</strong> at the terminals and resistive elements, which give a dc reversal difference as in thermoelements.</li>
+        <li><strong>Self-heating and level dependence:</strong> a 100 A shunt can dissipate tens of watts.  Its resistance changes with current (power coefficient); this affects ac and dc equally at the same RMS level, but makes the result depend on the current at which it was calibrated, and the shunt must reach thermal equilibrium before each reading.</li>
+        <li><strong>Loading by the voltage converter:</strong> the input impedance of the TVC or transfer standard connected across the shunt draws a small current that changes with frequency.</li>
+      </ul>
+
+      <div class="calc" id="shuntcalc">
+        <strong>Shunt time constant effect</strong><br />
+        <label>Time constant τ (ns)</label> <input id="sh_tau" type="number" value="5" step="any" /><br />
+        <label>Frequency f (kHz)</label> <input id="sh_f" type="number" value="100" step="any" /><br />
+        <div class="out" id="sh_out"></div>
+      </div>
+
+      <h3>Shunt designs</h3>
+      <table>
+        <tr><th>Design</th><th>Construction</th><th>Typical use</th></tr>
+        <tr><td>Thermoelement as TCC</td><td>The heater carries the current directly.</td><td>Up to about 5 mA to 10 mA; starting point of the current scale.</td></tr>
+        <tr><td>Thermoelement with parallel shunt</td><td>Coaxial shunt in parallel with the heater.</td><td>Classic TCC sets, tens of mA to a few amps.</td></tr>
+        <tr><td>Commercial ac-dc shunts</td><td>Low-inductance resistive elements in a shielded, coaxial body (e.g. Fluke A40, A40A, A40B).</td><td>1 mA to 100 A with a TVC or solid state standard, audio to 100 kHz.</td></tr>
+        <tr><td>Cage-type shunts</td><td>Many resistors arranged around a cylinder between two end plates, with a coaxial return path that cancels the magnetic field.</td><td>National lab standards, amps to tens of amps, to 100 kHz.</td></tr>
+        <tr><td>Disk-type shunts</td><td>Resistors mounted radially between two parallel disks; current flows symmetrically outward and back.</td><td>National lab standards up to 100 A.</td></tr>
+        <tr><td>Coaxial cylindrical shunts</td><td>Resistive tube or foil inside a coaxial return conductor.</td><td>High currents (20 A to 100 A) to 100 kHz.</td></tr>
+      </table>
+
+      <h3>Comparison in series</h3>
+      <p>
+        For voltage, the standard and test converters are connected in <em>parallel</em> at a tee so that both see the same voltage.  For current, they are connected in <strong>series</strong> so that the same current flows through both.  The source is a current source or a voltage source with a transconductance amplifier, switched between ac and dc at its output.  For shunts, the two shunts are connected in series and each shunt's output voltage is measured by its own voltage converter.  The comparison equation is the same as for voltage:
+      </p>
+      \[
+        \delta_T = \delta_S + \varepsilon_S - \varepsilon_T
+      \]
+      <p>
+        The current is the same in both converters only if no current leaks to ground between them.  At high frequency, capacitance from the connecting conductor and the converter bodies to ground diverts some current, so the converter on the high-potential side carries slightly more current than the one on the low side.  To control this:
+      </p>
+      <ul>
+        <li>Connect the converters on the <strong>low-potential (ground) side</strong> of the source, with the common point between them close to ground potential.</li>
+        <li><strong>Interchange</strong> the positions of the standard and the test converter and average, just as the tee arms are swapped for voltage.</li>
+        <li>Use coaxial connections and keep the current loop area small to reduce magnetic coupling between the current path and the measurement leads.</li>
+      </ul>
+
+      <h3>Building up the current scale</h3>
+      <p>
+        Current ac-dc difference is traced to voltage ac-dc difference and built up in steps, much as voltage is stepped up range by range:
+      </p>
+      <ol>
+        <li>Thermoelements used as TCCs at 5 mA to 10 mA are calibrated against the voltage standards (a thermoelement heater's ac-dc difference as a current converter is closely related to its value as a voltage converter without a range resistor).</li>
+        <li>Each higher-current shunt or TCC is compared with the next lower one at a current both can carry (for example 10 mA → 20 mA → 50 mA → 100 mA → … → 20 A → 100 A).</li>
+        <li>Each step adds uncertainty, so the uncertainty grows with current and frequency.  Level dependence is checked by comparing at two currents within each range.</li>
+      </ol>
+
+      <h3>Typical magnitudes (current)</h3>
+      <table>
+        <tr><th>Level</th><th>10 mA – 1 A, 1 kHz</th><th>1 A – 20 A, 10 kHz</th><th>20 A – 100 A, 100 kHz</th></tr>
+        <tr><td>National lab (best)</td><td>3 – 10</td><td>10 – 30</td><td>50 – 200</td></tr>
+        <tr><td>Secondary lab with ac-dc shunts</td><td>20 – 50</td><td>30 – 100</td><td>100 – 500</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Expanded uncertainty U (k = 2) in µA/A.  Representative ranges, not published values; actual values come from each lab's uncertainty budget and the KCDB.</p>
+
+      <div class="note">
+        <strong>Practical points for high current:</strong> torque terminals consistently, let shunts reach thermal equilibrium after each change of current (minutes at tens of amps), route current cables as twisted or coaxial pairs away from the voltage leads, and never exceed a shunt's rated current or the heater rating of a TCC.
+      </div>
     </div>
   </div>
 
@@ -535,7 +716,7 @@ footer: "AC-DC Difference — Stefan"
 
       <h3>Combining</h3>
       <p>
-        Following the GUM, each component is converted to a standard uncertainty \(u_i\) (in µV/V).  Assuming the components are independent, they are combined by root-sum-of-squares and expanded with a coverage factor \(k\), usually \(k = 2\) for approximately 95 % confidence:
+        Following the GUM (see <a href="uncertainty.html">Measurement Uncertainty</a>), each component is converted to a standard uncertainty \(u_i\) (in µV/V).  Assuming the components are independent, they are combined by root-sum-of-squares and expanded with a coverage factor \(k\), usually \(k = 2\) for approximately 95 % confidence:
       </p>
       \[
         u_c = \sqrt{\sum_i u_i^2}, \qquad U = k\,u_c
@@ -626,9 +807,9 @@ footer: "AC-DC Difference — Stefan"
 
       <h3>Traceability chain</h3>
       <ol>
-        <li><strong>SI volt and ohm:</strong> dc voltage and resistance are realized with the Josephson voltage standard and quantum Hall resistance standard.</li>
+        <li><strong>SI volt and ohm:</strong> dc voltage and resistance are realized with the Josephson voltage standard and quantum Hall resistance standard (see <a href="dc_voltage.html">DC Voltage</a> and <a href="dc_resistance.html">DC Resistance</a>).</li>
         <li><strong>Primary ac-dc standards:</strong> MJTCs and specially built converters whose ac-dc difference is determined by calculation, by modeling of individual error sources, and by intercomparison of different designs.</li>
-        <li><strong>Step-up / step-down:</strong> the primary standards work at a limited range of voltage (around a few volts).  To cover higher voltages, converters of adjacent ranges are compared at a voltage both can accept, and the known value is carried up range by range (the step-up process).  A similar process with micropotentiometers or resistive dividers carries values down to millivolts.  Current is built up the same way with a series of shunts.</li>
+        <li><strong>Step-up / step-down:</strong> the primary standards work at a limited range of voltage (around a few volts).  To cover higher voltages, converters of adjacent ranges are compared at a voltage both can accept, and the known value is carried up range by range (the step-up process).  A similar process with micropotentiometers or resistive dividers carries values down to millivolts.  Current is built up the same way, from thermoelements at a few milliamps through a series of shunts to 100 A (see <a href="#current">AC-DC Current Transfer</a>).</li>
         <li><strong>Working standards:</strong> national lab working standards are calibrated against the primary group and used for customer calibrations.</li>
         <li><strong>Customer standards:</strong> the lab's transfer standard (e.g. an SJTC set or solid state standard) is calibrated at the national lab and in turn used to calibrate the lab's calibrators and meters.</li>
       </ol>
@@ -704,7 +885,7 @@ footer: "AC-DC Difference — Stefan"
 
       <h3>Photonic thermometry (around 2015 – present)</h3>
       <p>
-        Starting around 2015, photonic thermometry has been explored as a new way to sense temperature, and as a possible replacement for the thermocouple in a thermal converter.  Silicon photonic sensors, such as ring resonators whose resonant wavelength shifts with temperature, are read out with light instead of an electrical connection.  This separate line of research is about how the heater temperature is measured, not about quantum voltage.  Optical readout removes the electrical connection between the sensing element and the measuring instrument, which may reduce coupling and improve high-frequency behavior.  It remains a research topic and is not yet in use for ac-dc calibrations.
+        Starting around 2015, photonic thermometry has been explored as a new way to sense temperature, and as a possible replacement for the thermocouple in a thermal converter.  Silicon photonic sensors, such as ring resonators whose resonant wavelength shifts with temperature, are read out with light instead of an electrical connection.  This separate line of research is about how the heater temperature is measured, not about quantum voltage.  Optical readout removes the electrical connection between the sensing element and the measuring instrument, which may reduce coupling and improve high-frequency behavior.  It remains a research topic and is not yet in use for ac-dc calibrations.  See <a href="optical.html">Optical and Fiber Optic Measurements</a> and <a href="temperature.html">Temperature Metrology</a>.
       </p>
 
       <h3>Timeline summary</h3>
@@ -715,6 +896,8 @@ footer: "AC-DC Difference — Stefan"
         <tr><td>1960s – 1970s</td><td>Three-dimensional (hand-built) MJTCs</td><td>~1 µV/V</td></tr>
         <tr><td>1980s – 1990s</td><td>Thin-film planar MJTCs; solid-state transfer standards</td><td>&lt; 1 µV/V (primary)</td></tr>
         <tr><td>1990s – 2000s</td><td>International key comparisons (CCEM-K6.a) and the CIPM MRA</td><td>0.4 – 2 µV/V across national labs</td></tr>
+        <tr><td>1990s</td><td>Fast-reversed dc used to measure thermoelectric effects in MJTCs</td><td>Thermoelectric errors resolved to ~0.1 – 2 µV/V</td></tr>
+        <tr><td>1990s – 2000s</td><td>Coaxial, cage, and disk ac-dc current shunts extend current transfer to 100 A and 100 kHz</td><td>Tens of µA/A at high current</td></tr>
         <tr><td>1990s – present</td><td>Sampling (digitizing) ac measurement; PJVS with differential sampling (low frequency); pulse-driven ac Josephson standards (up to ~2 V)</td><td>Quantum- or dc-traceable ac at low and audio frequencies; independent check of thermal converters</td></tr>
         <tr><td>2000s – 2010s</td><td>Quartz and fused silica MJTCs for high frequency (to 100 MHz)</td><td>&lt; 1 µV/V (audio); extends MJTC use to RF</td></tr>
         <tr><td>~2015 – present</td><td>Photonic thermometry research for thermal converters</td><td>Research stage</td></tr>
@@ -730,7 +913,7 @@ footer: "AC-DC Difference — Stefan"
       <table>
         <tr><th>Term</th><th>Meaning</th></tr>
         <tr><td>TVC</td><td>Thermal Voltage Converter: thermoelement plus series range resistor.</td></tr>
-        <tr><td>TCC</td><td>Thermal Current Converter: thermoelement plus parallel shunt.</td></tr>
+        <tr><td>TCC</td><td>Thermal Current Converter: a thermoelement used for current, alone (to about 10 mA) or with a parallel shunt.</td></tr>
         <tr><td>SJTC</td><td>Single Junction Thermal Converter.</td></tr>
         <tr><td>MJTC</td><td>Multijunction Thermal Converter.</td></tr>
         <tr><td>TTS</td><td>Thermal Transfer Standard: any device used to transfer between ac and dc by heating effect.</td></tr>
@@ -738,6 +921,11 @@ footer: "AC-DC Difference — Stefan"
         <tr><td>n</td><td>Response exponent of a converter, \(E \propto V^n\).  About 2 for MJTCs (1.97 – 2.03), about 1.6 – 2 for SJTCs, about 1 for solid state.</td></tr>
         <tr><td>Reference plane</td><td>The point (usually the tee center) where the ac-dc difference is defined.</td></tr>
         <tr><td>DC reversal error</td><td>Difference in output between DC+ and DC− caused by thermoelectric effects.</td></tr>
+        <tr><td>FRDC</td><td>Fast-reversed dc: dc with rapidly alternating polarity, used to measure thermoelectric effects.</td></tr>
+        <tr><td>Thomson / Peltier effects</td><td>Thermoelectric heat flows that depend on current direction; the cause of dc reversal error.</td></tr>
+        <tr><td>AC-DC shunt</td><td>Low-inductance four-terminal resistor whose resistance is the same at ac and dc, used to measure current with a voltage converter.</td></tr>
+        <tr><td>Time constant τ</td><td>\(L/R\) of a shunt; its ac-dc difference grows as \((\omega\tau)^2/2\).</td></tr>
+        <tr><td>Transconductance amplifier</td><td>Converts a voltage from a calibrator into a proportional current, used as a current source.</td></tr>
       </table>
 
       <h3>References</h3>
@@ -750,11 +938,46 @@ footer: "AC-DC Difference — Stefan"
         <li>M. Klonz et al., CCEM-K6.a final report, <em>Metrologia</em> 39, Tech. Suppl. 01002 (2002).</li>
         <li>T. E. Lipe, J. R. Kinard, D. B. Novotny, "New high-frequency MJTCs of novel design on fused silica substrates," CPEM 2012.</li>
         <li>NCSL International <em>Measure</em>, <a href="https://ncsli.org/MJ_V9_A7">article on MJTCs on fused silica substrates for ac voltage metrology</a>.</li>
+        <li>J. R. Kinard, T. E. Lipe, C. B. Childers, <a href="https://nvlpubs.nist.gov/nistpubs/jres/102/1/gj21-kin.pdf">"Extension of the NIST ac-dc difference calibration service for current to 100 kHz,"</a> <em>Journal of Research of NIST</em>, vol. 102, no. 1, 1997.</li>
+        <li>NIST, <a href="https://www.nist.gov/publications/extension-nist-ac-dc-difference-calibration-service-current-100-khz">ac-dc difference calibration service for current</a> (publication record).</li>
+        <li>P. S. Filipski, M. Boecker, S. Garcocz, "20-A to 100-A ac-dc coaxial current shunts for 100 kHz frequency range," <em>IEEE Transactions on Instrumentation and Measurement</em>.</li>
+        <li>EURAMET.EM-S39, comparison of ac-dc current shunts; report in the BIPM Key Comparison Database (KCDB).</li>
+        <li>M. Klonz, "AC-DC transfer difference of the PTB multijunction thermal converter in the frequency range from 10 Hz to 100 kHz," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. IM-36, no. 2, 1987.</li>
+        <li>M. Klonz et al., "Measuring thermoelectric effects in thermal converters with a fast reversed dc," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 44, no. 2, 1995.</li>
+        <li>N. N. Klimov, S. Cular, J. A. Hagmann, <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12066741">"Photonic AC-DC equivalence converter and performing AC-DC equivalence conversion,"</a> US Patent 12,066,741 B2.</li>
         <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
       </ul>
     </div>
   </div>
 
+
+  <script>
+    // AC waveform in the FRDC figure
+    (function () {
+      var d = "";
+      for (var i = 0; i <= 280; i++) {
+        var x = 50 + 2 * i, y = 185 - 15 * Math.sin(2 * Math.PI * i / 70);
+        d += (i ? "L" : "M") + x.toFixed(1) + "," + y.toFixed(1);
+      }
+      document.getElementById("acwave").setAttribute("d", d);
+    })();
+
+    // Shunt time-constant calculator
+    (function () {
+      function calc() {
+        var tau = parseFloat(document.getElementById("sh_tau").value) * 1e-9;
+        var f = parseFloat(document.getElementById("sh_f").value) * 1e3;
+        var out = document.getElementById("sh_out");
+        if (!(tau >= 0) || !(f > 0)) { out.textContent = "Enter τ ≥ 0 and f > 0."; return; }
+        var wt = 2 * Math.PI * f * tau;
+        var eff = (Math.sqrt(1 + wt * wt) - 1) * 1e6;
+        out.textContent = "ωτ = " + wt.toExponential(2) + "   |   change in |Z|/R ≈ " + eff.toPrecision(3) + " µA/A" +
+          "   |   phase angle ≈ " + (Math.atan(wt) * 1e6).toPrecision(3) + " µrad";
+      }
+      ["sh_tau", "sh_f"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
 
  {% include footer.html %}
 

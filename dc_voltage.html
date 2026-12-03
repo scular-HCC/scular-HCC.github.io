@@ -142,7 +142,7 @@ footer: "DC Voltage Metrology — Stefan"
 
       <h3>Josephson Voltage Standards (JVS)</h3>
       <p>
-        When a superconductor–insulator–superconductor (SIS) junction is irradiated with microwaves of frequency \(f\), its current–voltage curve develops constant-voltage <em>Shapiro steps</em> at \(V_n = n f / K_J\).  With \(f \approx 75\) GHz a single junction gives about 155 µV per step, so a series array of roughly 20,000 junctions biased on steps \(n = 1\) to \(3\) generates up to about 10 V.  The microwave frequency is locked to a cesium or GPS-disciplined 10 MHz reference with a relative uncertainty of about \(10^{-12}\) or better, so the frequency term is negligible.
+        When a superconductor–insulator–superconductor (SIS) junction is irradiated with microwaves of frequency \(f\), its current–voltage curve develops constant-voltage <em>Shapiro steps</em> at \(V_n = n f / K_J\).  With \(f \approx 75\) GHz a single junction gives about 155 µV per step, so a series array of roughly 20,000 junctions biased on steps averaging about \(n = 3\) (up to \(n \approx 5\)) generates up to about 10 V.  The microwave frequency is locked to a cesium or GPS-disciplined 10 MHz reference with a relative uncertainty of about \(10^{-12}\) or better, so the frequency term is negligible.
       </p>
 
       <h4>The Josephson constant \(K_J\)</h4>
@@ -198,7 +198,7 @@ footer: "DC Voltage Metrology — Stefan"
       <ul>
         <li><strong>DMM</strong> in its dc volts function on a 10 V and a 1 V range, relying on its linearity and calibration.  Practical to a few µV/V.</li>
         <li><strong>Resistive voltage divider</strong>, such as a Kelvin-Varley divider.  Linearity is typically about 0.1 µV/V; calibrate by self-calibration (comparing equal decade steps with one another) or against a Josephson array.</li>
-        <li><strong>Hamon transfer standard.</strong>  A set of \(n\) nominally equal resistors is measured in series and in parallel, so that the ratio \(n^2\) is determined by an intrinsic comparison.  Uncertainties of about 10 nV/V or better are possible at a 10:1 ratio.</li>
+        <li><strong>Hamon transfer standard.</strong>  A set of \(n\) nominally equal resistors is measured in series and in parallel, so that the ratio \(n^2\) is determined by an intrinsic comparison.  Commercial Hamon dividers reach a few tenths of a µV/V at a 10:1 ratio after self-calibration; national lab Hamon standards reach a few hundredths of a µV/V.</li>
         <li><strong>Josephson array</strong> used as the divider, with a voltage chosen to match both the 1 V and 10 V levels, which removes the divider from the chain entirely.</li>
       </ul>
 
@@ -640,7 +640,7 @@ footer: "DC Voltage Metrology — Stefan"
 
       <h3>Combining</h3>
       <p>
-        Following the GUM, each component is converted to a standard uncertainty \(u_i\).  Assuming the components are independent, they are combined by root-sum-of-squares and expanded with a coverage factor \(k\), usually \(k = 2\) for approximately 95 % confidence:
+        Following the GUM (see <a href="uncertainty.html">Measurement Uncertainty</a>), each component is converted to a standard uncertainty \(u_i\).  Assuming the components are independent, they are combined by root-sum-of-squares and expanded with a coverage factor \(k\), usually \(k = 2\) for approximately 95 % confidence:
       </p>
       \[
         u_c = \sqrt{\sum_i u_i^2}, \qquad U = k\,u_c
@@ -722,8 +722,8 @@ footer: "DC Voltage Metrology — Stefan"
         <tr><td>Microwave / RF rectification</td><td>B</td><td>Rectangular</td><td>0.5</td></tr>
         <tr><td>Step transition residual</td><td>B</td><td>Rectangular</td><td>0.5</td></tr>
         <tr><td>Environmental correction (T, P, H)</td><td>B</td><td>Normal</td><td>3</td></tr>
-        <tr><th colspan="3">Combined standard uncertainty \(u_c\)</th><th>≈ 6.8</th></tr>
-        <tr><th colspan="3">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 14 nV/V (0.14 µV at 10 V)</th></tr>
+        <tr><th colspan="3">Combined standard uncertainty \(u_c\)</th><th>≈ 6.5</th></tr>
+        <tr><th colspan="3">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 13 nV/V (0.13 µV at 10 V)</th></tr>
       </table>
       <p>
         The repeatability and environmental terms dominate, so the way to improve this budget is not a better PJVS but better Zener measurement: well-chosen averaging, better environmental control, and a group of Zeners for the maintenance standard.
@@ -843,7 +843,7 @@ footer: "DC Voltage Metrology — Stefan"
         B. D. Josephson predicted the effect in 1962, and S. Shapiro observed constant-voltage steps under microwave irradiation in 1963.  By the early 1970s national labs were using single junctions or a few junctions, at around 10 mV, to monitor their standard cells through precision resistive dividers.  This made the maintained volt far more stable, but the divider limited the accuracy.
       </p>
       <p>
-        In 1977, M. T. Levinson and colleagues showed that steps crossing zero current would let thousands of junctions be biased together from one source.  This led to 1 V series arrays in the mid-1980s (at NBS, now NIST, and PTB) and 10 V arrays of about 20,000 junctions by the late 1980s.  A JVS could now calibrate a 10 V reference directly, with no divider.
+        In 1977, M. T. Levinson and colleagues showed that steps crossing zero current would let thousands of junctions be biased together from one source.  This led to 1 V series arrays in the mid-1980s (at NBS, now NIST, and PTB) and 10 V arrays of about 14,000 junctions by 1987, later about 20,000.  A JVS could now calibrate a 10 V reference directly, with no divider.
       </p>
 
       <h3>Zener references (1970s – present)</h3>

@@ -1,0 +1,532 @@
+---
+footer: "Temperature Metrology — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Temperature Metrology</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 14em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 8em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+  <div class="section">
+    <h2>Temperature Metrology</h2>
+    <div class="card">
+      <p>
+        Temperature is one of the most measured quantities, and nearly every other measurement depends on it: resistance standards are corrected to a reference temperature, Zener references have temperature coefficients, thermal converters for <a href="ac-dcdifference.html">ac-dc difference</a> work by measuring a temperature rise, and the optical resonators on the <a href="optical.html">Optical</a> page are, first of all, thermometers.  Calibrating any of these traces back to temperature metrology.
+      </p>
+      <p>
+        Since the 2019 revision of the SI, the kelvin is defined by fixing the value of the <strong>Boltzmann constant</strong>:
+      </p>
+      \[
+        k_B = 1.380\,649 \times 10^{-23}\ \text{J/K (exact)}
+      \]
+      <p>
+        so a temperature corresponds to a thermal energy \(k_B T\).  In practice, almost all temperature measurements are made on the <strong>International Temperature Scale of 1990 (ITS-90)</strong>, which defines temperature through fixed points (melting, freezing, and triple points of pure substances) and interpolating instruments, chiefly the standard platinum resistance thermometer (SPRT).  ITS-90 remains in force after 2019 and agrees with thermodynamic temperature to within a few millikelvin near room temperature.
+      </p>
+      <p>
+        Celsius temperature is defined from kelvin: \(t/°\text{C} = T/\text{K} - 273.15\).  The triple point of water, which defined the kelvin from 1954 to 2019, is 273.16 K (0.01 °C) and remains the most important reference point in a temperature lab.
+      </p>
+      <div class="note">
+        <strong>Units.</strong>  Temperature differences are the same in K and °C: 1 mK = 0.001 °C.  Thermometer uncertainties are almost always absolute (mK), not relative.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#devices">Thermometers and Equipment</a></li>
+        <li><a href="#its90">The ITS-90</a></li>
+        <li><a href="#sensors">Sensor Types</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#photonic">Calibrating Photonic Thermometers</a></li>
+        <li><a href="#history">History of Temperature Metrology</a></li>
+        <li><a href="#additional">Additional Information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Thermometers and Equipment</h2>
+    <div class="card">
+      <ul>
+        <li>Primary thermometers (thermodynamic temperature)</li>
+          <ul>
+          <li>Acoustic gas thermometry, dielectric-constant gas thermometry, Johnson noise thermometry</li>
+          <li>Radiation thermometry at high temperatures</li>
+          </ul>
+        <li>ITS-90 fixed points</li>
+          <ul>
+          <li>Triple point of water cells, gallium melting point cells, metal freezing point cells (indium, tin, zinc, aluminum, silver)</li>
+          <li>Fixed point furnaces and maintenance baths</li>
+          </ul>
+        <li>Standard and reference thermometers</li>
+          <ul>
+          <li>Standard platinum resistance thermometers (SPRTs, 25.5 Ω, quartz sheathed)</li>
+          <li>Secondary reference PRTs and thermistor probes</li>
+          <li>Noble-metal thermocouples (type S, R, B; Au/Pt)</li>
+          </ul>
+        <li>Working thermometers</li>
+          <ul>
+          <li>Industrial PRTs (Pt100, Pt1000), thermistors, base-metal thermocouples (K, T, J, N, E)</li>
+          <li>Infrared and radiation thermometers</li>
+          <li>Photonic thermometers (fiber Bragg gratings, silicon ring resonators; see <a href="optical.html">Optical</a>)</li>
+          </ul>
+        <li>Comparison equipment</li>
+          <ul>
+          <li>Stirred liquid baths (alcohol, water, oil, salt), dry-block calibrators, comparison furnaces</li>
+          <li>Resistance thermometer bridges (ac ratio bridges, dc comparator bridges) and precision readouts</li>
+          </ul>
+      </ul>
+
+      <h3>Choosing a thermometer</h3>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Thermometer</th><th>Typical range</th><th>Best uncertainty</th><th>Strengths</th><th>Limitations</th></tr>
+        <tr><td>SPRT</td><td>−259 °C to 962 °C</td><td>~0.1 – 1 mK</td><td>Defines ITS-90; very stable</td><td>Fragile, expensive, slow; needs a precision bridge</td></tr>
+        <tr><td>Industrial PRT</td><td>−200 °C to 600 °C</td><td>~5 – 50 mK</td><td>Robust, interchangeable (IEC 60751)</td><td>Hysteresis and drift larger than SPRT</td></tr>
+        <tr><td>Thermistor</td><td>−80 °C to 150 °C</td><td>~1 – 5 mK</td><td>Very sensitive (~4 %/K), small, fast</td><td>Narrow range; strongly nonlinear; drift if overheated</td></tr>
+        <tr><td>Noble-metal thermocouple</td><td>0 °C to 1600 °C</td><td>~0.1 – 1 K</td><td>High temperature</td><td>Small signal; inhomogeneity</td></tr>
+        <tr><td>Base-metal thermocouple</td><td>−200 °C to 1300 °C</td><td>~0.5 – 2 K</td><td>Cheap, rugged, fast</td><td>Inhomogeneity, drift; needs reference junction</td></tr>
+        <tr><td>Radiation thermometer</td><td>−50 °C to &gt;3000 °C</td><td>~0.1 – 2 K</td><td>Non-contact</td><td>Emissivity, size-of-source, background</td></tr>
+        <tr><td>Photonic (FBG, ring resonator)</td><td>−200 °C to several hundred °C</td><td>~mK resolution; calibration-limited</td><td>Electrically isolated, small, multiplexable</td><td>Strain cross-sensitivity, packaging, new technology</td></tr>
+      </table>
+      </div>
+      <p style="font-size: 0.9rem;">Representative values; actual performance depends on the specific device and calibration.</p>
+    </div>
+  </div>
+
+  <div class="section" id="its90">
+    <h2>The ITS-90</h2>
+    <div class="card">
+      <p>
+        ITS-90 assigns exact temperatures to a set of fixed points and specifies the instruments and equations used to interpolate between them.  From the triple point of hydrogen (13.8033 K) to the freezing point of silver (961.78 °C) the interpolating instrument is the SPRT; above silver, radiation thermometry is used; below 13.8 K, gas thermometers and helium vapor-pressure relations.
+      </p>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Fixed point</th><th>Type</th><th>\(T_{90}\) (K)</th><th>\(t_{90}\) (°C)</th></tr>
+        <tr><td>Hydrogen (equilibrium)</td><td>Triple point</td><td>13.8033</td><td>−259.3467</td></tr>
+        <tr><td>Neon</td><td>Triple point</td><td>24.5561</td><td>−248.5939</td></tr>
+        <tr><td>Oxygen</td><td>Triple point</td><td>54.3584</td><td>−218.7916</td></tr>
+        <tr><td>Argon</td><td>Triple point</td><td>83.8058</td><td>−189.3442</td></tr>
+        <tr><td>Mercury</td><td>Triple point</td><td>234.3156</td><td>−38.8344</td></tr>
+        <tr><td>Water</td><td>Triple point</td><td>273.16</td><td>0.01</td></tr>
+        <tr><td>Gallium</td><td>Melting point</td><td>302.9146</td><td>29.7646</td></tr>
+        <tr><td>Indium</td><td>Freezing point</td><td>429.7485</td><td>156.5985</td></tr>
+        <tr><td>Tin</td><td>Freezing point</td><td>505.078</td><td>231.928</td></tr>
+        <tr><td>Zinc</td><td>Freezing point</td><td>692.677</td><td>419.527</td></tr>
+        <tr><td>Aluminum</td><td>Freezing point</td><td>933.473</td><td>660.323</td></tr>
+        <tr><td>Silver</td><td>Freezing point</td><td>1234.93</td><td>961.78</td></tr>
+        <tr><td>Gold</td><td>Freezing point</td><td>1337.33</td><td>1064.18</td></tr>
+        <tr><td>Copper</td><td>Freezing point</td><td>1357.77</td><td>1084.62</td></tr>
+      </table>
+      </div>
+      <p style="font-size: 0.9rem;">Selected ITS-90 defining fixed points (Preston-Thomas, <em>Metrologia</em> 27, 1990).  Vapor-pressure and gas-thermometer points below 13.8 K are not listed.</p>
+
+      <h3>SPRT interpolation</h3>
+      <p>
+        An SPRT is read as a <strong>resistance ratio</strong> to its value at the triple point of water:
+      </p>
+      \[
+        W(T_{90}) = \frac{R(T_{90})}{R(273.16\ \text{K})}
+      \]
+      <p>
+        Using the ratio removes most of the effect of the SPRT's own resistance drift and of the bridge's scale error.  The temperature is found from \(W\) through a defined <em>reference function</em> \(W_r(T_{90})\) plus a <em>deviation function</em> \(W - W_r\) whose few coefficients are determined by calibrating the SPRT at the fixed points in its range.  For example, the range 0 °C to 660.323 °C uses the triple point of water and the tin, zinc, and aluminum freezing points.
+      </p>
+      <div class="tip">
+        <strong>Measuring the triple point of water regularly</strong> (before and after a calibration run) is the single most useful check of an SPRT: a change in \(R_{TPW}\) shows mechanical shock, contamination, or oxidation, and using the new value keeps \(W\) correct.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="sensors">
+    <h2>Sensor Types</h2>
+    <div class="card">
+      <h3>Platinum resistance thermometers</h3>
+      <p>
+        Platinum is used because it is chemically stable and its resistance rises smoothly with temperature (about 0.39 %/K).  Industrial PRTs follow the Callendar–Van Dusen equation of IEC 60751:
+      </p>
+      \[
+        R(t) = R_0\left[1 + A t + B t^2 + C (t - 100\,°\text{C})\,t^3\right]
+      \]
+      <p>
+        with \(A = 3.9083 \times 10^{-3}\ °\text{C}^{-1}\), \(B = -5.775 \times 10^{-7}\ °\text{C}^{-2}\), and \(C = -4.183 \times 10^{-12}\ °\text{C}^{-4}\) below 0 °C (\(C = 0\) above 0 °C).  For a Pt100, \(R_0 = 100\ \Omega\).  A calibrated PRT has its own fitted coefficients, which are far better than the standard values.
+      </p>
+
+      <div class="calc" id="cvdcalc">
+        <strong>Callendar–Van Dusen calculator (IEC 60751 coefficients)</strong><br />
+        <label>R<sub>0</sub> (Ω)</label> <input id="cv_r0" type="number" value="100" step="any" /><br />
+        <label>Temperature t (°C)</label> <input id="cv_t" type="number" value="25" step="any" /><br />
+        <label>or Resistance R (Ω)</label> <input id="cv_r" type="number" value="" step="any" placeholder="enter to convert" /><br />
+        <div class="out" id="cv_out"></div>
+      </div>
+
+      <h3>Thermistors</h3>
+      <p>
+        Thermistors are metal-oxide semiconductors whose resistance falls by about 4 % per kelvin near room temperature, ten times the sensitivity of platinum.  They are described by the Steinhart–Hart equation:
+      </p>
+      \[
+        \frac{1}{T} = A + B\ln R + C(\ln R)^3
+      \]
+      <p>
+        with \(T\) in kelvin and \(A\), \(B\), \(C\) fitted from at least three calibration points.  Glass-encapsulated, aged thermistors can be stable to a few mK per year over a limited range, which makes them excellent reference thermometers near room temperature.
+      </p>
+
+      <h3>Thermocouples</h3>
+      <p>
+        A thermocouple produces a voltage from the temperature <em>difference</em> between its measuring junction and its reference junction (the Seebeck effect).  The voltage is generated along the length of the wires where the temperature gradient is, not at the junction, so <strong>inhomogeneity</strong> of the wire where it passes through gradients is the main source of error.  Typical sensitivities: type T and K about 40 µV/K, type S about 6 µV/K to 12 µV/K.  The reference junction is held at 0 °C (ice point) or measured and compensated.  The thermocouple is the sensing element in the single-junction and multijunction thermal converters on the <a href="ac-dcdifference.html">AC-DC Difference</a> page.
+      </p>
+
+      <h3>Photonic thermometers</h3>
+      <p>
+        A resonator's wavelength shifts with temperature (about 10 pm/K for silica fiber, 70 pm/K to 80 pm/K for silicon).  NIST has shown that silicon photonic thermometers can resolve millikelvin changes and has evaluated them as possible replacements for resistance thermometers.  See <a href="optical.html#sensing">Resonance-Based Sensing</a> and <a href="#photonic">Calibrating Photonic Thermometers</a> below.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <p>
+        A thermometer measures its <em>own</em> temperature.  Most errors come from the thermometer not being at the temperature of the thing being measured.
+      </p>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Source</th><th>Description</th><th>Mitigation</th></tr>
+        <tr><td>Immersion (stem conduction)</td><td>Heat flows along the sheath between the sensor and the surroundings, so the sensor is not at the medium temperature.</td><td>Immerse deeply; test by changing depth until the reading stops changing.</td></tr>
+        <tr><td>Self-heating</td><td>The measuring current heats a resistance thermometer: \(\Delta T = P/K\), where \(K\) is the dissipation constant (mW/K).</td><td>Use low current; measure at two currents and extrapolate to zero power.</td></tr>
+        <tr><td>Time response (lag)</td><td>The sensor follows changes with a time constant \(\tau\) (seconds to minutes).</td><td>Wait 5τ to 10τ after any change; use stable baths.</td></tr>
+        <tr><td>Bath gradients and stability</td><td>The reference and unit under test are at slightly different temperatures.</td><td>Well-stirred baths; equalizing blocks; characterize uniformity.</td></tr>
+        <tr><td>Lead resistance</td><td>Adds to a two-wire measurement.</td><td>Three- or four-wire connections (see <a href="dc_resistance.html#concepts">DC Resistance</a>).</td></tr>
+        <tr><td>Thermal EMFs in readout</td><td>DC thermoelectric voltages in connections bias a dc resistance reading.</td><td>Current reversal or ac bridges.</td></tr>
+        <tr><td>Insulation leakage</td><td>At high temperature the insulation resistance of the sheath falls and shunts the sensor.</td><td>Monitor insulation resistance; use SPRTs designed for high temperature.</td></tr>
+        <tr><td>Hysteresis and drift</td><td>Strain in the sensing element, oxidation, contamination.</td><td>Anneal; check at the triple point of water; control charts.</td></tr>
+        <tr><td>Thermocouple inhomogeneity</td><td>Wire properties change with use, so output depends on the temperature profile along the wire.</td><td>Calibrate in the installed immersion; replace aged wire.</td></tr>
+        <tr><td>Radiation</td><td>Exchange with hotter or colder surroundings, especially in air and in light-pipe sheaths.</td><td>Shields; immersion in liquid; opaque sheaths.</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>Fixed point versus comparison calibration</h3>
+      <p>
+        <strong>Fixed point calibration</strong> places the thermometer in a cell in which a pure substance is melting, freezing, or at its triple point, so the temperature is known from the ITS-90 definition.  It gives the lowest uncertainty and is used for SPRTs.  <strong>Comparison calibration</strong> places the thermometer in a uniform bath or block next to a calibrated reference thermometer and compares readings; it can be done at any temperature and is used for nearly all working thermometers.
+      </p>
+
+      <h3>Self-heating and zero-power extrapolation</h3>
+      <p>
+        Measure the resistance at current \(I\) and at \(\sqrt{2}\,I\) (double the power).  The self-heating at current \(I\) equals the difference between the two readings, so the zero-power value is
+      </p>
+      \[
+        R_0 = R(I) - \left[R(\sqrt{2}I) - R(I)\right] = 2R(I) - R(\sqrt{2}I)
+      \]
+      <p>
+        SPRTs are usually measured at 1 mA, with 1.414 mA used for the extrapolation.
+      </p>
+
+      <h3>Immersion</h3>
+      <p>
+        A practical test for adequate immersion: withdraw the thermometer by a few centimeters; if the reading changes by more than a small fraction of the required uncertainty, the immersion is not sufficient.  A common rule of thumb for metal-sheathed probes is to immerse at least 10 to 20 sheath diameters plus the sensor length.
+      </p>
+
+      <h3>Thermal time constant</h3>
+      \[
+        T_{sensor}(t) = T_{final} + (T_{initial} - T_{final})\,e^{-t/\tau}
+      \]
+      <p>
+        After 5τ the remaining error is under 1 % of the step.  The same concept describes the heater-to-sensor response of a thermal converter or a photonic sensing head.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Comparison calibration of a PRT or thermistor</h3>
+      <ol>
+        <li><strong>Check the reference.</strong>  Measure the reference SPRT (or reference PRT) at the triple point of water, or in an ice bath, and compare with its history.</li>
+        <li><strong>Inspect the unit under test.</strong>  Measure its insulation resistance and resistance at room temperature or the ice point.</li>
+        <li><strong>Load the bath.</strong>  Place the reference and the unit under test close together at the same depth, with adequate immersion.</li>
+        <li><strong>Set the first temperature</strong> and wait for the bath and thermometers to stabilize (stable readings over several minutes).</li>
+        <li><strong>Measure</strong> alternately (reference, test, test, reference) to cancel drift; take several cycles.  Check self-heating at one point.</li>
+        <li><strong>Repeat</strong> at each calibration temperature, going up and then back down (or returning to the first point) to check hysteresis.</li>
+        <li><strong>Re-check the reference</strong> at the water triple point or ice point at the end.</li>
+        <li><strong>Fit</strong> the data (Callendar–Van Dusen, Steinhart–Hart, or a polynomial) and report the coefficients, the residuals, and the uncertainty.</li>
+      </ol>
+
+      <h3>Realizing the triple point of water</h3>
+      <ol>
+        <li>Freeze a mantle of ice around the central well of the cell (with dry ice, an immersion cooler, or liquid nitrogen in the well).</li>
+        <li>Store the cell in an ice bath or maintenance apparatus for at least a day so the ice anneals.</li>
+        <li>Before use, melt a thin layer of ice next to the well (insert a warm rod briefly) so that the inner melt layer is free and the thermometer sees the water–ice interface.</li>
+        <li>Fill the well with water (for thermal contact) and insert the precooled thermometer; wait for equilibrium; measure at two currents.</li>
+        <li>Correct for the hydrostatic head of water above the sensor (about −0.73 mK/m).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>All instruments in known good condition.</li>
+        <li>Calibrated reference thermometer with a recent check at the triple point of water or ice point.</li>
+        <li>Note: in a comparison, the readout needs good linearity and stability for both thermometers; using the same readout for both (with ratio measurements) reduces its effect.</li>
+      </ul>
+      <h3>Baths and blocks</h3>
+      <ul>
+        <li>Stability and uniformity characterized over the working volume (a good stirred liquid bath reaches a few mK; a dry block, tens of mK or more).</li>
+        <li>Fluid suitable for the temperature range (alcohol, water, silicone oil, salt).</li>
+        <li>Equalizing block in the bath when the lowest uncertainties are needed.</li>
+      </ul>
+      <h3>Readouts</h3>
+      <ul>
+        <li>Four-wire resistance measurement with current reversal or ac excitation.</li>
+        <li>Standard resistor in a temperature-controlled enclosure for ratio bridges (see <a href="dc_resistance.html">DC Resistance</a>).</li>
+        <li>Thermocouple readouts with known reference junction compensation, or an ice point.</li>
+      </ul>
+      <div class="note">
+        <strong>Protect the standards:</strong> SPRTs are damaged by mechanical shock, and their calibration shifts if they are dropped, bumped, or quenched.  Handle them like glassware and check them at the triple point of water after any suspected shock.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>
+        Components are evaluated and combined by the method on the <a href="uncertainty.html">Measurement Uncertainty</a> page.
+      </p>
+      <h3>Example uncertainty budget: PRT comparison at 50 °C</h3>
+      <p>
+        An <strong>illustrative</strong> budget for calibrating an industrial PRT by comparison with a calibrated SPRT in a stirred liquid bath at 50 °C.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / basis</th><th>u (mK, k = 1)</th></tr>
+        <tr><td>SPRT calibration certificate</td><td>Normal, U = 2 mK (k = 2)</td><td>1.0</td></tr>
+        <tr><td>SPRT drift (triple point of water history)</td><td>Rectangular, a = 2 mK</td><td>1.2</td></tr>
+        <tr><td>SPRT readout (bridge ratio)</td><td>Rectangular, a = 1 mK</td><td>0.6</td></tr>
+        <tr><td>Bath stability and uniformity</td><td>Rectangular, a = 5 mK</td><td>2.9</td></tr>
+        <tr><td>Immersion (unit under test)</td><td>Rectangular, a = 3 mK</td><td>1.7</td></tr>
+        <tr><td>Self-heating (unit under test)</td><td>Rectangular, a = 1 mK</td><td>0.6</td></tr>
+        <tr><td>Unit under test readout</td><td>Rectangular, a = 2 mK</td><td>1.2</td></tr>
+        <tr><td>Hysteresis (unit under test)</td><td>Rectangular, a = 5 mK</td><td>2.9</td></tr>
+        <tr><td>Repeatability (Type A)</td><td>Normal, s/√n</td><td>2.0</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty \(u_c\)</th><th>5.3</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 11 mK</th></tr>
+      </table>
+      <p>
+        The bath and the unit under test's own hysteresis dominate, not the SPRT.  This is typical: the reference is rarely the limit in a comparison calibration of a working thermometer.
+      </p>
+
+      <h3>Typical magnitudes</h3>
+      <table>
+        <tr><th>Calibration</th><th>Typical expanded uncertainty (k = 2), near room temperature</th></tr>
+        <tr><td>SPRT at the triple point of water (national lab)</td><td>~0.05 – 0.1 mK</td></tr>
+        <tr><td>SPRT at fixed points, 0 °C to 420 °C</td><td>~0.5 – 2 mK</td></tr>
+        <tr><td>Reference PRT or thermistor by comparison</td><td>~2 – 10 mK</td></tr>
+        <tr><td>Industrial PRT by comparison</td><td>~10 – 50 mK</td></tr>
+        <tr><td>Base-metal thermocouple</td><td>~0.2 – 1 K</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Representative ranges, not published values.</p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <ol>
+        <li><strong>SI kelvin:</strong> defined by the fixed value of \(k_B\); realized by primary thermometry (acoustic gas, dielectric-constant gas, Johnson noise, radiation).</li>
+        <li><strong>ITS-90:</strong> fixed point cells realized at national labs; their values are consistent with thermodynamic temperature within the known differences \(T - T_{90}\).</li>
+        <li><strong>SPRTs</strong> calibrated at the fixed points.</li>
+        <li><strong>Reference thermometers</strong> calibrated by comparison with SPRTs, or at fixed points.</li>
+        <li><strong>Working thermometers</strong> (and sensors that use temperature, such as photonic thermometers) calibrated by comparison with reference thermometers.</li>
+      </ol>
+      <p>
+        National labs compare fixed point realizations and SPRT calibrations in key comparisons (for example CCT-K3 and CCT-K9 for SPRTs in the ITS-90 range), published in the <a href="https://www.bipm.org/kcdb/">BIPM KCDB</a>.
+      </p>
+      <h3>Electrical link</h3>
+      <p>
+        Resistance thermometry depends on resistance ratios, so it rests on the <a href="dc_resistance.html">DC Resistance</a> scale only for the ratio linearity, not for absolute ohms.  Johnson noise thermometry links temperature to electrical units directly: \(\langle V^2\rangle = 4 k_B T R\,\Delta f\), and NIST has used a quantum-based voltage noise source synthesized with Josephson junctions (see <a href="dc_voltage.html">DC Voltage</a>) as the reference for such measurements.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="photonic">
+    <h2>Calibrating Photonic Thermometers</h2>
+    <div class="card">
+      <p>
+        A photonic thermometer (FBG, fiber Fabry–Pérot, or ring resonator) is calibrated like any other secondary thermometer, by comparison, but with some differences:
+      </p>
+      <ul>
+        <li><strong>Measurand chain.</strong>  The output is a resonance wavelength.  Its calibration is a fitted relation \(T = g(\lambda_0)\), usually linear or quadratic over a limited range.  The wavelength readout must be stable between calibration and use (or referenced to a gas cell; see <a href="optical.html#traceability">Optical traceability</a>).</li>
+        <li><strong>Immersion and heat flow.</strong>  Fiber is thin and has very low thermal conduction, so stem conduction is small; but the sensing element is tiny, and gradients near it matter.  Place it in an equalizing block next to the reference thermometer.</li>
+        <li><strong>Self-heating</strong> by the probe light (absorbed optical power) replaces electrical self-heating.  Test at two optical powers.</li>
+        <li><strong>Strain.</strong>  Mounting and packaging stress, and its change with temperature, appear as temperature errors and hysteresis.  Calibrate in the final package and cycle temperature up and down.</li>
+        <li><strong>Stability.</strong>  Monitor the resonance at a reference temperature (triple point of water or an ice point) before and after, just as with an SPRT.</li>
+        <li><strong>Differential sensors.</strong>  For a sensor that measures a temperature <em>rise</em> (such as a photonic thermal converter), the calibration of \(d\lambda/dT\) and its uniformity between sensing and reference resonators matter more than absolute temperature.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of Temperature Metrology</h2>
+    <div class="card">
+      <p>
+        Early thermometers (Galileo's thermoscope, around 1600) had no scale.  Fahrenheit (1724) and Celsius (1742) introduced scales based on reproducible points such as the freezing and boiling of water.  Lord Kelvin proposed an absolute thermodynamic scale in 1848.  Seebeck discovered the thermoelectric effect in 1821, and Callendar showed in 1887 that platinum resistance thermometers could be very reproducible.
+      </p>
+      <p>
+        International scales followed: ITS-27, IPTS-48, IPTS-68, and the current ITS-90, each closer to thermodynamic temperature and covering a wider range.  In 1954 the kelvin was defined by assigning 273.16 K to the triple point of water.  In 2019 the kelvin was redefined by fixing the Boltzmann constant, using values from acoustic gas thermometry, dielectric-constant gas thermometry, and Johnson noise thermometry.  Since the 2010s, photonic thermometers have been developed as a possible alternative to resistance thermometry.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1724 / 1742</td><td>Fahrenheit and Celsius scales</td></tr>
+        <tr><td>1821</td><td>Seebeck effect (thermocouple)</td></tr>
+        <tr><td>1848</td><td>Kelvin's absolute temperature scale</td></tr>
+        <tr><td>1887</td><td>Callendar: platinum resistance thermometry</td></tr>
+        <tr><td>1927</td><td>First International Temperature Scale (ITS-27)</td></tr>
+        <tr><td>1948 / 1968</td><td>IPTS-48 and IPTS-68</td></tr>
+        <tr><td>1954</td><td>Kelvin defined by the triple point of water (273.16 K)</td></tr>
+        <tr><td>1968</td><td>Steinhart–Hart equation for thermistors</td></tr>
+        <tr><td>1990</td><td>ITS-90 adopted</td></tr>
+        <tr><td>2014 – present</td><td>Photonic thermometry at NIST and elsewhere</td></tr>
+        <tr><td>2019</td><td>Kelvin redefined by fixing \(k_B\)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>ITS-90</td><td>International Temperature Scale of 1990.</td></tr>
+        <tr><td>SPRT</td><td>Standard platinum resistance thermometer, the ITS-90 interpolating instrument.</td></tr>
+        <tr><td>PRT / IPRT</td><td>(Industrial) platinum resistance thermometer, e.g. Pt100.</td></tr>
+        <tr><td>TPW</td><td>Triple point of water, 273.16 K (0.01 °C).</td></tr>
+        <tr><td>\(W\)</td><td>Resistance ratio \(R(T)/R(\text{TPW})\).</td></tr>
+        <tr><td>Fixed point</td><td>Phase transition of a pure substance with an assigned ITS-90 temperature.</td></tr>
+        <tr><td>Self-heating</td><td>Temperature rise of a sensor caused by its measuring current (or probe light).</td></tr>
+        <tr><td>Dissipation constant</td><td>Power needed to raise the sensor 1 K above its surroundings (mW/K).</td></tr>
+        <tr><td>Immersion error</td><td>Error from heat conduction along the thermometer sheath.</td></tr>
+        <tr><td>\(k_B\)</td><td>Boltzmann constant, \(1.380\,649 \times 10^{-23}\) J/K (exact).</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>H. Preston-Thomas, "The International Temperature Scale of 1990 (ITS-90)," <em>Metrologia</em>, vol. 27, pp. 3–10, 1990.</li>
+        <li>BIPM / CCT, <em>Supplementary Information for the ITS-90</em> and <em>Guide to Secondary Thermometry</em>.</li>
+        <li>B. W. Mangum, G. T. Furukawa, <em>Guidelines for Realizing the International Temperature Scale of 1990 (ITS-90)</em>, NIST Technical Note 1265, 1990.</li>
+        <li>G. F. Strouse, <em>Standard Platinum Resistance Thermometer Calibrations from the Ar TP to the Ag FP</em>, NIST Special Publication 250-81, 2008.</li>
+        <li>G. W. Burns et al., <em>Temperature-Electromotive Force Reference Functions and Tables for the Letter-Designated Thermocouple Types Based on the ITS-90</em>, NIST Monograph 175, 1993.</li>
+        <li>IEC 60751, <em>Industrial platinum resistance thermometers and platinum temperature sensors</em>.</li>
+        <li>J. S. Steinhart, S. R. Hart, "Calibration curves for thermistors," <em>Deep-Sea Research</em>, vol. 15, pp. 497–503, 1968.</li>
+        <li>J. V. Nicholas, D. R. White, <em>Traceable Temperatures: An Introduction to Temperature Measurement and Calibration</em>, Wiley.</li>
+        <li>N. N. Klimov, T. P. Purdy, Z. Ahmed, <a href="https://www.nist.gov/publications/towards-replacing-resistance-thermometry-photonic-thermometry">"Towards replacing resistance thermometry with photonic thermometry,"</a> <em>Sensors and Actuators A: Physical</em>, 2017.</li>
+        <li>H. Xu et al., <a href="https://www.nist.gov/node/573801">"Ultra-sensitive chip-based photonic temperature sensor using ring resonator structures,"</a> <em>Optics Express</em>, 2014.</li>
+        <li>NIST, <a href="https://www.nist.gov/programs-projects/photonic-thermometry">Photonic Thermometry project</a>.</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page (other than the ITS-90 defining values) are typical orders of magnitude for educational purposes.  Always consult the specifications and calibration data of the particular thermometers.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Callendar-Van Dusen calculator (IEC 60751)
+    (function () {
+      var A = 3.9083e-3, B = -5.775e-7, C = -4.183e-12;
+      function RofT(r0, t) {
+        var c = t < 0 ? C : 0;
+        return r0 * (1 + A * t + B * t * t + c * (t - 100) * t * t * t);
+      }
+      function TofR(r0, r) {
+        // quadratic solution for t >= 0, then Newton refinement (covers t < 0)
+        var t = (-A + Math.sqrt(A * A - 4 * B * (1 - r / r0))) / (2 * B);
+        for (var i = 0; i < 20; i++) {
+          var f = RofT(r0, t) - r, h = 1e-4;
+          var d = (RofT(r0, t + h) - RofT(r0, t - h)) / (2 * h);
+          t -= f / d;
+        }
+        return t;
+      }
+      function calc(src) {
+        var r0 = parseFloat(document.getElementById("cv_r0").value);
+        var tIn = document.getElementById("cv_t"), rIn = document.getElementById("cv_r");
+        var out = document.getElementById("cv_out");
+        if (!(r0 > 0)) { out.textContent = "Enter R0 > 0."; return; }
+        if (src === "r" && rIn.value !== "") {
+          var r = parseFloat(rIn.value);
+          if (!(r > 0)) { out.textContent = "Enter a positive resistance."; return; }
+          var t = TofR(r0, r);
+          tIn.value = t.toFixed(4);
+          out.textContent = "R = " + r.toFixed(4) + " Ω  →  t = " + t.toFixed(4) + " °C   (sensitivity " + (r0 * (A + 2 * B * t)).toFixed(4) + " Ω/°C)";
+        } else {
+          var t2 = parseFloat(tIn.value);
+          if (isNaN(t2)) { out.textContent = "Enter a temperature."; return; }
+          var r2 = RofT(r0, t2);
+          rIn.value = "";
+          out.textContent = "t = " + t2 + " °C  →  R = " + r2.toFixed(4) + " Ω   (sensitivity " + (r0 * (A + 2 * B * t2)).toFixed(4) + " Ω/°C)";
+        }
+      }
+      document.getElementById("cv_t").addEventListener("input", function () { calc("t"); });
+      document.getElementById("cv_r0").addEventListener("input", function () { calc("t"); });
+      document.getElementById("cv_r").addEventListener("input", function () { calc("r"); });
+      calc("t");
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>
