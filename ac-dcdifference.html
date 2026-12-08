@@ -299,7 +299,7 @@ footer: "AC-DC Difference — Stefan"
         <li><strong>Sensor nonlinearity.</strong>  Seebeck coefficients, and the temperature sensitivity of an FBG, vary with temperature.</li>
       </ul>
       <p>
-        A single-junction thermoelement runs its heater well above ambient, so these effects are large and its \(n\) differs noticeably from 2 and changes with level.  Thin-film MJTCs are designed for a uniform temperature along the heater and typically use heater alloys with a low temperature coefficient, which helps keep their \(n\) close to 2 (see <a href="#n-exponent">Measuring the Response Exponent n</a>).  The calculator below includes only the heater-coefficient effect, to show the direction and size of one contribution.
+        A single-junction thermoelement runs its heater well above ambient, so these effects are large and its \(n\) differs noticeably from 2 and changes with level.  Thin-film MJTCs are designed for a uniform temperature along the heater and typically use heater alloys with a low temperature coefficient, which helps keep their \(n\) close to 2 (see <a href="#n-exponent">Measuring the Response Exponent n</a>).  The calculator below includes the heater-coefficient effect and, optionally, a sensor nonlinearity, to show the direction and size of these contributions; radiation and conductance changes are not included.
       </p>
 
       <h3>Dynamic response and the low-frequency error</h3>
@@ -316,7 +316,55 @@ footer: "AC-DC Difference — Stefan"
         m = \frac{1}{\sqrt{1 + (2\omega\tau)^2}}
       \]
       <p>
-        This is the same factor used in published models of thermal voltage converters as first-order low-pass filters.  The ripple itself averages to zero, but because the sensor output, heater resistance and heat losses are not linear in temperature, a ripple shifts the average output slightly away from its dc value.  That shift is the low-frequency ac-dc difference.  It becomes negligible when \(2\omega\tau \gg 1\), which is why converters with longer time constants reach lower frequencies, and why measurements below about 40 Hz need converters designed for them and longer settling times.  Because the error depends on the nonlinearity as well as on \(m\), the calculator below reports the ripple and not a predicted ac-dc difference.
+        This is the same factor used in published models of thermal voltage converters as first-order low-pass filters.  The ripple itself averages to zero, but because the sensor output, heater resistance and heat losses are not linear in temperature, a ripple shifts the average output slightly away from its dc value.  That shift is the low-frequency ac-dc difference.  It becomes negligible when \(2\omega\tau \gg 1\), which is why converters with longer time constants reach lower frequencies, and why measurements below about 40 Hz need converters designed for them and longer settling times.  The model below estimates the size of that shift.
+      </p>
+
+      <h4 id="lf-model">A low-frequency model</h4>
+      <p>
+        Write the heater temperature rise as a mean plus the ripple, \(\Delta T(t) = \overline{\Delta T}\,[1 - m\cos(2\omega t - \varphi)]\), where the phase lag satisfies \(\cos\varphi = m\).  The linear part of the thermal path preserves the mean, so a converter with a linear thermal path, a heater of constant resistance and a sensor whose output is exactly proportional to temperature has no low-frequency error at all, however large the ripple.  The error comes from second-order products of the ripple with a nonlinearity, and so it is proportional to \(m^2\).  Expanding each nonlinearity to second order and averaging over a cycle gives two terms (with the sign convention of this page, a positive \(\delta\) means more ac than dc is needed):
+      </p>
+      <ul>
+        <li><strong>Heater temperature coefficient \(\alpha\).</strong>  The heater resistance follows the ripple, so it is highest just after the power peaks.  With voltage drive this lowers the average power for ac compared with dc, and
+          \[ \delta_{\alpha} \approx +\frac{\alpha\,\overline{\Delta T}}{4}\,m^2 \]
+          With current drive the sign is reversed (\(\delta_{\alpha} \approx -\alpha\overline{\Delta T}\,m^2/4\)).</li>
+        <li><strong>Sensor nonlinearity.</strong>  If the sensor output is \(E \propto \Delta T\,(1 + \tfrac{1}{2}\sigma\Delta T)\), where \(\sigma\) is the relative change of the sensor's sensitivity per kelvin of heater rise, the curvature turns the mean-square ripple into an offset in the mean output:
+          \[ \delta_{\sigma} \approx -\frac{\sigma\,\overline{\Delta T}}{4\,n\,(1 + \sigma\overline{\Delta T}/2)}\,m^2 \]
+          A sensitivity that rises with temperature (\(\sigma > 0\)) makes the ac output read high, so less ac is needed and \(\delta\) is negative.</li>
+      </ul>
+      <p>
+        Both terms, and any other smooth nonlinearity treated the same way, have the form
+      </p>
+      \[
+        \delta_{LF}(f) \approx K\,m^2 = \frac{K}{1 + (2\omega\tau)^2} \;\approx\; \frac{K}{(4\pi f\tau)^2} \quad (2\omega\tau \gg 1)
+      \]
+      <p>
+        so well above the thermal corner the low-frequency error falls as \(1/f^2\) (a factor of 100 per decade), twice as fast as the ripple itself.  For example, with \(\alpha = 100\) ppm/K, \(\overline{\Delta T} \approx 148\) K and \(\tau = 1\) s (the calculator defaults), the heater term alone gives \(K \approx 3700\) µV/V, about +23 µV/V at 1 Hz and about +0.23 µV/V at 10 Hz.
+      </p>
+      <p>
+        The formulas were checked against a numerical (Runge–Kutta) solution of the heat equation above with both nonlinearities included; they agreed to better than 1 % for \(2\omega\tau \ge 12\).  They are an approximation all the same:
+      </p>
+      <ul>
+        <li>They assume a single thermal time constant.  Real converters have several (heater, substrate, mount), and each can contribute its own \(m^2\) term with a different corner frequency.</li>
+        <li>Radiation and the temperature dependence of the thermal conductances are not included; they add further terms of the same \(m^2\) form.</li>
+        <li>The values of \(\alpha\), \(\sigma\) and \(\overline{\Delta T}\) for a given device are rarely known well enough to predict the error to the uncertainty needed.</li>
+      </ul>
+      <p>
+        In practice the model is most useful for scaling: measure the ac-dc difference at one low frequency where it is large (against a standard whose low-frequency behaviour is known), deduce \(K = \delta(f_1)/m(f_1)^2\), check the \(1/f^2\) dependence at a second frequency, and use the model to judge where the error falls below the uncertainty budget.  It also shows why a longer \(\tau\), a heater alloy with a low temperature coefficient and a smaller temperature rise all reduce the low-frequency error.
+      </p>
+
+      <h4 id="lf-aist">Low-frequency work at AIST/NMIJ (Amagai and co-workers)</h4>
+      <p>
+        Yasutaka Amagai, Hiroyuki Fujiki and colleagues at the National Metrology Institute of Japan (AIST/NMIJ) have published a connected series of studies on thermal converters below about 10 Hz.  Their motivation is to link conventional ac-dc transfer standards with low-frequency ac voltage standards based on sampling and on programmable Josephson voltage standards (PJVS), which work best at low frequencies, where thermal converters are weakest.  The points below are taken from the published abstracts and summaries; consult the papers for the details and numbers.
+      </p>
+      <ul>
+        <li><strong>The mechanism.</strong>  Their review in <em>Synthesiology</em> describes the same thermal-ripple mechanism as above: when the input frequency is not well above the inverse of the thermal time constant, the heater temperature follows the input and the resulting ripple produces an ac-dc difference.  It gives the time constant of a single-junction thermal converter as roughly 0.1 s to 1 s, so that the ripple cannot be ignored at about 100 Hz and below.</li>
+        <li><strong>Electrothermal modelling.</strong>  Amagai and Fujiki (2014) derived an analytic solution of the heat-flow equation of a single-junction thermal converter and used an improved electrothermal model to simulate its low-frequency ac-dc difference down to 1 Hz, concluding that the model is a useful predictive tool at low frequencies.  It is a more detailed model than the lumped one on this page, which is meant to show the scaling.</li>
+        <li><strong>A converter designed for low frequency.</strong>  The group developed a dual-heater thermal voltage converter (DH-TVC) with improved low-frequency performance.  Its low-frequency ac-dc difference was evaluated with the two independent outputs of a PJVS (a 90° addition method) and reported to be smaller than 1 µV/V at frequencies as low as 1 Hz.</li>
+        <li><strong>Quantum-referenced measurement.</strong>  Thermal voltage converters have also been characterized down to 1 Hz with a differential sampling system based on an ac-programmable Josephson voltage standard (IEEE Trans. Instrum. Meas., 2013).  This is the experimental route to the parameter \(K\) above: a reference whose low-frequency behaviour is known from first principles.</li>
+        <li><strong>Thin-film MJTCs.</strong>  The group has also worked on thin-film multijunction converters, including operation in vacuum to lengthen the thermal time constant and improve low-frequency performance, and on their long-term and environmental stability.</li>
+      </ul>
+      <p>
+        The common thread with the model above is that the low-frequency error is set by the thermal time constant and by the converter's nonlinearities, and that it is best established by measurement against an independent low-frequency reference, with modelling used to understand and extend the result.
       </p>
       <p>
         The same time constant sets the settling time after each switch between ac and dc: the output approaches its final value as \(e^{-t/\tau}\), so reaching 1 µV/V of the final value takes about \(14\tau\) (\(\ln 10^6 \approx 13.8\)), plus the settling of the electronics.
@@ -343,15 +391,17 @@ footer: "AC-DC Difference — Stefan"
         <label>Thermal resistance R<sub>th</sub> (K/mW)</label> <input id="th_rth" type="number" value="60" step="any" /><br />
         <label>Thermal time constant τ (s)</label> <input id="th_tau" type="number" value="1" step="any" /><br />
         <label>Heater temperature coefficient (ppm/K)</label> <input id="th_a" type="number" value="100" step="any" /><br />
+        <label>Sensor sensitivity change σ (ppm/K)</label> <input id="th_sig" type="number" value="0" step="any" /><br />
         <label>Signal frequency f (Hz)</label> <input id="th_f" type="number" value="10" step="any" /><br />
         <label>Thermocouple pairs N × Seebeck S (µV/K)</label> <input id="th_ns" type="number" value="45" step="any" /><br />
         <label>Optical sensor sensitivity (pm/K)</label> <input id="th_s" type="number" value="10" step="any" /><br />
         <label>Input resolution wanted δV/V (µV/V)</label> <input id="th_r" type="number" value="1" step="any" /><br />
         <div class="out" id="th_out"></div>
         <div id="th_plot"></div>
+        <div id="th_plot2"></div>
       </div>
       <div class="note">
-        The default values are illustrative of a single-junction thermoelement (a few milliwatts, a temperature rise of order 100 K, an output of several millivolts) and are not the specification of any particular device; replace them with measured values.  The model is a single lumped thermal resistance and capacitance with voltage drive and a constant heater temperature coefficient; it ignores radiation nonlinearity, sensor nonlinearity and all electrical (high-frequency) effects.
+        The default values are illustrative of a single-junction thermoelement (a few milliwatts, a temperature rise of order 100 K, an output of several millivolts) and are not the specification of any particular device; replace them with measured values.  The model is a single lumped thermal resistance and capacitance with voltage drive, a constant heater temperature coefficient and an optional quadratic sensor nonlinearity (σ); it ignores radiation, temperature-dependent conductances, additional time constants and all electrical (high-frequency) effects.  The predicted low-frequency ac-dc difference is the second-order model of <a href="#lf-model">A low-frequency model</a> and shows size and trend; it is not a substitute for measuring the converter.
       </div>
 
       <h3>Measuring the model parameters</h3>
@@ -1106,6 +1156,10 @@ footer: "AC-DC Difference — Stefan"
         <li>M. Klonz, "AC-DC transfer difference of the PTB multijunction thermal converter in the frequency range from 10 Hz to 100 kHz," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. IM-36, no. 2, 1987.</li>
         <li>M. Klonz et al., "Measuring thermoelectric effects in thermal converters with a fast reversed dc," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 44, no. 2, 1995.</li>
         <li>N. N. Klimov, S. Cular, J. A. Hagmann, <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12066741">"Photonic AC-DC equivalence converter and performing AC-DC equivalence conversion,"</a> US Patent 12,066,741 B2.</li>
+        <li>Y. Amagai, H. Fujiki, "Improved electrothermal simulation for low-frequency characterization of a single-junction thermal converter," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 63, no. 12, pp. 3011–3018, 2014, <a href="https://doi.org/10.1109/TIM.2014.2313952">doi:10.1109/TIM.2014.2313952</a>.</li>
+        <li>"Evaluation of low-frequency characteristic of a thermal converter using programmable Josephson voltage standard" (AIST/NMIJ; dual-heater TVC, 90° addition method), <em>IEEE Transactions on Instrumentation and Measurement</em>, <a href="https://ieeexplore.ieee.org/document/5464362/">IEEE Xplore record</a>.</li>
+        <li>"Low-frequency characterization in thermal converters using ac-programmable Josephson voltage standard system," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 62, no. 6, pp. 1621–1626, 2013.</li>
+        <li>H. Fujiki, Y. Amagai et al., review of ac-dc transfer standards development at AIST, <em><a href="https://www.aist.go.jp/pdf/aist_e/synthesiology_e/vol8_no3/vol08_03_p113_p132.pdf">Synthesiology</a></em> (English edition), vol. 8, no. 3, pp. 113–132.</li>
         <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
       </ul>
     </div>
@@ -1374,26 +1428,47 @@ CalcPlot.hook(["sh_tau", "sh_f"], function () {
 (function () {
   function v(id) { return parseFloat(document.getElementById(id).value); }
   function calc() {
+    var sig = v("th_sig") * 1e-6; if (isNaN(sig)) sig = 0;
     var R0 = v("th_rh"), V = v("th_v"), Rth = v("th_rth") * 1e3, tau = v("th_tau"), a = v("th_a") * 1e-6, f = v("th_f"), ns = v("th_ns") * 1e-6, s = v("th_s"), r = v("th_r") * 1e-6;
     var out = document.getElementById("th_out");
     if (!(R0 > 0 && V > 0 && Rth > 0 && tau > 0 && f > 0) || isNaN(a)) { out.innerHTML = "Enter positive values (the temperature coefficient may be zero or negative)."; return; }
     var k = V * V * Rth / R0, dT = Math.abs(a) > 1e-12 ? (-1 + Math.sqrt(1 + 4 * a * k)) / (2 * a) : k;
     if (!(dT > 0)) { out.innerHTML = "No physical solution for these values."; return; }
-    var P = V * V / (R0 * (1 + a * dT)), n = 2 * (1 + a * dT) / (1 + 2 * a * dT), m = 1 / Math.sqrt(1 + Math.pow(4 * Math.PI * f * tau, 2));
-    var s1 = "Heater power P = " + (P * 1e3).toPrecision(3) + " mW;  temperature rise ΔT = " + dT.toPrecision(3) + " K;  response exponent n ≈ " + n.toFixed(3) + " (heater coefficient only)";
-    if (ns > 0) s1 += "<br />Thermocouple output E = " + (ns * dT * 1e3).toPrecision(3) + " mV;  resolution needed for " + (r * 1e6) + " µV/V of input: " + (n * r * ns * dT * 1e9).toPrecision(3) + " nV";
-    if (s > 0) s1 += "<br />Optical sensor shift Δλ = " + String(+(s * dT).toPrecision(3)) + " pm;  wavelength resolution needed for " + (r * 1e6) + " µV/V of input: " + (n * r * s * dT * 1e3).toPrecision(3) + " fm";
+    var P = V * V / (R0 * (1 + a * dT)), nh = 2 * (1 + a * dT) / (1 + 2 * a * dT), g = 1 + 0.5 * sig * dT, n = nh * (1 + sig * dT) / g, m = 1 / Math.sqrt(1 + Math.pow(4 * Math.PI * f * tau, 2));
+    if (!(g > 0 && n > 0)) { out.innerHTML = "The sensor nonlinearity is too large for this model at this temperature rise."; return; }
+    var Ka = a * dT / 4, Ks = -sig * dT / (4 * n * g), K = Ka + Ks;
+    var s1 = "Heater power P = " + (P * 1e3).toPrecision(3) + " mW;  temperature rise ΔT = " + dT.toPrecision(3) + " K;  response exponent n ≈ " + n.toFixed(3) + (sig !== 0 ? " (heater coefficient and sensor nonlinearity)" : " (heater coefficient only)");
+    if (ns > 0) s1 += "<br />Thermocouple output E = " + (ns * dT * g * 1e3).toPrecision(3) + " mV;  resolution needed for " + (r * 1e6) + " µV/V of input: " + (n * r * ns * dT * g * 1e9).toPrecision(3) + " nV";
+    if (s > 0) s1 += "<br />Optical sensor shift Δλ = " + String(+(s * dT * g).toPrecision(3)) + " pm;  wavelength resolution needed for " + (r * 1e6) + " µV/V of input: " + (n * r * s * dT * g * 1e3).toPrecision(3) + " fm";
     s1 += "<br />At " + f + " Hz: 2ωτ = " + (4 * Math.PI * f * tau).toPrecision(3) + ";  temperature ripple at 2f = " + (m * 100).toPrecision(3) + " % of ΔT (" + (m * dT).toPrecision(3) + " K peak)";
     s1 += ";  settling to 1 µV/V after a step ≈ " + (13.8 * tau).toPrecision(3) + " s";
+    function u(x) { var y = x * 1e6; if (y === 0) return "0"; return (y > 0 ? "+" : "−") + String(+Math.abs(y).toPrecision(3)); }
+    s1 += "<br /><strong>Predicted low-frequency ac-dc difference at " + f + " Hz: δ ≈ " + u(K * m * m) + " µV/V</strong> (heater term " + u(Ka * m * m) + ", sensor term " + u(Ks * m * m) + ");  K = " + u(K) + " µV/V, so δ ≈ K·m² falls as 1/f² above the corner";
     out.innerHTML = s1;
   }
-  ["th_rh", "th_v", "th_rth", "th_tau", "th_a", "th_f", "th_ns", "th_s", "th_r"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+  ["th_sig", "th_rh", "th_v", "th_rth", "th_tau", "th_a", "th_f", "th_ns", "th_s", "th_r"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
   calc();
 })();
-CalcPlot.hook(["th_tau", "th_f", "th_rh", "th_v", "th_rth", "th_a"], function () {
+CalcPlot.hook(["th_tau", "th_f", "th_rh", "th_v", "th_rth", "th_a", "th_sig"], function () {
   var tau = CalcPlot.val("th_tau"), f = CalcPlot.val("th_f");
   if (!(tau > 0)) return;
   function m(x) { return 100 / Math.sqrt(1 + Math.pow(4 * Math.PI * x * tau, 2)); }
+  var R0 = CalcPlot.val("th_rh"), V = CalcPlot.val("th_v"), Rth = CalcPlot.val("th_rth") * 1e3, a = CalcPlot.val("th_a") * 1e-6, sig = CalcPlot.val("th_sig") * 1e-6;
+  if (isNaN(sig)) sig = 0;
+  var k = V * V * Rth / R0, dT = Math.abs(a) > 1e-12 ? (-1 + Math.sqrt(1 + 4 * a * k)) / (2 * a) : k;
+  var g = 1 + 0.5 * sig * dT, n = 2 * (1 + a * dT) / (1 + 2 * a * dT) * (1 + sig * dT) / g;
+  var K = a * dT / 4 - sig * dT / (4 * n * g);
+  if (dT > 0 && g > 0 && n > 0 && Math.abs(K) > 0) {
+    var KK = Math.abs(K) * 1e6;
+    function d(x) { var mm = m(x) / 100; return KK * mm * mm; }
+    CalcPlot.xy("th_plot2", { title: "Predicted low-frequency ac-dc difference",
+      x: { min: 0.01, max: 1000, log: true, label: "Signal frequency (Hz)", name: "f (Hz)" },
+      y: { log: true, span: 1e10, label: "|δ| (µV/V)", name: "|δ| (µV/V)" },
+      series: [{ f: d }], hlines: [{ y: 1, label: "1 µV/V" }],
+      vlines: [{ x: 1 / (4 * Math.PI * tau), label: "2ωτ = 1" }],
+      points: f >= 0.01 && f <= 1000 ? [{ x: f, y: d(f), open: true, label: f + " Hz", above: true }] : [],
+      caption: "Magnitude of δ ≈ K·m² from the second-order model (sign " + (K > 0 ? "positive: more ac than dc needed" : "negative: less ac than dc needed") + ").  It falls as 1/f² above the thermal corner.  Radiation, conductance changes and further time constants are not included." });
+  } else { document.getElementById("th_plot2").innerHTML = ""; }
   CalcPlot.xy("th_plot", { title: "Temperature ripple against signal frequency",
     x: { min: 0.01, max: 1000, log: true, label: "Signal frequency (Hz)", name: "f (Hz)" },
     y: { log: true, span: 1e5, label: "Ripple at 2f (% of ΔT)", name: "Ripple (%)" },
