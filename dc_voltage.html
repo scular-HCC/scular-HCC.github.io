@@ -129,7 +129,7 @@ footer: "DC Voltage Metrology — Stefan"
       <div class="tablewrap">
       <table>
         <tr><th>Property</th><th>Typical order of magnitude</th><th>Practical consequence</th></tr>
-        <tr><td>Long-term drift</td><td>~0.1 – 1 µV/V per year, often a very steady linear drift</td><td>Calibrate regularly and fit a drift model; never assume the certificate value remains valid.</td></tr>
+        <tr><td>Long-term drift</td><td>~0.1 – 1 µV/V per year, often a very steady linear drift</td><td>Calibrate regularly and fit a drift model (see <a href="#drift-predict">drift prediction</a>); never assume the certificate value remains valid.</td></tr>
         <tr><td>Noise (0.1 Hz – 10 Hz)</td><td>~0.1 – 0.3 µV peak-to-peak at 10 V; 1/f dominated</td><td>Averaging beyond tens of seconds to minutes gives little improvement.</td></tr>
         <tr><td>Temperature coefficient (ambient)</td><td>~0.01 – 0.1 µV/V per °C after the oven</td><td>Control and log the laboratory temperature.</td></tr>
         <tr><td>Pressure coefficient</td><td>a few 10<sup>−3</sup> µV/V per hPa (unit-specific)</td><td>Weather and altitude changes of tens of hPa reach the 0.1 µV/V level.  Measure the coefficient for each unit, in a pressure chamber or by long-term regression against the JVS.</td></tr>
@@ -197,7 +197,7 @@ footer: "DC Voltage Metrology — Stefan"
       </p>
       <ul>
         <li><strong>DMM</strong> in its dc volts function on a 10 V and a 1 V range, relying on its linearity and calibration.  Practical to a few µV/V.</li>
-        <li><strong>Resistive voltage divider</strong>, such as a Kelvin-Varley divider.  Linearity is typically about 0.1 µV/V; calibrate by self-calibration (comparing equal decade steps with one another) or against a Josephson array.</li>
+        <li><strong>Resistive voltage divider</strong>, such as a Kelvin-Varley divider.  Linearity is typically about 0.1 µV/V; calibrate by self-calibration (comparing equal decade steps with one another) or against a Josephson array (see <a href="#dividers">Scaling with dividers</a>).</li>
         <li><strong>Hamon transfer standard.</strong>  A set of \(n\) nominally equal resistors is measured in series and in parallel, so that the ratio \(n^2\) is determined by an intrinsic comparison.  Commercial Hamon dividers reach a few tenths of a µV/V at a 10:1 ratio after self-calibration; national lab Hamon standards reach a few hundredths of a µV/V.</li>
         <li><strong>Josephson array</strong> used as the divider, with a voltage chosen to match both the 1 V and 10 V levels, which removes the divider from the chain entirely.</li>
       </ul>
@@ -561,6 +561,39 @@ footer: "DC Voltage Metrology — Stefan"
         <li><strong>Repeat</strong> on different days, and with connections swapped for the most important results.  Compare to the predicted value; investigate any difference larger than 3 times the combined uncertainty.</li>
         <li><strong>Update the group</strong> drift model and weights (see <a href="#uncertainty">Uncertainty</a>).</li>
       </ol>
+
+      <h3 id="dividers">Scaling with dividers: millivolts to 1000 V</h3>
+      <p>
+        Primary standards and Zeners are compared at 10 V and 1 V (or 1.018 V).  Other levels are reached with ratio devices (see <a href="#devices">Ratio Devices</a>), and the ratio device must itself be calibrated.  The most widely used methods rely on comparisons that need no external ratio standard.
+      </p>
+      <p>
+        <strong>The Hamon principle.</strong>  Take \(n\) resistors \(R_i = R\,(1 + d_i)\) with mean value \(R\), so the \(d_i\) average to zero.  Connected in series they give \(R_s = nR\); connected in parallel, \(R_p\).  Their ratio is
+      </p>
+      \[
+        \frac{R_s}{R_p} = \left(\sum R_i\right)\left(\sum \frac{1}{R_i}\right) \approx n^2\left(1 + \overline{d^2}\right)
+      \]
+      <p>
+        The error is second order in the mismatch: resistors matched to 100 µΩ/Ω give a ratio error of about \(10^{-8}\) (0.01 µV/V).  The series value can be compared with a standard at one level and the parallel value at another, so a known ratio of \(n^2\) (for example 100:1 with ten resistors) is established by a comparison of equal resistances.  The practical limitation is not the matching but the resistance of the connections that make the series and parallel configurations, which enters to first order; Hamon networks are built with junctions designed to make this negligible, and the connection error is part of their calibration.
+      </p>
+      <div class="calc" id="hmcalc">
+        <strong>Hamon ratio error</strong><br />
+        <label>Resistor deviations from nominal (µΩ/Ω, comma separated)</label> <input id="hm_d" type="text" value="12, -35, 48, -20, 5, -60, 30, 15, -8, 13" style="width: 22em;" /><br />
+        <div class="out" id="hm_out"></div>
+        <div id="hm_plot"></div>
+      </div>
+      <div class="note">
+        The calculator computes the exact series/parallel ratio from the deviations entered and compares it with \(n^2\).  Connection resistances, leakage and self-heating, which matter in practice, are not included.  The default deviations are illustrative.
+      </div>
+
+      <p>
+        <strong>Kelvin-Varley and other multi-step dividers.</strong>  A Kelvin-Varley divider's linearity is calibrated by comparing its nominally equal steps with one another: within each decade, each resistor (or each step voltage) is compared with its neighbours using a bridge or a null detector, and the small deviations are combined to give the error at each dial setting.  This self-calibration needs only a stable source and a sensitive detector.  Alternatively, a PJVS can supply known voltages at both the input and the output, so the divider ratio at each setting is measured directly against quantum voltages.  Check the result at a few settings by a second method.
+      </p>
+      <p>
+        <strong>Up to 1000 V.</strong>  A high-voltage divider dissipates power in its resistors, so its ratio depends on the applied voltage (a voltage or power coefficient) and changes with time after the voltage is applied while the resistors warm.  Leakage across insulation grows with voltage (see <a href="#leakage">Measuring Leakage</a>).  Calibrate the divider at several voltages, wait for thermal equilibrium after each change, reverse polarity to remove offsets, and include the voltage coefficient in the uncertainty if the divider is used at voltages other than those of the calibration.  Self-calibrating reference dividers built on the Hamon principle are a common route from 10 V to 100 V and 1000 V.
+      </p>
+      <p>
+        <strong>Down to millivolts.</strong>  A divider or a PJVS supplies 1 V, 100 mV and 10 mV levels; a PJVS can generate millivolt levels directly.  As the voltage falls, fixed errors become relatively larger: a 20 nV thermal EMF is 2 nV/V of 10 V but 2 µV/V of 10 mV.  Polarity reversal, low-thermal connections and a check of the detector's zero matter more at each step down, and the linearity of the nanovoltmeter or DMM used as the detector should be verified (a PJVS provides convenient known small voltages for this).
+      </p>
     </div>
   </div>
 
@@ -702,6 +735,36 @@ footer: "DC Voltage Metrology — Stefan"
       \[
         u^2(\hat V(t)) = s^2\left[\frac{1}{n} + \frac{(t-\bar t)^2}{\sum (t_k-\bar t)^2}\right]
       \]
+      <p id="drift-predict">
+        <strong>Predicting the value on a later date.</strong>  The fitted line gives the predicted value \(\hat V(t_p) = a + b\,(t_p - \bar t)\) at the date of use, and the formula above gives the uncertainty of that <em>line</em>.  Some points matter in practice:
+      </p>
+      <ul>
+        <li><strong>Line or single reading.</strong>  The formula is the uncertainty of the fitted line.  To ask whether a single future calibration will agree with the prediction, add the scatter of one point: \(u^2 = s^2\left[1 + \frac{1}{n} + \frac{(t_p-\bar t)^2}{\sum (t_k-\bar t)^2}\right]\).</li>
+        <li><strong>Few points.</strong>  With \(n\) points the residual standard deviation \(s\) has \(n-2\) degrees of freedom, so use a Student-t coverage factor rather than 2 when \(n\) is small.</li>
+        <li><strong>Calibration uncertainty.</strong>  If the uncertainty of each calibration point is comparable to the scatter, or differs from point to point, use a weighted fit and include the calibration uncertainties; the plain least-squares formula treats all scatter as the Zener's own.</li>
+        <li><strong>Noise that is not white.</strong>  Zener noise has a large 1/f component, so residuals are correlated in time and the formula tends to understate the uncertainty of long extrapolations.  Treat a prediction far beyond the data with caution, and compare predictions with new calibrations as they arrive.</li>
+        <li><strong>Steps.</strong>  A residual more than about three times \(s\), or a run of residuals on one side of the line, often means a step (after shipping or a power interruption).  Fit the data after the step separately rather than averaging across it.</li>
+      </ul>
+
+      <div class="calc" id="drcalc">
+        <strong>Zener drift prediction</strong><br />
+        <label>Calibration history: one line per calibration, "time (years) &nbsp;deviation (µV/V)"</label><br />
+        <textarea id="dr_data" rows="9" style="width: 100%; max-width: 26em; font-family: monospace;">0.0  1.20
+0.5  0.88
+1.0  0.66
+1.5  0.31
+2.0  0.12
+2.5  -0.27
+3.0  -0.38
+3.5  -0.80
+4.0  -0.98</textarea><br />
+        <label>Date to predict (years, same time scale)</label> <input id="dr_tp" type="number" value="5" step="any" /><br />
+        <div class="out" id="dr_out"></div>
+        <div id="dr_plot"></div>
+      </div>
+      <div class="note">
+        The default history is invented for illustration (a 10 V Zener, deviations from nominal in µV/V, calibrated every six months) and is not data from any real unit.  The calculator fits an unweighted straight line, reports the prediction with the uncertainty of the line and of a single future calibration, and uses the Student-t factor for 95 % coverage with \(n-2\) degrees of freedom.  It flags residuals larger than three times \(s\).
+      </div>
       <p>
         Calibrate more often at first, then lengthen the interval as the drift proves predictable.
       </p>
@@ -1222,6 +1285,67 @@ CalcPlot.hook(["en_n", "en_u", "en_r"], function () {
     points: [{ x: n, y: u * Math.sqrt((1 + (n - 1) * r) / n), open: true, label: "N = " + n, above: true }],
     caption: "With correlated units, adding Zeners stops helping: the uncertainty of the mean approaches u√ρ rather than zero." });
 });
+(function () {
+  var T95 = [12.71, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086, 2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042];
+  function tq(df) { return df <= 30 ? T95[df - 1] : 1.96 + 2.4 / df; }
+  function f3(x) { return String(+x.toPrecision(3)); }
+  function calc() {
+    var out = document.getElementById("dr_out"), tp = parseFloat(document.getElementById("dr_tp").value);
+    var pts = document.getElementById("dr_data").value.split(/\n/).map(function (l) { var a = l.trim().split(/[\s,;]+/).map(parseFloat); return a.length >= 2 && isFinite(a[0]) && isFinite(a[1]) ? [a[0], a[1]] : null; }).filter(Boolean);
+    var n = pts.length;
+    if (n < 3 || !isFinite(tp)) { out.innerHTML = "Enter at least three lines of \"time value\" and a prediction date."; document.getElementById("dr_plot").innerHTML = ""; return; }
+    var tb = 0, vb = 0; pts.forEach(function (p) { tb += p[0] / n; vb += p[1] / n; });
+    var sxx = 0, sxy = 0; pts.forEach(function (p) { sxx += Math.pow(p[0] - tb, 2); sxy += (p[0] - tb) * (p[1] - vb); });
+    if (!(sxx > 0)) { out.innerHTML = "The times must not all be the same."; return; }
+    var b = sxy / sxx, a = vb, ss = 0, worst = 0, wi = -1;
+    pts.forEach(function (p, i) { var r = p[1] - (a + b * (p[0] - tb)); ss += r * r; });
+    var s = Math.sqrt(ss / (n - 2));
+    pts.forEach(function (p, i) { var r = Math.abs(p[1] - (a + b * (p[0] - tb))); if (r > worst) { worst = r; wi = i; } });
+    function ul(t) { return s * Math.sqrt(1 / n + Math.pow(t - tb, 2) / sxx); }
+    function uo(t) { return s * Math.sqrt(1 + 1 / n + Math.pow(t - tb, 2) / sxx); }
+    var vp = a + b * (tp - tb), k = tq(n - 2);
+    var txt = "Slope b = " + f3(b) + " µV/V per year;  residual s = " + f3(s) + " µV/V (" + (n - 2) + " degrees of freedom, t<sub>95</sub> = " + k.toFixed(2) + ")" +
+      "<br /><strong>Predicted value at " + tp + ": " + f3(vp) + " µV/V</strong>;  u(line) = " + f3(ul(tp)) + " µV/V, U<sub>95</sub> = " + f3(k * ul(tp)) + " µV/V;  for a single new calibration u = " + f3(uo(tp)) + " µV/V, U<sub>95</sub> = " + f3(k * uo(tp)) + " µV/V";
+    if (s > 0 && worst > 3 * s) txt += "<br />Point at t = " + pts[wi][0] + " is " + f3(worst / s) + " s from the line: check for a step or an error.";
+    out.innerHTML = txt;
+    var t0 = Math.min(pts[0][0], tp), t1 = Math.max(tp, pts[n - 1][0]); pts.forEach(function (p) { t0 = Math.min(t0, p[0]); t1 = Math.max(t1, p[0]); });
+    var pad = 0.08 * (t1 - t0 || 1), band = [], NB = 60, ii;
+    for (ii = 0; ii <= NB; ii++) { var tu = t0 - pad + (t1 - t0 + 2 * pad) * ii / NB; band.push([tu, a + b * (tu - tb) + k * uo(tu)]); }
+    for (ii = NB; ii >= 0; ii--) { var tl = t0 - pad + (t1 - t0 + 2 * pad) * ii / NB; band.push([tl, a + b * (tl - tb) - k * uo(tl)]); }
+    band.push(band[0].slice());
+    function line(t) { return a + b * (t - tb); }
+    CalcPlot.xy("dr_plot", { title: "Calibration history, fitted drift and prediction",
+      x: { min: t0 - pad, max: t1 + pad, label: "Time (years)", name: "t (years)" },
+      y: { label: "Deviation from nominal (µV/V)", name: "µV/V" },
+      series: [{ pts: pts, markers: true, noline: true, label: "calibrations", nolabel: true }, { f: line, label: "fit", dash: "", nolabel: true },
+               { pts: band, label: "95 % for one new calibration", nolabel: true }],
+      vlines: [{ x: tp }],
+      points: [{ x: tp, y: vp, open: true }],
+      caption: "Dots: calibrations.  Solid line: fitted drift.  Dotted outline: 95 % interval for a single future calibration.  Open circle: the prediction.  The interval widens away from the middle of the data; with 1/f noise the real spread of long extrapolations is usually wider still." });
+  }
+  ["dr_data", "dr_tp"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+  calc();
+})();
+(function () {
+  function calc() {
+    var out = document.getElementById("hm_out");
+    var d = document.getElementById("hm_d").value.split(/[,;\s]+/).map(parseFloat).filter(function (x) { return isFinite(x); });
+    var n = d.length;
+    if (n < 2) { out.innerHTML = "Enter at least two deviations."; document.getElementById("hm_plot").innerHTML = ""; return; }
+    var sr = 0, sg = 0, m = 0; d.forEach(function (x) { var r = 1 + x * 1e-6; sr += r; sg += 1 / r; m += x / n; });
+    var err = sr * sg / (n * n) - 1, md2 = 0; d.forEach(function (x) { md2 += Math.pow((x - m) * 1e-6, 2) / n; });
+    out.innerHTML = n + " resistors:  nominal ratio " + n * n + ":1;  R<sub>s</sub>/R<sub>p</sub> differs from n² by " + String(+(err * 1e9).toPrecision(3)) + " nΩ/Ω (" + String(+(err * 1e6).toPrecision(3)) + " µV/V);  approximation mean(d²) = " + String(+(md2 * 1e9).toPrecision(3)) + " nΩ/Ω.  Spread of the deviations: " + String(+Math.sqrt(md2 * 1e12).toPrecision(3)) + " µΩ/Ω rms.";
+    var sd = Math.sqrt(md2) * 1e6;
+    CalcPlot.xy("hm_plot", { title: "Hamon ratio error against resistor matching",
+      x: { min: 1, max: 10000, log: true, label: "RMS deviation of the resistors (µΩ/Ω)", name: "rms deviation (µΩ/Ω)" },
+      y: { log: true, label: "Ratio error (µV/V)", name: "error (µV/V)" },
+      series: [{ f: function (x) { return x * x * 1e-6; } }], hlines: [{ y: 0.01, label: "0.01 µV/V" }],
+      points: sd > 1 && sd < 10000 ? [{ x: sd, y: err * 1e6, open: true, label: "values entered", above: true }] : [],
+      caption: "The error is the mean square of the relative deviations: a hundredfold looser matching gives a ten-thousandfold larger error, but even 1000 µΩ/Ω matching gives only 1 µV/V." });
+  }
+  document.getElementById("hm_d").addEventListener("input", calc);
+  calc();
+})();
   </script>
 
  {% include footer.html %}

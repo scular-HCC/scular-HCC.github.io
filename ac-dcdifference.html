@@ -220,9 +220,42 @@ footer: "AC-DC Difference — Stefan"
         <tr>
           <td>High frequency (above ~100 kHz)</td>
           <td>Reactance, skin effect, dielectric loss, transmission line effects</td>
-          <td>Stray capacitance and inductance of the range resistor and leads, skin effect in the heater, losses in insulating materials, and the electrical length of the connector and tee cause the voltage at the heater to differ from the voltage at the reference plane.  Above about 1 MHz these effects dominate.</td>
+          <td>Stray capacitance and inductance of the range resistor and leads, skin effect in the heater, losses in insulating materials, and the electrical length of the connector and tee cause the voltage at the heater to differ from the voltage at the reference plane.  Above about 1 MHz these effects dominate.  See <a href="#hf-model">A high-frequency model</a>.</td>
         </tr>
       </table>
+
+      <h3 id="hf-model">A high-frequency model</h3>
+      <p>
+        At high frequencies the ac-dc difference is electrical: the voltage that reaches the heater, or the current that flows in it, is not the same as at the reference plane.  Three simple pieces show the size and the frequency dependence.  With the sign convention of this page, a negative \(\delta\) means the heater receives more than the reference-plane value, so less ac is needed.
+      </p>
+      <ul>
+        <li><strong>Transmission line from the reference plane to the converter.</strong>  A lossless line of characteristic impedance \(Z_0\) and electrical length \(\beta l\) (with \(\beta = 2\pi f/v\), \(v\) the propagation speed) feeding a converter of input resistance \(R\) gives
+          \[ \frac{V_{load}}{V_{in}} = \frac{1}{\cos\beta l + j\,(Z_0/R)\sin\beta l}, \qquad \delta_{line} \approx -\frac{(\beta l)^2}{2}\left[1 - \left(\frac{Z_0}{R}\right)^2\right] \]
+          For a high-impedance voltage converter (\(R \gg Z_0\)) the voltage rises along the line and \(\delta\) is negative and grows as \(f^2\).  A converter matched to the line (\(R = Z_0\)) has no such term, which is one reason 50 Ω converters are used at the highest frequencies.</li>
+        <li><strong>Capacitance across the range resistor.</strong>  A stray capacitance \(C_p\) in parallel with a range resistor \(R_r\) lowers its impedance, so more current reaches the heater: \(\delta_{C} \approx -(2\pi f R_r C_p)^2/2\).  Capacitance from the resistor to its shield has the opposite effect, because it diverts current to ground, and range resistors are designed so the two partly cancel.  This term usually dominates on the higher voltage ranges, and its actual size is found by measurement.</li>
+        <li><strong>Skin effect in the heater.</strong>  For a round heater wire of radius \(a\), the resistance rises by \(\Delta R/R \approx (a/\delta_s)^4/48\) while \(a\) is less than about the skin depth \(\delta_s = \sqrt{\rho/(\pi f \mu_0)}\).  If the heater carries a fraction \(h = R_h/(R_h + R_r)\) of the input resistance, \(\delta_{skin} \approx (2h - 1)\,\Delta R/(2R)\): positive for a heater driven alone (\(h = 1\)), negative when a large range resistor fixes the current.  Heater wires are only micrometres thick, so this term is small below roughly 10 MHz.</li>
+      </ul>
+      <p>
+        All three grow as \(f^2\) (the skin term as \(f^2\) too, since \(\delta_s^{-4} \propto f^2\)) for small values, which is why the high-frequency ac-dc difference of a converter is often well described by a smooth power law and interpolated that way between calibration frequencies.  The model is a guide to size and sign.  A real converter also has dielectric loss in its insulation, inductance of the heater and leads, and a tee whose arms are not identical; its high-frequency ac-dc difference comes from calibration, not from a model.
+      </p>
+
+      <div class="calc" id="hfcalc">
+        <strong>High-frequency ac-dc difference (illustrative)</strong><br />
+        <label>Frequency f (MHz)</label> <input id="hf_f" type="number" value="1" step="any" /><br />
+        <label>Line length, reference plane to converter (cm)</label> <input id="hf_l" type="number" value="5" step="any" /><br />
+        <label>Velocity factor v/c</label> <input id="hf_vf" type="number" value="0.7" step="any" /><br />
+        <label>Line impedance Z<sub>0</sub> (Ω)</label> <input id="hf_z0" type="number" value="50" step="any" /><br />
+        <label>Converter input resistance R (Ω)</label> <input id="hf_r" type="number" value="1000" step="any" /><br />
+        <label>Heater resistance R<sub>h</sub> (Ω)</label> <input id="hf_rh" type="number" value="100" step="any" /><br />
+        <label>Capacitance across the range resistor C<sub>p</sub> (pF)</label> <input id="hf_cp" type="number" value="0.05" step="any" /><br />
+        <label>Heater wire radius a (µm)</label> <input id="hf_a" type="number" value="5" step="any" /><br />
+        <label>Heater resistivity ρ (µΩ·m)</label> <input id="hf_rho" type="number" value="1.1" step="any" /><br />
+        <div class="out" id="hf_out"></div>
+        <div id="hf_plot"></div>
+      </div>
+      <div class="note">
+        The defaults are illustrative (a 1 kΩ converter with a 100 Ω heater, a nichrome-like heater wire, 5 cm of line) and do not describe a particular device.  Each term is the small-value approximation above; the line term uses the exact formula.  Real converters include effects the model leaves out, and range resistors are compensated, so use the calculator for size and trend only.
+      </div>
     </div>
   </div>
 
@@ -358,7 +391,7 @@ footer: "AC-DC Difference — Stefan"
       </p>
 
       <p>
-        The same time constant sets the settling time after each switch between ac and dc: the output approaches its final value as \(e^{-t/\tau}\), so reaching 1 µV/V of the final value takes about \(14\tau\) (\(\ln 10^6 \approx 13.8\)), plus the settling of the electronics.
+        The same time constant sets the settling time.  After a change of level the output approaches its final value as \(e^{-t/\tau}\), so reaching 1 µV/V of the final value takes about \(14\tau\) (\(\ln 10^6 \approx 13.8\)), plus the settling of the electronics.  Switching between ac and dc at the same level is a smaller disturbance and settles sooner (see <a href="#fbg-timing">Settling, interrogator speed and resolution</a>).
       </p>
 
       <h3>Thermoelectric effects</h3>
@@ -393,6 +426,54 @@ footer: "AC-DC Difference — Stefan"
       </div>
       <div class="note">
         The default values are illustrative of a single-junction thermoelement (a few milliwatts, a temperature rise of order 100 K, an output of several millivolts) and are not the specification of any particular device; replace them with measured values.  The model is a single lumped thermal resistance and capacitance with voltage drive, a constant heater temperature coefficient and an optional quadratic sensor nonlinearity (σ); it ignores radiation, temperature-dependent conductances, additional time constants and all electrical (high-frequency) effects.  The predicted low-frequency ac-dc difference is the second-order model of <a href="#lf-model">A low-frequency model</a> and shows size and trend; it is not a substitute for measuring the converter.
+      </div>
+
+      <h3 id="probe-heating">Heating by the probe light</h3>
+      <p>
+        The light that interrogates the grating also deposits a little heat wherever it is absorbed.  A steady absorbed power \(P_{abs}\) adds to the electrical heating in the same way for ac and dc, so it only shifts the operating point slightly and cancels in the ac-dc comparison.  What matters is a <em>change</em> in absorbed power between the ac and dc readings.  Because the sensor sees total heat, a change \(\Delta P_{abs}\) is indistinguishable from a change of electrical power, and is equivalent to a relative input change of
+      </p>
+      \[
+        \frac{\delta V}{V} \approx \frac{\Delta P_{abs}}{2\,P_{el}}
+      \]
+      <p>
+        <strong>How large can it be?</strong>  Standard single-mode fiber attenuates 1550 nm light by about 0.2 dB/km, most of it by scattering rather than absorption, so the fiber itself absorbs less than about \(5\times10^{-7}\) of the power per centimetre: nanowatts for a milliwatt of probe light, against milliwatts of heater power.  Absorption in the fiber is therefore negligible.  Larger contributions can come from light that leaves the fiber near the heated region and is absorbed there: at a fiber end, a cleave, a splice, a tight bend, or in an absorbing coating, adhesive or mount.  Those need to be kept away from the heated region, and an unused fiber end should be terminated (angled cleave or index-matching termination) well outside it.
+      </p>
+      <p>
+        <strong>Testing for it.</strong>  With the heater at its working level, change the probe power by a known factor (or switch a source on and off where the interrogator allows) and look for a change in the Bragg wavelength beyond the noise.  With no heater power, the same test shows the optical heating alone.  If an effect is seen, its size relative to the heater power, scaled by the expected stability of the source power over one ac-dc cycle, gives the uncertainty contribution.
+      </p>
+
+      <h3 id="fbg-timing">Settling, interrogator speed and resolution</h3>
+      <p>
+        <strong>Settling.</strong>  After a change of level from zero, the converter approaches its final value as \(e^{-t/\tau}\), so reaching 1 µV/V takes about \(14\tau\).  Switching between ac and dc at the same level is a much smaller disturbance: the heating changes only by the difference between the two inputs, plus a short dip if the switch interrupts the power for a time \(t_s\) (about \(t_s/\tau\) of the temperature rise, for \(t_s \ll \tau\)).  Settling from an initial disturbance \(D\) (expressed as an equivalent relative input change) to a level \(\varepsilon\) takes about
+      </p>
+      \[
+        t_w \approx \tau \ln\frac{D}{\varepsilon}, \qquad D \approx \frac{t_s}{n\,\tau} + \left|\frac{\Delta V}{V}\right|
+      \]
+      <p>
+        This assumes a single time constant.  Converters often also have slower terms (the mount, the package), and the slowest term with a significant amplitude sets the wait.  Check the wait time experimentally by extending it and seeing whether the result changes.
+      </p>
+      <p>
+        <strong>Resolution and averaging.</strong>  The interrogator's wavelength noise is converted to an input-equivalent noise by the factor \(n\,\Delta\lambda_B\).  Averaging \(N\) readings reduces white noise as \(1/\sqrt{N}\) until a floor set by flicker noise and drift of the interrogator and its wavelength reference; beyond that, longer averaging does not help and more ac-dc cycles are better.  The Allan deviation of the wavelength reading, measured with the heater at a steady dc level, shows where that floor is (the same method is described for dc voltage in <a href="dc_voltage.html#errors">DC voltage: noise and averaging time</a>).  A practical cycle therefore balances the wait \(t_w\), the averaging time per reading, and the number of cycles.
+      </p>
+
+      <div class="calc" id="fbcalc">
+        <strong>FBG converter timing and resolution (illustrative)</strong><br />
+        <label>Thermal time constant τ (s)</label> <input id="fb_tau" type="number" value="2" step="any" /><br />
+        <label>Switch interruption t<sub>s</sub> (ms)</label> <input id="fb_ts" type="number" value="10" step="any" /><br />
+        <label>AC and DC input mismatch ΔV/V (µV/V)</label> <input id="fb_dv" type="number" value="20" step="any" /><br />
+        <label>Settle to ε (µV/V)</label> <input id="fb_eps" type="number" value="0.1" step="any" /><br />
+        <label>Bragg shift from the heating Δλ<sub>B</sub> (pm)</label> <input id="fb_dl" type="number" value="1500" step="any" /><br />
+        <label>Response exponent n</label> <input id="fb_n" type="number" value="2" step="any" /><br />
+        <label>Wavelength noise per reading (pm)</label> <input id="fb_s1" type="number" value="1" step="any" /><br />
+        <label>Readings per second</label> <input id="fb_r" type="number" value="1000" step="any" /><br />
+        <label>Noise floor, flicker and drift (fm)</label> <input id="fb_fl" type="number" value="2" step="any" /><br />
+        <label>Averaging time per reading (s)</label> <input id="fb_tm" type="number" value="10" step="any" /><br />
+        <label>Target Type A uncertainty of δ (µV/V)</label> <input id="fb_ut" type="number" value="1" step="any" /><br />
+        <div class="out" id="fb_out"></div>
+        <div id="fb_plot"></div>
+      </div>
+      <div class="note">
+        All defaults are illustrative and are not measured values for any FBG thermal converter.  The noise model is white noise averaged as \(1/\sqrt{N}\), added in quadrature to a constant floor; real interrogators should be characterized by their Allan deviation.  The cycle is taken as AC, DC+, AC, DC− (four readings), and the uncertainty of δ from one cycle is approximated by the input-equivalent noise of one reading.
       </div>
 
       <h3>Measuring the model parameters</h3>
@@ -728,6 +809,56 @@ footer: "AC-DC Difference — Stefan"
       <p>
         The ac-dc difference is defined at a specific point, the <strong>reference plane</strong>, which is normally the center of the tee.  At high frequencies the two arms of the tee are not perfectly identical and the voltage at each converter's input differs slightly from the voltage at the center.  A common check is to swap the standard and the test converter between the arms of the tee and repeat the measurement; the difference indicates the tee asymmetry.  Calibration results are only valid with the same connector type and tee arrangement used when the standard was calibrated (commonly Type N, GR874, or UHF connectors).
       </p>
+
+      <h3 id="stepup">Building up the voltage scale (step-up)</h3>
+      <p>
+        Primary ac-dc standards work best near a few volts, where a converter can be used without a range resistor or with a small one.  Higher voltages are reached by a chain of comparisons, each carrying the known ac-dc difference one range higher:
+      </p>
+      <ol>
+        <li>Start from reference converters whose ac-dc difference is known at their own level (for example MJTCs or SJTCs at about 1 V to 3 V, traced to a national standard or a primary determination).</li>
+        <li>Compare the next converter (or the same thermal element with the next range resistor) with the known one at a voltage both accept, usually near the top of the lower range and the bottom of the higher one.</li>
+        <li>Use the newly calibrated converter at the top of its range to calibrate the next range, and so on: for example 3 V → 6 V → 10 V → 20 V → 30 V → 60 V → 100 V → 200 V → 300 V → 600 V → 1000 V.  The actual steps depend on the ranges of the converters available.</li>
+        <li>At each step, also measure the higher converter at two voltages within its range.  The step assumes that a converter's ac-dc difference is the same at the bottom of its range (where it was calibrated) as at the top (where it is used); the two-voltage check tests that assumption.</li>
+      </ol>
+      <p>
+        <strong>Level dependence.</strong>  On the high-voltage ranges the range resistor dissipates watts, so it warms, its value and its stray reactances change with level, and leakage and dielectric loss grow with voltage.  The ac-dc difference at high frequency can therefore change between the comparison voltage and full scale.  Range resistors for high voltage are built for low power coefficient and good heat dissipation, and the level dependence is measured, not assumed to be zero.  Also allow longer settling on these ranges: the range resistor has its own, often long, thermal time constant.
+      </p>
+      <p>
+        <strong>Accumulating uncertainty.</strong>  Each step adds the uncertainty of its comparison and of its level-dependence assumption to everything below it, so for a chain of \(k\) steps
+      </p>
+      \[
+        u^2(\delta_k) = u^2(\delta_0) + \sum_{i=1}^{k}\left[u^2_{comp,i} + u^2_{level,i}\right]
+      \]
+      <p>
+        which is why the uncertainty of ac-dc difference grows with voltage as well as frequency, and why national labs use overlapping chains (two independent routes to the same range) to check one against the other.
+      </p>
+
+      <div class="calc" id="sucalc">
+        <strong>Step-up uncertainty (illustrative)</strong><br />
+        <label>Starting standard uncertainty u(δ<sub>0</sub>) (µV/V)</label> <input id="su_u0" type="number" value="1" step="any" /><br />
+        <label>Comparison uncertainty per step (µV/V)</label> <input id="su_uc" type="number" value="0.8" step="any" /><br />
+        <label>Level-dependence uncertainty per step (µV/V)</label> <input id="su_ul" type="number" value="0.5" step="any" /><br />
+        <label>Voltages in the chain (V, comma separated)</label> <input id="su_v" type="text" value="3, 6, 10, 20, 30, 60, 100, 200, 300, 600, 1000" style="width: 22em;" /><br />
+        <div class="out" id="su_out"></div>
+        <div id="su_plot"></div>
+      </div>
+      <div class="note">
+        The default per-step values are illustrative, not those of any lab.  In practice the per-step values differ from range to range and with frequency, and are taken from each comparison's own uncertainty budget.  The calculator assumes the steps are independent.
+      </div>
+
+      <h3 id="lowvoltage">Low voltages (below about 0.5 V)</h3>
+      <p>
+        A thermal converter needs a few milliwatts of heating, so the most sensitive voltage converters reach down only to some hundreds of millivolts.  Below that the output is too small to resolve and the dc reversal error becomes relatively large.  The usual solutions are:
+      </p>
+      <ul>
+        <li><strong>Micropotentiometers.</strong>  A thermal current converter (or thermoelement used as one) drives a current through a small, low-inductance output resistor, typically a disc or coaxial resistor, and the voltage across that resistor is the millivolt output.  Its ac-dc difference is the ac-dc difference of the current converter combined with the frequency dependence of the output resistor (mainly its inductance and the geometry of the output connection), so it is calibrated as a unit.  The output resistance is low, so the load connected to it matters and must be the same as during calibration.</li>
+        <li><strong>Step-down.</strong>  A micropotentiometer or a low-range converter is calibrated against a known converter at the lowest voltage both can use, and the scale is carried downward in the same way as step-up, with the same accumulation of uncertainty.</li>
+        <li><strong>Amplifiers and solid-state transfer standards.</strong>  An amplifier ahead of a thermal converter, or a solid-state rms sensor, extends the range downward; the amplifier's gain flatness and its own ac-dc difference become part of the calibration.</li>
+        <li><strong>Sampling methods.</strong>  At low frequencies, digitizing measurements referenced to a dc standard or a Josephson system offer another route to millivolt ac voltages (see <a href="sampling.html">Sampling and Waveform Metrology</a>).</li>
+      </ul>
+      <p>
+        At millivolt levels the errors common to all dc measurements get relatively larger: a thermal EMF of 50 nV is 0.5 µV/V of 100 mV but 50 µV/V of 1 mV (see <a href="dc_voltage.html#errors">DC voltage: thermal EMFs</a>).  Noise, ground loops and pickup at the signal frequency also matter more, so low-voltage measurements need careful shielding, a single ground point and longer averaging, and their uncertainties are larger than at a few volts.
+      </p>
     </div>
   </div>
 
@@ -800,7 +931,7 @@ footer: "AC-DC Difference — Stefan"
 
       <h3>Building up the current scale</h3>
       <p>
-        Current ac-dc difference is traced to voltage ac-dc difference and built up in steps, much as voltage is stepped up range by range:
+        Current ac-dc difference is traced to voltage ac-dc difference and built up in steps, much as voltage is stepped up range by range (see <a href="#stepup">Building up the voltage scale</a>):
       </p>
       <ol>
         <li>Thermoelements used as TCCs at 5 mA to 10 mA are calibrated against the voltage standards (a thermoelement heater's ac-dc difference as a current converter is closely related to its value as a voltage converter without a range resistor).</li>
@@ -997,6 +1128,28 @@ footer: "AC-DC Difference — Stefan"
         <tr><td>Commercial lab, solid state standard</td><td>10 – 30</td><td>10 – 30</td><td>30 – 60</td><td>100 – 300</td></tr>
       </table>
       <p style="font-size: 0.9rem;">Expanded uncertainty U (k = 2) in µV/V, for voltages in the volts range.  The bottom three rows are representative ranges, not published values; actual values come from each lab's own uncertainty budget and scope of accreditation.  Uncertainties are larger at low voltage (millivolts), at high voltage (hundreds of volts), and below about 40 Hz.</p>
+
+      <h3 id="fbg-budget">Generic budget for an FBG thermal converter (not evaluated)</h3>
+      <p>
+        No measured uncertainty budget is given here for the FBG thermal converter.  The list below is only a checklist of the components such a budget would need, based on the model on this page.  It shows what each depends on and how it is expected to be handled, but the sizes still have to be found by measurement.
+      </p>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Component</th><th>Depends on</th><th>Expected handling</th></tr>
+        <tr><td>Reference standard</td><td>Calibration of the converter it is compared with</td><td>As for any comparison; likely a main contribution.</td></tr>
+        <tr><td>Wavelength noise (Type A)</td><td>Interrogator noise, \(n\,\Delta\lambda_B\), averaging, number of cycles</td><td>Reduced by averaging down to the noise floor (see <a href="#fbg-timing">timing and resolution</a>).</td></tr>
+        <tr><td>Interrogator wavelength scale</td><td>Drift of the interrogator and its wavelength reference during a cycle</td><td>Mostly removed by measuring a reference in the same sweep and by the symmetric switching sequence; the residual is evaluated from repeated cycles.</td></tr>
+        <tr><td>Response exponent n</td><td>Uncertainty of n and how closely ac and dc are matched</td><td>Small if ac and dc are set close to each other (see <a href="#n-exponent">n</a>).</td></tr>
+        <tr><td>Low-frequency error</td><td>Thermal time constant and nonlinearities</td><td>Significant only near and below the thermal corner (see <a href="#lf-model">low-frequency model</a>).</td></tr>
+        <tr><td>High-frequency error</td><td>Heater, range resistor, connector and tee</td><td>Same electrical physics as a conventional converter (see <a href="#hf-model">high-frequency model</a>).</td></tr>
+        <tr><td>DC reversal residue</td><td>Thermoelectric effects in the heater and leads</td><td>Averaged by DC+ and DC−; residue from the reversal difference.</td></tr>
+        <tr><td>Probe light heating</td><td>Absorption near the heated region and source power stability</td><td>Tested by changing the probe power (see <a href="#probe-heating">probe heating</a>).</td></tr>
+        <tr><td>Polarization and spectrum shape</td><td>Birefringence, fiber movement, source ripple</td><td>Cancels if unchanged between ac and dc; keep fibers fixed (see <a href="optical.html#fbg">FBG interrogation</a>).</td></tr>
+        <tr><td>Strain and mount</td><td>Mechanical coupling of the grating</td><td>Same for ac and dc at equal temperature; mainly affects stability and n.</td></tr>
+        <tr><td>Settling</td><td>Wait time against the time constants</td><td>Checked by lengthening the wait.</td></tr>
+        <tr><td>Tee, connectors, reference plane</td><td>Connection to the reference plane</td><td>As for a conventional converter.</td></tr>
+      </table>
+      </div>
     </div>
   </div>
 
@@ -1010,7 +1163,7 @@ footer: "AC-DC Difference — Stefan"
       <ol>
         <li><strong>SI volt and ohm:</strong> dc voltage and resistance are realized with the Josephson voltage standard and quantum Hall resistance standard (see <a href="dc_voltage.html">DC Voltage</a> and <a href="dc_resistance.html">DC Resistance</a>).</li>
         <li><strong>Primary ac-dc standards:</strong> MJTCs and specially built converters whose ac-dc difference is determined by calculation, by modeling of individual error sources, and by intercomparison of different designs.</li>
-        <li><strong>Step-up / step-down:</strong> the primary standards work at a limited range of voltage (around a few volts).  To cover higher voltages, converters of adjacent ranges are compared at a voltage both can accept, and the known value is carried up range by range (the step-up process).  A similar process with micropotentiometers or resistive dividers carries values down to millivolts.  Current is built up the same way, from thermoelements at a few milliamps through a series of shunts to 100 A (see <a href="#current">AC-DC Current Transfer</a>).</li>
+        <li><strong>Step-up / step-down:</strong> the primary standards work at a limited range of voltage (around a few volts).  To cover higher voltages, converters of adjacent ranges are compared at a voltage both can accept, and the known value is carried up range by range (the step-up process; see <a href="#stepup">Building up the voltage scale</a>).  A similar process with micropotentiometers or resistive dividers carries values down to millivolts (see <a href="#lowvoltage">Low voltages</a>).  Current is built up the same way, from thermoelements at a few milliamps through a series of shunts to 100 A (see <a href="#current">AC-DC Current Transfer</a>).</li>
         <li><strong>Working standards:</strong> national lab working standards are calibrated against the primary group and used for customer calibrations.</li>
         <li><strong>RF power:</strong> below about 100 MHz, ac-dc standards calibrate the thermistor mounts that are the reference for RF power (see <a href="#rf">AC-DC Difference and RF Power</a> and <a href="rf_power.html">RF and Microwave Power</a>).</li>
         <li><strong>Customer standards:</strong> the lab's transfer standard (e.g. an SJTC set or solid state standard) is calibrated at the national lab and in turn used to calibrate the lab's calibrators and meters.</li>
@@ -1467,6 +1620,75 @@ CalcPlot.hook(["th_tau", "th_f", "th_rh", "th_v", "th_rth", "th_a", "th_sig"], f
     points: f >= 0.01 && f <= 1000 ? [{ x: f, y: m(f), open: true, label: f + " Hz", above: true }] : [],
     caption: "Relative temperature ripple m = 1/√(1 + (2ωτ)²) for the time constant entered.  Above 2ωτ = 1 it falls in proportion to 1/f; a longer time constant moves the whole curve to lower frequencies." });
 });
+(function () {
+  function v(id) { return parseFloat(document.getElementById(id).value); }
+  function sg(y) { if (y === 0) return "0"; return (y > 0 ? "+" : "−") + String(+Math.abs(y).toPrecision(3)); }
+  function terms(fMHz, p) {
+    var f = fMHz * 1e6, w = 2 * Math.PI * f, bl = w * p.l / (p.vf * 299792458);
+    var re = Math.cos(bl), im = (p.z0 / p.r) * Math.sin(bl), dl = -(1 / Math.sqrt(re * re + im * im) - 1);
+    var rr = Math.max(p.r - p.rh, 0), x = w * rr * p.cp, zr = rr / (1 + x * x), zi = -rr * x / (1 + x * x);
+    var dc = rr > 0 && p.cp > 0 ? -(p.r / Math.sqrt(Math.pow(zr + p.rh, 2) + zi * zi) - 1) : 0;
+    var ds = Math.sqrt(p.rho / (Math.PI * f * 4e-7 * Math.PI)), e = Math.pow(p.a / ds, 4) / 48, h = p.rh / p.r;
+    var dk = (2 * h - 1) * e / 2;
+    return { line: dl, cap: dc, skin: dk, tot: dl + dc + dk, aod: p.a / ds };
+  }
+  function params() { return { l: v("hf_l") / 100, vf: v("hf_vf"), z0: v("hf_z0"), r: v("hf_r"), rh: v("hf_rh"), cp: v("hf_cp") * 1e-12, a: v("hf_a") * 1e-6, rho: v("hf_rho") * 1e-6 }; }
+  function ok(p, f) { return p.l >= 0 && p.vf > 0 && p.vf <= 1 && p.z0 > 0 && p.r > 0 && p.rh > 0 && p.rh <= p.r && p.cp >= 0 && p.a > 0 && p.rho > 0 && f > 0; }
+  function calc() {
+    var p = params(), f = v("hf_f"), out = document.getElementById("hf_out");
+    if (!ok(p, f)) { out.innerHTML = "Enter positive values, with the heater resistance not more than the input resistance and a velocity factor up to 1."; document.getElementById("hf_plot").innerHTML = ""; return; }
+    var t = terms(f, p);
+    out.innerHTML = "At " + f + " MHz: line term " + sg(t.line * 1e6) + " µV/V;  range-resistor capacitance term " + sg(t.cap * 1e6) + " µV/V;  heater skin effect " + sg(t.skin * 1e6) + " µV/V (a/δ<sub>s</sub> = " + t.aod.toPrecision(2) + (t.aod > 1 ? ", outside the range of the approximation" : "") + ")<br /><strong>Sum ≈ " + sg(t.tot * 1e6) + " µV/V</strong> (negative: less ac than dc needed)";
+    function mag(k) { return function (fx) { var y = Math.abs(terms(fx, p)[k]) * 1e6; return y > 0 ? y : NaN; }; }
+    CalcPlot.xy("hf_plot", { title: "Model terms against frequency (magnitudes)",
+      x: { min: 0.01, max: 100, log: true, label: "Frequency (MHz)", name: "f (MHz)" },
+      y: { log: true, span: 1e9, label: "|δ| (µV/V)", name: "|δ| (µV/V)" },
+      series: [{ f: mag("line"), label: "line" }, { f: mag("cap"), label: "range resistor C" }, { f: mag("skin"), label: "skin effect" }],
+      hlines: [{ y: 1, label: "1 µV/V" }],
+      points: f >= 0.01 && f <= 100 && Math.abs(t.tot) > 0 ? [{ x: f, y: Math.abs(t.tot) * 1e6, open: true, label: "sum at " + f + " MHz", above: true }] : [],
+      caption: "Each term grows about as f² (a factor of 100 per decade) while it is small.  Signs at " + f + " MHz: line " + (t.line > 0 ? "positive" : t.line < 0 ? "negative" : "zero") + ", range-resistor capacitance " + (t.cap > 0 ? "positive" : t.cap < 0 ? "negative" : "zero") + ", skin effect " + (t.skin > 0 ? "positive" : t.skin < 0 ? "negative" : "zero") + ".  Illustrative model only." });
+  }
+  ["hf_f", "hf_l", "hf_vf", "hf_z0", "hf_r", "hf_rh", "hf_cp", "hf_a", "hf_rho"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+  calc();
+})();
+(function () {
+  function v(id) { return parseFloat(document.getElementById(id).value); }
+  function calc() {
+    var u0 = v("su_u0"), uc = v("su_uc"), ul = v("su_ul"), out = document.getElementById("su_out");
+    var vs = document.getElementById("su_v").value.split(/[,;\s]+/).map(parseFloat).filter(function (x) { return x > 0; });
+    if (!(u0 >= 0 && uc >= 0 && ul >= 0) || vs.length < 1) { out.innerHTML = "Enter non-negative uncertainties and at least one voltage."; document.getElementById("su_plot").innerHTML = ""; return; }
+    var items = [], s2 = u0 * u0, rows = [];
+    vs.forEach(function (x, i) { if (i > 0) s2 += uc * uc + ul * ul; var u = Math.sqrt(s2); items.push({ label: x + " V" + (i === 0 ? " (start)" : ""), value: 2 * u }); rows.push(x + " V: U = " + String(+(2 * u).toPrecision(3))); });
+    out.innerHTML = "Expanded uncertainty (k = 2) after each step, µV/V: " + rows.join(";  ") + "<br />" + (vs.length - 1) + " steps; the last range carries " + String(+(Math.sqrt(s2) / Math.max(u0, 1e-12)).toPrecision(3)) + " times the starting standard uncertainty.";
+    CalcPlot.bars("su_plot", { items: items, label: "Expanded uncertainty U (k = 2), µV/V", fmt: function (x) { return String(+x.toPrecision(3)); }, labelWidth: 110,
+      caption: "Uncertainty accumulates with each step, growing as the square root of the number of steps when every step contributes the same amount." });
+  }
+  ["su_u0", "su_uc", "su_ul", "su_v"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+  calc();
+})();
+(function () {
+  function v(id) { return parseFloat(document.getElementById(id).value); }
+  function calc() {
+    var tau = v("fb_tau"), ts = v("fb_ts") * 1e-3, dv = Math.abs(v("fb_dv")) * 1e-6, eps = v("fb_eps") * 1e-6, dl = v("fb_dl") * 1e3, n = v("fb_n"), s1 = v("fb_s1") * 1e3, r = v("fb_r"), fl = v("fb_fl"), tm = v("fb_tm"), ut = v("fb_ut");
+    var out = document.getElementById("fb_out");
+    if (!(tau > 0 && ts >= 0 && eps > 0 && dl > 0 && n > 0 && s1 >= 0 && r > 0 && fl >= 0 && tm > 0 && ut > 0) || isNaN(dv)) { out.innerHTML = "Enter positive values."; document.getElementById("fb_plot").innerHTML = ""; return; }
+    var D = ts / (n * tau) + dv, tw = D > eps ? tau * Math.log(D / eps) : 0;
+    function sig(t) { return Math.sqrt(s1 * s1 / (r * t) + fl * fl); }
+    var sl = sig(tm), ue = sl / (n * dl) * 1e6, N = Math.max(1, Math.ceil(Math.pow(ue / ut, 2))), cyc = 4 * (tw + tm);
+    out.innerHTML = "Initial disturbance D ≈ " + String(+(D * 1e6).toPrecision(3)) + " µV/V;  wait after each switch t<sub>w</sub> ≈ " + String(+tw.toPrecision(3)) + " s (" + String(+(tw / tau).toPrecision(2)) + " τ;  from zero it would be ≈ " + String(+(tau * Math.log(1 / eps)).toPrecision(3)) + " s)" +
+      "<br />Wavelength noise after " + tm + " s of averaging: " + String(+sl.toPrecision(3)) + " fm, equivalent to " + String(+ue.toPrecision(3)) + " µV/V of input per reading" +
+      "<br />Cycle (AC, DC+, AC, DC−) ≈ " + String(+cyc.toPrecision(3)) + " s;  about " + N + " cycle" + (N > 1 ? "s" : "") + " (" + String(+(N * cyc / 60).toPrecision(3)) + " min) for a Type A uncertainty of " + ut + " µV/V";
+    CalcPlot.xy("fb_plot", { title: "Input-equivalent resolution against averaging time",
+      x: { min: 0.01, max: 1000, log: true, label: "Averaging time per reading (s)", name: "t (s)" },
+      y: { log: true, span: 1e5, label: "Resolution (µV/V)", name: "µV/V" },
+      series: [{ f: function (t) { return sig(t) / (n * dl) * 1e6; } }],
+      hlines: [{ y: fl / (n * dl) * 1e6, label: "noise floor", below: fl / (n * dl) * 1e6 <= ut, left: true }, { y: ut, label: "target", dash: "2 3", below: fl / (n * dl) * 1e6 > ut }],
+      points: tm >= 0.01 && tm <= 1000 ? [{ x: tm, y: ue, open: true, label: tm + " s", above: true }] : [],
+      caption: "White noise averages down as 1/√t until the floor set by flicker noise and drift; past that point more cycles, not longer readings, reduce the uncertainty." });
+  }
+  ["fb_tau", "fb_ts", "fb_dv", "fb_eps", "fb_dl", "fb_n", "fb_s1", "fb_r", "fb_fl", "fb_tm", "fb_ut"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+  calc();
+})();
   </script>
 
  {% include footer.html %}
