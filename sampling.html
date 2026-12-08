@@ -1,0 +1,652 @@
+---
+footer: "Sampling and Waveform Metrology — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sampling and Waveform Metrology</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 8em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Sampling and Waveform Metrology</h2>
+    <div class="card">
+      <p>
+        Most modern electrical measurements are made by <strong>sampling</strong>: an analog-to-digital converter (ADC) records the instantaneous value of a signal at regular instants, and the quantity of interest (RMS voltage, power, phase, harmonic content, rise time) is calculated from the samples.  Sampling DMMs, digitizers, power analyzers, phasor measurement units and digital oscilloscopes all work this way.  Sampling metrology is the study of how well those calculated values represent the real signal, and how they are made traceable.
+      </p>
+      <p>
+        It connects several other pages: sampling is an alternative to thermal transfer for ac voltage (<a href="ac-dcdifference.html">AC-DC Difference</a>), the basis of sampling wattmeters (<a href="power.html">Current, Power and Energy</a>), depends on the timing accuracy of the sample clock (<a href="time_frequency.html">Time and Frequency</a>), and is tied to the volt through Josephson waveform synthesizers (<a href="dc_voltage.html">DC Voltage</a>).  Oscilloscope calibration is covered on <a href="instrument_calibration.html">Instrument Calibration</a>.
+      </p>
+      <div class="tip">
+        <strong>Three questions for any sampled measurement.</strong>  Is the sampling fast enough (aliasing)?  Is each sample accurate enough (gain, linearity, noise, quantization, timing jitter)?  Is the calculation right for the signal (whole periods, windowing, bandwidth)?
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#devices">Instruments and Standards</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#algorithms">Sampling Measurement Methods</a></li>
+        <li><a href="#scope">Oscilloscopes and Pulse Parameters</a></li>
+        <li><a href="#josephson">Josephson Waveform Standards and JAWS</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History of Sampling and Waveform Metrology</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Instruments and Standards</h2>
+    <div class="card">
+      <ul>
+        <li>Primary and reference standards (national labs)</li>
+          <ul>
+          <li>Programmable Josephson voltage standards producing stepwise-approximated waveforms</li>
+          <li>Pulse-driven Josephson arbitrary waveform synthesizers (JAWS), with quantum-accurate ac waveforms</li>
+          <li>Electro-optic sampling systems for calibrating fast photodiodes, pulse generators and oscilloscopes</li>
+          </ul>
+        <li>Sampling instruments</li>
+          <ul>
+          <li>High-resolution DMMs with digitizing modes (for example the Keysight/HP 3458A)</li>
+          <li>Digitizers and data-acquisition cards (16 to 24 bits at audio frequencies; 8 to 14 bits at GHz rates)</li>
+          <li>Sampling power analyzers and phasor measurement units</li>
+          <li>Real-time and equivalent-time sampling oscilloscopes</li>
+          </ul>
+        <li>Supporting equipment</li>
+          <ul>
+          <li>Low-distortion sine sources and ac calibrators</li>
+          <li>Fast-edge (step) generators and leveled sine generators for oscilloscope calibration</li>
+          <li>Frequency references for the sample clock (10 MHz, 1 PPS)</li>
+          <li>Anti-alias filters and precision buffer amplifiers</li>
+          </ul>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>The sampling theorem and aliasing</h3>
+      <p>
+        A signal containing no frequencies at or above \(f_s/2\) (the <strong>Nyquist frequency</strong>) is completely determined by samples taken at rate \(f_s\).  Any component above \(f_s/2\) is not lost but <strong>aliased</strong>: it appears in the samples at a lower frequency,
+      </p>
+      \[
+        f_{alias} = \left| f - k f_s \right|, \quad k \text{ the integer that brings } f_{alias} \text{ into } 0 \ldots f_s/2
+      \]
+      <figure>
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 9 Hz sine wave sampled at 10 samples per second appears as a 1 Hz sine wave">
+          <line x1="60" y1="110" x2="590" y2="110" stroke="#d5dde8"/>
+          <polyline fill="none" stroke="#7f8c8d" stroke-width="1.5" points="60.0,110.0 61.3,100.1 62.6,90.5 63.9,81.2 65.2,72.5 66.5,64.5 67.8,57.5 69.1,51.5 70.4,46.7 71.7,43.1 73.0,40.9 74.3,40.0 75.6,40.6 76.9,42.5 78.2,45.8 79.5,50.3 80.8,56.1 82.1,62.9 83.4,70.7 84.7,79.2 86.0,88.4 87.3,98.0 88.6,107.8 89.9,117.7 91.2,127.4 92.5,136.8 93.8,145.6 95.1,153.8 96.4,161.0 97.7,167.3 99.0,172.4 100.3,176.2 101.6,178.8 102.9,179.9 104.2,179.7 105.5,178.1 106.8,175.1 108.1,170.8 109.4,165.3 110.7,158.7 112.0,151.1 113.3,142.8 114.6,133.7 115.9,124.2 117.2,114.4 118.5,104.5 119.8,94.7 121.1,85.3 122.4,76.3 123.7,68.0 125.0,60.5 126.3,54.0 127.6,48.7 128.9,44.5 130.2,41.7 131.5,40.2 132.8,40.1 134.1,41.5 135.4,44.1 136.7,48.1 138.0,53.4 139.3,59.7 140.6,67.1 141.9,75.3 143.2,84.2 144.5,93.7 145.8,103.4 147.1,113.3 148.4,123.1 149.7,132.7 151.0,141.8 152.3,150.3 153.6,157.9 154.9,164.6 156.2,170.3 157.5,174.7 158.8,177.8 160.1,179.6 161.4,180.0 162.7,179.0 164.0,176.6 165.3,172.9 166.6,167.9 167.9,161.8 169.2,154.6 170.5,146.6 171.8,137.8 173.1,128.5 174.4,118.8 175.7,108.9 177.0,99.0 178.3,89.4 179.6,80.2 180.9,71.6 182.2,63.7 183.5,56.8 184.8,50.9 186.1,46.2 187.4,42.8 188.7,40.7 190.0,40.0 191.3,40.7 192.6,42.8 193.9,46.2 195.2,50.9 196.5,56.8 197.8,63.7 199.1,71.6 200.4,80.2 201.7,89.4 203.0,99.0 204.3,108.9 205.6,118.8 206.9,128.5 208.2,137.8 209.5,146.6 210.8,154.6 212.1,161.8 213.4,167.9 214.7,172.9 216.0,176.6 217.3,179.0 218.6,180.0 219.9,179.6 221.2,177.8 222.5,174.7 223.8,170.3 225.1,164.6 226.4,157.9 227.7,150.3 229.0,141.8 230.3,132.7 231.6,123.1 232.9,113.3 234.2,103.4 235.5,93.7 236.8,84.2 238.1,75.3 239.4,67.1 240.7,59.7 242.0,53.4 243.3,48.1 244.6,44.1 245.9,41.5 247.2,40.1 248.5,40.2 249.8,41.7 251.1,44.5 252.4,48.7 253.7,54.0 255.0,60.5 256.3,68.0 257.6,76.3 258.9,85.3 260.2,94.7 261.5,104.5 262.8,114.4 264.1,124.2 265.4,133.7 266.7,142.8 268.0,151.1 269.3,158.7 270.6,165.3 271.9,170.8 273.2,175.1 274.5,178.1 275.8,179.7 277.1,179.9 278.4,178.8 279.7,176.2 281.0,172.4 282.3,167.3 283.6,161.0 284.9,153.8 286.2,145.6 287.5,136.8 288.8,127.4 290.1,117.7 291.4,107.8 292.7,98.0 294.0,88.4 295.3,79.2 296.6,70.7 297.9,62.9 299.2,56.1 300.5,50.3 301.8,45.8 303.1,42.5 304.4,40.6 305.7,40.0 307.0,40.9 308.3,43.1 309.6,46.7 310.9,51.5 312.2,57.5 313.5,64.5 314.8,72.5 316.1,81.2 317.4,90.5 318.7,100.1 320.0,110.0 321.3,119.9 322.6,129.5 323.9,138.8 325.2,147.5 326.5,155.5 327.8,162.5 329.1,168.5 330.4,173.3 331.7,176.9 333.0,179.1 334.3,180.0 335.6,179.4 336.9,177.5 338.2,174.2 339.5,169.7 340.8,163.9 342.1,157.1 343.4,149.3 344.7,140.8 346.0,131.6 347.3,122.0 348.6,112.2 349.9,102.3 351.2,92.6 352.5,83.2 353.8,74.4 355.1,66.2 356.4,59.0 357.7,52.7 359.0,47.6 360.3,43.8 361.6,41.2 362.9,40.1 364.2,40.3 365.5,41.9 366.8,44.9 368.1,49.2 369.4,54.7 370.7,61.3 372.0,68.9 373.3,77.2 374.6,86.3 375.9,95.8 377.2,105.6 378.5,115.5 379.8,125.3 381.1,134.7 382.4,143.7 383.7,152.0 385.0,159.5 386.3,166.0 387.6,171.3 388.9,175.5 390.2,178.3 391.5,179.8 392.8,179.9 394.1,178.5 395.4,175.9 396.7,171.9 398.0,166.6 399.3,160.3 400.6,152.9 401.9,144.7 403.2,135.8 404.5,126.3 405.8,116.6 407.1,106.7 408.4,96.9 409.7,87.3 411.0,78.2 412.3,69.7 413.6,62.1 414.9,55.4 416.2,49.7 417.5,45.3 418.8,42.2 420.1,40.4 421.4,40.0 422.7,41.0 424.0,43.4 425.3,47.1 426.6,52.1 427.9,58.2 429.2,65.4 430.5,73.4 431.8,82.2 433.1,91.5 434.4,101.2 435.7,111.1 437.0,121.0 438.3,130.6 439.6,139.8 440.9,148.4 442.2,156.3 443.5,163.2 444.8,169.1 446.1,173.8 447.4,177.2 448.7,179.3 450.0,180.0 451.3,179.3 452.6,177.2 453.9,173.8 455.2,169.1 456.5,163.2 457.8,156.3 459.1,148.4 460.4,139.8 461.7,130.6 463.0,121.0 464.3,111.1 465.6,101.2 466.9,91.5 468.2,82.2 469.5,73.4 470.8,65.4 472.1,58.2 473.4,52.1 474.7,47.1 476.0,43.4 477.3,41.0 478.6,40.0 479.9,40.4 481.2,42.2 482.5,45.3 483.8,49.7 485.1,55.4 486.4,62.1 487.7,69.7 489.0,78.2 490.3,87.3 491.6,96.9 492.9,106.7 494.2,116.6 495.5,126.3 496.8,135.8 498.1,144.7 499.4,152.9 500.7,160.3 502.0,166.6 503.3,171.9 504.6,175.9 505.9,178.5 507.2,179.9 508.5,179.8 509.8,178.3 511.1,175.5 512.4,171.3 513.7,166.0 515.0,159.5 516.3,152.0 517.6,143.7 518.9,134.7 520.2,125.3 521.5,115.5 522.8,105.6 524.1,95.8 525.4,86.3 526.7,77.2 528.0,68.9 529.3,61.3 530.6,54.7 531.9,49.2 533.2,44.9 534.5,41.9 535.8,40.3 537.1,40.1 538.4,41.2 539.7,43.8 541.0,47.6 542.3,52.7 543.6,59.0 544.9,66.2 546.2,74.4 547.5,83.2 548.8,92.6 550.1,102.3 551.4,112.2 552.7,122.0 554.0,131.6 555.3,140.8 556.6,149.3 557.9,157.1 559.2,163.9 560.5,169.7 561.8,174.2 563.1,177.5 564.4,179.4 565.7,180.0 567.0,179.1 568.3,176.9 569.6,173.3 570.9,168.5 572.2,162.5 573.5,155.5 574.8,147.5 576.1,138.8 577.4,129.5 578.7,119.9 580.0,110.0"/>
+          <polyline fill="none" stroke="#b03a2e" stroke-width="2.4" stroke-dasharray="7 4" points="60.0,110.0 62.6,112.2 65.2,114.4 67.8,116.6 70.4,118.8 73.0,121.0 75.6,123.1 78.2,125.3 80.8,127.4 83.4,129.5 86.0,131.6 88.6,133.7 91.2,135.8 93.8,137.8 96.4,139.8 99.0,141.8 101.6,143.7 104.2,145.6 106.8,147.5 109.4,149.3 112.0,151.1 114.6,152.9 117.2,154.6 119.8,156.3 122.4,157.9 125.0,159.5 127.6,161.0 130.2,162.5 132.8,163.9 135.4,165.3 138.0,166.6 140.6,167.9 143.2,169.1 145.8,170.3 148.4,171.3 151.0,172.4 153.6,173.3 156.2,174.2 158.8,175.1 161.4,175.9 164.0,176.6 166.6,177.2 169.2,177.8 171.8,178.3 174.4,178.8 177.0,179.1 179.6,179.4 182.2,179.7 184.8,179.9 187.4,180.0 190.0,180.0 192.6,180.0 195.2,179.9 197.8,179.7 200.4,179.4 203.0,179.1 205.6,178.8 208.2,178.3 210.8,177.8 213.4,177.2 216.0,176.6 218.6,175.9 221.2,175.1 223.8,174.2 226.4,173.3 229.0,172.4 231.6,171.3 234.2,170.3 236.8,169.1 239.4,167.9 242.0,166.6 244.6,165.3 247.2,163.9 249.8,162.5 252.4,161.0 255.0,159.5 257.6,157.9 260.2,156.3 262.8,154.6 265.4,152.9 268.0,151.1 270.6,149.3 273.2,147.5 275.8,145.6 278.4,143.7 281.0,141.8 283.6,139.8 286.2,137.8 288.8,135.8 291.4,133.7 294.0,131.6 296.6,129.5 299.2,127.4 301.8,125.3 304.4,123.1 307.0,121.0 309.6,118.8 312.2,116.6 314.8,114.4 317.4,112.2 320.0,110.0 322.6,107.8 325.2,105.6 327.8,103.4 330.4,101.2 333.0,99.0 335.6,96.9 338.2,94.7 340.8,92.6 343.4,90.5 346.0,88.4 348.6,86.3 351.2,84.2 353.8,82.2 356.4,80.2 359.0,78.2 361.6,76.3 364.2,74.4 366.8,72.5 369.4,70.7 372.0,68.9 374.6,67.1 377.2,65.4 379.8,63.7 382.4,62.1 385.0,60.5 387.6,59.0 390.2,57.5 392.8,56.1 395.4,54.7 398.0,53.4 400.6,52.1 403.2,50.9 405.8,49.7 408.4,48.7 411.0,47.6 413.6,46.7 416.2,45.8 418.8,44.9 421.4,44.1 424.0,43.4 426.6,42.8 429.2,42.2 431.8,41.7 434.4,41.2 437.0,40.9 439.6,40.6 442.2,40.3 444.8,40.1 447.4,40.0 450.0,40.0 452.6,40.0 455.2,40.1 457.8,40.3 460.4,40.6 463.0,40.9 465.6,41.2 468.2,41.7 470.8,42.2 473.4,42.8 476.0,43.4 478.6,44.1 481.2,44.9 483.8,45.8 486.4,46.7 489.0,47.6 491.6,48.7 494.2,49.7 496.8,50.9 499.4,52.1 502.0,53.4 504.6,54.7 507.2,56.1 509.8,57.5 512.4,59.0 515.0,60.5 517.6,62.1 520.2,63.7 522.8,65.4 525.4,67.1 528.0,68.9 530.6,70.7 533.2,72.5 535.8,74.4 538.4,76.3 541.0,78.2 543.6,80.2 546.2,82.2 548.8,84.2 551.4,86.3 554.0,88.4 556.6,90.5 559.2,92.6 561.8,94.7 564.4,96.9 567.0,99.0 569.6,101.2 572.2,103.4 574.8,105.6 577.4,107.8 580.0,110.0"/>
+          <g fill="#0a3d62"><circle cx="60.0" cy="110.0" r="5"/> <circle cx="112.0" cy="151.1" r="5"/> <circle cx="164.0" cy="176.6" r="5"/> <circle cx="216.0" cy="176.6" r="5"/> <circle cx="268.0" cy="151.1" r="5"/> <circle cx="320.0" cy="110.0" r="5"/> <circle cx="372.0" cy="68.9" r="5"/> <circle cx="424.0" cy="43.4" r="5"/> <circle cx="476.0" cy="43.4" r="5"/> <circle cx="528.0" cy="68.9" r="5"/> <circle cx="580.0" cy="110.0" r="5"/></g>
+          <g font-size="12" text-anchor="middle">
+            <text x="320" y="215" fill="#0a3d62">time (1 s)</text>
+            <text x="160" y="25" fill="#7f8c8d">signal: 9 Hz</text>
+            <text x="470" y="25" fill="#b03a2e">what the samples show: 1 Hz</text>
+          </g>
+        </svg>
+        <figcaption>A 9 Hz signal sampled at 10 samples per second (Nyquist frequency 5 Hz).  The samples (dots) are exactly those of a 1 Hz signal, and nothing in the data shows that the true frequency was 9 Hz.</figcaption>
+      </figure>
+      <p>
+        Aliasing cannot be removed after sampling, so it is prevented by an analog <strong>anti-alias filter</strong> before the ADC, or by knowing the signal's spectrum in advance (as in equivalent-time sampling of repetitive signals, where aliasing is used deliberately).
+      </p>
+
+      <h3>Quantization and resolution</h3>
+      <p>
+        An ideal \(N\)-bit ADC with full-scale range \(FSR\) has a step (LSB) of \(q = FSR/2^N\).  The rounding error is spread uniformly over ±q/2, so its RMS value is \(q/\sqrt{12}\).  For a full-scale sine wave this gives the ideal signal-to-noise ratio
+      </p>
+      \[
+        \text{SNR}_{ideal} = 6.02\,N + 1.76\ \text{dB}
+      \]
+      <p>
+        Real converters add noise and distortion.  The measured signal-to-noise-and-distortion ratio (SINAD) defines the <strong>effective number of bits</strong>,
+      </p>
+      \[
+        \text{ENOB} = \frac{\text{SINAD} - 1.76}{6.02}
+      \]
+      <p>
+        which is usually several bits fewer than the nominal resolution.  <strong>Differential nonlinearity</strong> (DNL) is the deviation of each code width from 1 LSB, and <strong>integral nonlinearity</strong> (INL) is the deviation of the transfer curve from a straight line; INL causes harmonic distortion and amplitude-dependent gain error.
+      </p>
+
+      <h3>Timing jitter and aperture</h3>
+      <p>
+        If the sampling instant varies randomly with RMS value \(\sigma_t\) (<strong>jitter</strong>), the sampled value of a sine wave of frequency \(f\) has an error proportional to its slope.  The jitter-limited SNR is
+      </p>
+      \[
+        \text{SNR}_{jitter} = -20\log_{10}\left(2\pi f \sigma_t\right)\ \text{dB}
+      \]
+      <p>
+        so 1 ps of jitter limits a 100 MHz measurement to about 64 dB (about 10 bits), regardless of the ADC's resolution.  The <strong>aperture</strong> (the finite time over which each sample is taken) acts as a low-pass filter; for an integrating sampler with aperture \(t_a\), the response to a sine is \(\text{sinc}(\pi f t_a) = \sin(\pi f t_a)/(\pi f t_a)\), which must be corrected in precise work.
+      </p>
+
+      <div class="calc" id="adccalc">
+        <strong>ADC resolution, jitter and rise time calculator</strong><br />
+        <label>Resolution N (bits)</label> <input id="ad_n" type="number" value="16" step="1" /><br />
+        <label>Full-scale range (V peak-to-peak)</label> <input id="ad_fsr" type="number" value="2" step="any" /><br />
+        <label>Signal frequency (Hz)</label> <input id="ad_f" type="number" value="1000000" step="any" /><br />
+        <label>Clock jitter, RMS (ps)</label> <input id="ad_j" type="number" value="1" step="any" /><br />
+        <label>Bandwidth for rise time (MHz)</label> <input id="ad_bw" type="number" value="100" step="any" /><br />
+        <div class="out" id="ad_out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="algorithms">
+    <h2>Sampling Measurement Methods</h2>
+    <div class="card">
+      <h3>RMS from samples</h3>
+      <p>
+        For \(M\) samples \(v_k\) covering exactly a whole number of periods, the RMS value is
+      </p>
+      \[
+        V_{RMS} = \sqrt{\frac{1}{M}\sum_{k=0}^{M-1} v_k^2}
+      \]
+      <p>
+        If the record does not contain a whole number of periods, the result has an error that depends on the phase at which the record starts.  The remedies are <strong>synchronous (coherent) sampling</strong>, where the sample clock is locked to the signal so that the record covers an exact number of periods; windowing; or fitting.
+      </p>
+      <h3>Sine fitting and spectral analysis</h3>
+      <ul>
+        <li><strong>Sine fitting</strong> (IEEE Std 1057 and 1241): a least-squares fit of \(A\cos(2\pi f t) + B\sin(2\pi f t) + C\) (three-parameter fit with known frequency, or four-parameter fit including \(f\)) gives amplitude, phase and offset.  The residuals give the noise and distortion, from which SINAD and ENOB are found.</li>
+        <li><strong>Discrete Fourier transform (DFT/FFT)</strong>: gives amplitude and phase at each frequency.  Without coherent sampling, energy from one frequency spreads into neighbouring bins (<strong>spectral leakage</strong>); a window function (Hann, Blackman-Harris, flat-top) reduces leakage at the cost of frequency resolution, and the amplitude must be corrected for the window's gain.</li>
+      </ul>
+      <h3>Sampling compared with thermal transfer</h3>
+      <p>
+        Thermal converters measure the true RMS by heating and remain the most accurate ac voltage standards over a wide frequency range (see <a href="ac-dcdifference.html">AC-DC Difference</a>).  Sampling methods can reach a few µV/V at low frequencies, give phase and harmonic information that thermal methods cannot, and are essential for power and non-sinusoidal waveforms.  A well-known algorithm by Swerlein (1991) achieved about 10 ppm accuracy for ac voltage with a sampling DMM, by combining synchronous sampling with corrections for the sampler's aperture and bandwidth.  At higher frequencies, ADC bandwidth, jitter and settling limit sampling, and thermal methods remain the reference.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="scope">
+    <h2>Oscilloscopes and Pulse Parameters</h2>
+    <div class="card">
+      <h3>Bandwidth and rise time</h3>
+      <p>
+        An oscilloscope's analog front end limits how fast a signal it can follow.  For a response close to Gaussian, the 10 % to 90 % rise time and the −3 dB bandwidth are related by approximately
+      </p>
+      \[
+        t_r \approx \frac{0.35}{BW}
+      \]
+      <p>
+        (the theoretical Gaussian value is about 0.34).  Instruments with a flatter, sharper roll-off have a larger constant, about 0.4 to 0.5, and the Gaussian formulas do not apply to them; use the manufacturer's stated rise time.  The displayed rise time combines the signal's own rise time with the instrument's, approximately in root-sum-square for Gaussian-like responses: \(t_{displayed} \approx \sqrt{t_{signal}^2 + t_{scope}^2}\).  To measure a rise time to within a few percent, the oscilloscope must be several times faster than the signal.
+      </p>
+      <h3>Real-time and equivalent-time sampling</h3>
+      <ul>
+        <li><strong>Real-time</strong> oscilloscopes sample fast enough to capture a single event (the sample rate must exceed twice the bandwidth, and in practice is usually 2.5 to 5 times higher).</li>
+        <li><strong>Equivalent-time</strong> (sampling) oscilloscopes take one or a few samples on each repetition of a repetitive signal, moving the sampling instant slightly each time.  They reach very high bandwidths (tens of GHz and more) with high-resolution ADCs, but only for repetitive signals and with a stable trigger.</li>
+      </ul>
+      <h3>Pulse parameters</h3>
+      <p>
+        IEEE Std 181 defines the terms and calculation methods for transitions and pulses: the state levels (base and top), the 10 % and 90 % reference levels, rise and fall time, overshoot, undershoot, settling and pulse duration.  Using a standard definition matters: rise times computed from different state-level algorithms on the same waveform can differ noticeably.
+      </p>
+      <h3>Oscilloscope calibration</h3>
+      <ul>
+        <li><strong>Vertical (dc) gain</strong> with a dc or square-wave calibrator.</li>
+        <li><strong>Bandwidth</strong> with a leveled sine-wave generator: find the frequency where the displayed amplitude falls to 70.7 % (−3 dB) of its low-frequency value.</li>
+        <li><strong>Time base</strong> with time markers or a frequency referenced to a calibrated standard.</li>
+        <li><strong>Rise time / step response</strong> with a fast-edge generator whose own transition time is known and much shorter.</li>
+      </ul>
+      <p>
+        At national laboratories, the impulse response of fast oscilloscopes and photodiodes is measured with <strong>electro-optic sampling</strong>, which uses ultrafast laser pulses to sample the electric field directly.  NIST calibrates reference photodiodes this way (to about 110 GHz) and uses them as known pulse sources to calibrate the magnitude and phase response of sampling oscilloscopes; NPL and PTB offer similar services.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="josephson">
+    <h2>Josephson Waveform Standards</h2>
+    <div class="card">
+      <p>
+        A Josephson junction driven at frequency \(f\) produces a voltage that is an exact multiple of \(f/K_J\) (see <a href="dc_voltage.html">DC Voltage</a>).  Two approaches extend this to waveforms:
+      </p>
+      <ul>
+        <li><strong>Programmable Josephson voltage standards</strong> switch segments of a series array on and off, producing a stepwise approximation of a sine wave whose step levels are quantum-accurate.  The transitions between steps are not quantized, which limits accuracy at higher frequencies; this is reduced by measuring differentially against the unknown signal and sampling only the flat parts of each step.  This approach underlies the "ac quantum voltmeter".</li>
+        <li><strong>Pulse-driven Josephson arbitrary waveform synthesizers (JAWS)</strong> drive the array with a coded stream of short pulses.  Every pulse is quantized, so the whole waveform, not only its flat parts, is known from fundamental constants.  JAWS is described in detail below.</li>
+      </ul>
+      <p>
+        These sources make it possible to test a sampling system against a waveform whose amplitude and shape are known from fundamental constants.
+      </p>
+
+      <h3 id="jaws">The Josephson Arbitrary Waveform Synthesizer (JAWS)</h3>
+      <p>
+        JAWS grew out of the pulse-driven Josephson voltage standard proposed and demonstrated at NIST by Samuel Benz and Clark Hamilton (1996).  The key fact is that when a Josephson junction is driven by a short current pulse of the right size, it emits a voltage pulse whose time integral is exactly one flux quantum:
+      </p>
+      \[
+        \int V\,dt = \Phi_0 = \frac{h}{2e} = \frac{1}{K_J} \approx 2.068 \times 10^{-15}\ \text{V·s}
+      \]
+      <p>
+        The pulse shape does not matter; only its area is fixed.  For an array of \(N\) junctions in series, each driven on quantum step \(n\), the voltage averaged over a short time is set by the pulse rate \(f_p(t)\):
+      </p>
+      \[
+        V(t) = \frac{n\,N\,f_p(t)}{K_J}, \qquad V_{max} = \frac{n\,N\,f_{clock}}{K_J}
+      \]
+      <p>
+        By making the pulse rate follow the desired waveform, any waveform can be synthesized, and its voltage at every instant is fixed by \(K_J\) (exact in the SI since 2019) and the clock frequency, which is referenced to a frequency standard (<a href="time_frequency.html">Time and Frequency</a>).  Unlike a programmable Josephson standard, there are no unquantized transitions.
+      </p>
+      <figure>
+        <svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A delta-sigma coded train of positive and negative quantized pulses, and the sine wave obtained after low-pass filtering">
+          <line x1="60" y1="75" x2="600" y2="75" stroke="#d5dde8"/>
+          <line x1="85.3" y1="75" x2="85.3" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="102.2" y1="75" x2="102.2" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="113.4" y1="75" x2="113.4" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="124.7" y1="75" x2="124.7" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="135.9" y1="75" x2="135.9" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="141.6" y1="75" x2="141.6" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="152.8" y1="75" x2="152.8" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="158.4" y1="75" x2="158.4" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="164.1" y1="75" x2="164.1" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="169.7" y1="75" x2="169.7" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="180.9" y1="75" x2="180.9" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="186.6" y1="75" x2="186.6" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="192.2" y1="75" x2="192.2" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="197.8" y1="75" x2="197.8" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="203.4" y1="75" x2="203.4" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="209.1" y1="75" x2="209.1" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="220.3" y1="75" x2="220.3" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="225.9" y1="75" x2="225.9" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="231.6" y1="75" x2="231.6" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="242.8" y1="75" x2="242.8" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="248.4" y1="75" x2="248.4" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="254.1" y1="75" x2="254.1" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="265.3" y1="75" x2="265.3" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="276.6" y1="75" x2="276.6" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="287.8" y1="75" x2="287.8" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="304.7" y1="75" x2="304.7" y2="35" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="355.3" y1="75" x2="355.3" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="372.2" y1="75" x2="372.2" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="383.4" y1="75" x2="383.4" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="394.7" y1="75" x2="394.7" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="405.9" y1="75" x2="405.9" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="411.6" y1="75" x2="411.6" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="417.2" y1="75" x2="417.2" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="428.4" y1="75" x2="428.4" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="434.1" y1="75" x2="434.1" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="439.7" y1="75" x2="439.7" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="450.9" y1="75" x2="450.9" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="456.6" y1="75" x2="456.6" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="462.2" y1="75" x2="462.2" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="467.8" y1="75" x2="467.8" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="473.4" y1="75" x2="473.4" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="479.1" y1="75" x2="479.1" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="490.3" y1="75" x2="490.3" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="495.9" y1="75" x2="495.9" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="501.6" y1="75" x2="501.6" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="507.2" y1="75" x2="507.2" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="518.4" y1="75" x2="518.4" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="524.1" y1="75" x2="524.1" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="535.3" y1="75" x2="535.3" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="546.6" y1="75" x2="546.6" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="557.8" y1="75" x2="557.8" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="574.7" y1="75" x2="574.7" y2="115" stroke="#0a3d62" stroke-width="2"/>
+          <line x1="60" y1="185" x2="600" y2="185" stroke="#d5dde8"/>
+          <polyline fill="none" stroke="#b03a2e" stroke-width="2.4" points="60.0,185.0 62.7,183.6 65.4,182.2 68.1,180.8 70.8,179.4 73.5,178.0 76.2,176.6 78.9,175.2 81.6,173.8 84.3,172.4 87.0,171.1 89.7,169.8 92.4,168.4 95.1,167.1 97.8,165.8 100.5,164.6 103.2,163.3 105.9,162.1 108.6,160.9 111.3,159.7 114.0,158.5 116.7,157.4 119.4,156.3 122.1,155.2 124.8,154.2 127.5,153.2 130.2,152.2 132.9,151.2 135.6,150.3 138.3,149.4 141.0,148.6 143.7,147.8 146.4,147.0 149.1,146.3 151.8,145.6 154.5,144.9 157.2,144.3 159.9,143.7 162.6,143.2 165.3,142.7 168.0,142.2 170.7,141.8 173.4,141.4 176.1,141.1 178.8,140.8 181.5,140.6 184.2,140.4 186.9,140.2 189.6,140.1 192.3,140.0 195.0,140.0 197.7,140.0 200.4,140.1 203.1,140.2 205.8,140.4 208.5,140.6 211.2,140.8 213.9,141.1 216.6,141.4 219.3,141.8 222.0,142.2 224.7,142.7 227.4,143.2 230.1,143.7 232.8,144.3 235.5,144.9 238.2,145.6 240.9,146.3 243.6,147.0 246.3,147.8 249.0,148.6 251.7,149.4 254.4,150.3 257.1,151.2 259.8,152.2 262.5,153.2 265.2,154.2 267.9,155.2 270.6,156.3 273.3,157.4 276.0,158.5 278.7,159.7 281.4,160.9 284.1,162.1 286.8,163.3 289.5,164.6 292.2,165.8 294.9,167.1 297.6,168.4 300.3,169.8 303.0,171.1 305.7,172.4 308.4,173.8 311.1,175.2 313.8,176.6 316.5,178.0 319.2,179.4 321.9,180.8 324.6,182.2 327.3,183.6 330.0,185.0 332.7,186.4 335.4,187.8 338.1,189.2 340.8,190.6 343.5,192.0 346.2,193.4 348.9,194.8 351.6,196.2 354.3,197.6 357.0,198.9 359.7,200.2 362.4,201.6 365.1,202.9 367.8,204.2 370.5,205.4 373.2,206.7 375.9,207.9 378.6,209.1 381.3,210.3 384.0,211.5 386.7,212.6 389.4,213.7 392.1,214.8 394.8,215.8 397.5,216.8 400.2,217.8 402.9,218.8 405.6,219.7 408.3,220.6 411.0,221.4 413.7,222.2 416.4,223.0 419.1,223.7 421.8,224.4 424.5,225.1 427.2,225.7 429.9,226.3 432.6,226.8 435.3,227.3 438.0,227.8 440.7,228.2 443.4,228.6 446.1,228.9 448.8,229.2 451.5,229.4 454.2,229.6 456.9,229.8 459.6,229.9 462.3,230.0 465.0,230.0 467.7,230.0 470.4,229.9 473.1,229.8 475.8,229.6 478.5,229.4 481.2,229.2 483.9,228.9 486.6,228.6 489.3,228.2 492.0,227.8 494.7,227.3 497.4,226.8 500.1,226.3 502.8,225.7 505.5,225.1 508.2,224.4 510.9,223.7 513.6,223.0 516.3,222.2 519.0,221.4 521.7,220.6 524.4,219.7 527.1,218.8 529.8,217.8 532.5,216.8 535.2,215.8 537.9,214.8 540.6,213.7 543.3,212.6 546.0,211.5 548.7,210.3 551.4,209.1 554.1,207.9 556.8,206.7 559.5,205.4 562.2,204.2 564.9,202.9 567.6,201.6 570.3,200.2 573.0,198.9 575.7,197.6 578.4,196.2 581.1,194.8 583.8,193.4 586.5,192.0 589.2,190.6 591.9,189.2 594.6,187.8 597.3,186.4 600.0,185.0"/>
+          <g font-size="12">
+            <text x="60" y="22" fill="#0a3d62">array output: quantized pulses, each of area N·h/2e (density follows the code)</text>
+            <text x="60" y="134" fill="#b03a2e">after low-pass filtering (or within the measurement band): a quantum-accurate sine wave</text>
+            <text x="330" y="245" fill="#0a3d62" text-anchor="middle">one period of the synthesized waveform</text>
+          </g>
+        </svg>
+        <figcaption>Principle of the JAWS.  A delta-sigma algorithm turns the desired waveform into a three-level code (+1, 0, −1).  Each code pulse makes every junction in the array emit one quantized voltage pulse whose time integral is exactly \(h/2e\), so the local pulse density sets the voltage.  The coding noise is pushed to high frequencies, far above the signal (only a few pulses per period are drawn here; a real code uses thousands to millions per period).</figcaption>
+      </figure>
+      <h4>How the pulses are made</h4>
+      <ul>
+        <li><strong>Delta-sigma coding.</strong>  A computer encodes the target waveform (one or more whole periods) as a digital pattern using a delta-sigma algorithm.  The pattern is loaded into a high-speed pulse pattern generator clocked at roughly 10–15 GHz (Benz's 1998 demonstration used up to 12 Gbit/s; PTB uses a 15 GHz pulse repetition frequency) and played continuously.  Delta-sigma coding pushes the coding (quantization) noise to frequencies far above the signal, where it is filtered out or ignored, leaving very low distortion in the signal band.</li>
+        <li><strong>Bipolar output.</strong>  Positive and negative voltages need positive and negative pulses, so the code is three-level (+1, 0, −1).  To avoid needing a dc-coupled, high-speed, bipolar pulse source, NIST developed an ac-coupled bias: the pulses are coupled through a high-pass filter, and the low-frequency part that is removed is replaced by a separate <strong>compensation current</strong> applied directly to the array.</li>
+        <li><strong>Many junctions.</strong>  Because each junction gives at most \(f_{clock}/K_J\) (about 31 µV at 15 GHz), a 1 V rms output needs tens of thousands of junctions in series.  These are split into several arrays on one or two chips, each array fed with its own pulse channel or through on-chip microwave dividers, and the arrays are connected in series at low frequency.</li>
+        <li><strong>Operating margin.</strong>  The output is quantum-accurate only while every junction stays on its intended step.  This is checked by varying the bias current (and other bias parameters) and confirming that the output does not change; the width of this flat region is the <strong>operating margin</strong> or quantum locking range, and must be verified before each measurement.</li>
+        <li><strong>Cryogenics.</strong>  The niobium circuits are cooled to about 4 K, in liquid helium or in a closed-cycle cryocooler.</li>
+      </ul>
+
+      <h4>Growth of output voltage</h4>
+      <table>
+        <tr><th>Year</th><th>Result</th></tr>
+        <tr><td>1996</td><td>Pulse-driven Josephson voltage standard proposed and demonstrated (Benz and Hamilton, NIST)</td></tr>
+        <tr><td>1998</td><td>Pulse-driven Josephson D/A converter: 1000 junctions, up to 12 Gbit/s, sine waves of a few millivolts at up to 1 MHz</td></tr>
+        <tr><td>2000s</td><td>Ac-coupled bipolar bias with compensation current; outputs of a few hundred millivolts; quantum voltage noise source for Johnson noise thermometry (from 1999)</td></tr>
+        <tr><td>2014 – 2015</td><td>1 V rms reached at NIST (25 600 junctions in four arrays) and at PTB (eight arrays, 15 GHz ternary pulses)</td></tr>
+        <tr><td>2016</td><td>2 V rms at NIST, using two 1 V chips with on-chip Wilkinson dividers</td></tr>
+        <tr><td>2018 – 2019</td><td>3 V rms at NIST (two chips, 204 960 junctions on a cryocooler), then about 4 V rms</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate and refer to publication.</p>
+
+      <h4>Strengths</h4>
+      <ul>
+        <li>The amplitude and shape are calculable from \(K_J\) and the clock frequency, so the source is a primary standard for ac voltage, not only for dc.</li>
+        <li>Very high spectral purity: harmonics and noise in the signal band are far below those of conventional electronic sources (PTB reports signal-to-noise ratios better than 120 dBc).  This makes JAWS the reference for measuring ADC and digitizer distortion.</li>
+        <li>Arbitrary waveforms: multi-tone signals, waveforms with known harmonics, and waveforms with a known phase relationship between two synchronized JAWS systems.</li>
+        <li>The same chip can also give quantum-accurate dc voltages, which allows direct comparisons with programmable Josephson standards (NIST reported agreement better than 1 part in 10<sup>8</sup> at 3 V).</li>
+      </ul>
+
+      <h4>Limitations and error sources</h4>
+      <ul>
+        <li><strong>Output leads and on-chip inductance.</strong>  The quantized voltage appears at the junctions, not at the user's terminals.  The compensation current flowing through the array and lead inductance \(L\) produces an error of roughly \(\Delta V \approx 2\pi f L I_{comp}\).  NIST gives a typical case of about 3 µV at 1 V rms and 1 kHz with about 50 nH and 10 mA, and the error grows in proportion to frequency.  It can be calculated and corrected from the measured inductance and the amplitude and phase of the compensation current.</li>
+        <li><strong>Higher frequencies.</strong>  Above about 10 kHz, transmission-line effects in the output leads become significant, and loading by low-impedance devices such as thermal converters adds errors; buffer amplifiers and impedance converters are used.</li>
+        <li><strong>Limited voltage.</strong>  Present systems reach a few volts rms.  Higher voltages require an inductive divider or amplifier, which must be calibrated separately.</li>
+        <li><strong>Complexity.</strong>  Cryogenics, multi-channel pulse generators and careful margin checks mean that JAWS is mainly found at national metrology institutes, although commercial systems now exist.</li>
+      </ul>
+
+      <h4>Applications</h4>
+      <ul>
+        <li><strong>Ac-dc transfer.</strong>  Calibrating thermal transfer standards directly against a quantum ac source (<a href="ac-dcdifference.html">AC-DC Difference</a>).  NIST analysis found that, at audio frequencies and below about 200 mV, this can reduce the combined uncertainty by a factor of 2 to 10 compared with conventional methods.</li>
+        <li><strong>ADC, digitizer and DMM testing.</strong>  Measuring gain, linearity, distortion and the frequency response of sampling systems with a reference whose spectrum is known.</li>
+        <li><strong>Johnson noise thermometry.</strong>  A JAWS-type <strong>quantum voltage noise source</strong> (QVNS), producing pseudo-random noise with a calculable spectrum, is compared with the thermal noise of a resistor (see <a href="thermal_effects.html">Thermal Effects</a>).  This was used for electronic determinations of the Boltzmann constant that supported the 2019 SI redefinition (Qu et al., 2017; Flowers-Jacobs et al., 2017).</li>
+        <li><strong>Impedance.</strong>  Two synchronized JAWS systems form a fully digital impedance bridge that can compare any two impedances (R, C or L) at arbitrary ratios and phase angles (Overney et al., 2016) (see <a href="ac_impedance.html">AC Impedance</a>).</li>
+        <li><strong>Power.</strong>  Quantum-referenced voltage waveforms for calibrating sampling power standards (<a href="power.html">Current, Power and Energy</a>).</li>
+      </ul>
+
+      <div class="calc" id="jawscalc">
+        <strong>JAWS output and lead-error calculator</strong><br />
+        <label>Number of junctions N</label> <input id="jw_n" type="number" value="51200" step="1" /><br />
+        <label>Quantum step n</label> <input id="jw_step" type="number" value="1" step="1" /><br />
+        <label>Pulse clock frequency (GHz)</label> <input id="jw_fc" type="number" value="15" step="any" /><br />
+        <label>Code amplitude (fraction of full scale)</label> <input id="jw_a" type="number" value="0.9" step="any" /><br />
+        <label>Signal frequency (Hz)</label> <input id="jw_f" type="number" value="1000" step="any" /><br />
+        <label>Lead and array inductance (nH)</label> <input id="jw_l" type="number" value="50" step="any" /><br />
+        <label>Compensation current amplitude (mA)</label> <input id="jw_i" type="number" value="10" step="any" /><br />
+        <div class="out" id="jw_out"></div>
+      </div>
+      <div class="note">
+        The calculator gives ideal values: \(K_J = 483\,597.8484\) GHz/V exactly.  Real systems need a margin below full scale for the delta-sigma code, and the lead-error estimate is only an order of magnitude, since the actual error depends on the phase of the compensation current.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <table>
+        <tr><th>Source</th><th>Description</th><th>Mitigation</th></tr>
+        <tr><td>Aliasing</td><td>Components above the Nyquist frequency appear at lower frequencies.</td><td>Anti-alias filter; adequate sample rate; know the spectrum.</td></tr>
+        <tr><td>Non-integer number of periods</td><td>RMS and DFT results depend on record start phase; spectral leakage.</td><td>Coherent sampling; windowing; sine fitting.</td></tr>
+        <tr><td>Gain and offset</td><td>Digitizer gain error and dc offset.</td><td>Calibrate against dc standards; measure offset with shorted input.</td></tr>
+        <tr><td>Frequency response</td><td>Gain varies with frequency (bandwidth, aperture).</td><td>Characterize flatness against ac standards; apply aperture correction.</td></tr>
+        <tr><td>Nonlinearity (INL, DNL)</td><td>Distortion and amplitude-dependent gain.</td><td>Characterize with a pure source (JAWS) or histogram tests; use the best range.</td></tr>
+        <tr><td>Quantization and noise</td><td>Random error in each sample.</td><td>Average over more samples or periods; dithering.</td></tr>
+        <tr><td>Timing jitter</td><td>Random sampling-time errors, worse at high frequency.</td><td>Low-jitter clock locked to a good reference.</td></tr>
+        <tr><td>Sample clock frequency</td><td>Wrong sample rate gives wrong frequency and breaks coherence.</td><td>Lock to a calibrated 10 MHz reference.</td></tr>
+        <tr><td>Settling and loading</td><td>Input capacitance and settling of the sample-and-hold.</td><td>Buffer amplifiers; appropriate source impedance.</td></tr>
+        <tr><td>Interchannel delay (power, phase)</td><td>Different delays in voltage and current channels.</td><td>Measure and correct the delay; swap channels.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Measuring an ac voltage with a sampling digitizer</h3>
+      <ol>
+        <li><strong>Prepare.</strong>  Warm up the digitizer and source; lock the digitizer's sample clock to the lab frequency reference.</li>
+        <li><strong>Calibrate the dc gain</strong> of the digitizer range against a dc voltage standard (or a calibrated DMM), and measure the offset with the input shorted.</li>
+        <li><strong>Set the sampling</strong> so that the record covers a whole number of signal periods (coherent sampling), with enough samples per period and periods per record for the required noise level.</li>
+        <li><strong>Acquire</strong> the waveform, repeating several times.</li>
+        <li><strong>Calculate</strong> the RMS value (or sine-fit amplitude), apply the dc gain correction and the frequency-response (flatness and aperture) correction.</li>
+        <li><strong>Check</strong> by measuring the same signal with a thermal transfer standard or a calibrated ac DMM at one or more frequencies.</li>
+        <li><strong>Evaluate the uncertainty</strong> and report the result with the conditions (frequency, amplitude, sampling parameters).</li>
+      </ol>
+      <h3>Characterizing an ADC (IEEE Std 1241 / 1057)</h3>
+      <ol>
+        <li>Apply a low-distortion sine wave (filtered if necessary) coherent with the sample clock.</li>
+        <li>Fit a sine wave to the record and compute the residuals; calculate SINAD, ENOB, total harmonic distortion and spurious-free dynamic range.</li>
+        <li>Use a histogram (code density) test with a sine or triangle input to find DNL and INL.</li>
+        <li>Repeat at several frequencies and amplitudes.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>Digitizer with resolution, bandwidth and noise appropriate to the measurement, calibrated for dc gain and frequency response.</li>
+        <li>Sample clock locked to a calibrated frequency reference, with known jitter.</li>
+        <li>Anti-alias filtering, or a signal whose spectrum is known to be band-limited.</li>
+        <li>Software that implements coherent sampling, windowing or sine fitting, validated with known signals.</li>
+        <li>Reference sources: dc voltage standard, low-distortion ac source, and an ac reference (thermal converter or calibrated ac DMM) for checks.</li>
+        <li>Good grounding and shielding, since digitizers are wideband and pick up interference (see <a href="grounding_shielding.html">Grounding, Shielding and Guarding</a>).</li>
+      </ul>
+      <div class="note">
+        <strong>Software is part of the instrument.</strong>  The algorithm that turns samples into a result must be documented, validated and version-controlled like any other part of the measurement system (see <a href="quality.html">Quality Systems</a>).
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Components are evaluated and combined as described on the <a href="uncertainty.html">Measurement Uncertainty</a> page.</p>
+      <h3>Example uncertainty budget: 1 V RMS at 1 kHz with a sampling digitizer</h3>
+      <p>
+        An illustrative budget for measuring a 1 V RMS, 1 kHz sine wave with a high-resolution digitizer using coherent sampling, with the dc gain calibrated against a dc standard and the frequency response characterized against a thermal transfer standard.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / basis</th><th>u (µV/V, k = 1)</th></tr>
+        <tr><td>DC gain calibration</td><td>Normal, U = 5 µV/V (k = 2)</td><td>2.5</td></tr>
+        <tr><td>Frequency response (flatness and aperture) at 1 kHz</td><td>Rectangular, a = 10 µV/V</td><td>5.8</td></tr>
+        <tr><td>Residual non-coherence / leakage</td><td>Rectangular, a = 2 µV/V</td><td>1.2</td></tr>
+        <tr><td>Noise and quantization (Type A)</td><td>Normal, s/√n</td><td>1.0</td></tr>
+        <tr><td>Timing jitter (negligible at 1 kHz)</td><td>Rectangular, a = 0.1 µV/V</td><td>0.06</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty \(u_c\)</th><th>6.5</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 13 µV/V</th></tr>
+      </table>
+      <p>
+        The frequency response dominates.  Characterizing it more carefully (for example against a JAWS source or with a calibrated thermal converter at the same frequency) is the most effective improvement.
+      </p>
+      <h3>Typical magnitudes</h3>
+      <table>
+        <tr><th>Measurement</th><th>Typical uncertainty (k = 2)</th></tr>
+        <tr><td>Sampling RMS voltage at audio frequencies, national lab</td><td>~1 µV/V – 10 µV/V</td></tr>
+        <tr><td>Sampling RMS voltage, calibration lab, 1 kHz – 100 kHz</td><td>~10 µV/V – 100 µV/V</td></tr>
+        <tr><td>Oscilloscope dc vertical gain</td><td>~0.1 % – 1 %</td></tr>
+        <tr><td>Oscilloscope bandwidth</td><td>~1 % – 5 % of amplitude at −3 dB</td></tr>
+        <tr><td>Oscilloscope rise time</td><td>~2 % – 10 %</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Representative ranges, not published values; see the KCDB and NIST SP 250 for actual capabilities.</p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <ol>
+        <li><strong>Amplitude:</strong> dc gain traceable to the Josephson volt (<a href="dc_voltage.html">DC Voltage</a>); ac response traceable through thermal transfer standards (<a href="ac-dcdifference.html">AC-DC Difference</a>) or directly through Josephson waveform synthesizers.</li>
+        <li><strong>Time:</strong> sample clock traceable to the SI second through the lab frequency reference (<a href="time_frequency.html">Time and Frequency</a>).</li>
+        <li><strong>Fast waveforms:</strong> oscilloscope and pulse-generator response traceable through electro-optic sampling and calibrated photodiodes at national laboratories.</li>
+        <li><strong>Software:</strong> algorithms validated with known (synthesized or simulated) waveforms.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of Sampling and Waveform Metrology</h2>
+    <div class="card">
+      <p>
+        The idea that a band-limited signal is fully determined by its samples was developed by E. T. Whittaker (1915), Harry Nyquist (1928), Vladimir Kotelnikov (1933) and Claude Shannon (1949), whose formulation is the one most often quoted.  Cooley and Tukey's fast Fourier transform algorithm (1965) made spectral analysis of sampled data practical.  Digital voltmeters and digitizers replaced analog instruments from the 1960s onward, and high-resolution integrating converters made sampling DMMs accurate enough for metrology.
+      </p>
+      <p>
+        At Hewlett-Packard, Ronald Swerlein's algorithm (1991), written for the HP 3458A, showed that a sampling DMM could measure ac voltage with about 10 ppm accuracy; it was adopted by several national laboratories, and later evaluations reported a few ppm at low frequencies and voltages.  IEEE standards for testing digitizers and ADCs (IEEE 1057 and IEEE 1241) and for pulse terminology (IEEE 181) gave common definitions.  At NIST, Benz and Hamilton's pulse-driven Josephson voltage standard (1996) led to the Josephson arbitrary waveform synthesizer, whose output grew from millivolts in the late 1990s to 1 V rms at NIST and PTB around 2014 and to several volts by 2019.  Programmable Josephson standards were adapted for ac sampling measurements at several national laboratories.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1915 – 1949</td><td>Sampling theorem (Whittaker, Nyquist, Kotelnikov, Shannon)</td></tr>
+        <tr><td>1965</td><td>Fast Fourier transform (Cooley and Tukey)</td></tr>
+        <tr><td>1960s – 1980s</td><td>Digital voltmeters, digitizers and digital storage oscilloscopes</td></tr>
+        <tr><td>1991</td><td>Swerlein's sampling ac voltage algorithm</td></tr>
+        <tr><td>1989 – 2003</td><td>First editions of IEEE 1057 (trial use 1989), IEEE 1241 (2000) and the merged IEEE 181 (2003)</td></tr>
+        <tr><td>1996</td><td>Pulse-driven Josephson voltage standard (Benz and Hamilton)</td></tr>
+        <tr><td>1998</td><td>Pulse-driven Josephson D/A converter (JAWS prototype)</td></tr>
+        <tr><td>2000s – 2010s</td><td>Programmable Josephson ac sampling systems and ac quantum voltmeters</td></tr>
+        <tr><td>2014 – 2019</td><td>JAWS reaches 1 V rms (NIST, PTB), then 2, 3 and about 4 V rms (NIST)</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Nyquist frequency</td><td>Half the sample rate; the highest frequency that can be sampled without aliasing.</td></tr>
+        <tr><td>Aliasing</td><td>Appearance of components above the Nyquist frequency at lower frequencies.</td></tr>
+        <tr><td>LSB</td><td>Least significant bit: the ADC's step size, \(FSR/2^N\).</td></tr>
+        <tr><td>SINAD, ENOB</td><td>Signal-to-noise-and-distortion ratio; effective number of bits.</td></tr>
+        <tr><td>DNL, INL</td><td>Differential and integral nonlinearity of an ADC.</td></tr>
+        <tr><td>Jitter</td><td>Random variation of the sampling instant.</td></tr>
+        <tr><td>Aperture</td><td>Time over which a single sample is taken.</td></tr>
+        <tr><td>Coherent sampling</td><td>Sampling locked so that the record holds an exact whole number of signal periods.</td></tr>
+        <tr><td>Spectral leakage</td><td>Spreading of a frequency component into neighbouring DFT bins.</td></tr>
+        <tr><td>JAWS</td><td>Josephson arbitrary waveform synthesizer: a pulse-driven Josephson array that generates quantum-accurate ac waveforms.</td></tr>
+        <tr><td>Flux quantum \(\Phi_0\)</td><td>\(h/2e\); the exact time integral of each Josephson voltage pulse.</td></tr>
+        <tr><td>Delta-sigma code</td><td>A pulse pattern whose local density follows the desired waveform, with the coding noise moved to high frequencies.</td></tr>
+        <tr><td>Compensation current</td><td>Low-frequency current added to an ac-coupled JAWS array to restore the bias removed by the coupling.</td></tr>
+        <tr><td>Operating margin</td><td>Range of bias current over which the output stays quantized; checked before each measurement.</td></tr>
+        <tr><td>QVNS</td><td>Quantum voltage noise source, a JAWS producing noise with a calculable spectrum, used in Johnson noise thermometry.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>C. E. Shannon, "Communication in the presence of noise," <em>Proceedings of the IRE</em>, vol. 37, no. 1, pp. 10–21, 1949.</li>
+        <li>H. Nyquist, "Certain topics in telegraph transmission theory," <em>Transactions of the AIEE</em>, vol. 47, pp. 617–644, 1928.</li>
+        <li>J. W. Cooley, J. W. Tukey, "An algorithm for the machine calculation of complex Fourier series," <em>Mathematics of Computation</em>, vol. 19, pp. 297–301, 1965.</li>
+        <li>R. L. Swerlein, "A 10 ppm accurate digital ac measurement algorithm," Hewlett-Packard Company, 1991 (developed for the HP 3458A).</li>
+        <li>S. P. Benz, C. A. Hamilton, "A pulse-driven programmable Josephson voltage standard," <em>Applied Physics Letters</em>, vol. 68, no. 22, pp. 3171–3173, 1996.</li>
+        <li>S. P. Benz et al., "Pulse-driven Josephson digital/analog converter," <em>IEEE Transactions on Applied Superconductivity</em>, vol. 8, no. 2, pp. 42–47, 1998, doi:10.1109/77.678440.</li>
+        <li>S. P. Benz et al., "One-volt Josephson arbitrary waveform synthesizer," <em>IEEE Transactions on Applied Superconductivity</em>, vol. 25, no. 1, 2015, doi:10.1109/TASC.2014.2357760.</li>
+        <li>N. E. Flowers-Jacobs, A. E. Fox, P. D. Dresselhaus, R. E. Schwall, S. P. Benz, "Two-volt Josephson arbitrary waveform synthesizer using Wilkinson dividers," <em>IEEE Transactions on Applied Superconductivity</em>, vol. 26, no. 6, 2016, doi:10.1109/TASC.2016.2532798.</li>
+        <li>N. E. Flowers-Jacobs et al., "Three volt pulse-driven Josephson arbitrary waveform synthesizer," <em>Conference on Precision Electromagnetic Measurements (CPEM)</em>, 2018, doi:10.1109/CPEM.2018.8501053.</li>
+        <li>F. Overney et al., "Josephson-based full digital bridge for high-accuracy impedance comparisons," <em>Metrologia</em>, vol. 53, no. 4, p. 1045, 2016, doi:10.1088/0026-1394/53/4/1045.</li>
+        <li>J. Qu, S. P. Benz, et al., "An improved electronic determination of the Boltzmann constant by Johnson noise thermometry," <em>Metrologia</em>, vol. 54, no. 4, pp. 549–558, 2017.</li>
+        <li>PTB Working Group 2.63, "Pulse-driven Josephson voltage standards: development and metrological applications," ptb.de.</li>
+        <li>IEEE Std 1057-2017, <em>IEEE Standard for Digitizing Waveform Recorders</em>.</li>
+        <li>IEEE Std 1241-2023, <em>IEEE Standard for Terminology and Test Methods for Analog-to-Digital Converters</em> (earlier editions 2000 and 2010).</li>
+        <li>IEEE Std 181, <em>IEEE Standard for Transitions, Pulses, and Related Waveforms</em> (editions 2003, 2011 and later).</li>
+        <li>W. Kester (ed.), <em>Data Conversion Handbook</em>, Analog Devices / Newnes, 2005.</li>
+        <li>A. V. Oppenheim, R. W. Schafer, <em>Discrete-Time Signal Processing</em>, 3rd ed., Pearson, 2010.</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and calibration data of the particular devices, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ADC resolution, jitter and rise time calculator
+    (function () {
+      function val(id) { return parseFloat(document.getElementById(id).value); }
+      function fmtV(v) {
+        var a = Math.abs(v);
+        if (a >= 1e-3) return (v * 1e3).toPrecision(3) + " mV";
+        if (a >= 1e-6) return (v * 1e6).toPrecision(3) + " µV";
+        return (v * 1e9).toPrecision(3) + " nV";
+      }
+      function calc() {
+        var n = val("ad_n"), fsr = val("ad_fsr"), f = val("ad_f"), j = val("ad_j") * 1e-12, bw = val("ad_bw") * 1e6;
+        var out = document.getElementById("ad_out"), s = [];
+        if (n > 0 && fsr > 0) {
+          var q = fsr / Math.pow(2, n), snrq = 6.02 * n + 1.76;
+          s.push("LSB = " + fmtV(q) + ";  quantization noise = " + fmtV(q / Math.sqrt(12)) + " RMS;  ideal SNR = " + snrq.toFixed(1) + " dB");
+          if (f > 0 && j > 0) {
+            var snrj = -20 * Math.log10(2 * Math.PI * f * j);
+            var tot = -10 * Math.log10(Math.pow(10, -snrq / 10) + Math.pow(10, -snrj / 10));
+            s.push("Jitter-limited SNR = " + snrj.toFixed(1) + " dB;  combined = " + tot.toFixed(1) + " dB (≈ " + ((tot - 1.76) / 6.02).toFixed(1) + " effective bits)");
+          }
+        }
+        if (bw > 0) s.push("Rise time ≈ 0.35/BW = " + (0.35 / bw * 1e9).toPrecision(3) + " ns (Gaussian response)");
+        out.innerHTML = s.length ? s.join("<br />") : "Enter positive values.";
+      }
+      ["ad_n", "ad_fsr", "ad_f", "ad_j", "ad_bw"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+  <script>
+    // JAWS output and lead-error calculator
+    (function () {
+      var KJ = 483597.8484e9; // Hz/V, exact
+      function val(id) { return parseFloat(document.getElementById(id).value); }
+      function fmtV(v) {
+        var a = Math.abs(v);
+        if (a >= 1) return v.toPrecision(4) + " V";
+        if (a >= 1e-3) return (v * 1e3).toPrecision(3) + " mV";
+        if (a >= 1e-6) return (v * 1e6).toPrecision(3) + " µV";
+        return (v * 1e9).toPrecision(3) + " nV";
+      }
+      function calc() {
+        var n = val("jw_n"), st = val("jw_step"), fc = val("jw_fc") * 1e9, a = val("jw_a"),
+            f = val("jw_f"), L = val("jw_l") * 1e-9, I = val("jw_i") * 1e-3;
+        var out = document.getElementById("jw_out"), s = [];
+        if (!(n > 0 && st > 0 && fc > 0)) { out.innerHTML = "Enter positive values."; return; }
+        var vj = st * fc / KJ, vmax = n * vj;
+        s.push("Maximum voltage per junction = " + fmtV(vj) + ";  array full scale V<sub>max</sub> = " + fmtV(vmax));
+        if (a > 0 && a <= 1) {
+          var pk = a * vmax;
+          s.push("Sine output: " + fmtV(pk) + " peak = " + fmtV(pk / Math.SQRT2) + " rms");
+        } else if (a > 1) s.push("Code amplitude must not exceed 1 (full scale).");
+        if (f > 0) {
+          s.push("Clock pulses per signal period = " + (fc / f).toExponential(2));
+          if (L > 0 && I > 0) {
+            var dv = 2 * Math.PI * f * L * I;
+            var t = "Lead error ≈ 2πfLI = " + fmtV(dv);
+            if (a > 0 && a <= 1) t += " (≈ " + (dv / (a * vmax / Math.SQRT2) * 1e6).toPrecision(2) + " µV/V of the rms output)";
+            s.push(t);
+          }
+        }
+        out.innerHTML = s.join("<br />");
+      }
+      ["jw_n", "jw_step", "jw_fc", "jw_a", "jw_f", "jw_l", "jw_i"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

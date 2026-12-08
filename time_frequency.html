@@ -1,0 +1,702 @@
+---
+footer: "Time and Frequency — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time and Frequency Metrology</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 14em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 10em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Time and Frequency Metrology</h2>
+    <div class="card">
+      <p>
+        The <strong>second</strong> is defined by fixing the cesium-133 hyperfine transition frequency at exactly 9 192 631 770 Hz, and frequency is the most accurately measured quantity in all of metrology.  Primary cesium fountain clocks realize the second with relative uncertainties near 1 × 10<sup>−16</sup>, and optical clocks are already about a hundred times better.  Because frequency can be measured so well, other units are tied to it whenever possible: the Josephson volt depends on a microwave frequency (<a href="dc_voltage.html">DC Voltage</a>), and the meter and optical wavelength follow from frequency and the speed of light (<a href="optical.html">Optical and Fiber Optic</a>).
+      </p>
+      <p>
+        In a calibration laboratory, time and frequency work means keeping a <strong>frequency reference</strong> (usually a GPS disciplined oscillator, rubidium, or cesium standard), distributing its 10 MHz and 1 PPS signals, and using it to calibrate the time bases of counters, signal generators, oscilloscopes, DMMs, and other instruments.
+      </p>
+      <div class="tip">
+        <strong>The key idea for labs.</strong>  A GPS disciplined oscillator is an excellent and inexpensive reference, but it cannot check itself: it is locked to the same signal it would use to prove it is working.  Following the work of Michael Lombardi at NIST, a GPSDO should be verified by comparison with an <em>independent</em> reference, preferably a second receiver with its <em>own antenna</em>.  See <a href="#gpsdo">GPS Disciplined Oscillators</a>.
+      </div>
+      <div class="note">
+        <strong>Units.</strong>  Frequency accuracy is usually stated as a dimensionless <em>fractional frequency</em>, \(y = (f_{meas} - f_{nom})/f_{nom}\).  1 ppm = 1 × 10<sup>−6</sup>, 1 ppb = 1 × 10<sup>−9</sup>.  A clock with a constant offset \(y\) gains or loses \(y \times 86\,400\) s per day: 1 × 10<sup>−9</sup> is 86.4 µs/day, and 1 × 10<sup>−12</sup> is 86.4 ns/day.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#devices">Frequency Standards and Instruments</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#stability">Allan Deviation and the Three-Cornered Hat</a></li>
+        <li><a href="#methods">Measurement Methods</a></li>
+        <li><a href="#gpsdo">GPS Disciplined Oscillators (Lombardi)</a></li>
+        <li><a href="#timescales">Time Scales: TAI, UTC and GPS Time</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History of Time and Frequency Metrology</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Frequency Standards and Instruments</h2>
+    <div class="card">
+      <ul>
+        <li>Primary standards (national labs)</li>
+          <ul>
+          <li>Laser-cooled cesium fountain clocks (for example NIST-F1, NIST-F2, and successors), which realize the SI second</li>
+          <li>Optical clocks (strontium and ytterbium lattice clocks, aluminum and ytterbium ion clocks), candidates for a future redefinition of the second</li>
+          <li>Ensembles of hydrogen masers and commercial cesium clocks that generate the national time scale UTC(k)</li>
+          </ul>
+        <li>Laboratory frequency references</li>
+          <ul>
+          <li>GPS (GNSS) disciplined oscillators (GPSDOs), with OCXO or rubidium oscillators inside</li>
+          <li>Commercial cesium beam standards</li>
+          <li>Rubidium standards</li>
+          <li>Oven-controlled crystal oscillators (OCXOs)</li>
+          </ul>
+        <li>Measuring instruments</li>
+          <ul>
+          <li>Reciprocal frequency counters and time interval counters (TICs)</li>
+          <li>Phase comparators and multichannel time and frequency measurement systems</li>
+          <li>Dual mixer time difference (DMTD) systems for comparing high-stability oscillators</li>
+          <li>Phase noise analyzers and signal source analyzers</li>
+          <li>GNSS timing receivers for common-view and all-in-view comparisons</li>
+          </ul>
+        <li>Supporting equipment</li>
+          <ul>
+          <li>Distribution amplifiers for 10 MHz and 1 PPS, low-loss antenna cable, lightning arrestors, and antenna splitters</li>
+          <li>Holdover oscillators and uninterruptible power for the reference</li>
+          </ul>
+      </ul>
+
+      <h3>Typical oscillator performance</h3>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Oscillator</th><th>Stability, σ<sub>y</sub>(1 s)</th><th>Aging / drift</th><th>Accuracy (typical)</th><th>Notes</th></tr>
+        <tr><td>TCXO</td><td>10<sup>−10</sup> – 10<sup>−9</sup></td><td>~10<sup>−6</sup> / year</td><td>~10<sup>−6</sup></td><td>Instrument time bases, handheld equipment</td></tr>
+        <tr><td>OCXO</td><td>10<sup>−13</sup> – 10<sup>−11</sup></td><td>10<sup>−10</sup> – 10<sup>−9</sup> / day at first, decreasing</td><td>Set by last adjustment</td><td>Best short-term stability of common oscillators</td></tr>
+        <tr><td>Rubidium</td><td>~10<sup>−11</sup></td><td>~10<sup>−11</sup> / month</td><td>~10<sup>−11</sup> – 10<sup>−10</sup></td><td>Fast warm-up; needs periodic calibration</td></tr>
+        <tr><td>Cesium beam</td><td>~10<sup>−11</sup></td><td>Essentially none</td><td>~10<sup>−12</sup> – 10<sup>−13</sup></td><td>Intrinsic standard; tube has limited life</td></tr>
+        <tr><td>Hydrogen maser</td><td>~10<sup>−13</sup></td><td>~10<sup>−16</sup> / day</td><td>Must be steered</td><td>Best stability from about 1 s to 1 day</td></tr>
+        <tr><td>GPSDO</td><td>Set by internal oscillator</td><td>None long-term (steered)</td><td>~10<sup>−12</sup> at 1 day when working correctly</td><td>Must be verified independently</td></tr>
+        <tr><td>Cesium fountain</td><td>~10<sup>−13</sup></td><td>—</td><td>~10<sup>−16</sup></td><td>Primary realization of the second</td></tr>
+        <tr><td>Optical clock</td><td>~10<sup>−16</sup> – 10<sup>−15</sup></td><td>—</td><td>~10<sup>−18</sup></td><td>Research; secondary representations of the second</td></tr>
+      </table>
+      </div>
+      <p style="font-size: 0.9rem;">Representative orders of magnitude; individual models vary widely.  Check the manufacturer's specifications.</p>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>Frequency offset, time error and drift</h3>
+      <p>
+        Time and frequency are linked: the time error \(x(t)\) of a clock is the integral of its fractional frequency offset,
+      </p>
+      \[
+        y(t) = \frac{dx}{dt}, \qquad x(T) = x_0 + y_0\,T + \tfrac{1}{2} D\,T^2
+      \]
+      <p>
+        where \(y_0\) is the initial frequency offset and \(D\) the linear frequency drift (aging) rate.  This leads to the <strong>phase comparison</strong> method: measure the time difference between two clocks at the start and end of an interval \(T\), and the average frequency offset is
+      </p>
+      \[
+        y = \frac{\Delta x}{T} = \frac{x(T) - x(0)}{T}
+      \]
+      <p>
+        For example, a time difference that changes by 86.4 ns in one day means \(y = 1 \times 10^{-12}\).  Because a time interval counter can resolve tens of picoseconds or better, long measurements give very small uncertainty in average frequency.
+      </p>
+
+      <h3>Accuracy and stability</h3>
+      <p>
+        <strong>Accuracy</strong> (more properly, frequency offset and its uncertainty) is how close the average frequency is to nominal.  <strong>Stability</strong> is how much the frequency changes over an averaging time \(\tau\).  An oscillator can be very stable but offset (a quartz oscillator that has not been adjusted), or accurate on average but noisy (a GPS receiver's raw 1 PPS output).  Ordinary standard deviation does not converge for the noise types found in oscillators, so stability is described by the <strong>Allan deviation</strong>:
+      </p>
+      \[
+        \sigma_y^2(\tau) = \frac{1}{2}\left\langle \left(\bar{y}_{k+1} - \bar{y}_k\right)^2 \right\rangle
+      \]
+      <p>
+        where \(\bar{y}_k\) are adjacent fractional-frequency averages, each over time \(\tau\).  The slope of \(\sigma_y(\tau)\) on a log-log plot identifies the noise type.  How to compute and interpret it, and how to separate the stability of individual oscillators with the three-cornered hat, is explained in <a href="#stability">Allan Deviation and the Three-Cornered Hat</a>.
+      </p>
+      <table>
+        <tr><th>Noise type</th><th>Slope of σ<sub>y</sub>(τ)</th><th>Typical source</th></tr>
+        <tr><td>White and flicker phase noise</td><td>τ<sup>−1</sup></td><td>Measurement noise, GPS receiver noise, short-term in good oscillators (use modified Allan deviation to separate)</td></tr>
+        <tr><td>White frequency noise</td><td>τ<sup>−1/2</sup></td><td>Atomic standards (cesium, rubidium)</td></tr>
+        <tr><td>Flicker frequency noise</td><td>τ<sup>0</sup> (flat "floor")</td><td>Quartz oscillators, long-term limit of many standards</td></tr>
+        <tr><td>Random walk frequency noise</td><td>τ<sup>+1/2</sup></td><td>Environmental effects (temperature, humidity)</td></tr>
+        <tr><td>Linear drift</td><td>τ<sup>+1</sup></td><td>Aging of quartz and rubidium</td></tr>
+      </table>
+      <figure>
+        <svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Typical Allan deviation curves of several oscillators">
+          <g stroke="#d5dde8" stroke-width="1">
+            <line x1="80" y1="20" x2="600" y2="20"/><line x1="80" y1="60" x2="600" y2="60"/><line x1="80" y1="100" x2="600" y2="100"/><line x1="80" y1="140" x2="600" y2="140"/>
+            <line x1="80" y1="180" x2="600" y2="180"/><line x1="80" y1="220" x2="600" y2="220"/><line x1="80" y1="260" x2="600" y2="260"/>
+            <line x1="167" y1="20" x2="167" y2="300"/><line x1="253" y1="20" x2="253" y2="300"/><line x1="340" y1="20" x2="340" y2="300"/>
+            <line x1="427" y1="20" x2="427" y2="300"/><line x1="513" y1="20" x2="513" y2="300"/>
+          </g>
+          <rect x="80" y="20" width="520" height="280" fill="none" stroke="#0a3d62"/>
+          <g font-size="11" fill="#333" text-anchor="end">
+            <text x="74" y="24">10⁻⁹</text><text x="74" y="64">10⁻¹⁰</text><text x="74" y="104">10⁻¹¹</text><text x="74" y="144">10⁻¹²</text>
+            <text x="74" y="184">10⁻¹³</text><text x="74" y="224">10⁻¹⁴</text><text x="74" y="264">10⁻¹⁵</text><text x="74" y="304">10⁻¹⁶</text>
+          </g>
+          <g font-size="11" fill="#333" text-anchor="middle">
+            <text x="80" y="318">1 s</text><text x="167" y="318">10 s</text><text x="253" y="318">100 s</text><text x="340" y="318">1000 s</text>
+            <text x="427" y="318">10⁴ s</text><text x="513" y="318">10⁵ s (≈1 day)</text><text x="600" y="318">10⁶ s</text>
+            <text x="340" y="345" font-size="12" fill="#0a3d62">Averaging time τ</text>
+          </g>
+          <text x="22" y="160" font-size="12" fill="#0a3d62" text-anchor="middle" transform="rotate(-90 22 160)">Allan deviation σ<tspan font-size="9" dy="3">y</tspan><tspan dy="-3">(τ)</tspan></text>
+          <g fill="none" stroke-width="2.2">
+            <polyline points="80,140 167,142 253,144 340,136 427,116 470,100 513,84 600,52" stroke="#b03a2e"/>
+            <polyline points="80,100 167,120 253,140 340,160 427,176 513,180 600,164" stroke="#f0a500"/>
+            <polyline points="80,104 167,124 253,144 340,164 427,184 513,204 600,216" stroke="#2e9e5b"/>
+            <polyline points="80,180 167,208 253,236 340,256 427,264 513,264 600,252" stroke="#6c3483"/>
+            <polyline points="167,188 600,288" stroke="#0a3d62" stroke-dasharray="6 4"/>
+            <polyline points="167,20 253,60 340,100 427,140 513,180 600,216" stroke="#7f8c8d" stroke-dasharray="2 3"/>
+          </g>
+          <g font-size="11">
+            <text x="606" y="56" fill="#b03a2e">OCXO</text>
+            <text x="606" y="168" fill="#f0a500">Rubidium</text>
+            <text x="606" y="214" fill="#2e9e5b">Cesium beam</text>
+            <text x="606" y="230" fill="#7f8c8d">GPS (raw)</text>
+            <text x="606" y="256" fill="#6c3483">H maser</text>
+            <text x="606" y="292" fill="#0a3d62">Cs fountain</text>
+          </g>
+        </svg>
+        <figcaption>Illustrative Allan deviation curves.  A GPSDO combines the short-term stability of its internal oscillator (OCXO or rubidium) with the long-term stability of GPS (falling as τ<sup>−1</sup>); the crossover is set by the disciplining time constant.</figcaption>
+      </figure>
+
+      <h3>Phase noise</h3>
+      <p>
+        In the frequency domain, short-term stability is described by the single-sideband phase noise \(\mathcal{L}(f)\), in dBc/Hz at an offset \(f\) from the carrier.  Phase noise matters for radar, communications and frequency synthesis, and is measured with phase noise analyzers (phase detector or cross-correlation methods).  Allan deviation and phase noise describe the same noise and can be converted for the power-law noise types.
+      </p>
+
+      <h3>Counter resolution</h3>
+      <p>
+        A simple (conventional) counter counts cycles for a gate time \(T_g\), with a resolution of ±1 count, or \(1/(f\,T_g)\) relative: 1 × 10<sup>−7</sup> for 10 MHz and a 1 s gate.  A <strong>reciprocal counter</strong> measures the period with an interpolating time interval measurement and has a relative resolution of about \(t_{res}/T_g\), independent of the input frequency: 20 ps single-shot resolution with a 1 s gate gives about 2 × 10<sup>−11</sup>.  The counter's own time base error adds directly unless the counter is locked to an external reference.
+      </p>
+
+      <div class="calc" id="tfcalc">
+        <strong>Frequency offset and time error calculator</strong><br />
+        <label>Nominal frequency (Hz)</label> <input id="tf_fn" type="number" value="10000000" step="any" /><br />
+        <label>Measured frequency (Hz)</label> <input id="tf_fm" type="number" value="10000000.005" step="any" /><br />
+        <label>Drift D (fractional per day)</label> <input id="tf_d" type="number" value="1e-11" step="any" /><br />
+        <label>Elapsed time (days)</label> <input id="tf_t" type="number" value="30" step="any" /><br />
+        <div class="out" id="tf_out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="stability">
+    <h2>Allan Deviation and the Three-Cornered Hat</h2>
+    <div class="card">
+      <h3>Why the standard deviation does not work</h3>
+      <p>
+        The ordinary standard deviation measures scatter about a fixed mean.  But oscillators have noise whose power grows at low Fourier frequencies (flicker and random-walk frequency noise) and they drift, so there is no fixed mean: the longer you measure, the larger the standard deviation becomes, and it never settles to a single value.  A number that depends on how long you happened to record data cannot describe the oscillator.
+      </p>
+      <p>
+        David Allan's solution (1966) was to compare each frequency average only with the <em>next</em> one.  The <strong>Allan variance</strong> is half the mean square of the differences between adjacent averages, each taken over the same averaging time \(\tau\):
+      </p>
+      \[
+        \sigma_y^2(\tau) = \frac{1}{2(M-1)}\sum_{i=1}^{M-1}\left(\bar{y}_{i+1} - \bar{y}_i\right)^2
+      \]
+      <p>
+        where \(\bar{y}_i\) are \(M\) consecutive fractional-frequency averages.  The <strong>Allan deviation</strong> \(\sigma_y(\tau)\) is its square root.  The factor ½ makes it equal to the ordinary variance for white frequency noise, the one case where the ordinary variance does converge.  Because each term uses only two neighbouring samples, the Allan variance converges for all the noise types found in oscillators, including flicker and random walk.
+      </p>
+      <div class="tip">
+        <strong>What the number means.</strong>  \(\sigma_y(\tau) = 1 \times 10^{-12}\) at \(\tau = 1\) day means that the oscillator's frequency, averaged over one day, typically changes by about 1 × 10<sup>−12</sup> from one day to the next.  It is a measure of <em>stability</em>, not of offset: an oscillator can have an excellent Allan deviation and still be far from its nominal frequency.
+      </div>
+
+      <h3>Computing it from time-difference (phase) data</h3>
+      <p>
+        Most measurements record time differences \(x_i\) (from a time interval counter or phase comparator) at intervals \(\tau_0\).  The average frequency over each interval is \(\bar{y}_i = (x_{i+1} - x_i)/\tau_0\), so the Allan variance can be written directly in terms of second differences of the phase.  Using every possible starting point (the <strong>overlapping Allan deviation</strong>, preferred because it uses the data more efficiently), for \(\tau = m\tau_0\) and \(N\) phase points:
+      </p>
+      \[
+        \sigma_y^2(m\tau_0) = \frac{1}{2\,m^2\tau_0^2\,(N - 2m)}\sum_{i=1}^{N-2m}\left(x_{i+2m} - 2x_{i+m} + x_i\right)^2
+      \]
+      <p>
+        A constant frequency offset cancels in the second difference, which is another way of seeing that the Allan deviation measures stability, not accuracy.  Linear frequency drift does <em>not</em> cancel: it adds a term rising as \(\tau^{+1}\).  Remove the drift first, or use the <strong>Hadamard deviation</strong> (based on third differences), which is insensitive to linear drift and is commonly used for rubidium oscillators and GPS clocks.
+      </p>
+
+      <h3>Reading an Allan deviation plot</h3>
+      <ol>
+        <li>Plot \(\sigma_y(\tau)\) against \(\tau\) on log-log axes, normally at \(\tau = \tau_0, 2\tau_0, 4\tau_0, \ldots\) or 1, 2, 5, 10, … times \(\tau_0\).</li>
+        <li>Identify the noise type from the slope (see the table in <a href="#concepts">General Concepts</a>): −1 for phase noise, −½ for white frequency noise, 0 for the flicker floor, +½ for random walk, +1 for drift.</li>
+        <li>Read the stability at the averaging time that matters for the application, for example the calibration time or the holdover time.</li>
+        <li>Show error bars.  With few samples, the estimate at long \(\tau\) is uncertain: a rough rule is a relative uncertainty of about \(1/\sqrt{M}\), where \(M\) is the number of differences used.  For proper confidence intervals, use the equivalent degrees of freedom and the χ² distribution (Riley, NIST SP 1065).  A common practice is to stop the plot at \(\tau\) of about one tenth to one fifth of the record length.</li>
+        <li>Check the measurement system's own noise floor by measuring a signal against itself (split one source into both inputs).  The oscillator's curve must lie well above this floor.</li>
+      </ol>
+
+      <h3>Related statistics</h3>
+      <table>
+        <tr><th>Statistic</th><th>Use</th></tr>
+        <tr><td>Overlapping Allan deviation</td><td>Standard measure of frequency stability; best use of the data.</td></tr>
+        <tr><td>Modified Allan deviation, Mod σ<sub>y</sub>(τ)</td><td>Averages the phase over τ before differencing; separates white phase noise (slope −3/2) from flicker phase noise (slope −1), which the normal Allan deviation cannot (Allan and Barnes, 1981).</td></tr>
+        <tr><td>Time deviation, TDEV</td><td>\(\sigma_x(\tau) = (\tau/\sqrt{3})\,\text{Mod}\,\sigma_y(\tau)\); time stability, used for time transfer and telecommunications networks.</td></tr>
+        <tr><td>Hadamard deviation</td><td>Insensitive to linear frequency drift; used for rubidium standards and GNSS clocks.</td></tr>
+      </table>
+
+      <div class="calc" id="adevcalc">
+        <strong>Allan deviation calculator</strong><br />
+        <span style="font-size: 0.9rem;">Paste fractional-frequency readings (one per line or separated by commas or spaces), taken at equal intervals τ₀ with no dead time.  Values may be in any unit (for example parts in 10<sup>12</sup>); the result is in the same unit.</span><br />
+        <textarea id="ad_data" rows="5" style="width: 100%; margin: 6px 0; font-family: monospace;">1.2 0.4 -0.3 0.9 1.5 0.2 -0.6 0.1 0.8 1.1 -0.2 0.5 1.4 0.7 -0.1 0.3 1.0 0.6 -0.4 0.9 1.3 0.0 0.4 1.2 0.8 -0.5 0.2 1.1 0.6 0.3 -0.2 0.7</textarea><br />
+        <label>τ₀ (s)</label> <input id="ad_t0" type="number" value="1" step="any" /><br />
+        <div class="out" id="ad_out"></div>
+      </div>
+
+      <h3>The three-cornered hat</h3>
+      <p>
+        Any measurement of an oscillator compares it with something else, so the Allan deviation measured between two oscillators, \(\sigma_{12}\), contains the noise of both.  If their noise is uncorrelated, the variances add:
+      </p>
+      \[
+        \sigma_{12}^2 = \sigma_1^2 + \sigma_2^2
+      \]
+      <p>
+        With only two oscillators, this one equation cannot be split into the two unknowns, unless one oscillator is known to be much better than the other.  The <strong>three-cornered hat</strong> (Gray and Allan, 1974) solves this by comparing <em>three</em> oscillators in all three pairs.  The three equations
+      </p>
+      \[
+        \sigma_{12}^2 = \sigma_1^2 + \sigma_2^2, \qquad \sigma_{13}^2 = \sigma_1^2 + \sigma_3^2, \qquad \sigma_{23}^2 = \sigma_2^2 + \sigma_3^2
+      \]
+      <p>
+        can be solved for each oscillator separately:
+      </p>
+      \[
+        \sigma_1^2 = \tfrac{1}{2}\left(\sigma_{12}^2 + \sigma_{13}^2 - \sigma_{23}^2\right), \quad
+        \sigma_2^2 = \tfrac{1}{2}\left(\sigma_{12}^2 + \sigma_{23}^2 - \sigma_{13}^2\right), \quad
+        \sigma_3^2 = \tfrac{1}{2}\left(\sigma_{13}^2 + \sigma_{23}^2 - \sigma_{12}^2\right)
+      \]
+      <p>
+        The calculation is done separately at each averaging time \(\tau\), giving an individual stability curve for each oscillator.  The three pairwise comparisons should be made simultaneously (for example, with a multichannel phase comparator measuring all three against each other, or each against a common transfer oscillator), so that all three see the same time period.  The method extends to four or more oscillators (the "N-cornered hat"), which gives more equations than unknowns and a least-squares solution.
+      </p>
+      <h4>Example</h4>
+      <p>
+        At \(\tau = 1000\) s, three oscillators compared in pairs give \(\sigma_{12} = 1.12\), \(\sigma_{13} = 2.06\) and \(\sigma_{23} = 2.24\) (all × 10<sup>−12</sup>).  Then \(\sigma_1^2 = \tfrac12(1.254 + 4.244 - 5.018) = 0.240\), so \(\sigma_1 \approx 0.49 \times 10^{-12}\); similarly \(\sigma_2 \approx 1.0 \times 10^{-12}\) and \(\sigma_3 \approx 2.0 \times 10^{-12}\).  Oscillator 1 is the most stable, even though it was never measured on its own.
+      </p>
+      <h4>Limitations</h4>
+      <ul>
+        <li><strong>Correlated noise.</strong>  The method assumes the oscillators' fluctuations are independent.  Oscillators in the same room share temperature changes; receivers on the same antenna share its errors; oscillators locked to a common reference are correlated by design.  Correlation makes the results wrong and can make a computed variance <em>negative</em>, which is physically impossible and a sign that the assumption has failed.  Extended methods estimate the covariances as well.</li>
+        <li><strong>Very different oscillators.</strong>  If one oscillator is much better than the other two, its small variance is the difference of two large, uncertain numbers, and the result is very noisy or negative.  The method works best when the three are of similar quality.</li>
+        <li><strong>Statistical uncertainty.</strong>  Each individual estimate inherits the uncertainty of all three pairwise measurements, so it needs more data than a direct measurement for the same confidence.</li>
+        <li><strong>Measurement noise.</strong>  The comparator's noise appears in all three pairs and should be measured and kept well below the oscillators' noise.</li>
+      </ul>
+      <div class="note">
+        <strong>Link to GPSDO verification.</strong>  A lab that follows the advice in <a href="#gpsdo">GPS Disciplined Oscillators</a> and compares two GPSDOs with independent antennas already has two of the three corners.  Adding a free-running rubidium or cesium standard as the third makes it possible to attribute the instability to each GPSDO individually, rather than only to the pair.  Separate antennas also help here: two GPSDOs on one antenna have correlated errors, which is exactly the situation in which the three-cornered hat fails.
+      </div>
+
+      <div class="calc" id="tchcalc">
+        <strong>Three-cornered hat calculator</strong><br />
+        <span style="font-size: 0.9rem;">Enter the Allan deviations of the three pairs at one averaging time (any common unit).</span><br />
+        <label>σ<sub>12</sub> (oscillators 1 and 2)</label> <input id="tc_12" type="number" value="1.12" step="any" /><br />
+        <label>σ<sub>13</sub> (oscillators 1 and 3)</label> <input id="tc_13" type="number" value="2.06" step="any" /><br />
+        <label>σ<sub>23</sub> (oscillators 2 and 3)</label> <input id="tc_23" type="number" value="2.24" step="any" /><br />
+        <div class="out" id="tc_out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="methods">
+    <h2>Measurement Methods</h2>
+    <div class="card">
+      <h3>Local comparisons</h3>
+      <ul>
+        <li><strong>Direct frequency counting:</strong> the counter is locked to the reference and measures the device's frequency.  Quick, but limited by counter resolution and suited to offsets above about 10<sup>−11</sup>.</li>
+        <li><strong>Time interval (phase comparison):</strong> a time interval counter measures the time difference between 1 PPS signals (or divided-down 10 MHz) from the reference and the device, repeated over hours or days.  The slope of the time difference is the frequency offset; the curvature is the drift.  This is the preferred method for good oscillators.</li>
+        <li><strong>Heterodyne (beat frequency):</strong> mixing two nearly equal frequencies and measuring the low-frequency beat multiplies the resolution by \(f/f_{beat}\).</li>
+        <li><strong>Dual mixer time difference (DMTD):</strong> both oscillators are mixed with a common offset oscillator, and the time difference of the two beat notes is measured.  Resolution of femtoseconds; used for comparing masers and fountains.</li>
+      </ul>
+      <figure>
+        <svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Measuring an oscillator against a GPSDO with a time interval counter, with an independent second GPSDO for verification">
+          <defs><marker id="tfa" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0a3d62"/></marker></defs>
+          <g font-size="12" fill="#0a3d62" text-anchor="middle">
+            <rect x="20" y="20" width="70" height="34" rx="6" fill="#fff8e6" stroke="#f0a500"/><text x="55" y="42">Antenna A</text>
+            <rect x="20" y="150" width="70" height="34" rx="6" fill="#fff8e6" stroke="#f0a500"/><text x="55" y="172">Antenna B</text>
+            <rect x="130" y="15" width="130" height="44" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="195" y="34">GPSDO 1</text><text x="195" y="50" font-size="11">lab reference</text>
+            <rect x="130" y="145" width="130" height="44" rx="6" fill="#eaf6ee" stroke="#2e9e5b"/><text x="195" y="164">GPSDO 2</text><text x="195" y="180" font-size="11">independent check</text>
+            <rect x="300" y="15" width="120" height="44" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="360" y="34">Distribution</text><text x="360" y="50" font-size="11">10 MHz, 1 PPS</text>
+            <rect x="300" y="85" width="120" height="44" rx="6" fill="#fdecea" stroke="#b03a2e"/><text x="360" y="104">Device under</text><text x="360" y="120" font-size="11">test (10 MHz)</text>
+            <rect x="480" y="55" width="180" height="70" rx="6" fill="#eef3f9" stroke="#0a3d62"/><text x="570" y="80">Time interval counter</text><text x="570" y="98" font-size="11">start: reference</text><text x="570" y="114" font-size="11">stop: DUT or GPSDO 2</text>
+          </g>
+          <g stroke="#0a3d62" stroke-width="1.8" fill="none">
+            <line x1="90" y1="37" x2="128" y2="37" marker-end="url(#tfa)"/>
+            <line x1="90" y1="167" x2="128" y2="167" marker-end="url(#tfa)"/>
+            <line x1="260" y1="37" x2="298" y2="37" marker-end="url(#tfa)"/>
+            <polyline points="420,37 450,37 450,70 478,70" marker-end="url(#tfa)"/>
+            <polyline points="420,107 450,107 450,95 478,95" marker-end="url(#tfa)"/>
+            <polyline points="260,167 465,167 465,112 478,112" stroke="#2e9e5b" stroke-dasharray="5 4" marker-end="url(#tfa)"/>
+          </g>
+        </svg>
+        <figcaption>Calibrating a device against a GPSDO by phase comparison.  A second GPSDO with its own antenna and cable (green) is compared continuously with the lab reference to show that the reference is working.</figcaption>
+      </figure>
+
+      <h3>Remote comparisons (time transfer)</h3>
+      <ul>
+        <li><strong>GNSS common view:</strong> two sites observe the same satellites at the same time and exchange data; satellite clock errors cancel.  About 1 ns – 5 ns time uncertainty, and parts in 10<sup>14</sup> frequency at one day.  NIST's remote calibration services (the Frequency Measurement and Analysis Service and the Time Measurement and Analysis Service) use common-view GPS to link customer measurements to UTC(NIST).</li>
+        <li><strong>All-in-view and Precise Point Positioning (PPP):</strong> uses precise satellite orbits and clocks from analysis centers; used by national labs for contributions to UTC.</li>
+        <li><strong>Two-way satellite time and frequency transfer (TWSTFT):</strong> signals sent both ways through a geostationary satellite, so path delays cancel; around 1 ns.</li>
+        <li><strong>Optical fiber links:</strong> including White Rabbit (sub-nanosecond over Ethernet fiber) and stabilized optical carriers for comparing optical clocks (10<sup>−18</sup> level).</li>
+        <li><strong>Radio and network time:</strong> WWVB (60 kHz), and NTP / PTP network time.  Adequate for time-of-day; generally not for frequency calibration.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="gpsdo">
+    <h2>GPS Disciplined Oscillators (Lombardi)</h2>
+    <div class="card">
+      <p>
+        A GPSDO steers a quartz or rubidium oscillator so that its output agrees, on average, with the time and frequency broadcast by the GPS satellites, which are themselves steered to UTC(USNO) and, through it, to UTC.  Michael A. Lombardi of the NIST Time and Frequency Division studied GPSDOs extensively as references for calibration laboratories, measuring many commercial units against UTC(NIST).  The main points of his work:
+      </p>
+      <h3>GPS is a very good reference</h3>
+      <ul>
+        <li>A properly installed and working GPSDO should have a frequency accuracy and stability better than about 1 × 10<sup>−12</sup> at one day (good units reach 1 × 10<sup>−13</sup> or better), and its 1 PPS output can easily be kept within 100 ns of UTC (often much better).  This is good enough for nearly all calibration work, at low cost.</li>
+        <li>GPSDOs do not need periodic adjustment: the steering removes the aging and drift of the internal oscillator.</li>
+        <li>A GPSDO can produce results that are <strong>metrologically traceable</strong> to the SI, because GPS time is compared with UTC(USNO), and UTC(USNO) with UTC through BIPM Circular T.  But traceability also needs a stated uncertainty and evidence that the device is working, which a GPSDO cannot provide about itself.</li>
+      </ul>
+      <h3>But a GPSDO cannot verify itself</h3>
+      <p>
+        Lombardi points out that GPSDOs, like cesium standards, tend to be trusted unconditionally, even after they have stopped working.  A GPSDO's status lights and lock indicators only show that it is tracking satellites and steering its oscillator; they do not show that the result is correct.  Ways a GPSDO can report normal operation while being wrong include:
+      </p>
+      <ul>
+        <li>Errors in the satellite broadcast itself (Lombardi notes that labs should confirm the satellites are healthy, using the GPS comparisons published by national labs).</li>
+        <li>Antenna, cable, and connector problems; poor sky view and multipath reflections.  In NIST tests, changing only the antenna shifted a receiver's time by up to about 20 ns.</li>
+        <li>Cable delays that are not entered or are entered with the wrong sign (time offset of tens to hundreds of ns).</li>
+        <li>Long periods of holdover after loss of signal, during which the output drifts as a free-running oscillator.</li>
+        <li>Poorly tuned steering loops, temperature sensitivity, and receiver firmware errors (for example, problems at GPS week-number rollovers).</li>
+        <li>Interference, jamming, or spoofing of the GPS signals.</li>
+      </ul>
+      <h3>The remedy: compare with an independent reference</h3>
+      <p>
+        Lombardi recommends that a lab using a GPSDO as its reference have a procedure to show that it is working, including <strong>comparing its outputs with other standards</strong> to detect abnormal behavior.  In practice this means a continuous comparison with an independent reference, with the data kept as evidence.  The best check is a <strong>second GPSDO (or GNSS receiver) with its own, independent antenna and antenna cable</strong>, compared continuously with the first using a time interval counter or phase comparator.  If the two agree within their expected limits, it is very unlikely that both have failed in the same way.  Other good checks are a free-running cesium or rubidium standard, or a common-view comparison with a national lab (UTC(NIST) or another UTC(k)).
+      </p>
+      <div class="note">
+        <strong>Why the antenna must be independent.</strong>  Two receivers fed from one antenna through a splitter share the antenna, cable, lightning arrestor, multipath, and any local interference.  An error in that common path (a damaged cable, a bad delay setting, multipath, or local jamming) affects both receivers equally, so they agree with each other while both are wrong.  Comparing them proves only that the receivers agree, not that the reference is correct.  A separate antenna, at a different location on the roof, with its own cable, removes most of these common-mode errors.  Using a different receiver model (and, where possible, a different GNSS constellation) also protects against common firmware errors.
+      </div>
+      <h3>Good practice for a GPSDO reference</h3>
+      <ol>
+        <li>Mount the antenna with a clear view of the sky, away from reflecting surfaces, with lightning protection.</li>
+        <li>Measure or calculate the antenna cable delay and enter it in the receiver (important for time; not for frequency).</li>
+        <li>Allow the GPSDO to settle after power-up (often a day or more for best frequency performance).</li>
+        <li>Log the receiver's status, satellites tracked, and holdover events.</li>
+        <li>Continuously compare it with an independent reference with its own antenna, and keep the data.</li>
+        <li>Evaluate the uncertainty from this comparison data and the manufacturer's specifications, not from the status display.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="timescales">
+    <h2>Time Scales: TAI, UTC and GPS Time</h2>
+    <div class="card">
+      <ul>
+        <li><strong>TAI</strong> (International Atomic Time): computed by the BIPM from about 450 clocks at about 80 laboratories, with its rate steered by primary frequency standards (cesium fountains and, increasingly, optical clocks).</li>
+        <li><strong>UTC</strong> (Coordinated Universal Time): TAI offset by an integer number of seconds (leap seconds) to stay within 0.9 s of UT1, which follows the Earth's rotation.  TAI − UTC = 37 s since 1 January 2017.  In 2022 the CGPM resolved to allow a larger difference between UT1 and UTC by 2035, effectively ending leap seconds.</li>
+        <li><strong>UTC(k)</strong>: the real-time realization of UTC at laboratory k, such as UTC(NIST) and UTC(USNO).  The BIPM publishes the differences UTC − UTC(k) monthly in <em>Circular T</em>; these are typically a few nanoseconds for major labs.</li>
+        <li><strong>GPS time</strong>: a continuous time scale with no leap seconds, equal to TAI − 19 s, steered to UTC(USNO).  The GPS broadcast includes the offset to UTC.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <table>
+        <tr><th>Source</th><th>Description</th><th>Mitigation</th></tr>
+        <tr><td>Reference error</td><td>Offset or failure of the lab reference, including undetected GPSDO faults.</td><td>Continuous comparison with an independent reference with its own antenna.</td></tr>
+        <tr><td>Counter time base</td><td>An unlocked counter's internal oscillator adds its own error directly.</td><td>Lock the counter to the reference; or use a ratio measurement.</td></tr>
+        <tr><td>Resolution and trigger noise</td><td>Limited single-shot resolution; noise on slow edges moves the trigger point.</td><td>Longer gate or measurement time; fast, clean edges; correct trigger level.</td></tr>
+        <tr><td>Short measurement time</td><td>Oscillator noise (flicker floor) dominates; standard deviation underestimates it.</td><td>Use Allan deviation at the averaging time used; measure long enough.</td></tr>
+        <tr><td>Warm-up and retrace</td><td>OCXOs and rubidium standards drift after power-up or transport.</td><td>Warm up (24 h or more for an OCXO) before calibrating.</td></tr>
+        <tr><td>Temperature</td><td>Frequency changes with ambient temperature.</td><td>Stable room; record temperature; include temperature coefficient.</td></tr>
+        <tr><td>Aging / drift</td><td>Frequency changes during and after calibration.</td><td>Measure drift; report it; account for it over the calibration interval.</td></tr>
+        <tr><td>GNSS antenna and cable</td><td>Multipath, poor sky view, damaged cable, wrong delay setting.</td><td>Good antenna site; check cable; independent second antenna.</td></tr>
+        <tr><td>Holdover</td><td>Reference running free after loss of GPS.</td><td>Log holdover events; exclude affected data.</td></tr>
+        <tr><td>Cables, ground loops and impedance</td><td>Reflections, interference, ground currents shift edges.</td><td>50 Ω terminations, good cables, isolated distribution amplifiers.</td></tr>
+        <tr><td>Vibration and magnetic fields</td><td>Quartz is sensitive to acceleration; atomic standards to magnetic fields.</td><td>Isolate from vibration and strong fields.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Calibrating an instrument time base or OCXO by phase comparison</h3>
+      <ol>
+        <li><strong>Check the reference.</strong>  Confirm the GPSDO is locked and has not been in holdover, and review its comparison with the independent reference (second GPSDO with its own antenna) for the measurement period.</li>
+        <li><strong>Warm up</strong> the device under test for its specified time (24 h or more for an OCXO; at least 1 h – 2 h for instrument time bases).</li>
+        <li><strong>Connect</strong> the reference 10 MHz (or 1 PPS) to the start input of a time interval counter (or phase comparator) locked to the reference, and the device's output (divided to 1 PPS if needed) to the stop input.  Use equal, short, 50 Ω cables.</li>
+        <li><strong>Record the time difference</strong> at regular intervals over the measurement period: minutes for a TCXO, hours to a day for an OCXO or rubidium.</li>
+        <li><strong>Fit</strong> the time-difference data: the slope gives the frequency offset \(y\), and a quadratic fit gives the drift \(D\).  Check the residuals for jumps or phase steps.</li>
+        <li><strong>Record as-found</strong> results, adjust the oscillator if it is outside tolerance, and repeat the measurement for <strong>as-left</strong> results (see <a href="instrument_calibration.html">Instrument Calibration</a>).</li>
+        <li><strong>Evaluate the uncertainty</strong> and report the offset, the averaging time, and the drift if relevant.</li>
+      </ol>
+      <h3>Quick calibration with a frequency counter</h3>
+      <ol>
+        <li>Lock the counter's time base to the reference and confirm the lock indicator.</li>
+        <li>Measure the device's frequency with a gate time long enough that counter resolution is well below the tolerance (at least ten times smaller).</li>
+        <li>Take a series of readings and calculate the mean offset and the Allan deviation (or the standard deviation, if white noise dominates at that gate time).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>A frequency reference at least ten times better than the tolerance of the devices calibrated (preferably more).</li>
+        <li>For a GPSDO reference: a good antenna installation with lightning protection, known cable delay, status logging, and continuous comparison with an independent reference with its own antenna.</li>
+        <li>Counters and time interval counters locked to the reference, with resolution well below the required uncertainty.</li>
+        <li>Distribution amplifiers with good isolation; 50 Ω cables and terminations.</li>
+        <li>Stable temperature, (23 ± 2) °C or better; uninterruptible power for the reference and for oscillators under test.</li>
+        <li>Software to record time differences and compute frequency offset, drift and Allan deviation.</li>
+      </ul>
+      <div class="note">
+        <strong>Do not switch off atomic and oven oscillators</strong> unnecessarily.  Rubidium and OCXO standards may need days to return to their previous frequency (retrace), and a cesium tube's life is used up whether or not it is measured against anything.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Components are evaluated and combined as described on the <a href="uncertainty.html">Measurement Uncertainty</a> page.  For frequency, the Type A component should be based on the Allan deviation at the averaging time used, not on the standard deviation of the mean, which is too small when flicker or random-walk noise is present.</p>
+      <h3>Example uncertainty budget: OCXO frequency offset against a GPSDO</h3>
+      <p>
+        An illustrative budget for a calibration lab measuring the frequency offset of a 10 MHz OCXO, averaged over one day, by phase comparison against a GPSDO that is verified continuously against a second GPSDO with an independent antenna.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / basis</th><th>u (× 10<sup>−12</sup>, k = 1)</th></tr>
+        <tr><td>GPSDO reference frequency over 1 day</td><td>Rectangular, a = 2 × 10<sup>−12</sup> (from comparison data and specifications)</td><td>1.15</td></tr>
+        <tr><td>Agreement with independent GPSDO (verification)</td><td>Rectangular, a = 1 × 10<sup>−12</sup></td><td>0.58</td></tr>
+        <tr><td>Time interval counter resolution (2 × 50 ps over 1 day)</td><td>Rectangular, a = 0.001 × 10<sup>−12</sup></td><td>≈ 0</td></tr>
+        <tr><td>OCXO instability at 1 day (Allan deviation, Type A)</td><td>Normal</td><td>2.0</td></tr>
+        <tr><td>Ambient temperature (±1 °C, 1 × 10<sup>−12</sup>/°C)</td><td>Rectangular, a = 1 × 10<sup>−12</sup></td><td>0.58</td></tr>
+        <tr><td>Cables, distribution and ground effects</td><td>Rectangular, a = 0.5 × 10<sup>−12</sup></td><td>0.29</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty \(u_c\)</th><th>2.5</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 5 × 10<sup>−12</sup></th></tr>
+      </table>
+      <p>
+        The oscillator under test, not the reference, dominates.  Without the independent comparison, there would be no evidence for the reference term at all, and the whole budget would rest on the GPSDO's status display.
+      </p>
+      <h3>Typical magnitudes</h3>
+      <table>
+        <tr><th>Measurement</th><th>Typical uncertainty (k = 2)</th></tr>
+        <tr><td>Cesium fountain realization of the second</td><td>~1 × 10<sup>−16</sup></td></tr>
+        <tr><td>Optical clocks (systematic)</td><td>~10<sup>−18</sup></td></tr>
+        <tr><td>Remote calibration against UTC(k) by GNSS common view, 1 day</td><td>~10<sup>−13</sup> – 10<sup>−14</sup></td></tr>
+        <tr><td>Calibration lab, oscillator against a verified GPSDO, 1 day</td><td>~10<sup>−12</sup> – 10<sup>−11</sup></td></tr>
+        <tr><td>Counter or instrument time base, short measurement</td><td>~10<sup>−10</sup> – 10<sup>−8</sup></td></tr>
+        <tr><td>Time (1 PPS) against UTC through a GPSDO</td><td>~10 ns – 100 ns</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Representative ranges, not published values; see the KCDB and NIST SP 250 for actual capabilities.</p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <ol>
+        <li><strong>SI second:</strong> realized by primary frequency standards (cesium fountains) at national labs; their data steer the rate of TAI.</li>
+        <li><strong>TAI and UTC:</strong> computed by the BIPM; differences to each UTC(k) published monthly in Circular T.</li>
+        <li><strong>National time scales:</strong> UTC(NIST), UTC(USNO), and others, compared continuously by GNSS and two-way satellite links.</li>
+        <li><strong>Dissemination:</strong> GPS (steered to UTC(USNO)), common-view services, WWVB, network time.</li>
+        <li><strong>Laboratory reference:</strong> GPSDO, cesium, or rubidium, with its uncertainty supported by continuous comparison with an independent reference (or a national lab).</li>
+        <li><strong>Instruments:</strong> counters, generators, analyzers, and other time bases calibrated against the laboratory reference.</li>
+      </ol>
+      <p>
+        Time and frequency also underpin other electrical units: the Josephson voltage standard is driven by a microwave frequency referenced to a 10 MHz standard (<a href="dc_voltage.html">DC Voltage</a>), frequency enters the ac quantities on the <a href="ac-dcdifference.html">AC-DC Difference</a> and <a href="ac_impedance.html">AC Impedance</a> pages, and optical frequency combs link microwave and optical frequencies (<a href="optical.html">Optical and Fiber Optic</a>).
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of Time and Frequency Metrology</h2>
+    <div class="card">
+      <p>
+        For most of history, the second was a fraction of the mean solar day, kept by pendulum clocks.  Quartz crystal oscillators (Bell Laboratories, 1927) showed that the Earth's rotation itself is irregular.  The first atomic clock, based on ammonia, was built at the National Bureau of Standards in 1949, and the first practical cesium beam standard by Louis Essen and Jack Parry at NPL in 1955.  In 1967 the second was redefined in terms of the cesium hyperfine transition.  Norman Ramsey's separated oscillatory fields method underlies the cesium beam and fountain, and the hydrogen maser (1960) gave unmatched stability.
+      </p>
+      <p>
+        David Allan introduced the two-sample (Allan) variance in 1966, giving a consistent way to describe oscillator stability.  GPS satellites, first launched in 1978, made accurate time and frequency available everywhere, and common-view methods developed at NBS made remote comparisons routine.  Laser cooling led to cesium fountains (first in Paris in the 1990s; NIST-F1 in 1999).  The optical frequency comb (around 2000; Nobel Prize to Hall and Hänsch in 2005) made optical clocks measurable, and they now outperform the cesium standards that define the second.  A redefinition of the second based on an optical transition is being prepared.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1656</td><td>Huygens' pendulum clock</td></tr>
+        <tr><td>1927</td><td>Quartz crystal oscillator clock (Bell Laboratories)</td></tr>
+        <tr><td>1949</td><td>Ammonia atomic clock (NBS)</td></tr>
+        <tr><td>1955</td><td>Cesium beam frequency standard (Essen and Parry, NPL)</td></tr>
+        <tr><td>1960</td><td>Hydrogen maser</td></tr>
+        <tr><td>1966</td><td>Allan variance</td></tr>
+        <tr><td>1967</td><td>SI second defined by the cesium transition</td></tr>
+        <tr><td>1972</td><td>UTC with leap seconds</td></tr>
+        <tr><td>1978</td><td>First GPS satellite launched</td></tr>
+        <tr><td>1990s</td><td>Cesium fountain clocks; NIST-F1 (1999)</td></tr>
+        <tr><td>c. 2000</td><td>Optical frequency combs</td></tr>
+        <tr><td>2000s – 2010s</td><td>GPSDOs become the common laboratory reference; NIST studies of their performance and verification (Lombardi)</td></tr>
+        <tr><td>2022</td><td>CGPM resolution to end leap seconds by 2035</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Fractional frequency, \(y\)</td><td>Frequency offset divided by nominal frequency.</td></tr>
+        <tr><td>Time error, \(x\)</td><td>Time difference between a clock and a reference; its slope is \(y\).</td></tr>
+        <tr><td>Allan deviation, \(\sigma_y(\tau)\)</td><td>Two-sample deviation used to describe frequency stability over averaging time \(\tau\).</td></tr>
+        <tr><td>Phase noise, \(\mathcal{L}(f)\)</td><td>Single-sideband noise power relative to the carrier, per hertz, at offset \(f\).</td></tr>
+        <tr><td>GPSDO</td><td>GPS (GNSS) disciplined oscillator: an oscillator steered to GPS time.</td></tr>
+        <tr><td>Holdover</td><td>Free-running operation of a GPSDO after loss of the GPS signal.</td></tr>
+        <tr><td>1 PPS</td><td>One pulse per second timing signal.</td></tr>
+        <tr><td>Common view</td><td>Comparison of two clocks by simultaneous observation of the same satellite.</td></tr>
+        <tr><td>UTC(k)</td><td>Real-time realization of UTC at laboratory k.</td></tr>
+        <tr><td>Overlapping Allan deviation</td><td>Allan deviation computed using every possible starting point in the data.</td></tr>
+        <tr><td>Modified Allan deviation</td><td>Variant that averages phase over τ; separates white from flicker phase noise.</td></tr>
+        <tr><td>Hadamard deviation</td><td>Stability measure based on third differences; insensitive to linear drift.</td></tr>
+        <tr><td>Three-cornered hat</td><td>Method of finding each oscillator's stability from pairwise comparisons of three oscillators.</td></tr>
+        <tr><td>Retrace</td><td>Return of an oscillator to its previous frequency after being switched off and on.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>M. A. Lombardi, "The use of GPS disciplined oscillators as primary frequency standards for calibration and metrology laboratories," <em>NCSLI Measure: The Journal of Measurement Science</em>, vol. 3, no. 3, 2008.</li>
+        <li>M. A. Lombardi, "Evaluating the frequency and time uncertainty of GPS disciplined oscillators and clocks," <em>NCSLI Measure: The Journal of Measurement Science</em>, 2016, doi:10.1080/19315775.2017.1316696.</li>
+        <li>M. A. Lombardi, "Fundamentals of time and frequency," in <em>The Mechatronics Handbook</em>, CRC Press, 2002.</li>
+        <li>M. A. Lombardi, L. M. Nelson, A. N. Novick, V. S. Zhang, "Time and frequency measurements using the Global Positioning System," <em>Cal Lab: The International Journal of Metrology</em>, vol. 8, no. 3, 2001.</li>
+        <li>D. W. Allan, "Statistics of atomic frequency standards," <em>Proceedings of the IEEE</em>, vol. 54, no. 2, pp. 221–230, 1966.</li>
+        <li>D. B. Sullivan, D. W. Allan, D. A. Howe, F. L. Walls (eds.), <em>Characterization of Clocks and Oscillators</em>, NIST Technical Note 1337, 1990.</li>
+        <li>J. E. Gray, D. W. Allan, "A method for estimating the frequency stability of an individual oscillator," <em>Proceedings of the 28th Annual Symposium on Frequency Control</em>, pp. 243–246, 1974.</li>
+        <li>D. W. Allan, J. A. Barnes, "A modified 'Allan variance' with increased oscillator characterization ability," <em>Proceedings of the 35th Annual Frequency Control Symposium</em>, pp. 470–475, 1981.</li>
+        <li>W. J. Riley, <em>Handbook of Frequency Stability Analysis</em>, NIST Special Publication 1065, 2008.</li>
+        <li>IEEE Std 1139, <em>Standard Definitions of Physical Quantities for Fundamental Frequency and Time Metrology — Random Instabilities</em>.</li>
+        <li>J. Levine, "Introduction to time and frequency metrology," <em>Review of Scientific Instruments</em>, vol. 70, no. 6, pp. 2567–2596, 1999.</li>
+        <li>F. Riehle, <em>Frequency Standards: Basics and Applications</em>, Wiley-VCH, 2004.</li>
+        <li>BIPM, <em>Circular T</em> (monthly) and the SI Brochure, 9th edition.</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and calibration data of the particular devices, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Overlapping Allan deviation calculator (fractional frequency data, no dead time)
+    (function () {
+      function calc() {
+        var y = document.getElementById("ad_data").value.split(/[\s,;]+/).map(parseFloat).filter(function (v) { return !isNaN(v); });
+        var t0 = parseFloat(document.getElementById("ad_t0").value);
+        var out = document.getElementById("ad_out");
+        if (y.length < 3 || !(t0 > 0)) { out.textContent = "Enter at least 3 readings and a positive τ₀."; return; }
+        var x = [0];  // phase in units of (y unit × τ0); τ0 cancels in sigma_y
+        for (var i = 0; i < y.length; i++) x.push(x[i] + y[i]);
+        var N = x.length, rows = [];
+        for (var m = 1; 4 * m <= N; m *= 2) {  // stop at about a quarter of the record
+          var s = 0, n = N - 2 * m;
+          for (var j = 0; j < n; j++) { var d = x[j + 2 * m] - 2 * x[j + m] + x[j]; s += d * d; }
+          var adev = Math.sqrt(s / (2 * m * m * n));
+          rows.push("τ = " + (m * t0).toPrecision(4) + " s:  σ_y = " + adev.toPrecision(3) + "  (" + n + " terms; rough uncertainty ±" + (100 / Math.sqrt(n)).toFixed(0) + " %)");
+        }
+        out.innerHTML = rows.join("<br />");
+      }
+      ["ad_data", "ad_t0"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+
+    // Three-cornered hat calculator
+    (function () {
+      function calc() {
+        var a = parseFloat(document.getElementById("tc_12").value), b = parseFloat(document.getElementById("tc_13").value), c = parseFloat(document.getElementById("tc_23").value);
+        var out = document.getElementById("tc_out");
+        if (!(a > 0 && b > 0 && c > 0)) { out.textContent = "Enter three positive pairwise deviations."; return; }
+        var v = [0.5 * (a * a + b * b - c * c), 0.5 * (a * a + c * c - b * b), 0.5 * (b * b + c * c - a * a)];
+        out.innerHTML = v.map(function (q, i) {
+          return "σ" + (i + 1) + " = " + (q >= 0 ? Math.sqrt(q).toPrecision(3) : "negative variance (" + q.toPrecision(3) + "): noise is correlated or one oscillator is much better; result not valid");
+        }).join("<br />");
+      }
+      ["tc_12", "tc_13", "tc_23"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+
+    // Frequency offset and time error calculator
+    (function () {
+      function fmtT(s) {
+        var a = Math.abs(s);
+        if (a >= 1) return s.toPrecision(4) + " s";
+        if (a >= 1e-3) return (s * 1e3).toPrecision(4) + " ms";
+        if (a >= 1e-6) return (s * 1e6).toPrecision(4) + " µs";
+        return (s * 1e9).toPrecision(4) + " ns";
+      }
+      function calc() {
+        var fn = parseFloat(document.getElementById("tf_fn").value);
+        var fm = parseFloat(document.getElementById("tf_fm").value);
+        var d = parseFloat(document.getElementById("tf_d").value) || 0;
+        var days = parseFloat(document.getElementById("tf_t").value) || 0;
+        var out = document.getElementById("tf_out");
+        if (!(fn > 0) || isNaN(fm)) { out.textContent = "Enter a nominal and a measured frequency."; return; }
+        var y = (fm - fn) / fn;
+        var T = days * 86400;
+        var x = y * T + 0.5 * (d / 86400) * T * T;
+        out.innerHTML = "Offset = " + (fm - fn).toPrecision(4) + " Hz;  y = " + y.toExponential(3) +
+          " (" + (y * 1e6).toPrecision(4) + " ppm, " + (y * 1e9).toPrecision(4) + " ppb)<br />" +
+          "Time error per day from offset: " + fmtT(y * 86400) +
+          "<br />After " + days + " days with drift " + d.toExponential(2) + "/day: frequency offset " +
+          (y + d * days).toExponential(3) + ", accumulated time error " + fmtT(x);
+      }
+      ["tf_fn", "tf_fm", "tf_d", "tf_t"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

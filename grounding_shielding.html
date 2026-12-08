@@ -1,0 +1,483 @@
+---
+footer: "Grounding, Shielding and Guarding — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grounding, Shielding and Guarding</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .warn { background: #fdecea; border-left: 4px solid #b03a2e; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 8em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Grounding, Shielding and Guarding</h2>
+    <div class="card">
+      <p>
+        Every precision measurement is also a small antenna, a set of unintended current paths, and a network of stray capacitances and leakage resistances.  <strong>Grounding</strong>, <strong>shielding</strong> and <strong>guarding</strong> are the techniques that keep these unwanted signals out of the result.  They appear on almost every page in this section: guarded Zener comparisons on <a href="dc_voltage.html">DC Voltage</a>, guarded teraohm measurements on <a href="dc_resistance.html">DC Resistance</a>, defined terminals and coaxial bridges on <a href="ac_impedance.html">AC Impedance</a>, guard chains on <a href="high_voltage.html">High Voltage</a> dividers, and guard terminals on the DMMs and calibrators of <a href="instrument_calibration.html">Instrument Calibration</a>.
+      </p>
+      <ul>
+        <li><strong>Grounding</strong> decides where currents return and which point is the zero of voltage, so that currents in the ground system do not create voltages in the measuring circuit.</li>
+        <li><strong>Shielding</strong> blocks electric and magnetic fields from coupling into the circuit.</li>
+        <li><strong>Guarding</strong> surrounds a sensitive point with a conductor driven to the <em>same</em> potential, so that no current can flow from it through leakage resistance or stray capacitance.</li>
+      </ul>
+      <div class="tip">
+        <strong>The key distinction.</strong>  A shield is usually connected to a fixed potential (ground or the low side of the circuit) and intercepts interference.  A guard is connected to a potential that <em>follows</em> the sensitive point, so the voltage across the insulation is nearly zero and the leakage current through it is nearly zero.  A guard is not a ground.
+      </div>
+      <div class="warn">
+        <strong>Safety.</strong>  The protective (safety) earth of mains-powered equipment must never be removed to break a ground loop.  Use isolation, battery-powered instruments, or rearranged signal grounds instead.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#devices">Components and Equipment</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#grounding">Grounding</a></li>
+        <li><a href="#shielding">Shielding</a></li>
+        <li><a href="#guarding">Guarding</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History of Grounding, Shielding and Guarding</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Components and Equipment</h2>
+    <div class="card">
+      <ul>
+        <li>Cables and connectors</li>
+          <ul>
+          <li>Twisted-pair and shielded twisted-pair leads</li>
+          <li>Coaxial cable (BNC, N, LEMO) and triaxial cable for low-current and guarded measurements</li>
+          <li>Low-noise cable with a conductive layer that reduces triboelectric currents</li>
+          </ul>
+        <li>Shields and enclosures</li>
+          <ul>
+          <li>Metal boxes and Faraday cages for electric fields and radio frequencies</li>
+          <li>High-permeability alloy (mu-metal) shields for low-frequency magnetic fields</li>
+          <li>Screened rooms for the most sensitive work</li>
+          </ul>
+        <li>Instruments</li>
+          <ul>
+          <li>DMMs and calibrators with separate guard terminals and floating inputs</li>
+          <li>Electrometers with driven-guard (triaxial) inputs</li>
+          <li>Isolation transformers, isolation amplifiers, optical isolators and battery-powered instruments</li>
+          <li>Coaxial ac bridges with defined terminal pairs and current equalizers (chokes)</li>
+          </ul>
+        <li>Insulators</li>
+          <ul>
+          <li>PTFE (Teflon), sapphire and polyethylene for the lowest leakage; avoid nylon and PVC near sensitive nodes</li>
+          </ul>
+      </ul>
+      <h3>Typical leakage paths</h3>
+      <table>
+        <tr><th>Path</th><th>Typical resistance</th><th>Comment</th></tr>
+        <tr><td>Good PTFE insulation, clean and dry</td><td>&gt; 10<sup>15</sup> Ω</td><td>Surface contamination and humidity reduce it greatly</td></tr>
+        <tr><td>Ordinary cable insulation</td><td>~10<sup>11</sup> – 10<sup>13</sup> Ω</td><td>Varies with material, length and temperature</td></tr>
+        <tr><td>Printed circuit board surface</td><td>~10<sup>9</sup> – 10<sup>12</sup> Ω</td><td>Strongly dependent on cleanliness and humidity</td></tr>
+        <tr><td>Fingerprint on an insulator</td><td>Can be orders of magnitude lower</td><td>Clean with alcohol and handle with gloves</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Orders of magnitude for illustration; actual values depend strongly on material, geometry, cleanliness, temperature and humidity.</p>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>Normal-mode and common-mode signals</h3>
+      <p>
+        A <strong>normal-mode</strong> (differential) voltage appears between the HI and LO inputs and is measured along with the signal.  A <strong>common-mode</strong> voltage appears between both inputs together and ground.  An ideal instrument ignores common-mode voltage; a real one converts a small part of it into a normal-mode error, through unequal impedances of the two leads to ground.  The rejection is specified as
+      </p>
+      \[
+        \text{CMRR} = 20\log_{10}\frac{V_{cm}}{V_{error}}\ \text{dB}, \qquad \text{NMRR} = 20\log_{10}\frac{V_{nm}}{V_{error}}\ \text{dB}
+      \]
+      <p>
+        CMRR applies to voltages common to both leads (for example ground-loop voltages); NMRR applies to interference directly in series with the signal, and for integrating DMMs is high only at the power-line frequency and its harmonics, when the integration time is a whole number of line cycles.  Instrument specifications state CMRR with a stated imbalance in the LO lead (often 1 kΩ), because the rejection depends on the source impedance.
+      </p>
+
+      <h3>The four coupling mechanisms</h3>
+      <table>
+        <tr><th>Mechanism</th><th>Model</th><th>Cure</th></tr>
+        <tr><td>Conductive (common impedance)</td><td>Current \(I_g\) in a shared conductor of resistance \(R_g\) adds \(V = I_g R_g\)</td><td>Single-point grounding; separate return paths; isolation</td></tr>
+        <tr><td>Capacitive (electric field)</td><td>Interference current \(i = C\,dV/dt\) through stray capacitance</td><td>Electrostatic shield; reduce source impedance; distance</td></tr>
+        <tr><td>Inductive (magnetic field)</td><td>Induced voltage \(V = -d\Phi/dt\); for a sinusoidal field, \(V = 2\pi f B A\)</td><td>Reduce loop area (twisted pair); distance; magnetic shielding</td></tr>
+        <tr><td>Radiated (electromagnetic)</td><td>RF fields rectified or picked up by cables and circuits</td><td>Shielded enclosures; filtering at entry points; ferrites</td></tr>
+      </table>
+
+      <div class="calc" id="gscalc">
+        <strong>Interference estimator</strong><br />
+        <label>Loop area (cm²)</label> <input id="gs_a" type="number" value="100" step="any" /><br />
+        <label>Magnetic field, RMS (µT)</label> <input id="gs_b" type="number" value="0.5" step="any" /><br />
+        <label>Frequency (Hz)</label> <input id="gs_f" type="number" value="60" step="any" /><br />
+        <label>Stray capacitance (pF)</label> <input id="gs_c" type="number" value="10" step="any" /><br />
+        <label>Interfering voltage, RMS (V)</label> <input id="gs_v" type="number" value="120" step="any" /><br />
+        <label>Common-mode voltage (V)</label> <input id="gs_cm" type="number" value="1" step="any" /><br />
+        <label>CMRR (dB)</label> <input id="gs_cmrr" type="number" value="140" step="any" /><br />
+        <div class="out" id="gs_out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="grounding">
+    <h2>Grounding</h2>
+    <div class="card">
+      <figure>
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A ground loop between a grounded source and a grounded instrument">
+          <g stroke="#0a3d62" stroke-width="1.8" fill="none">
+            <rect x="40" y="40" width="120" height="80" rx="6" fill="#eef3f9"/>
+            <rect x="470" y="40" width="130" height="80" rx="6" fill="#eef3f9"/>
+            <line x1="160" y1="60" x2="470" y2="60"/>
+            <line x1="160" y1="100" x2="470" y2="100"/>
+            <line x1="100" y1="120" x2="100" y2="190"/>
+            <line x1="535" y1="120" x2="535" y2="190"/>
+            <line x1="80" y1="190" x2="120" y2="190"/><line x1="88" y1="197" x2="112" y2="197"/><line x1="95" y1="204" x2="105" y2="204"/>
+            <line x1="515" y1="190" x2="555" y2="190"/><line x1="523" y1="197" x2="547" y2="197"/><line x1="530" y1="204" x2="540" y2="204"/>
+          </g>
+          <path d="M100,210 C250,225 390,225 535,210" stroke="#b03a2e" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+          <g font-size="12" fill="#0a3d62" text-anchor="middle">
+            <text x="100" y="78">Source</text><text x="100" y="95" font-size="11">LO grounded</text>
+            <text x="535" y="78">Instrument</text><text x="535" y="95" font-size="11">LO grounded</text>
+            <text x="315" y="52">HI</text><text x="315" y="118">LO</text>
+            <text x="100" y="180" text-anchor="end" dx="-8">ground A</text>
+            <text x="535" y="180" text-anchor="start" dx="8">ground B</text>
+            <text x="318" y="208" fill="#b03a2e">ground current I_g through R_g: V_g = I_g R_g</text>
+          </g>
+        </svg>
+        <figcaption>A ground loop.  If both ends are grounded and grounds A and B are at different potentials, current flows around the loop formed by the LO lead and the ground system, and part of \(V_g\) appears in the measurement.</figcaption>
+      </figure>
+      <h3>Ground loops</h3>
+      <p>
+        "Ground" is not one equipotential point.  Mains-frequency currents, leakage from power supplies, and magnetic fields cause small voltages between different ground points, typically millivolts and sometimes volts.  If a measuring circuit is grounded at two places, this voltage drives current through the circuit's LO lead, and the drop along it adds to the signal.  The cure is to break the loop: ground the measuring circuit at <strong>one point only</strong> (star grounding), float the instrument or source, or use an instrument with high common-mode rejection and a guard.
+      </p>
+      <h3>Good practice</h3>
+      <ul>
+        <li>Choose a single reference point for the measuring circuit, usually at the source or at the most sensitive instrument, and connect all signal LOs and shields there.</li>
+        <li>Keep high-current returns (power, heaters, motors) separate from signal returns.</li>
+        <li>Power all instruments in a measurement from the same mains circuit to reduce ground potential differences.</li>
+        <li>Use instruments with floating (isolated) inputs and connect their guard terminals correctly.</li>
+        <li>Where a loop cannot be avoided, minimize its area and the resistance of the common conductor.</li>
+      </ul>
+      <h3>Floating measurements</h3>
+      <p>
+        A floating instrument has its measuring circuit isolated from chassis and earth, so that a common-mode voltage sees a very high impedance.  The isolation is not perfect: capacitance from the floating circuit to earth (typically tens to hundreds of pF in a mains-powered instrument) lets ac common-mode current flow, and this current through the source's LO-lead resistance produces an error.  This is why CMRR is specified with a stated LO-lead imbalance, and why the guard terminal exists.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="shielding">
+    <h2>Shielding</h2>
+    <div class="card">
+      <h3>Electric field (electrostatic) shielding</h3>
+      <p>
+        A conducting shield around a circuit intercepts the electric field, and the displacement current \(C\,dV/dt\) flows to the shield instead of into the circuit.  For this to work, the shield must be connected to the circuit's reference potential.  At low frequencies, a cable shield is normally connected at <strong>one end only</strong> (the reference end), so that it does not itself form a ground loop.  At high frequencies, where cable lengths approach a fraction of a wavelength, shields are connected at both ends (or at many points).
+      </p>
+      <h3>Magnetic field shielding</h3>
+      <p>
+        Low-frequency magnetic fields (from transformers, power wiring and motors) are the hardest to shield.  The most effective measures are geometric:
+      </p>
+      <ul>
+        <li><strong>Reduce the loop area.</strong>  The induced voltage is proportional to the area enclosed by the signal and return conductors.  Twisting the leads makes the loops small and alternates their orientation, so the induced voltages largely cancel.</li>
+        <li><strong>Increase distance</strong> and orient sensitive loops perpendicular to the field.</li>
+        <li><strong>High-permeability shields</strong> (mu-metal) divert low-frequency fields around the protected volume; they must be annealed after forming and are damaged by mechanical shock.</li>
+      </ul>
+      <p>
+        At higher frequencies, a conducting (copper or aluminum) shield works by eddy currents.  Its effectiveness depends on the <strong>skin depth</strong>
+      </p>
+      \[
+        \delta = \sqrt{\frac{2\rho}{\omega\mu}}
+      \]
+      <p>
+        which for copper is about 8.4 mm at 60 Hz but about 0.065 mm at 1 MHz.  A thin copper shield therefore stops RF fields well but does little against power-frequency magnetic fields.  A coaxial cable carrying equal and opposite currents in its center conductor and shield produces almost no external magnetic field, and is insensitive to external fields, which is the basis of the coaxial techniques on the <a href="ac_impedance.html">AC Impedance</a> page.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="guarding">
+    <h2>Guarding</h2>
+    <div class="card">
+      <figure>
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guarded high-resistance measurement with a driven guard">
+          <g stroke="#0a3d62" stroke-width="1.8" fill="none">
+            <circle cx="70" cy="110" r="22" fill="#fff"/>
+            <line x1="70" y1="88" x2="70" y2="60"/><line x1="70" y1="60" x2="200" y2="60"/>
+            <rect x="200" y="48" width="110" height="24" fill="#eef3f9"/>
+            <line x1="310" y1="60" x2="470" y2="60"/>
+            <rect x="470" y="35" width="130" height="110" rx="6" fill="#eef3f9"/>
+            <line x1="70" y1="132" x2="70" y2="190"/><line x1="70" y1="190" x2="535" y2="190"/><line x1="535" y1="190" x2="535" y2="145"/>
+          </g>
+          <g stroke="#2e9e5b" stroke-width="1.8" fill="none" stroke-dasharray="6 4">
+            <rect x="330" y="42" width="130" height="36" rx="4"/>
+            <line x1="395" y1="78" x2="395" y2="120"/><line x1="395" y1="120" x2="470" y2="120"/>
+          </g>
+          <g stroke="#b03a2e" stroke-width="1.4" fill="none">
+            <line x1="380" y1="60" x2="380" y2="42"/>
+            <line x1="410" y1="60" x2="410" y2="42"/>
+          </g>
+          <g font-size="12" fill="#0a3d62" text-anchor="middle">
+            <text x="70" y="114">V</text>
+            <text x="255" y="40">R (e.g. 10 GΩ)</text>
+            <text x="535" y="70">Electrometer</text><text x="535" y="88" font-size="11">input HI ≈ guard</text><text x="535" y="104" font-size="11">(feedback ammeter)</text>
+            <text x="350" y="100" fill="#2e9e5b">guard</text>
+            <text x="300" y="165" font-size="11" fill="#b03a2e">red: insulation between HI and guard sees ≈ 0 V</text>
+            <text x="300" y="210" font-size="11" fill="#555">The guard surrounds the HI conductor and is held at almost the same potential.</text>
+          </g>
+        </svg>
+        <figcaption>Guarding a high-resistance measurement.  Because the guard is at nearly the same potential as the HI input, the insulation between them carries almost no current; leakage flows from the guard to ground instead, outside the measurement.</figcaption>
+      </figure>
+      <h3>DC guarding</h3>
+      <p>
+        Leakage through insulation from a sensitive conductor to ground shunts the measurement.  An unguarded 10 GΩ resistor measured through cable insulation of 10<sup>13</sup> Ω is in parallel with that leakage, an error of about 1000 µΩ/Ω (0.1 %).  With a guard driven to the potential of the sensitive conductor, the voltage across that insulation falls from the full test voltage to the small difference between HI and guard (millivolts or less), and the leakage current falls in proportion.  Leakage now flows from the guard, which is supplied by a low-impedance source and is not measured.
+      </p>
+      <ul>
+        <li><strong>Electrometers</strong> drive the inner shield of a triaxial input cable as a guard, which also removes the effect of cable capacitance on settling time.</li>
+        <li><strong>DMMs and calibrators</strong> have a guard terminal that surrounds the measuring circuit inside the instrument.  Connecting it to the source's LO (or to the point of the common-mode voltage) makes common-mode current flow through the guard rather than through the LO lead.</li>
+        <li><strong>Resistance bridges and high-voltage dividers</strong> use guard networks held at intermediate potentials (see <a href="dc_resistance.html">DC Resistance</a> and <a href="high_voltage.html">High Voltage</a>).</li>
+      </ul>
+
+      <h3>AC guarding and defined terminals</h3>
+      <p>
+        At ac, stray capacitances carry current even through perfect insulation, so guarding is just as important.  Capacitance and impedance standards are defined as <strong>two-terminal</strong>, <strong>three-terminal</strong> (with a shield or guard terminal), or <strong>four-terminal-pair</strong> devices, so that the stray capacitances to the shield are either excluded or placed where they do not affect the measured ratio.  Coaxial bridges add <strong>current equalizers</strong> (chokes on the cables) so that the current in each inner conductor returns in its own shield, and <strong>Wagner</strong> or active guard circuits that hold the bridge detector's guard at the detector potential.  These techniques are described on the <a href="ac_impedance.html">AC Impedance</a> page.
+      </p>
+
+      <h3>Low-current measurements</h3>
+      <p>
+        At picoampere and femtoampere levels, the Keithley <em>Low Level Measurements Handbook</em> lists further current sources that guarding alone does not remove: triboelectric currents from cable flexing (reduced by low-noise cable and keeping cables still), piezoelectric and stored-charge effects in insulators, electrochemical currents from contamination, and dielectric absorption.  Electrostatic interference from people moving nearby is also important; a grounded shield around the device under test is essential.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <table>
+        <tr><th>Source</th><th>Description</th><th>Mitigation</th></tr>
+        <tr><td>Ground loop</td><td>Ground potential differences drive current through the measuring leads.</td><td>Single-point ground; floating instruments; correct guard connection.</td></tr>
+        <tr><td>Common-mode conversion</td><td>Lead impedance imbalance converts common-mode voltage to normal-mode error.</td><td>High-CMRR instruments; guard to source LO; low source impedance.</td></tr>
+        <tr><td>Magnetic pickup</td><td>Power-frequency fields induce voltage in loops.</td><td>Twisted leads; small loops; distance; integrate over whole line cycles.</td></tr>
+        <tr><td>Capacitive pickup</td><td>Electric fields couple through stray capacitance, worst for high-impedance circuits.</td><td>Electrostatic shielding; reduce impedance; keep away from mains wiring.</td></tr>
+        <tr><td>RF interference</td><td>Radio signals rectified in input circuits cause dc offsets.</td><td>Shielded enclosures; filtered inputs; ferrites; check with sources switched off.</td></tr>
+        <tr><td>Leakage current</td><td>Current through insulation shunts high-resistance measurements.</td><td>Guarding; PTFE or sapphire insulators; cleanliness; humidity control.</td></tr>
+        <tr><td>Stray capacitance (ac)</td><td>Capacitance to ground and between conductors changes measured impedance.</td><td>Defined-terminal standards; coaxial techniques; guards.</td></tr>
+        <tr><td>Triboelectric and piezoelectric currents</td><td>Cable movement and stressed insulators generate charge.</td><td>Low-noise cable; fixed cables; let the setup settle.</td></tr>
+        <tr><td>Wrong guard connection</td><td>Guard left open or connected to the wrong point gives no benefit, or adds an error.</td><td>Follow the instrument manual; verify with a known source.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Finding and removing interference</h3>
+      <ol>
+        <li><strong>Short the input at the source end</strong> (or replace the source with a short or a resistor of the same value) and record the reading and its noise.  Anything seen now is interference, offset or thermal voltage, not signal.</li>
+        <li><strong>Look at the interference</strong> with an oscilloscope or the instrument's ac function: 50/60 Hz and harmonics suggest magnetic or ground-loop pickup; sharp spikes suggest switching equipment; drifting offsets suggest RF rectification or thermal effects (see <a href="thermal_effects.html">Thermal Effects</a>).</li>
+        <li><strong>Break ground loops one at a time:</strong> float or isolate one instrument, move the single ground point, power instruments from one outlet.  Watch the zero reading after each change.</li>
+        <li><strong>Twist and dress the leads</strong>, reducing loop area, and move them away from transformers and power cords.</li>
+        <li><strong>Connect the guard</strong> as the instrument manual specifies and check that the zero improves.</li>
+        <li><strong>Shield</strong> the device under test (a grounded metal box) if electrostatic pickup remains, especially for high-impedance or low-current measurements.</li>
+        <li><strong>Verify</strong> the final setup by measuring a known source or standard and checking the result against its value.</li>
+      </ol>
+      <h3>Checking a guard's effect</h3>
+      <ol>
+        <li>Measure a high-value resistor (for example 10 GΩ) with the guard connected, then with it disconnected.</li>
+        <li>The difference shows the leakage that the guard is removing.  With the guard connected, add a deliberate leakage path (for example a high-value resistor from the HI lead to ground) and confirm that the reading does not change.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>A documented grounding scheme for each measurement system, with a single reference point.</li>
+        <li>Instruments with floating inputs and guard terminals where common-mode voltages are present.</li>
+        <li>Twisted-pair, shielded and triaxial cables suitable for the impedance level; low-noise cable for low-current work.</li>
+        <li>Clean, dry insulators (PTFE, sapphire); humidity controlled (typically below about 50 % RH for high-resistance work).</li>
+        <li>Metal enclosures for high-impedance devices under test; mains and switching equipment kept away from sensitive circuits.</li>
+        <li>Protective earth of all mains-powered equipment left intact.</li>
+      </ul>
+      <div class="note">
+        <strong>Instrument manuals:</strong>  guard and LO terminal connections differ between instruments.  Read the manual's section on guarding and common-mode rejection before connecting a new measurement.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Interference and leakage are evaluated and combined with the other components as described on the <a href="uncertainty.html">Measurement Uncertainty</a> page.  Many of these effects are bounded by tests (zero checks, guard on/off comparisons) rather than calculated.</p>
+      <h3>Example: interference and leakage terms, 10 GΩ at 100 V</h3>
+      <p>
+        An illustrative budget of only the interference and leakage components when measuring a 10 GΩ resistor at 100 V (10 nA) with a guarded electrometer setup.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / basis</th><th>u (µΩ/Ω, k = 1)</th></tr>
+        <tr><td>Leakage through guard-to-HI insulation (1 mV across 10<sup>12</sup> Ω, 1 fA on 10 nA)</td><td>Rectangular, a = 0.1 µΩ/Ω</td><td>0.06</td></tr>
+        <tr><td>Unguarded surface leakage at the resistor terminals (~10<sup>15</sup> Ω in parallel)</td><td>Rectangular, a = 10 µΩ/Ω</td><td>5.8</td></tr>
+        <tr><td>Electrostatic pickup and current noise (Type A)</td><td>Normal, s/√n</td><td>3.0</td></tr>
+        <tr><td>Common-mode and ground-loop residual (from zero checks)</td><td>Rectangular, a = 2 µΩ/Ω</td><td>1.2</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty of these terms \(u_c\)</th><th>6.6</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 13 µΩ/Ω</th></tr>
+      </table>
+      <p>
+        Without the guard, 10<sup>13</sup> Ω of cable insulation directly across the resistor would cause an error of about 1000 µΩ/Ω, nearly a hundred times this whole budget.  The remaining dominant term is leakage at the resistor's own terminals, which the guard cannot reach; it is controlled by cleaning and by humidity.  The complete budget also includes the standard and the instrument (see <a href="dc_resistance.html#uncertainty">DC Resistance</a>).
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <p>
+        Grounding, shielding and guarding do not measure a quantity, so they are not traceable in themselves.  They protect the traceability of the measurements they serve, and their effectiveness is demonstrated rather than calibrated:
+      </p>
+      <ol>
+        <li><strong>Zero checks</strong> with the input shorted at the source show the combined effect of interference and offsets.</li>
+        <li><strong>Guard on / guard off</strong> and deliberate-leakage tests show that the guard is working.</li>
+        <li><strong>Measurements of known standards</strong> in the final configuration confirm the whole system, and are recorded as part of the validation of the method (see <a href="quality.html">Quality Systems</a>).</li>
+        <li><strong>Instrument CMRR and NMRR</strong> are verified against the manufacturer's specifications when needed, by applying a known common-mode or normal-mode voltage.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of Grounding, Shielding and Guarding</h2>
+    <div class="card">
+      <p>
+        Michael Faraday showed in 1836 that charges on a conducting enclosure reside on its outer surface and do not affect the inside, the principle of the Faraday cage.  William Thomson (Lord Kelvin) used guard rings in his electrometers so that the field over the measuring plate was uniform, and his double bridge (early 1860s) introduced four-terminal resistance measurement.  Oliver Heaviside patented the coaxial cable in 1880, and Alexander Graham Bell patented the two-wire metallic telephone circuit in 1881, the forerunner of twisted-pair wiring used to reduce interference.
+      </p>
+      <p>
+        High-permeability alloys such as mu-metal, patented in 1923 by Smith and Garnett for loading submarine telegraph cables, made low-frequency magnetic shielding practical.  Coaxial ac bridge techniques with defined terminal pairs were developed at national laboratories from the 1950s onwards and are described by Kibble and Rayner (1984).  Henry Ott's <em>Noise Reduction Techniques in Electronic Systems</em> (1976) and Ralph Morrison's <em>Grounding and Shielding Techniques in Instrumentation</em> (1967; now <em>Grounding and Shielding: Circuits and Interference</em>) became the standard references for practising engineers.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1836</td><td>Faraday's conducting enclosure (Faraday cage)</td></tr>
+        <tr><td>Early 1860s</td><td>Kelvin double bridge (four-terminal measurement)</td></tr>
+        <tr><td>1880</td><td>Coaxial cable patented (Heaviside)</td></tr>
+        <tr><td>1881</td><td>Two-wire metallic circuit patented (Bell), forerunner of twisted pair</td></tr>
+        <tr><td>1923</td><td>Mu-metal patented (Smith and Garnett)</td></tr>
+        <tr><td>1950s – 1980s</td><td>Coaxial ac bridges and defined-terminal impedance standards</td></tr>
+        <tr><td>1967</td><td>Morrison, <em>Grounding and Shielding Techniques in Instrumentation</em></td></tr>
+        <tr><td>1976</td><td>Ott, <em>Noise Reduction Techniques in Electronic Systems</em></td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Ground loop</td><td>A closed path through two or more ground connections in which ground-potential differences drive current.</td></tr>
+        <tr><td>Common-mode voltage</td><td>Voltage common to both measuring leads with respect to ground.</td></tr>
+        <tr><td>Normal-mode voltage</td><td>Voltage between the two measuring leads, in series with the signal.</td></tr>
+        <tr><td>CMRR, NMRR</td><td>Common-mode and normal-mode rejection ratios, in dB.</td></tr>
+        <tr><td>Shield</td><td>Conductor at a fixed potential that intercepts electric or magnetic fields.</td></tr>
+        <tr><td>Guard</td><td>Conductor driven to the potential of a sensitive point so that leakage and capacitive currents from it are nearly zero.</td></tr>
+        <tr><td>Floating</td><td>Measuring circuit isolated from earth.</td></tr>
+        <tr><td>Triaxial cable</td><td>Cable with center conductor, inner shield (guard) and outer shield.</td></tr>
+        <tr><td>Skin depth</td><td>Depth at which an ac field in a conductor falls to 1/e of its surface value.</td></tr>
+        <tr><td>Triboelectric current</td><td>Current generated by friction between conductor and insulator in a moving cable.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>H. W. Ott, <em>Electromagnetic Compatibility Engineering</em>, Wiley, 2009 (successor to <em>Noise Reduction Techniques in Electronic Systems</em>, 1976).</li>
+        <li>R. Morrison, <em>Grounding and Shielding: Circuits and Interference</em>, 6th ed., Wiley-IEEE Press, 2016.</li>
+        <li>Keithley Instruments (Tektronix), <em>Low Level Measurements Handbook: Precision DC Current, Voltage, and Resistance Measurements</em>, 7th edition, 2014.</li>
+        <li>B. P. Kibble, G. H. Rayner, <em>Coaxial AC Bridges</em>, Adam Hilger, 1984.</li>
+        <li>S. Awan, B. Kibble, J. Schurr, <em>Coaxial Electrical Circuits for Interference-Free Measurements</em>, IET, 2011.</li>
+        <li>IEEE Std 1100-2005, <em>IEEE Recommended Practice for Powering and Grounding Electronic Equipment</em> (Emerald Book; now listed by IEEE as inactive-reserved).</li>
+        <li>Fluke Corporation, <em>Calibration: Philosophy in Practice</em>, 2nd edition.</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and manuals of the particular instruments, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Interference estimator
+    (function () {
+      function fmtV(v) {
+        var a = Math.abs(v);
+        if (a >= 1) return v.toPrecision(3) + " V";
+        if (a >= 1e-3) return (v * 1e3).toPrecision(3) + " mV";
+        if (a >= 1e-6) return (v * 1e6).toPrecision(3) + " µV";
+        return (v * 1e9).toPrecision(3) + " nV";
+      }
+      function fmtI(i) {
+        var a = Math.abs(i);
+        if (a >= 1e-6) return (i * 1e6).toPrecision(3) + " µA";
+        if (a >= 1e-9) return (i * 1e9).toPrecision(3) + " nA";
+        return (i * 1e12).toPrecision(3) + " pA";
+      }
+      function val(id) { return parseFloat(document.getElementById(id).value); }
+      function calc() {
+        var a = val("gs_a") * 1e-4, b = val("gs_b") * 1e-6, f = val("gs_f"), c = val("gs_c") * 1e-12, v = val("gs_v"), cm = val("gs_cm"), r = val("gs_cmrr");
+        var out = document.getElementById("gs_out"), s = [];
+        if (a > 0 && b >= 0 && f > 0) s.push("Magnetically induced voltage V = 2πfBA ≈ " + fmtV(2 * Math.PI * f * b * a) + " RMS");
+        if (c > 0 && v >= 0 && f > 0) s.push("Capacitively coupled current i = 2πfCV ≈ " + fmtI(2 * Math.PI * f * c * v) + " RMS (into 1 MΩ: " + fmtV(2 * Math.PI * f * c * v * 1e6) + ")");
+        if (cm >= 0 && !isNaN(r)) s.push("Common-mode error ≈ " + fmtV(cm * Math.pow(10, -r / 20)));
+        out.innerHTML = s.length ? s.join("<br />") : "Enter positive values.";
+      }
+      ["gs_a", "gs_b", "gs_f", "gs_c", "gs_v", "gs_cm", "gs_cmrr"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

@@ -1,0 +1,561 @@
+---
+footer: "Thermal Effects in Electrical Measurement — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thermal Effects in Electrical Measurement</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input, .calc select { width: 10em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Thermal Effects in Electrical Measurement</h2>
+    <div class="card">
+      <p>
+        Heat is the most common source of error in precision electrical measurements.  It appears in the error tables of nearly every page in this section: thermoelectric voltages in <a href="dc_voltage.html">dc voltage</a> and <a href="dc_resistance.html">resistance</a> measurements, temperature coefficients of standards, self-heating of resistors, shunts and <a href="high_voltage.html">high-voltage dividers</a>, warm-up and drift of <a href="time_frequency.html">oscillators</a> and instruments, and the thermal noise that limits low-level and high-resistance measurements.  This page collects the physics and the standard remedies in one place.
+      </p>
+      <p>
+        This page is about what temperature does <em>to</em> other measurements.  Measuring temperature itself is covered on the <a href="temperature.html">Temperature</a> page.  Much of the practical advice follows the Keithley <em>Low Level Measurements Handbook</em>, which is the standard practical reference for low-voltage, low-current and high-resistance measurements.
+      </p>
+      <div class="tip">
+        <strong>The three rules.</strong>  Keep every junction in the measuring circuit at the same temperature (and made of the same metal where possible), keep the power dissipated in the device under test small and constant, and give everything time to reach thermal equilibrium.  Then cancel what is left by reversing the signal.
+      </div>
+      <div class="note">
+        <strong>Scale.</strong>  An oxidized copper contact has a thermoelectric coefficient of roughly 1000 µV/°C against clean copper.  A 0.1 °C temperature difference across such a contact gives about 100 µV: 10 µV/V of a 10 V measurement, and 1 % of a 10 mV measurement.  Clean copper-to-copper contacts are about 0.2 µV/°C or less.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#devices">Low-Thermal Components and Equipment</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#methods">Cancelling Thermoelectric Voltages</a></li>
+        <li><a href="#aging">Warm-Up, Drift and Aging</a></li>
+        <li><a href="#environment">The Laboratory Environment</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History of Thermal Effects in Measurement</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Low-Thermal Components and Equipment</h2>
+    <div class="card">
+      <ul>
+        <li>Connections</li>
+          <ul>
+          <li>Low-thermal copper binding posts, tellurium-copper or gold-plated copper terminals, and crimped (not soldered) copper lugs</li>
+          <li>Low-thermal scanners and switches (copper-to-copper contacts, latching relays that dissipate no coil power while closed)</li>
+          <li>Solid copper test leads and twisted-pair cable; low-thermal cadmium-free solder where solder is unavoidable</li>
+          </ul>
+        <li>Instruments with thermoelectric cancellation</li>
+          <ul>
+          <li>Nanovoltmeters and DMMs with offset-compensated ohms (current on / current off)</li>
+          <li>Current source and nanovoltmeter pairs with delta mode (current reversal)</li>
+          <li>Resistance bridges and current-comparator bridges that reverse the measuring current</li>
+          </ul>
+        <li>Temperature control</li>
+          <ul>
+          <li>Stirred oil baths and air baths for standard resistors (stability of a few mK)</li>
+          <li>Internal ovens in Zener references and crystal oscillators</li>
+          <li>Insulating enclosures, thermal lagging, and isothermal blocks (copper or aluminum) to keep junctions at the same temperature</li>
+          </ul>
+        <li>Monitoring</li>
+          <ul>
+          <li>Calibrated thermometers (PRTs or thermistors) on the standard, in the bath, and in the room air</li>
+          <li>Humidity and pressure sensors (humidity affects insulation leakage; pressure affects some Zener and capacitance standards)</li>
+          </ul>
+      </ul>
+
+      <h3>Thermoelectric coefficients of common junctions</h3>
+      <p>
+        The Keithley handbook tabulates thermoelectric coefficients of common materials against copper.  Representative values:
+      </p>
+      <table>
+        <tr><th>Junction (against copper)</th><th>Approximate coefficient (µV/°C)</th><th>Where it appears</th></tr>
+        <tr><td>Cu – Cu (clean)</td><td>≤ 0.2</td><td>Ideal connection</td></tr>
+        <tr><td>Cu – Ag</td><td>0.3</td><td>Silver-plated contacts</td></tr>
+        <tr><td>Cu – Au</td><td>0.3</td><td>Gold-plated contacts and connectors</td></tr>
+        <tr><td>Cu – Pb/Sn solder</td><td>1 – 3</td><td>Ordinary solder joints</td></tr>
+        <tr><td>Cu – Kovar</td><td>~40 – 75</td><td>Leads of relays, reed switches, and glass-sealed components</td></tr>
+        <tr><td>Cu – Si</td><td>~400</td><td>Semiconductor junctions and contacts</td></tr>
+        <tr><td>Cu – CuO</td><td>~1000</td><td>Oxidized (tarnished) copper contacts</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Approximate values after the table in the Keithley <em>Low Level Measurements Handbook</em>; check the current edition for exact figures.  Cadmium is now restricted in many countries, so lead-free low-thermal solders are used instead.</p>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>Thermoelectric voltages (thermal EMFs)</h3>
+      <p>
+        Wherever two different conductors meet, a temperature difference between that junction and another one in the same circuit produces a voltage (the Seebeck effect):
+      </p>
+      \[
+        E = Q_{AB}\,(T_1 - T_2)
+      \]
+      <p>
+        where \(Q_{AB}\) is the thermoelectric coefficient of the pair of materials.  A measuring circuit always contains many junctions: the device's terminals, the connectors, any switches, and the instrument's input terminals.  Each pair at different temperatures adds a small voltage in series with the signal.  These voltages drift as the room temperature changes, and they are present whether or not the measurement current is flowing.
+      </p>
+      <figure>
+        <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thermoelectric voltages at junctions in a measuring circuit">
+          <g stroke="#0a3d62" stroke-width="1.8" fill="none">
+            <rect x="40" y="60" width="120" height="100" rx="6" fill="#eef3f9"/>
+            <rect x="460" y="60" width="140" height="100" rx="6" fill="#eef3f9"/>
+            <line x1="160" y1="85" x2="460" y2="85" stroke="#b87333" stroke-width="3"/>
+            <line x1="160" y1="135" x2="460" y2="135" stroke="#b87333" stroke-width="3"/>
+          </g>
+          <g fill="#b03a2e">
+            <circle cx="160" cy="85" r="6"/><circle cx="160" cy="135" r="6"/>
+            <circle cx="300" cy="85" r="6"/><circle cx="300" cy="135" r="6"/>
+            <circle cx="460" cy="85" r="6"/><circle cx="460" cy="135" r="6"/>
+          </g>
+          <g font-size="12" fill="#0a3d62" text-anchor="middle">
+            <text x="100" y="105">Device</text><text x="100" y="122">under test</text>
+            <text x="530" y="105">Voltmeter</text><text x="530" y="122">input</text>
+            <text x="160" y="185">terminals, T₁ and T₁′</text>
+            <text x="300" y="185">connector, T₂ and T₂′</text>
+            <text x="460" y="185">input terminals, T₃ and T₃′</text>
+            <text x="300" y="40" fill="#b87333">copper leads</text>
+          </g>
+          <text x="320" y="212" font-size="11" fill="#555" text-anchor="middle">Each red dot is a junction.  If T₁ ≠ T₁′ (and so on) and the metals differ, a thermoelectric voltage adds to the signal.</text>
+        </svg>
+        <figcaption>A two-wire measuring circuit has a junction at every terminal and connector.  Matched pairs at equal temperatures cancel; gradients between the two sides of the circuit do not.</figcaption>
+      </figure>
+      <p>
+        Junction voltages cancel in pairs only if the two sides of the circuit are made of the same materials and are at the same temperature.  This is why low-thermal connections use the same metal on both sides, keep the high and low leads close together (so they share the same gradients), and are shielded from drafts.
+      </p>
+
+      <div class="calc" id="emfcalc">
+        <strong>Thermoelectric error calculator</strong><br />
+        <label>Junction material (against copper)</label>
+        <select id="te_q">
+          <option value="0.2">Cu – Cu (0.2 µV/°C)</option>
+          <option value="0.3">Cu – Au or Cu – Ag (0.3 µV/°C)</option>
+          <option value="2" selected>Cu – Pb/Sn solder (≈2 µV/°C)</option>
+          <option value="40">Cu – Kovar (≈40 µV/°C)</option>
+          <option value="400">Cu – Si (≈400 µV/°C)</option>
+          <option value="1000">Cu – CuO (≈1000 µV/°C)</option>
+        </select><br />
+        <label>Temperature difference (°C)</label> <input id="te_dt" type="number" value="0.1" step="any" /><br />
+        <label>Signal being measured (V)</label> <input id="te_v" type="number" value="0.01" step="any" /><br />
+        <div class="out" id="te_out"></div>
+      </div>
+
+      <h3>Temperature coefficients</h3>
+      <p>
+        The value of almost every standard depends on temperature.  For small changes, the value is corrected with a linear (or quadratic) temperature coefficient:
+      </p>
+      \[
+        X(T) = X(T_0)\left[1 + \alpha\,(T - T_0) + \beta\,(T - T_0)^2\right]
+      \]
+      <table>
+        <tr><th>Device</th><th>Typical temperature coefficient</th></tr>
+        <tr><td>Bulk metal foil resistor</td><td>~0.2 – 2 µΩ/Ω/°C (near room temperature)</td></tr>
+        <tr><td>Precision wirewound resistor (manganin, Evanohm)</td><td>~1 – 5 µΩ/Ω/°C, often with a parabolic curve</td></tr>
+        <tr><td>Metal film resistor</td><td>~5 – 50 µΩ/Ω/°C</td></tr>
+        <tr><td>Thick film resistor</td><td>~100 µΩ/Ω/°C</td></tr>
+        <tr><td>Oven-controlled Zener reference</td><td>~0.05 – 0.1 µV/V/°C (ambient coefficient)</td></tr>
+        <tr><td>Fused-silica or gas-dielectric capacitor</td><td>~1 – 10 µF/F/°C</td></tr>
+        <tr><td>Uncompensated crystal oscillator</td><td>~1 – 10 ppm over the operating range</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Representative orders of magnitude; see the manufacturer's data and the calibration report for the specific device.</p>
+      <p>
+        Standard resistors are calibrated at a stated temperature (often 23 °C or 25 °C) and their \(\alpha\) and \(\beta\) are reported so the user can correct to the temperature in use (see <a href="dc_resistance.html">DC Resistance</a>).
+      </p>
+
+      <h3>Self-heating and power coefficient</h3>
+      <p>
+        Power dissipated in a component raises its temperature above the surroundings.  In the simplest model, the component has a thermal resistance \(\theta\) (°C/W) to its surroundings and a heat capacity \(C_{th}\) (J/°C):
+      </p>
+      \[
+        \Delta T(t) = P\,\theta\left(1 - e^{-t/\tau}\right), \qquad \tau = \theta\,C_{th}
+      \]
+      <p>
+        The value then changes by \(\alpha\,\Delta T\), which is called the <strong>power coefficient</strong> when expressed per watt.  Self-heating causes readings to drift after the current or voltage is applied, with time constants from milliseconds (small resistors, thermistors) to hours (oil-filled dividers and large shunts).  It is the main effect in current shunts (<a href="power.html">Power</a>), high-voltage dividers, and resistance thermometers, where it is measured by using two currents and extrapolating to zero power (see <a href="temperature.html">Temperature</a>).
+      </p>
+      <figure>
+        <svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exponential rise of temperature after power is applied">
+          <line x1="70" y1="230" x2="610" y2="230" stroke="#0a3d62" stroke-width="1.5"/>
+          <line x1="70" y1="30" x2="70" y2="230" stroke="#0a3d62" stroke-width="1.5"/>
+          <line x1="70" y1="50" x2="610" y2="50" stroke="#d5dde8" stroke-dasharray="5 4"/>
+          <polyline fill="none" stroke="#b03a2e" stroke-width="2.4" points="70,230 96,190 122,159 148,135 174,116 200,102 226,90 252,81 278,74 304,69 330,65 356,62 382,59 408,57 434,55 460,54 486,53 512,53 538,52 564,52 590,51"/>
+          <line x1="174" y1="116" x2="174" y2="230" stroke="#0a3d62" stroke-dasharray="4 3"/>
+          <g font-size="12" fill="#0a3d62">
+            <text x="62" y="54" text-anchor="end">Pθ</text>
+            <text x="62" y="234" text-anchor="end">0</text>
+            <text x="180" y="112">63 % at t = τ</text>
+            <text x="440" y="80">≈ 99 % after 5τ</text>
+            <text x="340" y="258" text-anchor="middle">time after power is applied (0 – 5τ)</text>
+            <text x="22" y="140" text-anchor="middle" transform="rotate(-90 22 140)">temperature rise ΔT</text>
+          </g>
+        </svg>
+        <figcaption>Self-heating follows an exponential approach to \(P\theta\).  Readings taken before about five time constants include part of the transient.</figcaption>
+      </figure>
+
+      <h3>Thermal (Johnson) noise</h3>
+      <p>
+        Every resistance at temperature \(T\) generates a random noise voltage, with RMS value over a bandwidth \(B\)
+      </p>
+      \[
+        V_n = \sqrt{4 k_B T R B}, \qquad I_n = \sqrt{\frac{4 k_B T B}{R}}
+      \]
+      <p>
+        At room temperature, a 1 MΩ resistor gives about 0.13 µV RMS in a 1 Hz bandwidth.  The Keithley handbook uses these relations to show the practical limits of low-level measurements: high source resistance limits the smallest voltage that can be resolved, and low source resistance limits the smallest current.  The noise can be reduced only by reducing the bandwidth (longer integration, filtering), the resistance, or the temperature.
+      </p>
+      <div class="calc" id="jncalc">
+        <strong>Johnson noise calculator</strong><br />
+        <label>Resistance (Ω)</label> <input id="jn_r" type="number" value="1000000" step="any" /><br />
+        <label>Temperature (K)</label> <input id="jn_t" type="number" value="296" step="any" /><br />
+        <label>Noise bandwidth (Hz)</label> <input id="jn_b" type="number" value="1" step="any" /><br />
+        <div class="out" id="jn_out"></div>
+      </div>
+
+      <h3>Temperature and insulation</h3>
+      <p>
+        The resistance of insulators falls rapidly as temperature and humidity rise, and the leakage currents of semiconductor inputs (such as the gate current of a JFET input stage) roughly double for every 10 °C.  The Keithley handbook stresses these effects for high-resistance and low-current measurements, where picoampere leakage is a direct error (see <a href="dc_resistance.html">DC Resistance</a> for teraohm measurements).
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="methods">
+    <h2>Cancelling Thermoelectric Voltages</h2>
+    <div class="card">
+      <p>
+        Thermoelectric voltages do not depend on the measuring current, but the signal does.  Reversing or switching off the current therefore separates the two.  The Keithley handbook describes the following methods.
+      </p>
+      <h3>Current reversal</h3>
+      <p>
+        Measure with the current in one direction (\(V_+ = IR + E\)) and then reversed (\(V_- = -IR + E\)):
+      </p>
+      \[
+        R = \frac{V_+ - V_-}{2I}
+      \]
+      <p>
+        The thermoelectric voltage \(E\) cancels if it is constant during the two readings.  Voltage polarity reversal is used in the same way when comparing Zener references (see <a href="dc_voltage.html">DC Voltage</a>).
+      </p>
+      <h3>Offset-compensated ohms</h3>
+      <p>
+        The meter measures with the test current on and then off, and subtracts: \(R = (V_{on} - V_{off})/I\).  It is easier to apply than reversal (the current source needs only one polarity) but has half the signal change, and it can disturb devices that are sensitive to switching.
+      </p>
+      <h3>Delta method</h3>
+      <figure>
+        <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Delta method: alternating current with drifting thermoelectric offset">
+          <line x1="60" y1="210" x2="610" y2="210" stroke="#0a3d62" stroke-width="1.2"/>
+          <line x1="60" y1="125" x2="600" y2="100" stroke="#f0a500" stroke-width="2" stroke-dasharray="6 4"/>
+          <polyline fill="none" stroke="#0a3d62" stroke-width="2" points="60,70.0 120,67.2 120,177.2 180,174.4 180,64.4 240,61.7 240,171.7 300,168.9 300,58.9 360,56.1 360,166.1 420,163.3 420,53.3 480,50.6 480,160.6 540,157.8 540,47.8 600,45.0"/>
+          <g fill="#b03a2e">
+            <circle cx="90" cy="68.6" r="4"/> <circle cx="150" cy="175.8" r="4"/> <circle cx="210" cy="63.1" r="4"/> <circle cx="270" cy="170.3" r="4"/> <circle cx="330" cy="57.5" r="4"/> <circle cx="390" cy="164.7" r="4"/> <circle cx="450" cy="51.9" r="4"/> <circle cx="510" cy="159.2" r="4"/> <circle cx="570" cy="46.4" r="4"/>
+          </g>
+          <g font-size="12" fill="#0a3d62">
+            <text x="90" y="40" text-anchor="middle">V₁</text><text x="150" y="200" text-anchor="middle">V₂</text><text x="210" y="40" text-anchor="middle">V₃</text>
+            <text x="606" y="104" fill="#b8860b">thermoelectric</text><text x="606" y="118" fill="#b8860b">offset (drifting)</text>
+            <text x="335" y="232" text-anchor="middle">time</text>
+          </g>
+        </svg>
+        <figcaption>In delta mode the current alternates, and each result combines three readings so that both a constant offset and a linearly drifting offset cancel.</figcaption>
+      </figure>
+      <p>
+        If the thermoelectric voltage drifts during the measurement, simple reversal leaves an error.  In the <strong>delta method</strong>, the current alternates continuously and three successive readings are combined:
+      </p>
+      \[
+        V_\Delta = \frac{V_1 - 2V_2 + V_3}{4}
+      \]
+      <p>
+        which removes a constant offset and a linearly changing one.  A current source and nanovoltmeter pair operated this way reduces the effect of thermoelectric drift by orders of magnitude, and allows low-power measurements of low resistances, where the test current must be kept small to avoid self-heating.
+      </p>
+      <h3>Physical measures</h3>
+      <ul>
+        <li>Use the same metal throughout; clean copper-to-copper contacts; crimp rather than solder.</li>
+        <li>Keep both leads together and at the same temperature; use isothermal blocks at connections.</li>
+        <li>Clean oxidized copper contacts before precision work.</li>
+        <li>Allow time after handling connections: a hand on a terminal heats it, and the thermoelectric voltage takes minutes to settle.</li>
+        <li>Shield the setup from drafts and direct sunlight; do not place it near equipment exhausts.</li>
+        <li>Short the input at the device under test and measure the residual offset to check the circuit.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="aging">
+    <h2>Warm-Up, Drift and Aging</h2>
+    <div class="card">
+      <h3>Warm-up</h3>
+      <p>
+        When an instrument is switched on, its internal temperatures rise over minutes to hours, and its references, gains and offsets change with them.  Manufacturer specifications apply only after the stated warm-up time (typically 1 h – 4 h for precision DMMs and calibrators, and a day or more for oven oscillators).  Standards with internal ovens should be kept powered: switching them off can cause a permanent step (<strong>retrace</strong> error) or a hysteresis that takes days to recover.
+      </p>
+      <h3>Thermal hysteresis</h3>
+      <p>
+        Some devices do not return to the same value after a temperature excursion, because of mechanical stress in the resistance element, the package, or the crystal mounting.  Zener references and resistors that have been shipped (and exposed to temperature changes) are therefore allowed to settle, and their values checked, before use.
+      </p>
+      <h3>Aging and the Arrhenius model</h3>
+      <p>
+        Many aging and failure processes speed up with temperature.  The Arrhenius model gives the acceleration factor between a use temperature \(T_u\) and a higher temperature \(T_s\) (in kelvin):
+      </p>
+      \[
+        AF = \exp\!\left[\frac{E_a}{k_B}\left(\frac{1}{T_u} - \frac{1}{T_s}\right)\right]
+      \]
+      <p>
+        where \(E_a\) is the activation energy of the process (often 0.5 eV – 1 eV).  With \(E_a = 0.7\) eV, raising the temperature from 25 °C to 35 °C speeds up aging by a factor of about 2.4.  This is why standards are kept cool and stable, and why components are aged (burned in) at high temperature before being used as standards.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="environment">
+    <h2>The Laboratory Environment</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Air temperature:</strong> calibration labs typically control at (23 ± 1) °C, or ± 0.5 °C or tighter for primary electrical standards, with limits on the rate of change (for example 0.5 °C per hour).</li>
+        <li><strong>Gradients:</strong> vertical and horizontal temperature differences across the bench and rack matter as much as the average value.  Measure them.</li>
+        <li><strong>Airflow:</strong> diffused air supply, no drafts across the measurement, and instruments arranged so that one does not blow its exhaust over another or over the standards.</li>
+        <li><strong>Heat sources:</strong> people, lights, sunlight, and instruments all add heat.  Limit the number of people near sensitive measurements and wait after people leave.</li>
+        <li><strong>Humidity:</strong> typically 20 % – 50 % RH for electrical labs; high humidity lowers insulation resistance and low humidity increases static charge.</li>
+        <li><strong>Baths and enclosures:</strong> standard resistors in oil or air baths controlled to a few mK; Zener references in their own ovens; insulated boxes for sensitive comparisons.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <table>
+        <tr><th>Source</th><th>Description</th><th>Mitigation</th></tr>
+        <tr><td>Thermoelectric voltage</td><td>Junction voltages in series with the signal; nanovolts to millivolts.</td><td>Same-metal, clean connections; isothermal design; current or polarity reversal; delta method.</td></tr>
+        <tr><td>Drifting thermoelectric voltage</td><td>Changes between readings, so simple reversal does not cancel it.</td><td>Fast reversal; delta method; wait for equilibrium; avoid touching connections.</td></tr>
+        <tr><td>Temperature coefficient of the standard</td><td>Value changes with ambient or bath temperature.</td><td>Measure temperature at the standard; correct using α and β; control temperature.</td></tr>
+        <tr><td>Self-heating</td><td>Measuring power raises the temperature of the device.</td><td>Low test current or voltage; measure at two power levels; wait for equilibrium.</td></tr>
+        <tr><td>Warm-up and retrace</td><td>Instrument or standard not at operating temperature.</td><td>Follow warm-up times; keep standards powered.</td></tr>
+        <tr><td>Thermal hysteresis</td><td>Value does not return after a temperature cycle (e.g., after shipping).</td><td>Allow settling; check against history before use.</td></tr>
+        <tr><td>Johnson noise</td><td>Random noise from resistances, worse at high R and wide bandwidth.</td><td>Longer integration; filtering; lower temperature where possible.</td></tr>
+        <tr><td>Insulation leakage vs temperature and humidity</td><td>Leakage rises with temperature and humidity.</td><td>Guarding; good insulators (PTFE, sapphire); humidity control.</td></tr>
+        <tr><td>Temperature gradients in the room</td><td>Different parts of the setup at different temperatures.</td><td>Air circulation without drafts; enclosures; measure gradients.</td></tr>
+        <tr><td>Instrument heat</td><td>Exhaust air or nearby heat sources warm the standards or connections.</td><td>Layout; baffles; separation.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Setting up a low-level dc measurement</h3>
+      <ol>
+        <li><strong>Prepare.</strong>  Power the instruments for at least the specified warm-up time.  Place the standard in its bath or enclosure early enough to reach equilibrium (hours for oil baths).</li>
+        <li><strong>Inspect and clean</strong> all copper contacts; replace tarnished or soldered connections with clean crimped copper where possible.</li>
+        <li><strong>Connect</strong> with low-thermal leads, keeping the two leads of each pair together, and route them away from heat sources and drafts.</li>
+        <li><strong>Wait.</strong>  After making connections by hand, allow several minutes (more for heavy terminals) for the junctions to return to ambient temperature.</li>
+        <li><strong>Check the zero.</strong>  Short the leads at the device end (or switch off the source) and measure the residual offset and its drift.  This gives a direct estimate of the thermoelectric voltage in the circuit.</li>
+        <li><strong>Measure with reversal</strong> (current reversal, offset compensation, or delta mode), choosing a reversal rate fast compared with the drift.</li>
+        <li><strong>Check self-heating</strong> by repeating at a second current (for example 1/√2 or 1/2 of the first) and comparing results.</li>
+        <li><strong>Record</strong> the temperatures of the standard, bath and air, and the humidity, and apply temperature corrections.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>Temperature-controlled laboratory with known stability and gradients; draft-free benches.</li>
+        <li>Low-thermal connectors, leads and switches; materials matched throughout the measuring circuit.</li>
+        <li>Instruments with reversal, offset compensation or delta modes for low-level measurements.</li>
+        <li>Calibrated thermometers at the standard and in the room; humidity monitoring.</li>
+        <li>Documented warm-up and settling times for each instrument and standard.</li>
+        <li>Temperature coefficients (α, β) for the standards used, from their calibration reports.</li>
+      </ul>
+      <div class="note">
+        <strong>Handling:</strong>  wear gloves or use tools when making connections to sensitive circuits, both to keep contacts clean and to avoid heating them with your hands.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Thermal effects are evaluated and combined with the other components as described on the <a href="uncertainty.html">Measurement Uncertainty</a> page.</p>
+      <h3>Example: thermal components in a 1 Ω resistor measurement</h3>
+      <p>
+        An illustrative budget of only the thermal components when measuring a 1 Ω standard resistor at 10 mA (10 mV signal, 0.1 mW dissipation) with current reversal, in air, with the resistor's temperature coefficient α = 1 µΩ/Ω/°C.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / basis</th><th>u (µΩ/Ω, k = 1)</th></tr>
+        <tr><td>Residual thermoelectric voltage after reversal (drift of 20 nV between readings, on 10 mV)</td><td>Rectangular, a = 2 µΩ/Ω</td><td>1.15</td></tr>
+        <tr><td>Temperature of the resistor (±1 °C uncertainty, α = 1 µΩ/Ω/°C)</td><td>Rectangular, a = 1 µΩ/Ω</td><td>0.58</td></tr>
+        <tr><td>Self-heating (0.1 mW, checked at two currents)</td><td>Rectangular, a = 0.5 µΩ/Ω</td><td>0.29</td></tr>
+        <tr><td>Noise, including Johnson noise (Type A)</td><td>Normal, s/√n</td><td>0.50</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty of thermal terms \(u_c\)</th><th>1.4</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 2.8 µΩ/Ω</th></tr>
+      </table>
+      <p>
+        Without reversal, a 1 µV thermoelectric offset alone would be a 100 µΩ/Ω error at this signal level.  Placing the resistor in a controlled oil bath (±0.01 °C) would reduce the temperature term to almost nothing.  The complete budget also includes the standard, the instrument, and other terms (see <a href="dc_resistance.html#uncertainty">DC Resistance</a>).
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <ol>
+        <li><strong>Temperature corrections:</strong> thermometers used to correct standards are calibrated on ITS-90 (<a href="temperature.html">Temperature</a>).</li>
+        <li><strong>Temperature coefficients:</strong> determined by measuring the standard at several temperatures, against stable references held at constant temperature; reported in the calibration certificate.</li>
+        <li><strong>Thermoelectric and self-heating effects:</strong> not corrected from a traceable value but removed by the measurement method (reversal, extrapolation to zero power) and bounded in the uncertainty budget using zero checks and repeated measurements.</li>
+        <li><strong>Johnson noise:</strong> depends only on \(k_B\), \(T\), \(R\) and \(B\); with \(k_B\) now exact, Johnson noise thermometry is one way to measure thermodynamic temperature.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of Thermal Effects in Measurement</h2>
+    <div class="card">
+      <p>
+        Thomas Seebeck discovered thermoelectricity in 1821, Jean Peltier the reverse effect in 1834, and William Thomson (Lord Kelvin) the relation between them in the 1850s.  Thermoelectric voltages were recognized as an error in precision bridge and potentiometer measurements from the 19th century, which led to Edward Weston's manganin resistance alloy (1892) with low thermoelectric voltage against copper and a small temperature coefficient.  Svante Arrhenius published his rate equation in 1889.
+      </p>
+      <p>
+        In 1928, John B. Johnson measured the thermal noise of resistors at Bell Laboratories and Harry Nyquist explained it theoretically.  Low-thermal switches and scanners, nanovoltmeters, and current-reversal methods developed through the mid-20th century; Keithley Instruments' <em>Low Level Measurements Handbook</em>, first published in 1972 and now in its 7th edition (2014), became the standard practical guide for low-level measurements.  Programmable current sources with fast reversal and delta modes now make thermoelectric cancellation routine.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1821</td><td>Seebeck effect</td></tr>
+        <tr><td>1834</td><td>Peltier effect</td></tr>
+        <tr><td>1850s</td><td>Thomson (Kelvin) relations for thermoelectricity</td></tr>
+        <tr><td>1889</td><td>Arrhenius rate equation</td></tr>
+        <tr><td>1892</td><td>Manganin resistance alloy (Weston)</td></tr>
+        <tr><td>1928</td><td>Johnson noise measured and explained (Johnson, Nyquist)</td></tr>
+        <tr><td>1972</td><td>Keithley <em>Low Level Measurements</em> handbook first published</td></tr>
+        <tr><td>2000s</td><td>Current source / nanovoltmeter delta-mode measurements</td></tr>
+        <tr><td>2019</td><td>Boltzmann constant fixed in the SI; Johnson noise thermometry contributes to its value</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Thermoelectric voltage (thermal EMF)</td><td>Voltage produced by a temperature difference between junctions of dissimilar conductors.</td></tr>
+        <tr><td>Seebeck coefficient</td><td>Thermoelectric voltage per degree of temperature difference for a pair of materials.</td></tr>
+        <tr><td>Temperature coefficient, α</td><td>Relative change of a value per degree.</td></tr>
+        <tr><td>Power coefficient</td><td>Relative change of a value per watt dissipated, from self-heating.</td></tr>
+        <tr><td>Thermal resistance, θ</td><td>Temperature rise per watt between a component and its surroundings.</td></tr>
+        <tr><td>Delta method</td><td>Alternating-current measurement combining three readings to cancel drifting offsets.</td></tr>
+        <tr><td>Offset-compensated ohms</td><td>Resistance measurement subtracting a reading with the current off.</td></tr>
+        <tr><td>Johnson noise</td><td>Thermal noise voltage of a resistance, \(\sqrt{4k_BTRB}\).</td></tr>
+        <tr><td>Retrace</td><td>Change in value after a device is switched off and on again.</td></tr>
+        <tr><td>Isothermal block</td><td>Thermally conductive block keeping several junctions at the same temperature.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>Keithley Instruments (Tektronix), <em>Low Level Measurements Handbook: Precision DC Current, Voltage, and Resistance Measurements</em>, 7th edition, 2014 (see especially Section 3, "Measurements from Low Resistance Sources": thermoelectric EMFs, offset compensation and the delta method).</li>
+        <li>Fluke Corporation, <em>Calibration: Philosophy in Practice</em>, 2nd edition.</li>
+        <li>J. B. Johnson, "Thermal agitation of electricity in conductors," <em>Physical Review</em>, vol. 32, pp. 97–109, 1928.</li>
+        <li>H. Nyquist, "Thermal agitation of electric charge in conductors," <em>Physical Review</em>, vol. 32, pp. 110–113, 1928.</li>
+        <li>D. D. Pollock, <em>Thermoelectricity: Theory, Thermometry, Tool</em>, ASTM STP 852, 1985.</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and calibration data of the particular devices, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Thermoelectric error calculator
+    (function () {
+      function fmtV(v) {
+        var a = Math.abs(v);
+        if (a >= 1e-3) return (v * 1e3).toPrecision(3) + " mV";
+        if (a >= 1e-6) return (v * 1e6).toPrecision(3) + " µV";
+        return (v * 1e9).toPrecision(3) + " nV";
+      }
+      function calc() {
+        var q = parseFloat(document.getElementById("te_q").value) * 1e-6;
+        var dt = parseFloat(document.getElementById("te_dt").value);
+        var v = parseFloat(document.getElementById("te_v").value);
+        var out = document.getElementById("te_out");
+        if (isNaN(dt)) { out.textContent = "Enter a temperature difference."; return; }
+        var e = q * dt;
+        var s = "Thermoelectric voltage ≈ " + fmtV(e);
+        if (v > 0) {
+          var rel = e / v;
+          s += ";  error relative to signal = " + (rel * 1e6).toPrecision(3) + " µV/V (" + (rel * 100).toPrecision(3) + " %)";
+        }
+        out.textContent = s;
+      }
+      ["te_q", "te_dt", "te_v"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+
+    // Johnson noise calculator
+    (function () {
+      var k = 1.380649e-23;
+      function calc() {
+        var r = parseFloat(document.getElementById("jn_r").value);
+        var t = parseFloat(document.getElementById("jn_t").value);
+        var b = parseFloat(document.getElementById("jn_b").value);
+        var out = document.getElementById("jn_out");
+        if (!(r > 0 && t > 0 && b > 0)) { out.textContent = "Enter positive values."; return; }
+        var vn = Math.sqrt(4 * k * t * r * b), inoise = Math.sqrt(4 * k * t * b / r);
+        var vs = vn >= 1e-6 ? (vn * 1e6).toPrecision(3) + " µV" : (vn * 1e9).toPrecision(3) + " nV";
+        var is = inoise >= 1e-12 ? (inoise * 1e12).toPrecision(3) + " pA" : (inoise * 1e15).toPrecision(3) + " fA";
+        out.textContent = "Noise voltage ≈ " + vs + " RMS;  noise current ≈ " + is + " RMS;  peak-to-peak ≈ 6.6 × RMS (99.9 % of the time)";
+      }
+      ["jn_r", "jn_t", "jn_b"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

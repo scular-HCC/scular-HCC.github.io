@@ -1,0 +1,496 @@
+---
+footer: "High Voltage and Voltage Dividers — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>High Voltage and Voltage Divider Metrology</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .warn { background: #fdecea; border-left: 4px solid #b03a2e; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input { width: 8em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>High Voltage and Voltage Divider Metrology</h2>
+    <div class="card">
+      <p>
+        High voltage metrology covers voltages from about 1 kV, beyond the range of precision voltmeters and calibrators, up to the megavolts used to test power-system equipment.  It includes <strong>dc</strong> high voltage, <strong>ac</strong> high voltage at power frequency (50 Hz or 60 Hz), and <strong>impulse</strong> voltages that simulate lightning and switching surges.  Applications include high-voltage test systems, insulation (hipot) testers, voltage transformers for revenue metering, HVDC transmission, X-ray and electron-beam equipment, and electrostatic instruments.
+      </p>
+      <p>
+        No voltmeter can be calibrated directly at 100 kV, so high voltage is measured by <strong>scaling down</strong> with a voltage divider (or transformer) of known ratio, and measuring the low-voltage output with a precision voltmeter traceable to the <a href="dc_voltage.html">Josephson volt</a>.  The task is therefore to know the <strong>ratio</strong>, and how it changes with voltage, temperature, time and frequency.
+      </p>
+      <div class="tip">
+        <strong>The central problem.</strong>  A divider's ratio is easy to measure at low voltage, but it changes at high voltage through self-heating, the voltage coefficient of its resistors, leakage and corona.  High voltage metrology is mostly about measuring or bounding those changes: by building up from low voltage (self-calibration), or by comparison with a reference divider that has already been characterized.
+      </div>
+      <div class="warn">
+        <strong>Safety.</strong>  High voltage is lethal, and capacitors and cables can store a dangerous charge after the supply is switched off.  Work only in interlocked test areas, under trained supervision, following the laboratory's safety procedures (for example NFPA 70E), and always ground equipment with a grounding stick before touching it.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <strong>On this page</strong>
+      <ul>
+        <li><a href="#devices">High Voltage Standards and Instruments</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#selfcal">Self-Calibration and Build-Up</a></li>
+        <li><a href="#acimpulse">AC and Impulse Measurements</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History of High Voltage Metrology</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>High Voltage Standards and Instruments</h2>
+    <div class="card">
+      <ul>
+        <li>DC dividers</li>
+          <ul>
+          <li>Precision reference dc dividers (national labs, to about 100 kV – 200 kV and above), built from many low-coefficient resistors with a shield or guard</li>
+          <li>Self-calibrating reference dividers for the 1 kV range (for example the Fluke 752A, 10:1 and 100:1 at up to 1000 V)</li>
+          <li>Kelvin-Varley dividers and Hamon build-up resistor networks</li>
+          <li>Commercial HV dividers and probes (for example 40 kV probes for DMMs)</li>
+          </ul>
+        <li>AC dividers and transformers</li>
+          <ul>
+          <li>Compressed-gas standard capacitors (typically 10 pF – 100 pF, rated up to hundreds of kV or more)</li>
+          <li>Capacitive dividers and voltage transformers (VTs, including capacitor voltage transformers, CVTs)</li>
+          <li>Reference voltage transformers and inductive voltage dividers at the low-voltage end</li>
+          <li>Current-comparator bridges and Schering bridges for capacitance and dissipation factor</li>
+          </ul>
+        <li>Impulse measuring systems</li>
+          <ul>
+          <li>Damped capacitive and mixed RC dividers, and resistive dividers for fast impulses</li>
+          <li>Impulse digitizers and peak voltmeters (IEC 61083-1)</li>
+          <li>Impulse calibrators and step generators for checking the step response</li>
+          </ul>
+        <li>Other</li>
+          <ul>
+          <li>Electrostatic voltmeters and generating voltmeters (field mills)</li>
+          <li>Standard sphere gaps (IEC 60052) for peak voltage, mainly for checking</li>
+          <li>Hipot (dielectric withstand) testers and insulation resistance testers (the instruments most often calibrated in secondary labs)</li>
+          </ul>
+      </ul>
+
+      <h3>Reference dc dividers</h3>
+      <p>
+        A precision dc divider is a long chain of resistors (often tens of high-value wirewound or metal-film resistors) in a corona-free enclosure, sometimes oil- or gas-filled, with the low-voltage arm at the bottom.  To keep leakage current from flowing into the measurement, the chain is surrounded by a <strong>guard</strong> or <strong>shield</strong>: a second, parallel divider or a set of rings held at nearly the same potential as the main chain at each point.  Good designs have voltage coefficients of a few µV/V per kV or less, and are designed to keep the temperature rise small.
+      </p>
+
+      <h3>Compressed-gas capacitors</h3>
+      <p>
+        A compressed-gas capacitor has coaxial electrodes in pressurized nitrogen or SF<sub>6</sub>, with a guarded low-voltage electrode.  Its capacitance is very stable, nearly independent of voltage, and its dissipation factor is extremely low (about 10<sup>−5</sup> or less), making it the reference element for ac high-voltage ratio and capacitance measurements.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>Resistive divider ratio and loading</h3>
+      <figure>
+        <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guarded resistive high voltage divider with a voltmeter at the output">
+          <g stroke="#0a3d62" stroke-width="1.8" fill="none">
+            <line x1="200" y1="30" x2="200" y2="50"/>
+            <rect x="185" y="50" width="30" height="130" fill="#eef3f9"/>
+            <line x1="200" y1="180" x2="200" y2="200"/>
+            <rect x="185" y="200" width="30" height="40" fill="#eef3f9"/>
+            <line x1="200" y1="240" x2="200" y2="270"/>
+            <line x1="170" y1="270" x2="230" y2="270"/>
+            <line x1="180" y1="278" x2="220" y2="278"/>
+            <line x1="190" y1="286" x2="210" y2="286"/>
+            <line x1="200" y1="190" x2="380" y2="190"/>
+            <circle cx="400" cy="215" r="24" fill="#fff"/>
+            <line x1="400" y1="239" x2="400" y2="270"/><line x1="200" y1="270" x2="400" y2="270"/>
+            <line x1="400" y1="191" x2="380" y2="190"/>
+          </g>
+          <g stroke="#2e9e5b" stroke-width="1.5" fill="none" stroke-dasharray="5 4">
+            <line x1="130" y1="40" x2="130" y2="260"/>
+            <line x1="130" y1="60" x2="182" y2="60"/><line x1="130" y1="95" x2="182" y2="95"/><line x1="130" y1="130" x2="182" y2="130"/><line x1="130" y1="165" x2="182" y2="165"/>
+          </g>
+          <circle cx="200" cy="30" r="8" fill="#b03a2e"/>
+          <g font-size="12" fill="#0a3d62">
+            <text x="215" y="30">V<tspan font-size="9" dy="3">HV</tspan></text>
+            <text x="225" y="120">R₁ (high-voltage arm)</text>
+            <text x="225" y="224">R₂ (low-voltage arm)</text>
+            <text x="400" y="220" text-anchor="middle">DVM</text>
+            <text x="440" y="200">R<tspan font-size="9" dy="3">in</tspan></text>
+            <text x="270" y="182">V<tspan font-size="9" dy="3">out</tspan></text>
+            <text x="20" y="150" fill="#2e9e5b">guard / shield</text>
+            <text x="20" y="166" fill="#2e9e5b">(parallel divider)</text>
+          </g>
+        </svg>
+        <figcaption>A resistive divider.  The guard holds the surroundings of each section of R₁ at nearly the same potential, so leakage current does not flow through the measuring chain.  The voltmeter's input resistance loads R₂.</figcaption>
+      </figure>
+      <p>
+        The ideal divider scale factor (the ratio of input to output voltage) is
+      </p>
+      \[
+        F = \frac{V_{HV}}{V_{out}} = \frac{R_1 + R_2}{R_2}
+      \]
+      <p>
+        A voltmeter with input resistance \(R_{in}\) in parallel with \(R_2\) changes the effective low-voltage arm to \(R_2' = R_2 R_{in}/(R_2 + R_{in})\), raising the scale factor by a relative amount of about \(R_2/R_{in}\) (for \(R_2 \ll R_1\)).  A 10 MΩ DVM input across a 100 kΩ arm gives a 1 % error, so either the loading is corrected, a high-impedance (> 10 GΩ) voltmeter range is used, or the divider is calibrated together with its meter.
+      </p>
+
+      <h3>Voltage coefficient and self-heating</h3>
+      <p>
+        The resistance of the high-voltage arm changes with the voltage across it, both directly (the <strong>voltage coefficient of resistance</strong>, VCR) and through the temperature rise from the power \(P = V_{HV}^2/(R_1+R_2)\) (the <strong>power coefficient</strong>).  If \(R_1\) changes by a fraction \(\alpha V\) at voltage \(V\), the scale factor changes by approximately
+      </p>
+      \[
+        \frac{\Delta F}{F} \approx \alpha V \,\frac{R_1}{R_1 + R_2} \approx \alpha V
+      \]
+      <p>
+        Self-heating has a time constant of minutes to hours, so the ratio drifts after the voltage is applied.  Matching the temperature coefficients of \(R_1\) and \(R_2\), keeping the power low (high total resistance), and cooling with oil or gas all reduce the effect.  But high resistance makes leakage relatively more important, so every design is a compromise.
+      </p>
+
+      <h3>Capacitive dividers</h3>
+      <p>
+        For ac, a capacitive divider with high-voltage capacitor \(C_1\) and low-voltage capacitor \(C_2\) gives
+      </p>
+      \[
+        \frac{V_{out}}{V_{HV}} = \frac{C_1}{C_1 + C_2}
+      \]
+      <p>
+        Capacitors dissipate almost no power, so capacitive dividers do not self-heat and are preferred for ac high voltage.  A <strong>compensated RC divider</strong>, with \(R_1C_1 = R_2C_2\), has the same ratio at dc and at all frequencies, which is the basis of wideband dividers and oscilloscope probes.
+      </p>
+
+      <div class="calc" id="hvcalc">
+        <strong>Divider loading and voltage coefficient calculator</strong><br />
+        <label>R₁ high-voltage arm (MΩ)</label> <input id="hv_r1" type="number" value="1000" step="any" /><br />
+        <label>R₂ low-voltage arm (kΩ)</label> <input id="hv_r2" type="number" value="100" step="any" /><br />
+        <label>Voltmeter input resistance (MΩ)</label> <input id="hv_rin" type="number" value="10000" step="any" /><br />
+        <label>Applied voltage (kV)</label> <input id="hv_v" type="number" value="50" step="any" /><br />
+        <label>Voltage coefficient of R₁ (ppm/kV)</label> <input id="hv_a" type="number" value="0.5" step="any" /><br />
+        <div class="out" id="hv_out"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="selfcal">
+    <h2>Self-Calibration and Build-Up</h2>
+    <div class="card">
+      <p>
+        High-voltage ratios are made traceable by <strong>building up</strong> from ratios that can be determined without a higher reference.  The low-voltage ratio comes from resistance measurements (<a href="dc_resistance.html">DC Resistance</a>); the voltage dependence is then measured step by step.
+      </p>
+      <h3>Hamon build-up</h3>
+      <p>
+        A Hamon network has \(n\) nearly equal resistors that can be connected in series or in parallel.  If each differs from the mean by a small fraction \(\delta_i\), then
+      </p>
+      \[
+        \frac{R_{series}}{R_{parallel}} = n^2\left(1 + \varepsilon\right), \qquad \varepsilon \approx \frac{1}{n}\sum_i \delta_i^2
+      \]
+      <p>
+        so the ratio is \(n^2\) to second order in the deviations: resistors matched to 100 µΩ/Ω give a ratio known to about 10<sup>−8</sup>.  The parallel value is measured at low resistance and the series value follows, which transfers a resistance or voltage ratio of 100:1 (for \(n = 10\)) without a reference.
+      </p>
+      <h3>Self-calibrating reference dividers</h3>
+      <p>
+        Reference dividers such as the Fluke 752A use a bridge to adjust equal resistor sections against each other, and then combine them, so that the ratios are established by the user in a few minutes without external standards.  Fluke specifies ratio uncertainties of ±0.2 µV/V for 10:1 (up to 100 V input) and ±0.5 µV/V for 100:1 (up to 1000 V input), valid within ±1 °C of the self-calibration temperature.  They are used to calibrate DMMs and calibrators at up to 1000 V by comparison with 10 V standards (see <a href="instrument_calibration.html">Instrument Calibration</a>).
+      </p>
+      <h3>Measuring voltage dependence</h3>
+      <ul>
+        <li><strong>Step-up comparison:</strong> compare two dividers at a voltage where both are trusted, then raise the voltage in steps.  If the dividers have different designs, any change in their ratio of ratios shows a voltage coefficient in at least one; interchanging or using three dividers separates them.</li>
+        <li><strong>Modular dividers:</strong> a divider built from identical modules can be calibrated module by module at a lower voltage, then assembled; the voltage across each module is the same as in the calibration.</li>
+        <li><strong>Time dependence:</strong> recording the ratio after the voltage is applied and after it is removed separates self-heating (slow) from the direct voltage coefficient (immediate).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="acimpulse">
+    <h2>AC and Impulse Measurements</h2>
+    <div class="card">
+      <h3>Power-frequency ac</h3>
+      <p>
+        At 50 Hz or 60 Hz, ratio errors are described by a <strong>ratio error</strong> and a <strong>phase displacement</strong>.  For a voltage transformer with rated ratio \(K_n\),
+      </p>
+      \[
+        \varepsilon = \frac{K_n V_s - V_p}{V_p}
+      \]
+      <p>
+        and the phase displacement is the angle between primary and secondary voltages, in µrad or minutes of arc.  Both matter for revenue metering of energy (see <a href="power.html">Current, Power and Energy</a>).  Accuracy classes set limits on both: for example classes 0.1, 0.2 and 0.5 in IEC 61869-3, and metering classes 0.3, 0.6 and 1.2 in IEEE C57.13.  Reference transformers and capacitive dividers are calibrated with current-comparator bridges against a compressed-gas capacitor, whose low-voltage reference is traceable to capacitance standards (see <a href="ac_impedance.html">AC Impedance</a>).  The RMS value at the low-voltage side is traceable through <a href="ac-dcdifference.html">ac-dc difference</a> standards.
+      </p>
+
+      <h3>Lightning and switching impulses</h3>
+      <figure>
+        <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Standard lightning impulse voltage 1.2/50 microseconds">
+          <g stroke="#d5dde8" stroke-width="1">
+            <line x1="70" y1="50" x2="610" y2="50"/><line x1="70" y1="150" x2="610" y2="150"/>
+          </g>
+          <line x1="70" y1="250" x2="610" y2="250" stroke="#0a3d62" stroke-width="1.5"/>
+          <line x1="70" y1="30" x2="70" y2="250" stroke="#0a3d62" stroke-width="1.5"/>
+          <polyline fill="none" stroke="#b03a2e" stroke-width="2.4" points="70.0,250.0 71.3,155.2 72.6,104.4 73.9,77.4 75.2,63.1 76.5,55.8 77.8,52.2 79.1,50.6 80.4,50.0 81.7,50.1 83.0,50.4 84.3,51.0 85.6,51.6 86.9,52.3 88.2,53.0 89.5,53.7 90.8,54.4 92.1,55.1 93.4,55.8 94.7,56.5 96.0,57.2 97.3,57.9 98.6,58.6 99.9,59.3 101.2,60.0 102.5,60.7 103.8,61.4 105.1,62.1 106.4,62.8 107.7,63.5 109.0,64.2 110.3,64.8 111.6,65.5 112.9,66.2 114.2,66.9 115.5,67.5 116.8,68.2 118.1,68.9 119.4,69.5 120.7,70.2 122.0,70.8 127.2,73.4 132.4,76.0 137.6,78.6 142.8,81.0 148.0,83.5 153.2,85.9 158.4,88.3 163.6,90.7 168.8,93.0 174.0,95.3 179.2,97.5 184.4,99.7 189.6,101.9 194.8,104.1 200.0,106.2 205.2,108.3 210.4,110.4 215.6,112.4 220.8,114.4 226.0,116.4 231.2,118.3 236.4,120.2 241.6,122.1 246.8,124.0 252.0,125.8 257.2,127.6 262.4,129.4 267.6,131.2 272.8,132.9 278.0,134.6 283.2,136.3 288.4,137.9 293.6,139.6 298.8,141.2 304.0,142.8 309.2,144.3 314.4,145.9 319.6,147.4 324.8,148.9 330.0,150.3 335.2,151.8 340.4,153.2 345.6,154.6 350.8,156.0 356.0,157.4 361.2,158.7 366.4,160.1 371.6,161.4 376.8,162.7 382.0,163.9 387.2,165.2 392.4,166.4 397.6,167.6 402.8,168.8 408.0,170.0 413.2,171.2 418.4,172.3 423.6,173.5 428.8,174.6 434.0,175.7 439.2,176.8 444.4,177.8 449.6,178.9 454.8,179.9 460.0,180.9 465.2,181.9 470.4,182.9 475.6,183.9 480.8,184.9 486.0,185.8 491.2,186.7 496.4,187.7 501.6,188.6 506.8,189.5 512.0,190.3 517.2,191.2 522.4,192.1 527.6,192.9 532.8,193.7 538.0,194.6 543.2,195.4 548.4,196.2 553.6,196.9 558.8,197.7 564.0,198.5 569.2,199.2 574.4,200.0 579.6,200.7 584.8,201.4 590.0,202.1"/>
+          <line x1="330" y1="150" x2="330" y2="250" stroke="#0a3d62" stroke-dasharray="4 3"/>
+          <g font-size="12" fill="#0a3d62">
+            <text x="62" y="54" text-anchor="end">100 %</text>
+            <text x="62" y="154" text-anchor="end">50 %</text>
+            <text x="62" y="254" text-anchor="end">0</text>
+            <text x="96" y="40">peak, front time T₁ = 1.2 µs</text>
+            <text x="338" y="215">T₂ = 50 µs (time to half value)</text>
+            <text x="340" y="280" text-anchor="middle">time (0 – 100 µs)</text>
+          </g>
+        </svg>
+        <figcaption>The standard lightning impulse, 1.2/50 µs (IEC 60060-1).  At this time scale the 1.2 µs front looks almost vertical.  Switching impulses are much slower (250/2500 µs).</figcaption>
+      </figure>
+      <p>
+        Impulse measuring systems must record the <strong>peak value</strong> and the <strong>time parameters</strong> (front time \(T_1\) and time to half value \(T_2\)) of a waveform that rises in about a microsecond.  The divider's step response, stray capacitance to ground, the length of the HV lead, and the digitizer all affect the result.  IEC 60060-2 (2010 edition) requires <em>approved</em> (working) measuring systems to measure the impulse peak with an expanded uncertainty of 3 % or less and the time parameters with 10 % or less, and recommends tighter limits for <em>reference</em> measuring systems (about 0.5 % for voltage and 3 % for time parameters).  The 2025 edition relaxes the limit for the lightning-impulse front time to 15 %; check the edition in use.  Working systems are calibrated by comparison with a reference system, connected in parallel to the same impulse generator, at several voltage levels.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <table>
+        <tr><th>Source</th><th>Description</th><th>Mitigation</th></tr>
+        <tr><td>Loading</td><td>The voltmeter's input resistance (or capacitance) changes the low-voltage arm.</td><td>High-impedance voltmeter range; correct for loading; calibrate divider and meter together.</td></tr>
+        <tr><td>Voltage coefficient</td><td>Resistance changes with applied voltage.</td><td>Low-VCR resistors; measure by step-up comparison; correct.</td></tr>
+        <tr><td>Self-heating</td><td>Power in R₁ raises its temperature; the ratio drifts over minutes to hours.</td><td>Low power design; oil or gas cooling; matched tempcos; record ratio vs time.</td></tr>
+        <tr><td>Leakage current</td><td>Current through insulation and surface films bypasses the resistors.</td><td>Guard or shield; clean, dry insulators; humidity control.</td></tr>
+        <tr><td>Corona and partial discharge</td><td>Discharge from sharp points draws current and causes noise and drift.</td><td>Smooth electrodes and toroidal corona rings; adequate clearances.</td></tr>
+        <tr><td>Stray capacitance and proximity</td><td>Capacitance to nearby objects changes ac and impulse ratios.</td><td>Shielding; fixed layout; same clearances in use as in calibration.</td></tr>
+        <tr><td>Temperature</td><td>Ambient changes shift the ratio if tempcos of R₁ and R₂ differ.</td><td>Matched tempcos; stable room; record temperature.</td></tr>
+        <tr><td>Phase displacement (ac)</td><td>Stray capacitance and transformer magnetizing current shift phase.</td><td>Compensated dividers; current-comparator calibration.</td></tr>
+        <tr><td>Step response (impulse)</td><td>Ringing and slow response distort the peak and front time.</td><td>Damped dividers; short HV and ground leads; step-response checks.</td></tr>
+        <tr><td>Ground loops and interference</td><td>Large currents in ground paths, especially during impulses and breakdowns.</td><td>Single-point grounding; wide ground straps; shielded measuring cables.</td></tr>
+        <tr><td>Low-voltage measurement</td><td>Voltmeter error at the divider output, thermal EMFs.</td><td>Calibrated voltmeter; polarity reversal for dc.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Calibrating a dc high-voltage divider by comparison</h3>
+      <ol>
+        <li><strong>Prepare.</strong>  Confirm the test area interlocks and grounding; inspect and clean insulators; let both dividers stabilize at room temperature.  Record temperature and humidity.</li>
+        <li><strong>Connect</strong> the reference divider and the divider under test in parallel to a stable, low-ripple dc supply, with short, corona-free HV connections.  Measure each output with a calibrated DVM (or one DVM and a scanner) on a high-impedance range.</li>
+        <li><strong>Low-voltage check.</strong>  At a low voltage (for example 1 kV), measure both outputs and compute the ratio of ratios.  Compare with the reference divider's low-voltage calibration.</li>
+        <li><strong>Step up</strong> the voltage in steps (for example 10 %, 25 %, 50 %, 75 %, 100 % of rated).  At each step, record the outputs at fixed times after applying the voltage (to see self-heating).</li>
+        <li><strong>Reverse polarity</strong> where the dividers allow, and repeat, to remove thermal EMFs and polarity-dependent leakage.</li>
+        <li><strong>Step down</strong> and repeat a low-voltage point to check for hysteresis or thermal drift.</li>
+        <li><strong>Calculate</strong> the scale factor of the divider under test at each voltage, \(F_X = F_R\,V_{out,R}/V_{out,X}\), with corrections for the reference divider's voltage coefficient and for loading.</li>
+        <li><strong>Discharge</strong> and ground all equipment before disconnecting.</li>
+      </ol>
+      <h3>Calibrating a hipot tester or HV probe</h3>
+      <ol>
+        <li>Connect the tester's output to a calibrated HV divider (or kilovoltmeter) of known ratio.  For ac testers, use a divider suitable for ac and read the true RMS (and peak, if the tester specifies peak).</li>
+        <li>Set the tester to each test voltage and record its display and the reference reading, as-found.</li>
+        <li>Check the trip current with a calibrated load (resistive load for leakage current) at each range.</li>
+        <li>Check timer accuracy and ramp rate where specified.</li>
+        <li>Adjust if needed and record as-left data (see <a href="instrument_calibration.html">Instrument Calibration</a>).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>Interlocked test area with warning lights, emergency stop, and grounding sticks; personnel trained in HV safety.</li>
+        <li>Clearances to walls, floor and other objects large enough to avoid flashover and to keep stray capacitance the same as during calibration.</li>
+        <li>Stable temperature, (23 ± 1) °C, and relative humidity controlled (typically below about 50 % – 60 %) to limit surface leakage.</li>
+        <li>Clean, dry insulators; corona-free connections (toroidal electrodes on HV terminals).</li>
+        <li>A stable, low-ripple HV supply (dc), low-distortion supply (ac), or impulse generator as required.</li>
+        <li>Reference divider with known ratio and voltage coefficient; calibrated voltmeters with high-impedance ranges.</li>
+      </ul>
+      <div class="note">
+        <strong>Protect the standards:</strong>  never exceed the rated voltage of a reference divider or capacitor, avoid flashover to the divider (which can damage resistors and change the ratio), and let oil- or gas-filled dividers reach thermal equilibrium after transport.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Components are evaluated and combined as described on the <a href="uncertainty.html">Measurement Uncertainty</a> page.</p>
+      <h3>Example uncertainty budget: 50 kV dc divider at 30 kV</h3>
+      <p>
+        An illustrative budget for calibrating the scale factor of a 50 kV, 10 000:1 dc divider by comparison with a reference divider, both measured with DVMs at about 3 V output.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / basis</th><th>u (µV/V, k = 1)</th></tr>
+        <tr><td>Reference divider scale factor (certificate)</td><td>Normal, U = 20 µV/V (k = 2)</td><td>10</td></tr>
+        <tr><td>Reference voltage-coefficient correction (residual)</td><td>Rectangular, a = 10 µV/V</td><td>5.8</td></tr>
+        <tr><td>Reference drift since calibration</td><td>Rectangular, a = 10 µV/V</td><td>5.8</td></tr>
+        <tr><td>DVM ratio error (both outputs near 3 V, same range)</td><td>Rectangular, a = 5 µV/V</td><td>2.9</td></tr>
+        <tr><td>Temperature (±1 °C, tempco difference 2 µV/V/°C)</td><td>Rectangular, a = 2 µV/V</td><td>1.2</td></tr>
+        <tr><td>Leakage and corona</td><td>Rectangular, a = 5 µV/V</td><td>2.9</td></tr>
+        <tr><td>Repeatability (Type A)</td><td>Normal, s/√n</td><td>3.0</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty \(u_c\)</th><th>14</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 28 µV/V</th></tr>
+      </table>
+      <p>
+        The reference divider and its voltage dependence dominate.  This is why national labs put so much effort into building up and checking the voltage coefficient of their reference dividers.
+      </p>
+      <h3>Typical magnitudes</h3>
+      <table>
+        <tr><th>Measurement</th><th>Typical expanded uncertainty (k = 2)</th></tr>
+        <tr><td>Self-calibrated reference divider, 100 V – 1000 V</td><td>~0.2 µV/V – 0.5 µV/V (specification)</td></tr>
+        <tr><td>DC reference divider, national lab, up to ~100 kV</td><td>~5 µV/V – 50 µV/V</td></tr>
+        <tr><td>AC voltage transformer ratio, national lab</td><td>~10 µV/V – 50 µV/V and ~10 µrad – 50 µrad</td></tr>
+        <tr><td>Commercial HV probe or divider, secondary lab</td><td>~0.05 % – 1 %</td></tr>
+        <tr><td>Impulse peak voltage, reference / approved systems</td><td>~0.5 % / ≤ 3 % (IEC 60060-2)</td></tr>
+        <tr><td>Hipot tester voltage</td><td>~0.5 % – 2 %</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Representative ranges, not published values; see the KCDB and NIST SP 250 for actual capabilities.</p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <ol>
+        <li><strong>Low voltage:</strong> the divider output is measured with voltmeters traceable to the Josephson volt (<a href="dc_voltage.html">DC Voltage</a>), and for ac through <a href="ac-dcdifference.html">ac-dc difference</a> standards.</li>
+        <li><strong>Ratio at low voltage:</strong> from resistance measurements and self-calibrated ratio devices (Hamon networks, bridge-calibrated dividers), traceable to the quantum Hall ohm (<a href="dc_resistance.html">DC Resistance</a>).  For ac, from capacitance and inductive-divider standards (<a href="ac_impedance.html">AC Impedance</a>).</li>
+        <li><strong>Voltage dependence:</strong> by step-up comparisons, modular build-up, and comparisons between dividers of different design at the national lab.</li>
+        <li><strong>Reference dividers and systems:</strong> calibrated at the national lab and used to calibrate working dividers, probes, transformers and impulse systems by comparison.</li>
+        <li><strong>Instruments:</strong> hipot testers, HV meters and test systems calibrated with the working dividers.</li>
+      </ol>
+      <p>
+        International equivalence is shown through comparisons of dc and ac high-voltage ratio and of impulse measuring systems organized by the CCEM and the regional metrology organizations, published in the BIPM KCDB.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of High Voltage Metrology</h2>
+    <div class="card">
+      <p>
+        Early high-voltage measurements used electrostatic forces directly: Kelvin's absolute electrometer (first presented in 1855) measured voltage from the force between charged plates, and electrostatic voltmeters remained in use for decades.  The sphere gap, whose breakdown voltage depends on the gap and sphere diameter, became a standard method for peak voltage in the early 20th century and is still standardized (IEC 60052).  Harald Schering's bridge (published 1920) and the compressed-gas capacitor of Schering and Vieweg (1928) made accurate ac capacitance and loss measurements possible at high voltage.  Erwin Marx's multistage impulse generator (1923) made lightning-impulse testing practical.
+      </p>
+      <p>
+        After World War II, B. V. Hamon's build-up method (1954) and shielded precision resistor dividers, including J. H. Park's work at NBS, brought dc high-voltage ratio measurement to the part-per-million level.  N. L. Kusters and O. Petersons at NRC Canada developed the current-comparator bridge (1960s), which became the standard for ac high-voltage capacitance and transformer calibration.  Digital recorders replaced oscilloscopes for impulse measurements, and IEC 60060-2 and IEC 61083 set requirements for measuring systems and digitizers.  HVDC transmission has driven recent work on dividers for dc voltages up to and beyond 1 MV.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1855</td><td>Kelvin's absolute electrometer</td></tr>
+        <tr><td>Early 1900s</td><td>Sphere gaps for peak voltage measurement</td></tr>
+        <tr><td>1920</td><td>Schering bridge published</td></tr>
+        <tr><td>1923</td><td>Marx impulse generator</td></tr>
+        <tr><td>1928</td><td>Compressed-gas capacitor (Schering and Vieweg)</td></tr>
+        <tr><td>1954</td><td>Hamon build-up resistor networks</td></tr>
+        <tr><td>1960s</td><td>Shielded precision HV dividers (NBS); current-comparator bridge (NRC Canada)</td></tr>
+        <tr><td>1980s – 1990s</td><td>Self-calibrating reference dividers; digital impulse recorders and IEC 61083</td></tr>
+        <tr><td>2010s – 2020s</td><td>Revised IEC 60060 series; European reference dividers for HVDC at 1000 kV (2013), later extended to 1200 kV and 1600 kV</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Scale factor, \(F\)</td><td>Ratio of input voltage to output voltage of a divider (including the meter, if specified).</td></tr>
+        <tr><td>VCR</td><td>Voltage coefficient of resistance: relative change of resistance per unit applied voltage.</td></tr>
+        <tr><td>Guard / shield</td><td>Conductor held at a controlled potential to keep leakage and stray currents out of the measurement.</td></tr>
+        <tr><td>Hamon network</td><td>Resistors switchable between series and parallel, giving an \(n^2\) ratio known to second order.</td></tr>
+        <tr><td>Compressed-gas capacitor</td><td>Stable, low-loss HV standard capacitor with pressurized gas dielectric.</td></tr>
+        <tr><td>Ratio error, phase displacement</td><td>Magnitude and phase errors of an ac voltage transformer or divider.</td></tr>
+        <tr><td>Corona</td><td>Partial discharge in air near sharp conductors at high field.</td></tr>
+        <tr><td>Lightning impulse</td><td>Standard 1.2/50 µs test voltage waveform.</td></tr>
+        <tr><td>Reference / approved measuring system</td><td>Impulse or HV measuring systems meeting the uncertainty limits of IEC 60060-2.</td></tr>
+        <tr><td>Hipot tester</td><td>Dielectric withstand tester that applies a high test voltage and checks leakage current.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>E. Kuffel, W. S. Zaengl, J. Kuffel, <em>High Voltage Engineering: Fundamentals</em>, 2nd ed., Newnes, 2000.</li>
+        <li>A. J. Schwab, <em>High-Voltage Measurement Techniques</em>, MIT Press, 1972.</li>
+        <li>IEC 60060-1:2010, <em>High-voltage test techniques — Part 1: General definitions and test requirements</em>.</li>
+        <li>IEC 60060-2:2010, <em>High-voltage test techniques — Part 2: Measuring systems</em>.</li>
+        <li>IEEE Std 4, <em>IEEE Standard for High-Voltage Testing Techniques</em>.</li>
+        <li>IEC 61083-1, <em>Instruments and software used for measurement in high-voltage and high-current tests — Part 1: Requirements for instruments for impulse tests</em>.</li>
+        <li>IEC 61869-3, <em>Instrument transformers — Additional requirements for inductive voltage transformers</em>; IEEE C57.13, <em>Standard Requirements for Instrument Transformers</em>.</li>
+        <li>B. V. Hamon, "A 1–100 Ω build-up resistor for the calibration of standard resistors," <em>Journal of Scientific Instruments</em>, vol. 31, no. 12, pp. 450–453, 1954.</li>
+        <li>J. H. Park, "Special shielded resistor for high-voltage d-c measurements," <em>Journal of Research of the National Bureau of Standards</em>, vol. 66C, no. 1, p. 19, 1962.</li>
+        <li>N. L. Kusters, O. Petersons, "A transformer-ratio-arm bridge for high-voltage capacitance measurements," <em>IEEE Transactions on Communication and Electronics</em>, vol. 82, no. 5, pp. 606–611, 1963.</li>
+        <li>Fluke Corporation, <em>752A Reference Divider Instruction Manual</em>.</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and calibration data of the particular devices, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Divider loading and voltage coefficient calculator
+    (function () {
+      function calc() {
+        var r1 = parseFloat(document.getElementById("hv_r1").value) * 1e6;
+        var r2 = parseFloat(document.getElementById("hv_r2").value) * 1e3;
+        var rin = parseFloat(document.getElementById("hv_rin").value) * 1e6;
+        var v = parseFloat(document.getElementById("hv_v").value) * 1e3;
+        var a = parseFloat(document.getElementById("hv_a").value) || 0;
+        var out = document.getElementById("hv_out");
+        if (!(r1 > 0 && r2 > 0 && rin > 0) || isNaN(v)) { out.textContent = "Enter positive resistances and a voltage."; return; }
+        var f0 = (r1 + r2) / r2;
+        var r2p = r2 * rin / (r2 + rin);
+        var fl = (r1 + r2p) / r2p;
+        var load = (fl / f0 - 1) * 1e6;
+        var vcr = a * (v / 1e3) * r1 / (r1 + r2);
+        var vout = v / (fl * (1 + vcr * 1e-6));
+        var p = v * v / (r1 + r2p);
+        out.innerHTML = "Nominal scale factor F = " + f0.toPrecision(7) + ";  loaded F = " + fl.toPrecision(7) +
+          " (loading error " + load.toPrecision(4) + " µV/V)<br />" +
+          "Voltage-coefficient change at " + (v / 1e3) + " kV: " + vcr.toPrecision(3) + " µV/V;  output ≈ " + vout.toPrecision(6) + " V<br />" +
+          "Power dissipated in divider: " + (p >= 1 ? p.toPrecision(3) + " W" : (p * 1e3).toPrecision(3) + " mW") +
+          ";  current " + (v / (r1 + r2p) * 1e6).toPrecision(3) + " µA";
+      }
+      ["hv_r1", "hv_r2", "hv_rin", "hv_v", "hv_a"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>
