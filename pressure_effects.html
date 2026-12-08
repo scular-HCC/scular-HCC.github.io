@@ -1,0 +1,773 @@
+---
+footer: "Pressure Effects in Electrical Measurement — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pressure Effects in Electrical Measurement</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input, .calc select { width: 10em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Pressure Effects in Electrical Measurement</h2>
+    <div class="card">
+      <p>
+        Barometric pressure is easy to forget in an electrical laboratory, because it cannot be controlled and usually changes slowly.  It still affects several measurements.  At the best levels of dc voltage and resistance metrology, it shifts the output of Zener voltage references and the value of standard resistors.  It changes the permittivity of air, and so the value of any capacitor with air as its dielectric.  It affects how well room air cools instruments, and how much voltage an air gap can withstand.  It does not affect the thermal converters used for ac-dc transfer, whose elements are sealed, but the same physics lets an unsealed thermal converter act as a pressure sensor (see below).
+      </p>
+      <p>
+        Pressure changes in three ways that matter to a laboratory.  At one site, the weather moves it by a few kilopascals.  Between sites it differs with altitude, by about 18 kPa between sea level and a laboratory at about 1650 m, such as NIST in Boulder, Colorado.  And standards that are shipped or carried by air see the reduced pressure of an aircraft cabin, about 75 kPa.  Like the <a href="thermal_effects.html">Thermal Effects</a> and <a href="humidity_effects.html">Humidity Effects</a> pages, this page is about what the environment does <em>to</em> electrical measurements; measuring pressure itself is a separate field.
+      </p>
+      <div class="tip">
+        <strong>The three rules.</strong>  Record the barometric pressure with every measurement of a primary standard.  Know the pressure coefficients of your best standards, and correct for them when standards move between sites at different altitudes.  Choose sealed standards (hermetic capacitors, oil-filled resistors) where pressure would otherwise matter.
+      </div>
+      <div class="note">
+        <strong>Scale.</strong>  The BIPM found that most Fluke 732B Zener standards have a pressure coefficient of about 1.9 × 10<sup>−9</sup> per hPa, or about 0.02 ppm per kPa.  Taking such a standard from sea level (101 kPa) to a laboratory at about 1650 m (about 83 kPa) shifts its output by about 0.36 ppm, more than its specified 30-day stability of 0.3 ppm.  An open air capacitor changes by roughly 5 ppm per kPa.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#devices">Pressure-Sensitive Standards and Devices</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#references">Zener References and Standard Resistors</a></li>
+        <li><a href="#thermal">Thermal Converters and MJTCs as Pressure Sensors</a></li>
+        <li><a href="#altitude">Altitude, Insulation and Cooling</a></li>
+        <li><a href="#transport">Transporting Standards</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History of Pressure Effects in Measurement</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Pressure-Sensitive Standards and Devices</h2>
+    <div class="card">
+      <p>
+        The table lists published or calculated sensitivities.  Coefficients of individual standards vary widely, even between units of the same model, so these values only show which effects can matter.
+      </p>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Device</th><th>Typical pressure sensitivity</th><th>Mechanism</th></tr>
+        <tr><td>Zener voltage standard (10 V)</td><td>About 1.9 × 10<sup>−9</sup>/hPa for 15 of 17 Fluke 732B (Witt, BIPM); about 0.02 ppm per 10 hPa (Nishinaka et al.); 1–20 nV/hPa at 10 V (NIST, Tang and Sims)</td><td>Not fully established; generally attributed to pressure-induced mechanical stress on the reference and its circuit</td></tr>
+        <tr><td>Thomas-type 1 Ω standard resistor</td><td>0.0027–0.0238 µΩ/Ω per kPa (NIST, about twenty resistors); some showed non-reversible shifts</td><td>Strain in the manganin wire as the sealed can flexes</td></tr>
+        <tr><td>Oil-filled, hermetically sealed resistance standard (for example IET/ESI SR104)</td><td>Less than ±0.1 ppm for normal atmospheric pressure and humidity changes (manufacturer)</td><td>Sealing isolates the element</td></tr>
+        <tr><td>Capacitor with air dielectric, open to the room</td><td>About +0.53 ppm/hPa (5.3 ppm/kPa) at 20 °C, calculated</td><td>Permittivity of air is proportional to its density</td></tr>
+        <tr><td>Gas-dielectric standard capacitor sealed in dry nitrogen (GenRad 1404)</td><td>Very small; the gas density inside is fixed</td><td>Only slight flexing of the container</td></tr>
+        <tr><td>Thermal converters for ac-dc transfer (SJTC, MJTC)</td><td>Not affected by room pressure or weather: the elements are sealed (evacuated bulbs or sealed packages).  The gas inside the package sets the sensitivity: a thin-film MJTC is about 3 times more sensitive in vacuum than in air (AIST)</td><td>Heat conduction through the gas inside the package</td></tr>
+        <tr><td>Air gaps and air insulation (high voltage)</td><td>Breakdown voltage roughly proportional to relative air density at normal conditions</td><td>Paschen's law: breakdown depends on pressure × gap</td></tr>
+        <tr><td>Fan- and convection-cooled instruments</td><td>Run hotter at altitude</td><td>Less mass of air carries less heat</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>Pressure and altitude</h3>
+      <p>
+        Standard sea-level pressure is 101.325 kPa (1013.25 hPa, 1 atm).  In the International Standard Atmosphere, pressure falls with altitude \(h\) approximately as
+      </p>
+      \[
+        p \approx 101.325\ \text{kPa} \times \left(1 - 2.25577\times10^{-5}\,h/\text{m}\right)^{5.25588}
+      \]
+      <table>
+        <tr><th>Altitude</th><th>Standard pressure</th><th>Example</th></tr>
+        <tr><td>0 m</td><td>101.3 kPa</td><td>Sea level</td></tr>
+        <tr><td>1000 m</td><td>89.9 kPa</td><td></td></tr>
+        <tr><td>1650 m</td><td>83.0 kPa</td><td>Boulder, Colorado (NIST)</td></tr>
+        <tr><td>2000 m</td><td>79.5 kPa</td><td>Usual altitude limit of IEC 61010 safety ratings</td></tr>
+        <tr><td>2440 m (8000 ft)</td><td>75.3 kPa</td><td>Maximum cabin pressure altitude of transport aircraft</td></tr>
+      </table>
+      <p>
+        Weather changes the pressure at a fixed site by typically ±1–3 kPa, and occasionally more.  Pressure units: 1 hPa = 1 mbar = 100 Pa; 1 kPa = 10 hPa; 1 atm = 101.325 kPa; 1 inHg ≈ 3.386 kPa; 1 torr ≈ 133.3 Pa.
+      </p>
+
+      <h3>Pressure coefficients and corrections</h3>
+      <p>
+        A pressure coefficient \(\beta\) describes the change of a standard's value with pressure, usually assumed linear over the range of interest:
+      </p>
+      \[
+        X(p) = X(p_{ref})\,\left[1 + \beta\,(p - p_{ref})\right]
+      \]
+      <p>
+        For international comparisons of Zener standards, results are usually corrected to a reference pressure of 1013.25 hPa.  The coefficient is measured by placing the standard in a sealed chamber and changing the pressure while holding temperature constant, or from the correlation between its readings and the barometer over a long period.  Because the coefficients are small, measuring them needs very stable references and many weeks of data.
+      </p>
+
+      <h3>Permittivity of air</h3>
+      <p>
+        The relative permittivity of air is slightly greater than 1.  At radio frequencies it follows from the refractivity \(N\) of air (Smith and Weintraub, 1953), with \(\varepsilon_r \approx n^2\):
+      </p>
+      \[
+        N = (n - 1)\times10^{6} = 77.6\,\frac{p}{T} + 3.73\times10^{5}\,\frac{e}{T^{2}},
+        \qquad \varepsilon_r - 1 \approx 2N\times10^{-6}
+      \]
+      <p>
+        where \(p\) is the total pressure and \(e\) the partial pressure of water vapour, both in hPa, and \(T\) is in kelvins.  For dry air at 20 °C and 1013 hPa, \(\varepsilon_r - 1 \approx 536\) ppm.  The dry term changes by about 0.53 ppm per hPa, so a capacitor whose dielectric is room air changes by about 5 ppm for each kPa of pressure.  The water-vapour term is discussed on the <a href="humidity_effects.html">Humidity Effects</a> page.  This is why primary capacitance standards are sealed in dry nitrogen or use solid fused silica, and why the calculable cross-capacitor is operated in vacuum or with corrections for the gas in it (see <a href="ac_impedance.html">AC Impedance</a>).
+      </p>
+
+      <h3>Heat transfer through gas</h3>
+      <p>
+        Gas carries heat by conduction and convection.  When the gap is much larger than the mean free path of the molecules (about 0.07 µm in air at 1 atm), the thermal conductivity of a gas is nearly independent of its pressure.  When the pressure is so low that the mean free path is larger than the gap, conduction falls in proportion to pressure.  This is the basis of thermal vacuum gauges and of the pressure sensitivity of thermal converters (below).  Convection depends on gas density and weakens as pressure falls, which is why instruments run hotter at altitude.
+      </p>
+
+      <div class="calc" id="prcalc">
+        <strong>Pressure correction calculator</strong><br />
+        <label>Altitude of the laboratory (m)</label> <input id="pr_h" type="number" value="1650" step="any" /><br />
+        <label>or measured pressure (kPa, overrides)</label> <input id="pr_p" type="number" value="" step="any" placeholder="optional" /><br />
+        <label>Reference pressure (kPa)</label> <input id="pr_ref" type="number" value="101.325" step="any" /><br />
+        <label>Zener pressure coefficient (ppm/hPa)</label> <input id="pr_z" type="number" value="0.002" step="any" /><br />
+        <label>Resistor pressure coefficient (µΩ/Ω per kPa)</label> <input id="pr_r" type="number" value="0.01" step="any" /><br />
+        <label>Air temperature (°C)</label> <input id="pr_t" type="number" value="20" step="any" /><br />
+        <div class="out" id="pr_out"></div>
+        <div id="pr_plot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="references">
+    <h2>Zener References and Standard Resistors</h2>
+    <div class="card">
+      <h3>Zener voltage standards</h3>
+      <p>
+        Solid-state Zener standards such as the Fluke 732A, 732B and 732C are the working and transfer standards for dc voltage in most laboratories (see <a href="dc_voltage.html">DC Voltage</a>).  Their outputs depend slightly on pressure.  Witt at the BIPM (1999) measured twenty standards: fifteen of seventeen Fluke 732B units had relative pressure coefficients near 1.9 × 10<sup>−9</sup>/hPa on both the 10 V and 1.018 V outputs, the other two had negative coefficients about ten times smaller, and three 732A units had small coefficients of both signs.  At NIST, Tang and Sims characterized the Zener standards used as travelling standards in the dc voltage Measurement Assurance Program (MAP) and found pressure coefficients of 1 to 20 nV/hPa at 10 V.  They recommended correcting for temperature and pressure and choosing low-noise, humidity-insensitive units as travelling standards.  Nishinaka and colleagues measured four Fluke 732B standards and found about 0.02 ppm per 10 hPa, in agreement with Witt.  Armstrong, Walsh and Power (2000) described a method for measuring the pressure coefficient of electronic voltage standards and reported values for commercial 10 V units.
+      </p>
+      <p>
+        These effects are small by everyday standards, but they matter when Zeners carry a Josephson-referenced value between laboratories.  BIPM on-site and bilateral comparisons of 10 V standards record the pressure at each measurement and correct the results with each standard's pressure coefficient; recent comparisons used a portable pressure gauge for this purpose.  A laboratory at altitude that receives a standard calibrated at sea level must either apply the correction or include the full shift in its uncertainty.
+      </p>
+      <h3>Standard resistors</h3>
+      <p>
+        Thomas-type 1 Ω resistors, made of manganin wire in a sealed double-walled can, are still used as transfer standards for comparisons.  When the outside pressure changes, the can flexes slightly and strains the wire.  NIST upgraded its current comparator systems to measure these effects and tested about twenty resistors between 80 kPa and 110 kPa.  The values changed nearly linearly with pressure, with coefficients from 0.0027 to 0.0238 µΩ/Ω per kPa, and some resistors showed non-reversible shifts after pressure changes (Jones and Elmquist, 2006).  For a resistor at the high end, the 18 kPa difference between sea level and Boulder is about 0.4 µΩ/Ω.
+      </p>
+      <p>
+        Modern oil-filled, hermetically sealed standards are much less sensitive: the manufacturer of the SR104 states that its value changes by less than ±0.1 ppm for normal changes of atmospheric pressure and humidity.  Resistors that are open to the air are usually more affected by humidity than by pressure (see <a href="humidity_effects.html">Humidity Effects</a>).
+      </p>
+      <div class="note">
+        Because some resistors and Zeners change irreversibly or with hysteresis, a correction from a pressure coefficient does not always restore the original value.  Allow time for the standard to settle after transport, and compare it with local standards before and after.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="thermal">
+    <h2>Thermal Converters and MJTCs as Pressure Sensors</h2>
+    <div class="card">
+      <p>
+        A thermal converter measures the heating power of a current by the temperature rise of a heater, sensed by one thermocouple (a single-junction thermal converter, SJTC) or by many in series (a multijunction thermal converter, MJTC); see <a href="ac-dcdifference.html">AC-DC Difference</a>.  The heater loses heat by conduction through its supports and leads, by radiation, and by conduction through the gas around the element.  At steady state,
+      </p>
+      \[
+        P = \left(G_{solid} + G_{rad} + G_{gas}(p)\right)\,\Delta T, \qquad E = n\,S\,\Delta T
+      \]
+      <p>
+        where \(P\) is the heater power, \(G\) are thermal conductances, \(\Delta T\) is the temperature rise, \(n\) the number of thermocouples and \(S\) the Seebeck coefficient of each.  Only \(G_{gas}\) depends on pressure.  So the same device that measures power at a fixed pressure measures pressure at a fixed power: <strong>a thermal converter is also a vacuum gauge.</strong>
+      </p>
+      <figure>
+        <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cross-section of a thin-film multijunction thermal converter showing heat leaving the heater through the membrane, by radiation and through the surrounding gas">
+          <rect x="60" y="170" width="140" height="50" fill="#d5dde8" stroke="#0a3d62"/>
+          <rect x="440" y="170" width="140" height="50" fill="#d5dde8" stroke="#0a3d62"/>
+          <text x="130" y="200" font-size="12" text-anchor="middle" fill="#0a3d62">silicon frame</text>
+          <text x="510" y="200" font-size="12" text-anchor="middle" fill="#0a3d62">(cold junctions)</text>
+          <rect x="60" y="164" width="520" height="6" fill="#7f8c8d"/>
+          <text x="320" y="240" font-size="12" text-anchor="middle" fill="#0a3d62">thin dielectric membrane over an etched cavity</text>
+          <rect x="270" y="150" width="100" height="14" rx="3" fill="#b03a2e"/>
+          <text x="320" y="190" font-size="12" text-anchor="middle" fill="#b03a2e">heater + hot junctions</text>
+          <path d="M268 160 L210 160" stroke="#0a3d62" stroke-width="2" marker-end="url(#pa)"/>
+          <path d="M372 160 L430 160" stroke="#0a3d62" stroke-width="2" marker-end="url(#pa)"/>
+          <text x="232" y="150" font-size="11" text-anchor="middle" fill="#0a3d62">G<tspan dy="3" font-size="9">solid</tspan></text>
+          <path d="M300 148 L270 80" stroke="#1e6091" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#pb)"/>
+          <path d="M320 148 L320 75" stroke="#1e6091" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#pb)"/>
+          <path d="M340 148 L370 80" stroke="#1e6091" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#pb)"/>
+          <text x="320" y="62" font-size="12" text-anchor="middle" fill="#1e6091">G<tspan dy="3" font-size="9">gas</tspan><tspan dy="-3">(p): conduction through the gas to the package</tspan></text>
+          <path d="M380 150 Q 430 110 470 100" fill="none" stroke="#f0a500" stroke-width="2" marker-end="url(#pc)"/>
+          <text x="480" y="100" font-size="12" fill="#c98a00">G<tspan dy="3" font-size="9">rad</tspan></text>
+          <line x1="40" y1="40" x2="600" y2="40" stroke="#0a3d62" stroke-width="3"/>
+          <text x="600" y="32" font-size="11" text-anchor="end" fill="#0a3d62">package lid</text>
+          <defs>
+            <marker id="pa" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0a3d62"/></marker>
+            <marker id="pb" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1e6091"/></marker>
+            <marker id="pc" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f0a500"/></marker>
+          </defs>
+        </svg>
+        <figcaption>Heat paths from the heater of a thin-film MJTC.  Conduction through the membrane and radiation do not depend on pressure; conduction through the gas does.  Removing the gas raises the temperature rise for the same power.</figcaption>
+      </figure>
+
+      <h3>From vacuum thermoelements to vacuum gauges</h3>
+      <p>
+        The thermocouple vacuum gauge, credited to W. Voege in 1906 (the same year as Marcello Pirani's heated-wire gauge), is a heated wire with a thermocouple attached to it: the same construction as a vacuum thermoelement.  The roles are simply reversed.  A thermocouple gauge holds the heater power constant and reads pressure from the thermocouple output; a thermal converter holds the pressure constant (by sealing the element in an evacuated bulb) and reads power.  Thermocouple gauges are commonly used from about 10<sup>−3</sup> to 1 torr (about 0.1 Pa to 130 Pa); above that, gas conduction no longer depends much on pressure.
+      </p>
+      <p>
+        In a thermal converter used as a transfer standard, the gas pressure is fixed by sealing the element, so the room pressure has no effect.  Classic single-junction thermoelements for the milliampere ranges are sealed in evacuated glass bulbs, because removing the gas raises their sensitivity; higher-current units are not evacuated, because high sensitivity is not needed.  Only if a bulb or package lost its seal would its sensitivity and time constant change; a record of the output at rated input from one calibration to the next would show this.
+      </p>
+
+      <h3>MJTCs as pressure sensors</h3>
+      <p>
+        Thin-film MJTCs, developed at PTB from the late 1980s, by NIST with Sandia National Laboratories, and by AIST and others, put the heater and many hot junctions on a thin membrane only micrometres thick, with a small thermal mass and small solid conductance.  Because the membrane loses so little heat through solids, the gas around it carries a large share of the heat.  For ac-dc transfer the chips are sealed in packages (the NIST and Sandia design includes vacuum packaging), so the gas inside is fixed and the converter is independent of the weather and the laboratory pressure.  If instead the membrane is left open to a gas, it becomes a sensitive thermal pressure sensor: the NIST and Sandia papers on these devices list, besides ac-dc transfer, possible uses for direct measurement of electrical quantities, gas flow, and vacuum and leak rates.  The same physics explains why vacuum packaging is chosen for ac-dc work:
+      </p>
+      <ul>
+        <li>AIST (Amagai, Fujiki and colleagues, 2015) operated a thin-film MJTC in vacuum.  Its output exceeded 120 mV at 10<sup>−4</sup> Pa, and its sensitivity was about 2.4 V/W, about three times the value at ambient pressure, because heat conduction through the air was removed.  An earlier AIST converter showed 21.41 V/W in vacuum against 5.82 V/W in air.</li>
+        <li>The thermal time constant becomes longer in vacuum, which reduces the low-frequency error (the heater temperature follows the instantaneous power less closely).  The AIST converter had ac-dc differences below 1 µV/V down to 1 Hz and below 10 µV/V down to 0.2 Hz.</li>
+        <li>Because the elements are sealed, MJTCs used as ac-dc transfer standards are not affected by changes in barometric pressure, and no pressure correction is applied to them.  The pressure inside the package is a design choice made by the manufacturer; it fixes the sensitivity and time constant, and so the low-frequency ac-dc difference, which is what the calibration measures.</li>
+      </ul>
+      <figure>
+        <svg viewBox="0 0 640 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relative output of a thermal converter versus gas pressure, high in vacuum and falling to one third at atmospheric pressure">
+          <g font-size="11" fill="#0a3d62">
+          <line x1="80.0" y1="40" x2="80.0" y2="220" stroke="#eef3f9"/><text x="80.0" y="236" text-anchor="middle">10<tspan dy="-5" font-size="9">-3</tspan></text><line x1="145.0" y1="40" x2="145.0" y2="220" stroke="#eef3f9"/><text x="145.0" y="236" text-anchor="middle">10<tspan dy="-5" font-size="9">-2</tspan></text><line x1="210.0" y1="40" x2="210.0" y2="220" stroke="#eef3f9"/><text x="210.0" y="236" text-anchor="middle">10<tspan dy="-5" font-size="9">-1</tspan></text><line x1="275.0" y1="40" x2="275.0" y2="220" stroke="#eef3f9"/><text x="275.0" y="236" text-anchor="middle">10<tspan dy="-5" font-size="9">0</tspan></text><line x1="340.0" y1="40" x2="340.0" y2="220" stroke="#eef3f9"/><text x="340.0" y="236" text-anchor="middle">10<tspan dy="-5" font-size="9">1</tspan></text><line x1="405.0" y1="40" x2="405.0" y2="220" stroke="#eef3f9"/><text x="405.0" y="236" text-anchor="middle">10<tspan dy="-5" font-size="9">2</tspan></text><line x1="470.0" y1="40" x2="470.0" y2="220" stroke="#eef3f9"/><text x="470.0" y="236" text-anchor="middle">10<tspan dy="-5" font-size="9">3</tspan></text><line x1="535.0" y1="40" x2="535.0" y2="220" stroke="#eef3f9"/><text x="535.0" y="236" text-anchor="middle">10<tspan dy="-5" font-size="9">4</tspan></text><line x1="600.0" y1="40" x2="600.0" y2="220" stroke="#eef3f9"/><text x="600.0" y="236" text-anchor="middle">10<tspan dy="-5" font-size="9">5</tspan></text><line x1="80" y1="220.0" x2="600" y2="220.0" stroke="#eef3f9"/><text x="72" y="224.0" text-anchor="end">0.00</text><line x1="80" y1="175.0" x2="600" y2="175.0" stroke="#eef3f9"/><text x="72" y="179.0" text-anchor="end">0.25</text><line x1="80" y1="130.0" x2="600" y2="130.0" stroke="#eef3f9"/><text x="72" y="134.0" text-anchor="end">0.50</text><line x1="80" y1="85.0" x2="600" y2="85.0" stroke="#eef3f9"/><text x="72" y="89.0" text-anchor="end">0.75</text><line x1="80" y1="40.0" x2="600" y2="40.0" stroke="#eef3f9"/><text x="72" y="44.0" text-anchor="end">1.00</text>
+          </g>
+          <line x1="80" y1="220" x2="600" y2="220" stroke="#0a3d62"/><line x1="80" y1="40" x2="80" y2="220" stroke="#0a3d62"/>
+          <polyline fill="none" stroke="#b03a2e" stroke-width="2.4" points="80.0,40.1 82.2,40.1 84.3,40.1 86.5,40.1 88.7,40.1 90.8,40.1 93.0,40.1 95.2,40.1 97.3,40.1 99.5,40.1 101.7,40.1 103.8,40.1 106.0,40.1 108.2,40.1 110.3,40.2 112.5,40.2 114.7,40.2 116.8,40.2 119.0,40.2 121.2,40.2 123.3,40.2 125.5,40.3 127.7,40.3 129.8,40.3 132.0,40.3 134.2,40.4 136.3,40.4 138.5,40.4 140.7,40.4 142.8,40.5 145.0,40.5 147.2,40.6 149.3,40.6 151.5,40.7 153.7,40.7 155.8,40.8 158.0,40.8 160.2,40.9 162.3,41.0 164.5,41.0 166.7,41.1 168.8,41.2 171.0,41.3 173.2,41.4 175.3,41.5 177.5,41.6 179.7,41.8 181.8,41.9 184.0,42.0 186.2,42.2 188.3,42.4 190.5,42.6 192.7,42.8 194.8,43.0 197.0,43.2 199.2,43.5 201.3,43.7 203.5,44.0 205.7,44.3 207.8,44.7 210.0,45.0 212.2,45.4 214.3,45.8 216.5,46.2 218.7,46.7 220.8,47.2 223.0,47.7 225.2,48.3 227.3,48.9 229.5,49.6 231.7,50.3 233.8,51.0 236.0,51.8 238.2,52.7 240.3,53.6 242.5,54.5 244.7,55.5 246.8,56.6 249.0,57.7 251.2,58.9 253.3,60.2 255.5,61.5 257.7,62.9 259.8,64.3 262.0,65.9 264.2,67.5 266.3,69.1 268.5,70.8 270.7,72.6 272.8,74.5 275.0,76.4 277.2,78.4 279.3,80.4 281.5,82.5 283.7,84.6 285.8,86.8 288.0,89.0 290.2,91.2 292.3,93.5 294.5,95.8 296.7,98.1 298.8,100.4 301.0,102.7 303.2,105.0 305.3,107.3 307.5,109.5 309.7,111.7 311.8,113.9 314.0,116.1 316.2,118.2 318.3,120.3 320.5,122.3 322.7,124.2 324.8,126.1 327.0,128.0 329.2,129.7 331.3,131.4 333.5,133.1 335.7,134.7 337.8,136.2 340.0,137.6 342.2,139.0 344.3,140.3 346.5,141.5 348.7,142.7 350.8,143.8 353.0,144.8 355.2,145.8 357.3,146.7 359.5,147.6 361.7,148.4 363.8,149.2 366.0,149.9 368.2,150.6 370.3,151.3 372.5,151.9 374.7,152.4 376.8,153.0 379.0,153.5 381.2,153.9 383.3,154.3 385.5,154.7 387.7,155.1 389.8,155.5 392.0,155.8 394.2,156.1 396.3,156.4 398.5,156.6 400.7,156.9 402.8,157.1 405.0,157.3 407.2,157.5 409.3,157.7 411.5,157.9 413.7,158.0 415.8,158.2 418.0,158.3 420.2,158.4 422.3,158.5 424.5,158.6 426.7,158.7 428.8,158.8 431.0,158.9 433.2,159.0 435.3,159.1 437.5,159.1 439.7,159.2 441.8,159.3 444.0,159.3 446.2,159.4 448.3,159.4 450.5,159.5 452.7,159.5 454.8,159.5 457.0,159.6 459.2,159.6 461.3,159.6 463.5,159.7 465.7,159.7 467.8,159.7 470.0,159.7 472.2,159.7 474.3,159.8 476.5,159.8 478.7,159.8 480.8,159.8 483.0,159.8 485.2,159.8 487.3,159.9 489.5,159.9 491.7,159.9 493.8,159.9 496.0,159.9 498.2,159.9 500.3,159.9 502.5,159.9 504.7,159.9 506.8,159.9 509.0,159.9 511.2,159.9 513.3,159.9 515.5,159.9 517.7,159.9 519.8,160.0 522.0,160.0 524.2,160.0 526.3,160.0 528.5,160.0 530.7,160.0 532.8,160.0 535.0,160.0 537.2,160.0 539.3,160.0 541.5,160.0 543.7,160.0 545.8,160.0 548.0,160.0 550.2,160.0 552.3,160.0 554.5,160.0 556.7,160.0 558.8,160.0 561.0,160.0 563.2,160.0 565.3,160.0 567.5,160.0 569.7,160.0 571.8,160.0 574.0,160.0 576.2,160.0 578.3,160.0 580.5,160.0 582.7,160.0 584.8,160.0 587.0,160.0 589.2,160.0 591.3,160.0 593.5,160.0 595.7,160.0 597.8,160.0 600.0,160.0"/>
+          <polyline fill="none" stroke="#1e6091" stroke-width="2" stroke-dasharray="6 4" points="80.0,40.0 82.2,40.0 84.3,40.0 86.5,40.0 88.7,40.0 90.8,40.0 93.0,40.0 95.2,40.0 97.3,40.0 99.5,40.0 101.7,40.0 103.8,40.0 106.0,40.0 108.2,40.0 110.3,40.0 112.5,40.0 114.7,40.0 116.8,40.0 119.0,40.0 121.2,40.0 123.3,40.0 125.5,40.0 127.7,40.0 129.8,40.0 132.0,40.0 134.2,40.0 136.3,40.0 138.5,40.0 140.7,40.0 142.8,40.0 145.0,40.0 147.2,40.0 149.3,40.0 151.5,40.0 153.7,40.0 155.8,40.0 158.0,40.0 160.2,40.0 162.3,40.0 164.5,40.0 166.7,40.0 168.8,40.0 171.0,40.0 173.2,40.0 175.3,40.0 177.5,40.0 179.7,40.0 181.8,40.0 184.0,40.0 186.2,40.0 188.3,40.0 190.5,40.1 192.7,40.1 194.8,40.1 197.0,40.1 199.2,40.1 201.3,40.1 203.5,40.1 205.7,40.1 207.8,40.1 210.0,40.1 212.2,40.1 214.3,40.1 216.5,40.1 218.7,40.1 220.8,40.2 223.0,40.2 225.2,40.2 227.3,40.2 229.5,40.2 231.7,40.2 233.8,40.2 236.0,40.3 238.2,40.3 240.3,40.3 242.5,40.3 244.7,40.4 246.8,40.4 249.0,40.4 251.2,40.4 253.3,40.5 255.5,40.5 257.7,40.6 259.8,40.6 262.0,40.7 264.2,40.7 266.3,40.8 268.5,40.8 270.7,40.9 272.8,41.0 275.0,41.0 277.2,41.1 279.3,41.2 281.5,41.3 283.7,41.4 285.8,41.5 288.0,41.6 290.2,41.8 292.3,41.9 294.5,42.0 296.7,42.2 298.8,42.4 301.0,42.6 303.2,42.8 305.3,43.0 307.5,43.2 309.7,43.5 311.8,43.7 314.0,44.0 316.2,44.3 318.3,44.7 320.5,45.0 322.7,45.4 324.8,45.8 327.0,46.3 329.2,46.7 331.3,47.2 333.5,47.8 335.7,48.3 337.8,49.0 340.0,49.6 342.2,50.3 344.3,51.1 346.5,51.9 348.7,52.7 350.8,53.6 353.0,54.6 355.2,55.6 357.3,56.6 359.5,57.8 361.7,59.0 363.8,60.2 366.0,61.5 368.2,62.9 370.3,64.4 372.5,65.9 374.7,67.5 376.8,69.2 379.0,70.9 381.2,72.7 383.3,74.5 385.5,76.5 387.7,78.4 389.8,80.5 392.0,82.6 394.2,84.7 396.3,86.9 398.5,89.1 400.7,91.3 402.8,93.6 405.0,95.9 407.2,98.2 409.3,100.5 411.5,102.8 413.7,105.0 415.8,107.3 418.0,109.6 420.2,111.8 422.3,114.0 424.5,116.2 426.7,118.3 428.8,120.3 431.0,122.4 433.2,124.3 435.3,126.2 437.5,128.0 439.7,129.8 441.8,131.5 444.0,133.1 446.2,134.7 448.3,136.2 450.5,137.6 452.7,139.0 454.8,140.3 457.0,141.5 459.2,142.7 461.3,143.8 463.5,144.8 465.7,145.8 467.8,146.8 470.0,147.6 472.2,148.5 474.3,149.2 476.5,150.0 478.7,150.7 480.8,151.3 483.0,151.9 485.2,152.5 487.3,153.0 489.5,153.5 491.7,153.9 493.8,154.4 496.0,154.8 498.2,155.1 500.3,155.5 502.5,155.8 504.7,156.1 506.8,156.4 509.0,156.6 511.2,156.9 513.3,157.1 515.5,157.3 517.7,157.5 519.8,157.7 522.0,157.9 524.2,158.0 526.3,158.2 528.5,158.3 530.7,158.4 532.8,158.5 535.0,158.6 537.2,158.7 539.3,158.8 541.5,158.9 543.7,159.0 545.8,159.1 548.0,159.1 550.2,159.2 552.3,159.3 554.5,159.3 556.7,159.4 558.8,159.4 561.0,159.5 563.2,159.5 565.3,159.5 567.5,159.6 569.7,159.6 571.8,159.6 574.0,159.7 576.2,159.7 578.3,159.7 580.5,159.7 582.7,159.7 584.8,159.8 587.0,159.8 589.2,159.8 591.3,159.8 593.5,159.8 595.7,159.8 597.8,159.9 600.0,159.9"/>
+          <line x1="600.4" y1="40" x2="600.4" y2="220" stroke="#7f8c8d" stroke-dasharray="3 3"/>
+          <g font-size="12">
+            <text x="594.4" y="52" text-anchor="end" fill="#7f8c8d">1 atm</text>
+            <text x="90" y="26" fill="#0a3d62">output relative to output in vacuum (same heater power)</text>
+            <text x="340" y="262" text-anchor="middle" fill="#0a3d62">gas pressure (Pa)</text>
+            <text x="250" y="54.4" fill="#b03a2e">1 mm gap to package</text>
+            <text x="420" y="94.0" fill="#1e6091">20 µm gap</text>
+            <text x="92" y="148.0" fill="#0a3d62">useful as a vacuum gauge where the curve is steep</text>
+          </g>
+        </svg>
+        <figcaption>Simple model of the output of an unsealed thermal converter (or a converter during packaging) against the pressure of the gas around the element; a sealed transfer standard sits at one fixed point on this curve.  Here two thirds of the heat is lost through the gas at atmospheric pressure, so the output in vacuum is three times the output in air (as reported for one thin-film MJTC).  Gas conduction falls once the molecules' mean free path exceeds the gap, so the curve is steep at low pressure and nearly flat near 1 atm.  Smaller gaps move the steep region to higher pressure.  Illustrative only.</figcaption>
+      </figure>
+      <div class="calc" id="tccalc">
+        <strong>Thermal converter (thermal vacuum gauge) model</strong><br />
+        <label>Fraction of heat lost through gas at 1 atm</label> <input id="tc_f" type="number" value="0.667" step="any" /><br />
+        <label>Gap from heater to package wall (mm)</label> <input id="tc_g" type="number" value="1" step="any" /><br />
+        <label>Gas pressure (Pa)</label> <input id="tc_p" type="number" value="10" step="any" /><br />
+        <div class="out" id="tc_out"></div>
+        <div id="tc_plot"></div>
+      </div>
+      <div class="note">
+        The model uses \(G_{gas}(p) = G_{gas,atm}\,p/(p + p_t)\), where \(p_t\) is the pressure at which the mean free path in air equals the gap.  Real gauges have a broader transition and depend on the gas species, so they are calibrated against a reference gauge.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="altitude">
+    <h2>Altitude, Insulation and Cooling</h2>
+    <div class="card">
+      <h3>Breakdown of air</h3>
+      <p>
+        Friedrich Paschen showed in 1889 that the breakdown voltage of a uniform gas gap depends on the product of pressure and gap length.  Near atmospheric pressure, a lower pressure means a lower breakdown voltage.  For this reason, high-voltage tests in air are corrected to standard conditions (IEC 60060-1).  The relative air density is
+      </p>
+      \[
+        \delta = \frac{p}{p_0}\cdot\frac{273 + t_0}{273 + t}, \qquad p_0 = 101.3\ \text{kPa},\ t_0 = 20\ ^\circ\text{C}
+      \]
+      <p>
+        and the air-density correction factor is \(k_1 = \delta^{m}\), with the exponent \(m\) (between 0 and 1) taken from the standard according to the type of gap and test.  A humidity factor \(k_2\) is applied as well.  For sphere-gap voltage measurement and for flashover of insulators and dividers, see <a href="high_voltage.html">High Voltage and Dividers</a>.
+      </p>
+      <h3>Safety ratings</h3>
+      <p>
+        The clearances in test instruments are designed for a stated altitude.  IEC 61010-1 safety ratings normally apply up to 2000 m, where standard pressure is about 80 kPa.  Above that, the same clearance withstands less voltage; IEC 62368-1, for example, multiplies required clearances by 1.14 at 3000 m, 1.29 at 4000 m and 1.48 at 5000 m.  A meter may still measure accurately at high altitude, but its measurement category (CAT) rating may not apply.
+      </p>
+      <h3>Cooling</h3>
+      <p>
+        Lower air density means that convection and fans remove less heat, so instruments and their internal references run warmer at altitude.  Power supplies, amplifiers and loads are often derated above 1000–2000 m.  For precision instruments the main concern is the temperature of internal references and the warm-up time, which may differ from the manufacturer's sea-level data (see <a href="thermal_effects.html">Thermal Effects</a>).
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="transport">
+    <h2>Transporting Standards</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Air transport:</strong> transport aircraft cabins are pressurized to an equivalent altitude of no more than 8000 ft (about 75 kPa), and cargo holds may differ.  Sealed standards experience a pressure difference across their cases, which can cause hysteresis or non-reversible shifts.</li>
+        <li><strong>Altitude between laboratories:</strong> standards compared between laboratories at different altitudes should be corrected with known pressure coefficients, or the full possible shift included in the uncertainty.</li>
+        <li><strong>Record conditions:</strong> carry a small data logger recording pressure, temperature and humidity during transport, and record the barometric pressure at each measurement.</li>
+        <li><strong>Stabilization:</strong> allow the standard to stabilize after arrival, and measure it against local standards several times before and after the comparison, so that transport shifts can be detected.</li>
+        <li><strong>Powered transport:</strong> Zener standards are normally kept powered by their internal batteries during transport, so that the reference stays at its operating temperature.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <div class="tablewrap">
+      <table>
+        <tr><th>Source</th><th>Effect</th><th>Remedy</th></tr>
+        <tr><td>Uncorrected pressure coefficient of a Zener</td><td>Tenths of a ppm between sites at different altitudes</td><td>Measure the coefficient; correct to a reference pressure; record pressure with every measurement.</td></tr>
+        <tr><td>Pressure coefficient of standard resistors</td><td>Up to a few tenths of a µΩ/Ω between sites</td><td>Use characterized resistors; correct; prefer oil-filled hermetic standards.</td></tr>
+        <tr><td>Hysteresis and non-reversible shifts</td><td>Value does not return after a pressure change</td><td>Avoid large pressure changes; allow settling; check against local standards.</td></tr>
+        <tr><td>Air-dielectric capacitors open to the room</td><td>About 5 ppm per kPa</td><td>Use sealed gas or fused-silica standards; correct with the refractivity equation.</td></tr>
+        <tr><td>Thermal converter whose seal is damaged (rare)</td><td>Changed sensitivity, time constant and low-frequency ac-dc difference</td><td>Track sensitivity between calibrations; recalibrate after mechanical damage.  Intact sealed converters need no pressure correction.</td></tr>
+        <tr><td>Reduced air density at altitude</td><td>Lower breakdown voltage; hotter instruments</td><td>Apply IEC 60060-1 corrections; respect altitude ratings; allow longer warm-up.</td></tr>
+        <tr><td>Barometer error</td><td>Wrong correction</td><td>Use a calibrated barometer and correct its reading to the height of the standard.</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Measuring the pressure coefficient of a standard</h3>
+      <ol>
+        <li>Place the standard in a sealed pressure chamber inside a temperature-controlled enclosure, with its terminals brought out through feedthroughs.</li>
+        <li>Compare it continuously with a stable reference held at constant pressure (for a Zener, another Zener or a Josephson standard; for a resistor, a current comparator or bridge against a reference resistor).</li>
+        <li>Change the chamber pressure in steps, for example from 80 kPa to 110 kPa, holding each step long enough for the standard to settle.  Go up and down to reveal hysteresis.</li>
+        <li>Fit a straight line to the change of value against pressure.  The slope is the pressure coefficient; the scatter and hysteresis give its uncertainty.</li>
+        <li>Alternatively, record the standard against a stable reference for several weeks and regress its value on the barometric pressure, after removing drift and temperature effects.</li>
+      </ol>
+      <h3>Using a pressure correction</h3>
+      <ol>
+        <li>Record the barometric pressure (corrected to the height of the standard) at each measurement.</li>
+        <li>Correct the value to the reference pressure used in the calibration certificate: \(X_{ref} = X/[1 + \beta (p - p_{ref})]\).</li>
+        <li>Include the uncertainty of \(\beta\) times the pressure difference, and the uncertainty of the barometer, in the budget.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>A calibrated barometer, with an uncertainty of about 0.1 kPa or better, located near the standards.</li>
+        <li>Pressure coefficients of the laboratory's primary Zener and resistance standards, from the manufacturer, the calibrating laboratory or the laboratory's own measurements.</li>
+        <li>A documented policy for correcting or not correcting pressure effects, and for including them in uncertainty budgets.</li>
+        <li>Data loggers for temperature, pressure and humidity when standards are transported.</li>
+        <li>Altitude ratings of instruments checked for laboratories above 2000 m.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Pressure effects are evaluated and combined with the other components as described on the <a href="uncertainty.html">Measurement Uncertainty</a> page.</p>
+      <h3>Example: a 10 V Zener calibrated at sea level and used at 1650 m</h3>
+      <p>
+        An illustrative budget of only the pressure terms.  The standard's coefficient was measured as β = 0.002 ppm/hPa with a standard uncertainty of 0.0005 ppm/hPa.  It is calibrated at 1013 hPa and used at 830 hPa (Δp = −183 hPa), so the correction is −0.37 ppm.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / basis</th><th>u (ppm, k = 1)</th></tr>
+        <tr><td>Uncertainty of β × Δp (0.0005 × 183)</td><td>Normal</td><td>0.092</td></tr>
+        <tr><td>Hysteresis and non-linearity of the pressure response</td><td>Rectangular, a = 0.05 ppm</td><td>0.029</td></tr>
+        <tr><td>Barometer uncertainty at both sites (0.5 hPa each, × β)</td><td>Normal</td><td>0.001</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty of the pressure terms \(u_c\)</th><th>0.096</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 0.19 ppm</th></tr>
+      </table>
+      <p>
+        Without the correction, the uncorrected shift of 0.37 ppm would have to be treated as an error or included as a rectangular term (u ≈ 0.21 ppm).  The complete budget also includes the calibration of the standard, its drift and temperature coefficient, and the measuring system (see <a href="dc_voltage.html#uncertainty">DC Voltage</a>).
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <ol>
+        <li><strong>Barometric pressure:</strong> the laboratory barometer is calibrated against a pressure standard (a piston gauge or another barometer) traceable to a national laboratory's pressure standards.</li>
+        <li><strong>Pressure coefficients:</strong> determined by measuring the standard at several pressures against references held at constant pressure; reported in the calibration certificate or the laboratory's records.</li>
+        <li><strong>Air permittivity:</strong> calculated from measured pressure, temperature and humidity with the refractivity equation; each input is traceable.</li>
+        <li><strong>Vacuum gauges:</strong> thermal vacuum gauges, including thermocouple gauges, are calibrated against reference gauges such as capacitance diaphragm gauges or spinning rotor gauges.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of Pressure Effects in Measurement</h2>
+    <div class="card">
+      <p>
+        Evangelista Torricelli made the mercury barometer in 1643.  Friedrich Paschen published his law for gas breakdown in 1889, which underlies the altitude corrections used in high-voltage testing.  In 1906, W. Voege described the thermocouple vacuum gauge and Marcello Pirani the heated-wire gauge, establishing that heated elements and thermocouples respond to gas pressure; the same construction was used in vacuum thermoelements, the thermal converters of ac-dc transfer.  Smith and Weintraub (1953) gave the equation for the refractivity of air at radio frequencies, which also gives the pressure and humidity dependence of air capacitors.
+      </p>
+      <p>
+        As Zener standards replaced standard cells for dc voltage from the 1970s and 1980s, and as comparisons reached parts in 10<sup>8</sup>, their small pressure sensitivity became significant.  Witt at the BIPM (1999), Armstrong, Walsh and Power (2000), Tang and Sims at NIST (2000–2001) and Nishinaka and colleagues characterized it, and international comparisons now correct for it.  NIST's work on Thomas-type resistors (2006) did the same for resistance.  Thin-film multijunction thermal converters, developed at PTB from the late 1980s and at NIST and Sandia in the 1990s and 2000s, were recognized as sensitive thermal pressure sensors as well as ac-dc transfer standards, and AIST showed in 2015 that operating them in vacuum raises sensitivity about three times and improves their low-frequency performance.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1643</td><td>Mercury barometer (Torricelli)</td></tr>
+        <tr><td>1889</td><td>Paschen's law of gas breakdown</td></tr>
+        <tr><td>1906</td><td>Thermocouple vacuum gauge (Voege) and heated-wire gauge (Pirani)</td></tr>
+        <tr><td>1953</td><td>Refractivity of air at radio frequencies (Smith and Weintraub)</td></tr>
+        <tr><td>1980s – 2000s</td><td>Thin-film MJTCs (PTB, NIST and Sandia); vacuum and leak-rate uses identified</td></tr>
+        <tr><td>1999</td><td>Pressure coefficients of twenty Zener standards (Witt, BIPM)</td></tr>
+        <tr><td>2000 – 2001</td><td>Pressure coefficients of Zener MAP standards (Tang and Sims, NIST)</td></tr>
+        <tr><td>2006</td><td>Pressure coefficients of Thomas 1 Ω resistors (Jones and Elmquist, NIST)</td></tr>
+        <tr><td>2015</td><td>Thin-film MJTC in vacuum: three times the sensitivity, ac-dc difference &lt; 1 µV/V at 1 Hz (AIST)</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Barometric pressure</td><td>Absolute pressure of the atmosphere at the measurement site (not corrected to sea level).</td></tr>
+        <tr><td>Pressure coefficient</td><td>Relative change of a standard's value per unit change of pressure.</td></tr>
+        <tr><td>Relative air density δ</td><td>Air density relative to that at 101.3 kPa and 20 °C; used to correct high-voltage tests.</td></tr>
+        <tr><td>Paschen's law</td><td>The breakdown voltage of a gas gap depends on the product of pressure and gap length.</td></tr>
+        <tr><td>Mean free path</td><td>Average distance a gas molecule travels between collisions; inversely proportional to pressure.</td></tr>
+        <tr><td>Thermocouple vacuum gauge</td><td>A heated wire with an attached thermocouple whose output depends on gas pressure.</td></tr>
+        <tr><td>SJTC, MJTC</td><td>Single-junction and multijunction thermal converters.</td></tr>
+        <tr><td>MAP</td><td>Measurement Assurance Program: a laboratory measures a travelling standard supplied by a national laboratory.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>Y.-h. Tang, J. E. Sims, "Complete characterization of Zener standards at 10 V for Measurement Assurance Program (MAP)," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 50, no. 2, 2001 (also CPEM 2000, Sydney).</li>
+        <li>T. J. Witt, "Pressure coefficients of some Zener diode-based electronic voltage standards," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 48, no. 2, pp. 329–332, 1999, doi:10.1109/19.769594.</li>
+        <li>K. Armstrong, P. Walsh, O. Power, "Determination of the pressure coefficients of electronic voltage standards," <em>IEE Proceedings — Science, Measurement and Technology</em>, vol. 147, no. 4, pp. 183–185, 2000, doi:10.1049/ip-smt:20000502.</li>
+        <li>H. Nishinaka, Y. Sakamoto, Y. Murayama, A. Iwasa, "The effects of the environmental conditions of some Zener voltage references," IEEE conference paper.</li>
+        <li>G. R. Jones, R. E. Elmquist, "Recent investigations into the temperature and pressure characteristics of precision 1 ohm resistors at the National Institute of Standards and Technology," <em>CPEM Digest</em>, Torino, 2006; and "Temperature and pressure coefficients of Thomas 1 ohm resistors," NCSLI Workshop and Symposium, Nashville, 2006.</li>
+        <li>Y. Amagai, H. Fujiki et al., "Improvements in the low-frequency characteristic and sensitivity of a thin-film multijunction thermal converter in vacuum," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 64, no. 6, pp. 1570–1575, 2015, doi:10.1109/TIM.2014.2385133.</li>
+        <li>J. Wunsch, J. R. Kinard, R. Manginell, M. Solomon, T. E. Lipe, K. Jungling, "A new fabrication process for planar thin-film multijunction thermal converters," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 50, no. 2, pp. 330–332, 2001, doi:10.1109/19.918134.</li>
+        <li>T. E. Lipe, J. R. Kinard, J. Wunsch, R. Manginell et al., papers on thin-film multijunction thermal converters at NIST and Sandia National Laboratories, 2002 (applications including vacuum and leak-rate measurement).</li>
+        <li>W. Voege, thermocouple vacuum gauge, 1906; M. Pirani, heated-wire vacuum gauge, 1906 (see the AVS history of vacuum science timeline).</li>
+        <li>E. K. Smith, S. Weintraub, "The constants in the equation for atmospheric refractive index at radio frequencies," <em>Proceedings of the IRE</em>, vol. 41, no. 8, pp. 1035–1037, 1953.</li>
+        <li>IEC 60060-1:2025, <em>High-voltage test techniques — Part 1: General definitions and test requirements</em> (earlier edition 2010).</li>
+        <li>IEC 61010-1, <em>Safety requirements for electrical equipment for measurement, control, and laboratory use</em>.</li>
+        <li>IET Labs, SR102/103/104 resistance standards data sheet.</li>
+        <li>Keithley Instruments, <em>Low Level Measurements Handbook</em>, 7th ed., Tektronix, 2014.</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and calibration data of the particular devices, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Pressure correction calculator
+    (function () {
+      function val(id) { return parseFloat(document.getElementById(id).value); }
+      function calc() {
+        var h = val("pr_h"), pin = val("pr_p"), pref = val("pr_ref"), bz = val("pr_z"), br = val("pr_r"), t = val("pr_t");
+        var out = document.getElementById("pr_out"), s = [];
+        var p = (pin > 0) ? pin : 101.325 * Math.pow(1 - 2.25577e-5 * h, 5.25588);
+        if (!(p > 0 && pref > 0)) { out.innerHTML = "Enter a valid altitude or pressure."; return; }
+        var dp = p - pref;
+        s.push("Pressure = " + p.toFixed(2) + " kPa;  difference from reference = " + dp.toFixed(2) + " kPa (" + (dp * 10).toFixed(1) + " hPa)");
+        if (!isNaN(bz)) s.push("Zener change = " + (bz * dp * 10).toFixed(3) + " ppm  (" + (bz * dp * 10 * 10).toFixed(2) + " µV at 10 V)");
+        if (!isNaN(br)) s.push("Resistor change = " + (br * dp).toFixed(3) + " µΩ/Ω");
+        if (!isNaN(t)) {
+          var T = t + 273.15;
+          var e0 = 2 * 77.6 * pref * 10 / T, e1 = 2 * 77.6 * p * 10 / T;
+          s.push("Dry-air permittivity: ε<sub>r</sub> − 1 = " + e1.toFixed(0) + " ppm;  air capacitor change = " + (e1 - e0).toFixed(1) + " ppm");
+          s.push("Relative air density δ = " + ((p / 101.3) * (293 / (273 + t))).toFixed(3));
+        }
+        out.innerHTML = s.join("<br />");
+      }
+      ["pr_h", "pr_p", "pr_ref", "pr_z", "pr_r", "pr_t"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+
+    // Thermal converter vacuum gauge model
+    (function () {
+      function val(id) { return parseFloat(document.getElementById(id).value); }
+      function calc() {
+        var f = val("tc_f"), g = val("tc_g") * 1e-3, p = val("tc_p");
+        var out = document.getElementById("tc_out");
+        if (!(f > 0 && f < 1 && g > 0 && p >= 0)) { out.innerHTML = "Enter a fraction between 0 and 1, a positive gap and a pressure ≥ 0."; return; }
+        var pt = 6.89e-3 / g;               // pressure (Pa) at which the mean free path in air equals the gap
+        var gg = f * p / (p + pt);          // gas conductance relative to the total at 1 atm (gap >> mean free path)
+        var rv = (1 - f) / ((1 - f) + gg);  // output relative to vacuum
+        var ra = rv / (1 - f);              // output relative to air at 1 atm (approximately)
+        var dp = p * 0.01, gg2 = f * (p + dp) / (p + dp + pt), rv2 = (1 - f) / ((1 - f) + gg2);
+        out.innerHTML = "Transition pressure p<sub>t</sub> ≈ " + pt.toPrecision(3) + " Pa<br />" +
+          "Output = " + (rv * 100).toFixed(1) + " % of the vacuum value, " + ra.toFixed(2) + " × the value in air<br />" +
+          "Change of output for a 1 % pressure change = " + ((rv2 - rv) / rv * 100).toFixed(3) + " %";
+      }
+      ["tc_f", "tc_g", "tc_p"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+  <script>
+/* calcplot.js: small SVG plotting helper for the metrology calculators.
+   CalcPlot.xy(id, opts)        line plot (linear or log axes) with reference lines, markers and hover readout
+   CalcPlot.bars(id, opts)      horizontal bar chart with hover readout
+   CalcPlot.intervals(id, opts) values with ± intervals on a common axis (comparisons, tolerances)
+   Each call redraws the plot inside the element with the given id. */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var C = { s: ["#257de0", "#f47230", "#00b894"], ink: "#333", ink2: "#555", grid: "#e6ebf1", axis: "#333", ref: "#666", surf: "#fff", border: "#c8d1dc" };
+  var DASH = ["", "7 4", "2 3"];
+  var W = 560, H = 270, L = 66, R = 540, T = 16, B = 222;
+
+  function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; return e; }
+  function sup(n) { return "10" + String(n).replace(/-/g, "⁻").replace(/\d/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; }); }
+  function fmt(v) { if (!isFinite(v)) return "–"; var a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e5)) { var e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e); return (+m.toPrecision(3)) + "×" + sup(e); } return (+v.toPrecision(3)) + ""; }
+  function nice(lo, hi, n) {
+    if (hi === lo) { hi = lo + 1; lo = lo - 1; }
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+    var t0 = Math.floor(lo / step) * step, t1 = Math.ceil(hi / step) * step, ticks = [];
+    for (var t = t0; t <= t1 + step / 2; t += step) ticks.push(Math.abs(t) < step * 1e-9 ? 0 : t);
+    return { lo: t0, hi: t1, ticks: ticks };
+  }
+  function axis(a, lo, hi) {
+    if (a.log) {
+      var dlo = Math.floor(Math.log10(lo)), dhi = Math.ceil(Math.log10(hi)); if (dhi - dlo < 1) dhi = dlo + 1;
+      var st = Math.max(1, Math.ceil((dhi - dlo) / 7)), ticks = [];
+      for (var d = dlo; d <= dhi; d += st) ticks.push(Math.pow(10, d));
+      return { lo: Math.pow(10, dlo), hi: Math.pow(10, dhi), ticks: ticks, lab: function (v) { return sup(Math.round(Math.log10(v))); } };
+    }
+    var nn = nice(lo, hi, 5); nn.lab = function (v) { return a.tickfmt ? a.tickfmt(v) : fmt(v); }; return nn;
+  }
+  function frame(id, h) {
+    var box = document.getElementById(id); if (!box) return null;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + (h || H), role: "img", style: "width:100%;max-width:" + W + "px;background:" + C.surf + ";border:1px solid #d5dde8;border-radius:6px;margin-top:8px;display:block;font-family:inherit" });
+    box.appendChild(svg); return { box: box, svg: svg };
+  }
+  function caption(box, txt) { if (txt) { var d = document.createElement("div"); d.style.cssText = "font-size:0.85rem;color:" + C.ink2 + ";margin-top:4px;font-weight:normal"; d.innerHTML = txt; box.appendChild(d); } }
+  function tooltip(svg) {
+    var g = el("g", { visibility: "hidden", "pointer-events": "none" }), bg = el("rect", { rx: 4, fill: C.surf, stroke: C.border }), lines = [];
+    g.appendChild(bg); svg.appendChild(g);
+    return {
+      show: function (x, y, rows, xmax, ymin, ymax) {
+        while (lines.length) g.removeChild(lines.pop());
+        var w = 0; rows.forEach(function (r, i) { var t = el("text", { "font-size": 10.5, fill: C.ink }, r); g.appendChild(t); lines.push(t); w = Math.max(w, r.length * 5.9 + 14); });
+        var h = rows.length * 14 + 8, tx = x + 10 + w > xmax ? x - 10 - w : x + 10, ty = Math.min(Math.max(y - h - 6, ymin), ymax - h);
+        bg.setAttribute("x", tx); bg.setAttribute("y", ty); bg.setAttribute("width", w); bg.setAttribute("height", h);
+        lines.forEach(function (t, i) { t.setAttribute("x", tx + 7); t.setAttribute("y", ty + 15 + i * 14); });
+        g.setAttribute("visibility", "visible");
+      },
+      hide: function () { g.setAttribute("visibility", "hidden"); }
+    };
+  }
+  function svgPt(svg, ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+
+  function xy(id, o) {
+    var f = frame(id); if (!f) return; var svg = f.svg;
+    var xa = o.x, ya = o.y, ser = o.series || [], N = 160;
+    var xmin = xa.min, xmax = xa.max;
+    function xsamp(i) { return xa.log ? xmin * Math.pow(xmax / xmin, i / N) : xmin + (xmax - xmin) * i / N; }
+    // evaluate series
+    var data = ser.map(function (s) {
+      var pts = s.pts ? s.pts.slice() : []; if (s.f) for (var i = 0; i <= N; i++) { var x = xsamp(i); pts.push([x, s.f(x)]); }
+      return pts.filter(function (p) { return isFinite(p[0]) && isFinite(p[1]) && (!ya.log || p[1] > 0) && (!xa.log || p[0] > 0); });
+    });
+    var ys = []; data.forEach(function (d) { d.forEach(function (p) { if (p[0] >= xmin && p[0] <= xmax) ys.push(p[1]); }); });
+    (o.hlines || []).forEach(function (h) { if (isFinite(h.y) && (!ya.log || h.y > 0)) ys.push(h.y); });
+    (o.points || []).forEach(function (p) { if (isFinite(p.y) && (!ya.log || p.y > 0)) ys.push(p.y); });
+    if (!ys.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var ylo = ya.min !== undefined ? ya.min : Math.min.apply(null, ys), yhi = ya.max !== undefined ? ya.max : Math.max.apply(null, ys);
+    if (ya.log && ya.span) ylo = Math.max(ylo, yhi / ya.span);
+    if (!ya.log && ya.zero) { ylo = Math.min(0, ylo); yhi = Math.max(0, yhi); }
+    if (!ya.log && ylo === yhi) { ylo -= Math.abs(ylo) * 0.1 || 1; yhi += Math.abs(yhi) * 0.1 || 1; }
+    var yx = axis(ya, ylo, yhi), xx = xa.log ? axis(xa, xmin, xmax) : nice(xmin, xmax, 6);
+    if (!xa.log) { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin - 1e-12 && t <= xmax + 1e-12; }); xx.lab = function (v) { return xa.tickfmt ? xa.tickfmt(v) : fmt(v); }; }
+    else { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin * 0.999 && t <= xmax * 1.001; }); }
+    function tr(a, v, lo, hi, p0, p1) { var u = a.log ? (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) : (v - lo) / (hi - lo); return p0 + u * (p1 - p0); }
+    function X(v) { return tr(xa, v, xx.lo, xx.hi, L, R); }
+    function Y(v) { return tr(ya, v, yx.lo, yx.hi, B, T); }
+    function clipY(v) { return Math.max(T - 2, Math.min(B + 2, v)); }
+    svg.setAttribute("aria-label", (o.title || "Plot") + ": " + ya.label + " against " + xa.label);
+    // grid and axes
+    yx.ticks.forEach(function (t) { var y = Y(t); svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.grid })); svg.appendChild(el("text", { x: L - 6, y: y + 3.5, "font-size": 10, "text-anchor": "end", fill: C.ink2 }, yx.lab(t))); });
+    xx.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: B + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, xx.lab(t))); });
+    svg.appendChild(el("line", { x1: L, x2: R, y1: B, y2: B, stroke: C.axis }));
+    svg.appendChild(el("line", { x1: L, x2: L, y1: T, y2: B, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (L + R) / 2, y: B + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, xa.label));
+    svg.appendChild(el("text", { x: 13, y: (T + B) / 2, "font-size": 11, "text-anchor": "middle", fill: C.ink, transform: "rotate(-90 13 " + (T + B) / 2 + ")" }, ya.label));
+    var clipId = id + "_clip", defs = el("defs"), cp = el("clipPath", { id: clipId }); cp.appendChild(el("rect", { x: L, y: T, width: R - L, height: B - T })); defs.appendChild(cp); svg.appendChild(defs);
+    var plotG = el("g", { "clip-path": "url(#" + clipId + ")" }); svg.appendChild(plotG);
+    (o.bands || []).forEach(function (b) { var y1 = clipY(Y(b.y1)), y2 = clipY(Y(b.y2)); plotG.appendChild(el("rect", { x: L, y: Math.min(y1, y2), width: R - L, height: Math.abs(y2 - y1), fill: b.fill || "#eef3f9" })); });
+    (o.hlines || []).forEach(function (h) {
+      if (!isFinite(h.y) || (ya.log && h.y <= 0)) return; var y = Y(h.y); if (y < T - 1 || y > B + 1) return;
+      plotG.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": h.dash || "6 4" }));
+      if (h.label) svg.appendChild(el("text", { x: h.left ? L + 4 : R - 4, y: h.below ? y + 12 : y - 5, "font-size": 10, "text-anchor": h.left ? "start" : "end", fill: C.ink }, h.label));
+    });
+    (o.vlines || []).forEach(function (v) {
+      if (!isFinite(v.x) || v.x < xmin || v.x > xmax) return; var x = X(v.x);
+      plotG.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": v.dash || "6 4" }));
+      if (v.label) svg.appendChild(el("text", { x: v.right === false ? x - 4 : x + 4, y: T + 11 + (v.row || 0) * 12, "font-size": 10, "text-anchor": v.right === false ? "end" : "start", fill: C.ink }, v.label));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!d.length || s.noline) return;
+      var dd = "", pen = false;
+      d.forEach(function (p) { var y = Y(p[1]); if (!isFinite(y)) { pen = false; return; } dd += (pen ? "L" : "M") + X(p[0]).toFixed(1) + "," + y.toFixed(1); pen = true; });
+      var da = s.dash !== undefined ? s.dash : DASH[k % 3], pathAt = { d: dd, fill: "none", stroke: col, "stroke-width": s.markers ? 1.25 : 2, "stroke-linejoin": "round" };
+      if (da) pathAt["stroke-dasharray"] = da; plotG.appendChild(el("path", pathAt));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!s.markers) return;
+      d.forEach(function (p) { if (p[0] < xmin || p[0] > xmax) return; var fl = s.flag && s.flag(p); plotG.appendChild(el("circle", { cx: X(p[0]), cy: clipY(Y(p[1])), r: fl ? 5 : 4, fill: fl ? "#ec4647" : col, stroke: C.surf, "stroke-width": 1.5 })); });
+    });
+    // direct labels for series when more than one
+    if (ser.length > 1) ser.forEach(function (s, k) {
+      if (!s.label || s.nolabel) return; var d = data[k]; var at = s.labelAt !== undefined ? s.labelAt : 0.85;
+      var tx = xa.log ? xmin * Math.pow(xmax / xmin, at) : xmin + (xmax - xmin) * at, best = null;
+      d.forEach(function (p) { if (!best || Math.abs(X(p[0]) - X(tx)) < Math.abs(X(best[0]) - X(tx))) best = p; });
+      if (!best) return; var y = Y(best[1]); if (y < T || y > B) return;
+      svg.appendChild(el("text", { x: X(best[0]), y: y + (s.labelBelow ? 14 : -7), "font-size": 10.5, "text-anchor": "middle", fill: C.ink, "font-weight": 600 }, s.label));
+    });
+    (o.points || []).forEach(function (p) {
+      if (!isFinite(p.x) || !isFinite(p.y) || p.x < xmin || p.x > xmax) return; var x = X(p.x), y = Y(p.y); if (y < T - 1 || y > B + 1) return;
+      svg.appendChild(el("circle", { cx: x, cy: y, r: 5, fill: p.open ? C.surf : C.s[0], stroke: p.open ? C.s[0] : C.surf, "stroke-width": 2 }));
+      if (p.label) svg.appendChild(el("text", { x: p.left ? x - 9 : x + 9, y: p.above ? y - 8 : y + 15, "font-size": 10, "text-anchor": p.left ? "end" : "start", fill: C.ink }, p.label));
+    });
+    // hover
+    var vl = el("line", { y1: T, y2: B, stroke: "#999", visibility: "hidden" }); svg.appendChild(vl);
+    var dots = ser.map(function (s, k) { var c = el("circle", { r: 4, fill: C.s[k % 3], stroke: C.surf, "stroke-width": 1.5, visibility: "hidden" }); svg.appendChild(c); return c; });
+    var tip = tooltip(svg), hit = el("rect", { x: L, y: T, width: R - L, height: B - T, fill: "transparent" }); svg.appendChild(hit);
+    var xf = xa.fmt || fmt, yf = ya.fmt || fmt;
+    hit.addEventListener("mousemove", function (ev) {
+      var p = svgPt(svg, ev), u = (p.x - L) / (R - L), x = xa.log ? xmin * Math.pow(xmax / xmin, u) : xmin + (xmax - xmin) * u;
+      var rows = [(xa.name || xa.label) + ": " + xf(x)], anyY = null, snapX = x, discrete = ser.length && ser[0].pts && !ser[0].f;
+      if (discrete) { var best = null; data[0].forEach(function (q) { if (!best || Math.abs(X(q[0]) - p.x) < Math.abs(X(best[0]) - p.x)) best = q; }); if (best) { snapX = best[0]; rows[0] = (xa.name || xa.label) + ": " + xf(snapX); } }
+      ser.forEach(function (s, k) {
+        var yv = null;
+        if (s.f) yv = s.f(snapX); else { var b = null; data[k].forEach(function (q) { if (!b || Math.abs(q[0] - snapX) < Math.abs(b[0] - snapX)) b = q; }); if (b && Math.abs(X(b[0]) - X(snapX)) < 6) yv = b[1]; }
+        var ok = yv !== null && isFinite(yv) && (!ya.log || yv > 0);
+        if (ok) { var yy = Y(yv); if (yy >= T && yy <= B) { dots[k].setAttribute("cx", X(snapX)); dots[k].setAttribute("cy", yy); dots[k].setAttribute("visibility", "visible"); anyY = anyY === null ? yy : anyY; } else dots[k].setAttribute("visibility", "hidden"); rows.push((s.label || ya.name || ya.label) + ": " + yf(yv)); }
+        else dots[k].setAttribute("visibility", "hidden");
+      });
+      if (o.extraTip) o.extraTip(snapX).forEach(function (r) { rows.push(r); });
+      vl.setAttribute("x1", X(snapX)); vl.setAttribute("x2", X(snapX)); vl.setAttribute("visibility", "visible");
+      tip.show(X(snapX), anyY === null ? (T + B) / 2 : anyY, rows, R, T, B);
+    });
+    hit.addEventListener("mouseleave", function () { vl.setAttribute("visibility", "hidden"); dots.forEach(function (d) { d.setAttribute("visibility", "hidden"); }); tip.hide(); });
+    caption(f.box, o.caption);
+  }
+
+  function bars(id, o) {
+    var items = o.items.filter(function (it) { return isFinite(it.value) && (!o.log || it.value > 0); });
+    var rowH = 26, h = T + items.length * rowH + 46, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 170;
+    if (!items.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var vals = items.map(function (it) { return it.value; }); (o.refs || []).forEach(function (r) { vals.push(r.value); });
+    var lo = o.log ? Math.min.apply(null, vals) : Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals);
+    var ax = axis({ log: o.log, tickfmt: o.tickfmt }, lo, hi); if (o.log && o.span) ax = axis({ log: true }, Math.max(lo, hi / o.span), hi);
+    var bot = T + items.length * rowH;
+    var RB = R - 58; function X(v) { var u = o.log ? (Math.log10(Math.max(v, ax.lo)) - Math.log10(ax.lo)) / (Math.log10(ax.hi) - Math.log10(ax.lo)) : (v - ax.lo) / (ax.hi - ax.lo); return LB + u * (RB - LB); }
+    svg.setAttribute("aria-label", (o.title || "Bar chart") + ": " + (o.label || ""));
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, ax.lab(t))); });
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    var tip, vf = o.fmt || fmt, x0 = X(o.log ? ax.lo : 0);
+    items.forEach(function (it, i) {
+      var y = T + i * rowH, x1 = X(it.value), col = it.color || C.s[0];
+      svg.appendChild(el("text", { x: LB - 8, y: y + rowH / 2 + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      var bx = Math.min(x0, x1), bw = Math.max(1, Math.abs(x1 - x0));
+      svg.appendChild(el("rect", { x: bx, y: y + 5, width: bw, height: rowH - 10, rx: 3, fill: col }));
+      if (o.valueLabels !== false) svg.appendChild(el("text", { x: Math.max(x0, x1) + 5, y: y + rowH / 2 + 4, "font-size": 10, fill: C.ink }, vf(it.value)));
+      var hit = el("rect", { x: LB, y: y, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(Math.max(x0, x1), y + rowH / 2, [it.label + ": " + vf(it.value)].concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    svg.appendChild(el("line", { x1: x0, x2: x0, y1: T - 4, y2: bot, stroke: C.axis }));
+    (o.refs || []).forEach(function (r) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + 4, y: T + 6, "font-size": 10, fill: C.ink }, r.label)); });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function intervals(id, o) {
+    var items = o.items, rowH = 34, h = T + items.length * rowH + 50, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 150;
+    var vals = []; items.forEach(function (it) { vals.push(it.value - (it.lo !== undefined ? it.lo : it.U || 0), it.value + (it.hi !== undefined ? it.hi : it.U || 0)); });
+    (o.refs || []).forEach(function (r) { vals.push(r.value); }); vals = vals.filter(isFinite);
+    if (!vals.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.01 || 1;
+    var ax = nice(lo - pad, hi + pad, 5), bot = T + 14 + items.length * rowH;
+    function X(v) { return LB + (v - ax.lo) / (ax.hi - ax.lo) * (R - LB); }
+    var tf = o.tickfmt || fmt, vf = o.fmt || fmt, tip;
+    svg.setAttribute("aria-label", (o.title || "Interval chart") + ": " + (o.label || ""));
+    (o.bands || []).forEach(function (b) { svg.appendChild(el("rect", { x: X(b.from), y: T, width: Math.max(0, X(b.to) - X(b.from)), height: bot - T, fill: b.fill || "#eef3f9" })); if (b.label) svg.appendChild(el("text", { x: (X(b.from) + X(b.to)) / 2, y: bot - 4, "font-size": 9.5, "text-anchor": "middle", fill: C.ink2 }, b.label)); });
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, tf(t))); });
+    svg.appendChild(el("line", { x1: LB, x2: R, y1: bot, y2: bot, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    (o.refs || []).forEach(function (r, i) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + (r.left ? -4 : 4), y: T + 9 + (r.row || 0) * 11, "font-size": 9.5, "text-anchor": r.left ? "end" : "start", fill: C.ink }, r.label)); });
+    items.forEach(function (it, i) {
+      var y = T + 14 + i * rowH + rowH / 2, col = it.color || C.s[i % 3], a = it.value - (it.lo !== undefined ? it.lo : it.U || 0), b = it.value + (it.hi !== undefined ? it.hi : it.U || 0);
+      svg.appendChild(el("text", { x: LB - 8, y: y + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      if (b > a) { svg.appendChild(el("line", { x1: X(a), x2: X(b), y1: y, y2: y, stroke: col, "stroke-width": 2 })); [a, b].forEach(function (v) { svg.appendChild(el("line", { x1: X(v), x2: X(v), y1: y - 6, y2: y + 6, stroke: col, "stroke-width": 2 })); }); }
+      svg.appendChild(el("circle", { cx: X(it.value), cy: y, r: 5, fill: col, stroke: C.surf, "stroke-width": 1.5 }));
+      var hit = el("rect", { x: LB, y: y - rowH / 2, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(X(it.value), y, [it.label + ": " + vf(it.value)].concat(b > a ? ["interval " + vf(a) + " to " + vf(b)] : []).concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function hook(ids, fn) {
+    function run() { try { fn(); } catch (e) { if (window.console) console.error(e); } }
+    ids.forEach(function (id) { var e = document.getElementById(id); if (e) { e.addEventListener("input", run); e.addEventListener("change", run); } });
+    run();
+  }
+  function val(id) { var e = document.getElementById(id); return e ? parseFloat(e.value) : NaN; }
+  window.CalcPlot = { xy: xy, bars: bars, intervals: intervals, fmt: fmt, hook: hook, val: val };
+})();
+  </script>
+  <script>
+CalcPlot.hook(["pr_h", "pr_p", "pr_ref", "pr_z", "pr_r", "pr_t"], function () {
+  var h = CalcPlot.val("pr_h"), pin = CalcPlot.val("pr_p"), pref = CalcPlot.val("pr_ref"), bz = CalcPlot.val("pr_z"), br = CalcPlot.val("pr_r");
+  if (!(pref > 0)) return;
+  function p(alt) { return 101.325 * Math.pow(1 - 2.25577e-5 * alt, 5.25588); }
+  var hh = pin > 0 ? (1 - Math.pow(pin / 101.325, 1 / 5.25588)) / 2.25577e-5 : h, s = [], pts = [];
+  if (!isNaN(bz)) { s.push({ f: function (x) { return bz * (p(x) - pref) * 10; }, label: "Zener (ppm)", labelAt: 0.85 }); if (isFinite(hh)) pts.push({ x: hh, y: bz * (p(hh) - pref) * 10, open: true }); }
+  if (!isNaN(br)) { s.push({ f: function (x) { return br * (p(x) - pref); }, label: "Resistor (µΩ/Ω)", labelAt: 0.6, labelBelow: true }); if (isFinite(hh)) pts.push({ x: hh, y: br * (p(hh) - pref), open: true }); }
+  if (!s.length) return;
+  CalcPlot.xy("pr_plot", { title: "Pressure effect against altitude",
+    x: { min: 0, max: Math.max(3000, (isFinite(hh) ? hh : 0) * 1.2), label: "Altitude (m), standard atmosphere", name: "Altitude (m)" },
+    y: { label: "Change from reference (parts in 10⁶)", name: "parts in 10⁶", zero: true }, series: s, points: pts,
+    vlines: isFinite(hh) ? [{ x: hh, label: pin > 0 ? "Measured pressure" : "Lab altitude" }] : [],
+    caption: "Change of a Zener and a resistor relative to their values at the reference pressure, using the standard atmosphere to convert altitude to pressure.  Weather adds a few kPa either side of these curves." });
+});
+CalcPlot.hook(["tc_f", "tc_g", "tc_p"], function () {
+  var f = CalcPlot.val("tc_f"), g = CalcPlot.val("tc_g") * 1e-3, p = CalcPlot.val("tc_p");
+  if (!(f > 0 && f < 1 && g > 0)) return;
+  var pt = 6.89e-3 / g;
+  function rv(P) { var gg = f * P / (P + pt); return (1 - f) / ((1 - f) + gg) * 100; }
+  CalcPlot.xy("tc_plot", { title: "Thermal converter output against gas pressure",
+    x: { min: 1e-3, max: 1e6, log: true, label: "Gas pressure (Pa)", name: "p (Pa)" },
+    y: { min: 0, max: 105, label: "Output (% of vacuum value)", name: "Output (%)" }, series: [{ f: rv }],
+    vlines: [{ x: pt, label: "p_t ≈ " + CalcPlot.fmt(pt) + " Pa" }, { x: 101325, label: "1 atm", right: false }],
+    points: p > 0 ? [{ x: p, y: rv(p), open: true }] : [],
+    caption: "Simplified model: output is flat at very low and very high pressure and changes most near the transition pressure.  This is why an open thermoelement works as a vacuum gauge, while sealed converters are not affected by weather." });
+});
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

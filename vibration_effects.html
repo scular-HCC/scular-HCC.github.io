@@ -1,0 +1,578 @@
+---
+footer: "Vibration, Shock and Transport Effects — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibration, Shock and Transport Effects</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input, .calc select { width: 10em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Vibration, Shock and Transport Effects</h2>
+    <div class="card">
+      <p>
+        Mechanical disturbances affect electrical measurements in two ways.  Continuous vibration and acoustic noise act during a measurement: moving cables generate charge, piezoelectric materials generate voltage, moving leads in a magnetic field generate voltage, and vibrating crystals change frequency.  Shock and rough handling act between measurements: they can shift the value of a standard, damage fragile elements, or loosen connections, which is why transporting standards between laboratories needs care.
+      </p>
+      <p>
+        This page completes the series on environmental influences with <a href="thermal_effects.html">Thermal Effects</a>, <a href="pressure_effects.html">Pressure Effects</a>, <a href="humidity_effects.html">Humidity Effects</a> and <a href="magnetic_effects.html">Magnetic Field and EMI Effects</a>.
+      </p>
+      <div class="tip">
+        <strong>The three rules.</strong>  Keep sensitive cables still and use low-noise cable for high-impedance work.  Isolate oscillators and sensitive setups from vibration sources.  Treat standards as fragile in transport, record what happens to them, and check them against local standards before and after every trip.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#devices">Sensitive Standards and Devices</a></li>
+        <li><a href="#concepts">Vibration During Measurement</a></li>
+        <li><a href="#oscillators">Oscillators and Vibration</a></li>
+        <li><a href="#shock">Shock and Handling</a></li>
+        <li><a href="#transport">Transporting Standards</a></li>
+        <li><a href="#environment">The Laboratory Environment</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Sensitive Standards and Devices</h2>
+    <div class="card">
+      <div class="tablewrap">
+      <table>
+        <tr><th>Device or measurement</th><th>Effect of vibration or shock</th><th>Remedy</th></tr>
+        <tr><td>Low-current and high-impedance measurements</td><td>Triboelectric charge from cables that flex or move; piezoelectric charge from stressed insulators</td><td>Low-noise cable; short, fixed cables; suitable insulators</td></tr>
+        <tr><td>Circuits with Class 2 ceramic capacitors (for example X7R)</td><td>The ferroelectric dielectric is piezoelectric, so vibration produces voltage (microphonics) and applied voltage produces audible noise</td><td>Use C0G/NP0, film or tantalum capacitors in sensitive circuits; isolate the board from vibration</td></tr>
+        <tr><td>Quartz crystal oscillators</td><td>Frequency changes with acceleration; vibration produces phase-noise sidebands</td><td>Low-sensitivity crystals, compensation, vibration isolation</td></tr>
+        <tr><td>Leads in a magnetic field</td><td>Moving loops generate voltage</td><td>Fix leads in place; twist them</td></tr>
+        <tr><td>Saturated standard cells (historical)</td><td>Shock and tilting disturb the cell; NBS Monograph 84 describes the effects of shock and vibration</td><td>Hand transport, upright, with long recovery times</td></tr>
+        <tr><td>Zener voltage standards and standard resistors</td><td>Possible shifts after transport</td><td>Careful packing; comparison before and after transport</td></tr>
+        <tr><td>Thermal converters</td><td>Fine heater and thermocouple elements can be damaged by shock</td><td>Careful handling; check after transport</td></tr>
+        <tr><td>Connectors, switches and relays</td><td>Changes in contact resistance and thermoelectric voltage; loosening</td><td>Clean, correctly torqued connectors; strain relief</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>Vibration During Measurement</h2>
+    <div class="card">
+      <h3>Triboelectric and piezoelectric charge</h3>
+      <p>
+        When a coaxial or triaxial cable flexes, its insulator rubs against the conductors and generates charge: the <strong>triboelectric effect</strong>.  In a picoampere or femtoampere measurement this appears as noise and offsets that follow cable movement.  Low-noise cable has a conductive (graphite) layer between the insulator and the shield, which reduces the friction and the charge.  Even low-noise cable generates some noise when it vibrates or changes temperature, so cables should be short and kept still (Keithley).  Some insulating materials and ceramics are <strong>piezoelectric</strong>: mechanical stress produces charge.  Keithley's handbook lists insulators by their piezoelectric and triboelectric behaviour as well as their resistivity.
+      </p>
+      <h3>Capacitive microphonics</h3>
+      <p>
+        If the capacitance \(C\) between a conductor at voltage \(V\) and a high-impedance input changes because of vibration, a current flows:
+      </p>
+      \[
+        i = V\,\frac{dC}{dt}, \qquad i_{peak} \approx 2\pi f_v\,V\,\Delta C
+      \]
+      <p>
+        where \(\Delta C\) is the peak change of capacitance at vibration frequency \(f_v\).  A change of only 0.001 pF at 10 Hz with 100 V applied gives a peak current of about 6 pA, which is significant in high-resistance and low-current measurements.  Shielding, guarding and rigid mounting reduce it (see <a href="grounding_shielding.html#guarding">Grounding, Shielding and Guarding</a>).
+      </p>
+      <h3>Moving leads in a magnetic field</h3>
+      <p>
+        A lead that vibrates in a steady magnetic field (even the Earth's field) changes the flux through the circuit and induces a voltage.  Fixing and twisting leads removes most of it (see <a href="magnetic_effects.html">Magnetic Field and EMI Effects</a>).
+      </p>
+      <h3>Ceramic capacitors</h3>
+      <p>
+        Class 2 multilayer ceramic capacitors (X7R, X5R and similar) use ferroelectric barium titanate dielectrics, which change shape with applied voltage and generate voltage when stressed.  In sensitive analog circuits, vibration of the circuit board can therefore appear as noise.  Class 1 ceramics (C0G/NP0) and film capacitors do not show this effect, and are preferred in precision and low-noise circuits.
+      </p>
+      <div class="calc" id="vbcalc">
+        <strong>Vibration effects calculator</strong><br />
+        <label>Applied voltage V (V)</label> <input id="vb_v" type="number" value="100" step="any" /><br />
+        <label>Capacitance change ΔC (pF peak)</label> <input id="vb_dc" type="number" value="0.001" step="any" /><br />
+        <label>Vibration frequency f<sub>v</sub> (Hz)</label> <input id="vb_fv" type="number" value="10" step="any" /><br />
+        <label>Oscillator acceleration sensitivity Γ (per g)</label> <input id="vb_g" type="number" value="1e-9" step="any" /><br />
+        <label>Vibration amplitude (g peak)</label> <input id="vb_a" type="number" value="0.1" step="any" /><br />
+        <label>Oscillator or carrier frequency (MHz)</label> <input id="vb_f0" type="number" value="10" step="any" /><br />
+        <div class="out" id="vb_out"></div>
+        <div id="vb_plot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="oscillators">
+    <h2>Oscillators and Vibration</h2>
+    <div class="card">
+      <p>
+        The frequency of a quartz crystal resonator changes slightly when it is accelerated.  The <strong>acceleration sensitivity</strong> \(\vec{\Gamma}\) is a vector: the fractional frequency change for 1 g depends on the direction of the acceleration (Filler, 1988).  Values in the region of 10<sup>−9</sup> per g are commonly quoted for ordinary crystals, and much lower values are achieved by selection and compensation.  A steady acceleration, including turning an oscillator over in the Earth's gravity, shifts the frequency; sinusoidal vibration at frequency \(f_v\) modulates it and produces phase-noise sidebands at \(\pm f_v\) from the carrier with a level of approximately
+      </p>
+      \[
+        \mathcal{L}(f_v) \approx 20\log_{10}\!\left(\frac{\Gamma\,A\,f_0}{2 f_v}\right)\ \text{dBc}
+      \]
+      <p>
+        where \(A\) is the peak acceleration in g and \(f_0\) the oscillator frequency.  Filler noted that in frequency sources on moving platforms, vibration-induced phase noise is usually larger than all other noise sources combined.  In a laboratory, the relevant sources are fans, pumps, compressors (including cryocoolers) and building vibration.  The effect is multiplied with frequency, so it matters most for microwave sources derived from quartz references.  Allan deviation and phase noise are described on <a href="time_frequency.html">Time and Frequency</a>.
+      </p>
+      <div class="note">
+        Turning an oscillator over (a "2 g tipover" test, from +1 g to −1 g) is a simple way to see its static acceleration sensitivity.  Keep precision oscillators in a fixed orientation once they are calibrated.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="shock">
+    <h2>Shock and Handling</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Standard resistors and Zener standards</strong> can change value after transport.  The cause may be shock, temperature or pressure cycling, or power interruption, and the individual causes are often hard to separate; the remedy is the same: compare the standard with local standards before and after it travels.</li>
+        <li><strong>Saturated standard cells</strong>, the historical voltage standards, were especially sensitive: they had to be kept upright and protected from shock, and needed time to recover after being moved.  NBS Monograph 84 discusses the effects of shock and vibration on them.  Their sensitivity was one reason solid-state Zener standards, designed for easier transport, replaced them as transfer standards.</li>
+        <li><strong>Thermal converters</strong> have fine heater wires or thin membranes; a fall can break them or change their characteristics.</li>
+        <li><strong>Connectors and cables</strong> can be damaged by dropping or by being carried connected; precision RF connectors in particular are measured for damage and wear (see <a href="rf_power.html">RF and Microwave Power</a>).</li>
+        <li><strong>Instruments</strong> are designed for defined shock and vibration environments.  Military test equipment, for example, is specified by environmental class in MIL-PRF-28800 (Class 1 for the harshest to Class 4 for benign, protected environments), and environmental tests such as IEC 60068 vibration and shock tests are used for commercial equipment.  Laboratory standards are usually not built for rough environments.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="transport">
+    <h2>Transporting Standards</h2>
+    <div class="card">
+      <ol>
+        <li><strong>Before:</strong> compare the standard with local references several times so that a shift can be detected later.</li>
+        <li><strong>Packing:</strong> use the manufacturer's transit case or shock-absorbing packing, with the standard in its normal orientation.  Mark the case "fragile" and "this way up".</li>
+        <li><strong>Power:</strong> keep oven-controlled standards (Zener references, oscillators) powered from their batteries if they are designed for it, so that they stay at operating temperature.</li>
+        <li><strong>Monitoring:</strong> include a data logger recording temperature, humidity, pressure and shock (acceleration) during the journey.  The record helps to explain any shift.</li>
+        <li><strong>Mode of transport:</strong> hand-carrying gives the most control.  For comparisons, the protocol usually defines how standards are carried and how long they must stabilize on arrival.</li>
+        <li><strong>After:</strong> allow the standard to stabilize, then compare it with local references again.  For travelling standards in a comparison, the pilot laboratory usually measures them before and after the circulation, so drift and transport effects can be evaluated.</li>
+      </ol>
+      <p>
+        Pressure effects during transport are covered on <a href="pressure_effects.html#transport">Pressure Effects</a>, and humidity effects on <a href="humidity_effects.html">Humidity Effects</a>.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="environment">
+    <h2>The Laboratory Environment</h2>
+    <div class="card">
+      <ul>
+        <li>Place oscillators, low-current setups and high-resistance bridges away from pumps, compressors, cryocoolers and heavy foot traffic.</li>
+        <li>Use rigid, stable benches; vibration-isolation tables where needed.</li>
+        <li>Do not let cables hang freely or touch vibrating equipment; tie them down.</li>
+        <li>Avoid fans blowing directly on sensitive cables and fixtures.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <div class="tablewrap">
+      <table>
+        <tr><th>Source</th><th>Effect</th><th>Remedy</th></tr>
+        <tr><td>Cable movement</td><td>Triboelectric currents; noise in low-current measurements</td><td>Low-noise cable, kept short and still</td></tr>
+        <tr><td>Vibrating capacitance to a voltage</td><td>Microphonic currents</td><td>Shield, guard, rigid mounting</td></tr>
+        <tr><td>Piezoelectric materials</td><td>Charge or voltage with stress</td><td>Choose insulators and capacitors carefully</td></tr>
+        <tr><td>Vibration of oscillators</td><td>Phase noise and frequency changes</td><td>Isolation; fixed orientation; low-sensitivity sources</td></tr>
+        <tr><td>Shock in transport</td><td>Shifts of standards; damage</td><td>Packing, monitoring, before-and-after comparisons</td></tr>
+        <tr><td>Loose or worn connectors</td><td>Unstable contact resistance and thermoelectric voltage</td><td>Inspect, clean and torque; replace worn parts</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Low-current measurement with vibration in mind</h3>
+      <ol>
+        <li>Use low-noise triaxial cable, as short as practical, and fix it to the bench.</li>
+        <li>After connecting, wait for charge generated during handling to dissipate before measuring.</li>
+        <li>Check the zero with the source disconnected and the cable in place; tap the bench lightly and watch the reading to find microphonic paths.</li>
+        <li>Keep people and equipment from moving near the setup during the measurement.</li>
+      </ol>
+      <p>
+        See also <a href="humidity_effects.html#static">Low Humidity and Static Charge</a> and <a href="grounding_shielding.html">Grounding, Shielding and Guarding</a>.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>Low-noise cables for low-current and high-resistance work.</li>
+        <li>Stable benches, and isolation for oscillators and sensitive setups near vibration sources.</li>
+        <li>Transit cases, shock and environmental loggers, and written transport procedures for standards.</li>
+        <li>Records of before-and-after comparisons for every transported standard.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>
+        Vibration during a measurement usually appears in the Type A scatter.  Transport effects are evaluated from before-and-after comparisons: in an interlaboratory comparison the uncertainty of a travelling standard includes a term for its drift and for possible transport shifts, often estimated from the change observed between the pilot laboratory's measurements before and after circulation (see <a href="measurement_assurance.html">Measurement Assurance</a> and <a href="uncertainty.html">Measurement Uncertainty</a>).
+      </p>
+      <h3>Example</h3>
+      <p>
+        A Zener standard measured against the local Josephson system reads 0.15 µV/V higher after a round trip than before it, while its previous drift rate predicts 0.05 µV/V.  The unexplained 0.10 µV/V might be included as a rectangular term (half-width 0.10 µV/V, standard uncertainty about 0.06 µV/V) for transport effects in the comparison.  The values are illustrative.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <ol>
+        <li>Accelerometers and shock loggers used to monitor transport are calibrated by vibration and shock calibration laboratories, traceable to national standards of acceleration.</li>
+        <li>Transport effects on standards are evaluated by comparison with local references that did not travel.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History</h2>
+    <div class="card">
+      <p>
+        Pierre and Jacques Curie discovered piezoelectricity in 1880.  Quartz crystal oscillators came into use in the 1920s, and their acceleration sensitivity became important as they were used on vehicles, aircraft and spacecraft; Filler's 1988 review summarized the field.  The difficulty of moving saturated standard cells between laboratories was one motivation for solid-state Zener voltage standards from the 1970s and 1980s, which could be shipped powered and recovered more quickly.  Low-noise cables with graphite layers became standard for electrometer measurements, and Keithley's <em>Low Level Measurements Handbook</em> described the triboelectric and piezoelectric effects for practising engineers.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1880</td><td>Piezoelectricity discovered (P. and J. Curie)</td></tr>
+        <tr><td>1920s</td><td>Quartz crystal oscillators</td></tr>
+        <tr><td>1965</td><td>NBS Monograph 84 on standard cells, including shock and vibration</td></tr>
+        <tr><td>1970s – 1980s</td><td>Transportable solid-state Zener voltage standards</td></tr>
+        <tr><td>1988</td><td>Review of the acceleration sensitivity of quartz oscillators (Filler)</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Triboelectric effect</td><td>Charge generated by friction between materials, such as a cable's insulator and conductors.</td></tr>
+        <tr><td>Piezoelectric effect</td><td>Charge generated by mechanical stress, and strain generated by voltage.</td></tr>
+        <tr><td>Microphonics</td><td>Electrical noise caused by mechanical vibration.</td></tr>
+        <tr><td>Acceleration sensitivity Γ</td><td>Fractional frequency change of an oscillator per g of acceleration.</td></tr>
+        <tr><td>g</td><td>Standard acceleration of gravity, 9.806 65 m/s².</td></tr>
+        <tr><td>Travelling standard</td><td>A standard carried between laboratories in a comparison.</td></tr>
+      </table>
+      <h3>References</h3>
+      <ul>
+        <li>R. L. Filler, "The acceleration sensitivity of quartz crystal oscillators: a review," <em>IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control</em>, vol. 35, no. 3, pp. 297–305, 1988.</li>
+        <li>Keithley Instruments, <em>Low Level Measurements Handbook</em>, 7th ed., Tektronix, 2014.</li>
+        <li>W. J. Hamer, <em>Standard Cells: Their Construction, Maintenance, and Characteristics</em>, NBS Monograph 84, 1965.</li>
+        <li>MIL-PRF-28800, <em>Test Equipment for Use with Electrical and Electronic Equipment, General Specification for</em>.</li>
+        <li>IEC 60068-2 series, <em>Environmental testing</em> (vibration and shock tests).</li>
+        <li>Murata, KEMET and Texas Instruments application notes on piezoelectric effects and microphonics in Class 2 ceramic capacitors.</li>
+        <li>JCGM 100:2008, <em>Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications of the particular devices, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Vibration effects calculator
+    (function () {
+      function val(id) { return parseFloat(document.getElementById(id).value); }
+      function fmtI(i) {
+        var a = Math.abs(i);
+        if (a >= 1e-9) return (i * 1e9).toPrecision(3) + " nA";
+        if (a >= 1e-12) return (i * 1e12).toPrecision(3) + " pA";
+        return (i * 1e15).toPrecision(3) + " fA";
+      }
+      function calc() {
+        var v = val("vb_v"), dc = val("vb_dc") * 1e-12, fv = val("vb_fv"), g = val("vb_g"), a = val("vb_a"), f0 = val("vb_f0") * 1e6;
+        var out = document.getElementById("vb_out"), s = [];
+        if (v > 0 && dc > 0 && fv > 0) s.push("Microphonic current ≈ 2πf<sub>v</sub>VΔC = " + fmtI(2 * Math.PI * fv * v * dc) + " peak");
+        if (g > 0 && a > 0 && f0 > 0 && fv > 0) {
+          var df = g * a * f0;
+          s.push("Peak frequency deviation = ΓAf<sub>0</sub> = " + df.toPrecision(3) + " Hz;  sideband level at ±" + fv + " Hz ≈ " + (20 * Math.log10(df / (2 * fv))).toFixed(1) + " dBc");
+          s.push("Static shift in a 2 g tipover ≈ " + (2 * g).toExponential(1) + " (fractional), " + (2 * g * f0).toPrecision(3) + " Hz");
+        }
+        out.innerHTML = s.length ? s.join("<br />") : "Enter positive values.";
+      }
+      ["vb_v", "vb_dc", "vb_fv", "vb_g", "vb_a", "vb_f0"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+  <script>
+/* calcplot.js: small SVG plotting helper for the metrology calculators.
+   CalcPlot.xy(id, opts)        line plot (linear or log axes) with reference lines, markers and hover readout
+   CalcPlot.bars(id, opts)      horizontal bar chart with hover readout
+   CalcPlot.intervals(id, opts) values with ± intervals on a common axis (comparisons, tolerances)
+   Each call redraws the plot inside the element with the given id. */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var C = { s: ["#257de0", "#f47230", "#00b894"], ink: "#333", ink2: "#555", grid: "#e6ebf1", axis: "#333", ref: "#666", surf: "#fff", border: "#c8d1dc" };
+  var DASH = ["", "7 4", "2 3"];
+  var W = 560, H = 270, L = 66, R = 540, T = 16, B = 222;
+
+  function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; return e; }
+  function sup(n) { return "10" + String(n).replace(/-/g, "⁻").replace(/\d/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; }); }
+  function fmt(v) { if (!isFinite(v)) return "–"; var a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e5)) { var e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e); return (+m.toPrecision(3)) + "×" + sup(e); } return (+v.toPrecision(3)) + ""; }
+  function nice(lo, hi, n) {
+    if (hi === lo) { hi = lo + 1; lo = lo - 1; }
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+    var t0 = Math.floor(lo / step) * step, t1 = Math.ceil(hi / step) * step, ticks = [];
+    for (var t = t0; t <= t1 + step / 2; t += step) ticks.push(Math.abs(t) < step * 1e-9 ? 0 : t);
+    return { lo: t0, hi: t1, ticks: ticks };
+  }
+  function axis(a, lo, hi) {
+    if (a.log) {
+      var dlo = Math.floor(Math.log10(lo)), dhi = Math.ceil(Math.log10(hi)); if (dhi - dlo < 1) dhi = dlo + 1;
+      var st = Math.max(1, Math.ceil((dhi - dlo) / 7)), ticks = [];
+      for (var d = dlo; d <= dhi; d += st) ticks.push(Math.pow(10, d));
+      return { lo: Math.pow(10, dlo), hi: Math.pow(10, dhi), ticks: ticks, lab: function (v) { return sup(Math.round(Math.log10(v))); } };
+    }
+    var nn = nice(lo, hi, 5); nn.lab = function (v) { return a.tickfmt ? a.tickfmt(v) : fmt(v); }; return nn;
+  }
+  function frame(id, h) {
+    var box = document.getElementById(id); if (!box) return null;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + (h || H), role: "img", style: "width:100%;max-width:" + W + "px;background:" + C.surf + ";border:1px solid #d5dde8;border-radius:6px;margin-top:8px;display:block;font-family:inherit" });
+    box.appendChild(svg); return { box: box, svg: svg };
+  }
+  function caption(box, txt) { if (txt) { var d = document.createElement("div"); d.style.cssText = "font-size:0.85rem;color:" + C.ink2 + ";margin-top:4px;font-weight:normal"; d.innerHTML = txt; box.appendChild(d); } }
+  function tooltip(svg) {
+    var g = el("g", { visibility: "hidden", "pointer-events": "none" }), bg = el("rect", { rx: 4, fill: C.surf, stroke: C.border }), lines = [];
+    g.appendChild(bg); svg.appendChild(g);
+    return {
+      show: function (x, y, rows, xmax, ymin, ymax) {
+        while (lines.length) g.removeChild(lines.pop());
+        var w = 0; rows.forEach(function (r, i) { var t = el("text", { "font-size": 10.5, fill: C.ink }, r); g.appendChild(t); lines.push(t); w = Math.max(w, r.length * 5.9 + 14); });
+        var h = rows.length * 14 + 8, tx = x + 10 + w > xmax ? x - 10 - w : x + 10, ty = Math.min(Math.max(y - h - 6, ymin), ymax - h);
+        bg.setAttribute("x", tx); bg.setAttribute("y", ty); bg.setAttribute("width", w); bg.setAttribute("height", h);
+        lines.forEach(function (t, i) { t.setAttribute("x", tx + 7); t.setAttribute("y", ty + 15 + i * 14); });
+        g.setAttribute("visibility", "visible");
+      },
+      hide: function () { g.setAttribute("visibility", "hidden"); }
+    };
+  }
+  function svgPt(svg, ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+
+  function xy(id, o) {
+    var f = frame(id); if (!f) return; var svg = f.svg;
+    var xa = o.x, ya = o.y, ser = o.series || [], N = 160;
+    var xmin = xa.min, xmax = xa.max;
+    function xsamp(i) { return xa.log ? xmin * Math.pow(xmax / xmin, i / N) : xmin + (xmax - xmin) * i / N; }
+    // evaluate series
+    var data = ser.map(function (s) {
+      var pts = s.pts ? s.pts.slice() : []; if (s.f) for (var i = 0; i <= N; i++) { var x = xsamp(i); pts.push([x, s.f(x)]); }
+      return pts.filter(function (p) { return isFinite(p[0]) && isFinite(p[1]) && (!ya.log || p[1] > 0) && (!xa.log || p[0] > 0); });
+    });
+    var ys = []; data.forEach(function (d) { d.forEach(function (p) { if (p[0] >= xmin && p[0] <= xmax) ys.push(p[1]); }); });
+    (o.hlines || []).forEach(function (h) { if (isFinite(h.y) && (!ya.log || h.y > 0)) ys.push(h.y); });
+    (o.points || []).forEach(function (p) { if (isFinite(p.y) && (!ya.log || p.y > 0)) ys.push(p.y); });
+    if (!ys.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var ylo = ya.min !== undefined ? ya.min : Math.min.apply(null, ys), yhi = ya.max !== undefined ? ya.max : Math.max.apply(null, ys);
+    if (ya.log && ya.span) ylo = Math.max(ylo, yhi / ya.span);
+    if (!ya.log && ya.zero) { ylo = Math.min(0, ylo); yhi = Math.max(0, yhi); }
+    if (!ya.log && ylo === yhi) { ylo -= Math.abs(ylo) * 0.1 || 1; yhi += Math.abs(yhi) * 0.1 || 1; }
+    var yx = axis(ya, ylo, yhi), xx = xa.log ? axis(xa, xmin, xmax) : nice(xmin, xmax, 6);
+    if (!xa.log) { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin - 1e-12 && t <= xmax + 1e-12; }); xx.lab = function (v) { return xa.tickfmt ? xa.tickfmt(v) : fmt(v); }; }
+    else { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin * 0.999 && t <= xmax * 1.001; }); }
+    function tr(a, v, lo, hi, p0, p1) { var u = a.log ? (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) : (v - lo) / (hi - lo); return p0 + u * (p1 - p0); }
+    function X(v) { return tr(xa, v, xx.lo, xx.hi, L, R); }
+    function Y(v) { return tr(ya, v, yx.lo, yx.hi, B, T); }
+    function clipY(v) { return Math.max(T - 2, Math.min(B + 2, v)); }
+    svg.setAttribute("aria-label", (o.title || "Plot") + ": " + ya.label + " against " + xa.label);
+    // grid and axes
+    yx.ticks.forEach(function (t) { var y = Y(t); svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.grid })); svg.appendChild(el("text", { x: L - 6, y: y + 3.5, "font-size": 10, "text-anchor": "end", fill: C.ink2 }, yx.lab(t))); });
+    xx.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: B + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, xx.lab(t))); });
+    svg.appendChild(el("line", { x1: L, x2: R, y1: B, y2: B, stroke: C.axis }));
+    svg.appendChild(el("line", { x1: L, x2: L, y1: T, y2: B, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (L + R) / 2, y: B + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, xa.label));
+    svg.appendChild(el("text", { x: 13, y: (T + B) / 2, "font-size": 11, "text-anchor": "middle", fill: C.ink, transform: "rotate(-90 13 " + (T + B) / 2 + ")" }, ya.label));
+    var clipId = id + "_clip", defs = el("defs"), cp = el("clipPath", { id: clipId }); cp.appendChild(el("rect", { x: L, y: T, width: R - L, height: B - T })); defs.appendChild(cp); svg.appendChild(defs);
+    var plotG = el("g", { "clip-path": "url(#" + clipId + ")" }); svg.appendChild(plotG);
+    (o.bands || []).forEach(function (b) { var y1 = clipY(Y(b.y1)), y2 = clipY(Y(b.y2)); plotG.appendChild(el("rect", { x: L, y: Math.min(y1, y2), width: R - L, height: Math.abs(y2 - y1), fill: b.fill || "#eef3f9" })); });
+    (o.hlines || []).forEach(function (h) {
+      if (!isFinite(h.y) || (ya.log && h.y <= 0)) return; var y = Y(h.y); if (y < T - 1 || y > B + 1) return;
+      plotG.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": h.dash || "6 4" }));
+      if (h.label) svg.appendChild(el("text", { x: h.left ? L + 4 : R - 4, y: h.below ? y + 12 : y - 5, "font-size": 10, "text-anchor": h.left ? "start" : "end", fill: C.ink }, h.label));
+    });
+    (o.vlines || []).forEach(function (v) {
+      if (!isFinite(v.x) || v.x < xmin || v.x > xmax) return; var x = X(v.x);
+      plotG.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": v.dash || "6 4" }));
+      if (v.label) svg.appendChild(el("text", { x: v.right === false ? x - 4 : x + 4, y: T + 11 + (v.row || 0) * 12, "font-size": 10, "text-anchor": v.right === false ? "end" : "start", fill: C.ink }, v.label));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!d.length || s.noline) return;
+      var dd = "", pen = false;
+      d.forEach(function (p) { var y = Y(p[1]); if (!isFinite(y)) { pen = false; return; } dd += (pen ? "L" : "M") + X(p[0]).toFixed(1) + "," + y.toFixed(1); pen = true; });
+      var da = s.dash !== undefined ? s.dash : DASH[k % 3], pathAt = { d: dd, fill: "none", stroke: col, "stroke-width": s.markers ? 1.25 : 2, "stroke-linejoin": "round" };
+      if (da) pathAt["stroke-dasharray"] = da; plotG.appendChild(el("path", pathAt));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!s.markers) return;
+      d.forEach(function (p) { if (p[0] < xmin || p[0] > xmax) return; var fl = s.flag && s.flag(p); plotG.appendChild(el("circle", { cx: X(p[0]), cy: clipY(Y(p[1])), r: fl ? 5 : 4, fill: fl ? "#ec4647" : col, stroke: C.surf, "stroke-width": 1.5 })); });
+    });
+    // direct labels for series when more than one
+    if (ser.length > 1) ser.forEach(function (s, k) {
+      if (!s.label || s.nolabel) return; var d = data[k]; var at = s.labelAt !== undefined ? s.labelAt : 0.85;
+      var tx = xa.log ? xmin * Math.pow(xmax / xmin, at) : xmin + (xmax - xmin) * at, best = null;
+      d.forEach(function (p) { if (!best || Math.abs(X(p[0]) - X(tx)) < Math.abs(X(best[0]) - X(tx))) best = p; });
+      if (!best) return; var y = Y(best[1]); if (y < T || y > B) return;
+      svg.appendChild(el("text", { x: X(best[0]), y: y + (s.labelBelow ? 14 : -7), "font-size": 10.5, "text-anchor": "middle", fill: C.ink, "font-weight": 600 }, s.label));
+    });
+    (o.points || []).forEach(function (p) {
+      if (!isFinite(p.x) || !isFinite(p.y) || p.x < xmin || p.x > xmax) return; var x = X(p.x), y = Y(p.y); if (y < T - 1 || y > B + 1) return;
+      svg.appendChild(el("circle", { cx: x, cy: y, r: 5, fill: p.open ? C.surf : C.s[0], stroke: p.open ? C.s[0] : C.surf, "stroke-width": 2 }));
+      if (p.label) svg.appendChild(el("text", { x: p.left ? x - 9 : x + 9, y: p.above ? y - 8 : y + 15, "font-size": 10, "text-anchor": p.left ? "end" : "start", fill: C.ink }, p.label));
+    });
+    // hover
+    var vl = el("line", { y1: T, y2: B, stroke: "#999", visibility: "hidden" }); svg.appendChild(vl);
+    var dots = ser.map(function (s, k) { var c = el("circle", { r: 4, fill: C.s[k % 3], stroke: C.surf, "stroke-width": 1.5, visibility: "hidden" }); svg.appendChild(c); return c; });
+    var tip = tooltip(svg), hit = el("rect", { x: L, y: T, width: R - L, height: B - T, fill: "transparent" }); svg.appendChild(hit);
+    var xf = xa.fmt || fmt, yf = ya.fmt || fmt;
+    hit.addEventListener("mousemove", function (ev) {
+      var p = svgPt(svg, ev), u = (p.x - L) / (R - L), x = xa.log ? xmin * Math.pow(xmax / xmin, u) : xmin + (xmax - xmin) * u;
+      var rows = [(xa.name || xa.label) + ": " + xf(x)], anyY = null, snapX = x, discrete = ser.length && ser[0].pts && !ser[0].f;
+      if (discrete) { var best = null; data[0].forEach(function (q) { if (!best || Math.abs(X(q[0]) - p.x) < Math.abs(X(best[0]) - p.x)) best = q; }); if (best) { snapX = best[0]; rows[0] = (xa.name || xa.label) + ": " + xf(snapX); } }
+      ser.forEach(function (s, k) {
+        var yv = null;
+        if (s.f) yv = s.f(snapX); else { var b = null; data[k].forEach(function (q) { if (!b || Math.abs(q[0] - snapX) < Math.abs(b[0] - snapX)) b = q; }); if (b && Math.abs(X(b[0]) - X(snapX)) < 6) yv = b[1]; }
+        var ok = yv !== null && isFinite(yv) && (!ya.log || yv > 0);
+        if (ok) { var yy = Y(yv); if (yy >= T && yy <= B) { dots[k].setAttribute("cx", X(snapX)); dots[k].setAttribute("cy", yy); dots[k].setAttribute("visibility", "visible"); anyY = anyY === null ? yy : anyY; } else dots[k].setAttribute("visibility", "hidden"); rows.push((s.label || ya.name || ya.label) + ": " + yf(yv)); }
+        else dots[k].setAttribute("visibility", "hidden");
+      });
+      if (o.extraTip) o.extraTip(snapX).forEach(function (r) { rows.push(r); });
+      vl.setAttribute("x1", X(snapX)); vl.setAttribute("x2", X(snapX)); vl.setAttribute("visibility", "visible");
+      tip.show(X(snapX), anyY === null ? (T + B) / 2 : anyY, rows, R, T, B);
+    });
+    hit.addEventListener("mouseleave", function () { vl.setAttribute("visibility", "hidden"); dots.forEach(function (d) { d.setAttribute("visibility", "hidden"); }); tip.hide(); });
+    caption(f.box, o.caption);
+  }
+
+  function bars(id, o) {
+    var items = o.items.filter(function (it) { return isFinite(it.value) && (!o.log || it.value > 0); });
+    var rowH = 26, h = T + items.length * rowH + 46, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 170;
+    if (!items.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var vals = items.map(function (it) { return it.value; }); (o.refs || []).forEach(function (r) { vals.push(r.value); });
+    var lo = o.log ? Math.min.apply(null, vals) : Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals);
+    var ax = axis({ log: o.log, tickfmt: o.tickfmt }, lo, hi); if (o.log && o.span) ax = axis({ log: true }, Math.max(lo, hi / o.span), hi);
+    var bot = T + items.length * rowH;
+    var RB = R - 58; function X(v) { var u = o.log ? (Math.log10(Math.max(v, ax.lo)) - Math.log10(ax.lo)) / (Math.log10(ax.hi) - Math.log10(ax.lo)) : (v - ax.lo) / (ax.hi - ax.lo); return LB + u * (RB - LB); }
+    svg.setAttribute("aria-label", (o.title || "Bar chart") + ": " + (o.label || ""));
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, ax.lab(t))); });
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    var tip, vf = o.fmt || fmt, x0 = X(o.log ? ax.lo : 0);
+    items.forEach(function (it, i) {
+      var y = T + i * rowH, x1 = X(it.value), col = it.color || C.s[0];
+      svg.appendChild(el("text", { x: LB - 8, y: y + rowH / 2 + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      var bx = Math.min(x0, x1), bw = Math.max(1, Math.abs(x1 - x0));
+      svg.appendChild(el("rect", { x: bx, y: y + 5, width: bw, height: rowH - 10, rx: 3, fill: col }));
+      if (o.valueLabels !== false) svg.appendChild(el("text", { x: Math.max(x0, x1) + 5, y: y + rowH / 2 + 4, "font-size": 10, fill: C.ink }, vf(it.value)));
+      var hit = el("rect", { x: LB, y: y, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(Math.max(x0, x1), y + rowH / 2, [it.label + ": " + vf(it.value)].concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    svg.appendChild(el("line", { x1: x0, x2: x0, y1: T - 4, y2: bot, stroke: C.axis }));
+    (o.refs || []).forEach(function (r) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + 4, y: T + 6, "font-size": 10, fill: C.ink }, r.label)); });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function intervals(id, o) {
+    var items = o.items, rowH = 34, h = T + items.length * rowH + 50, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 150;
+    var vals = []; items.forEach(function (it) { vals.push(it.value - (it.lo !== undefined ? it.lo : it.U || 0), it.value + (it.hi !== undefined ? it.hi : it.U || 0)); });
+    (o.refs || []).forEach(function (r) { vals.push(r.value); }); vals = vals.filter(isFinite);
+    if (!vals.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.01 || 1;
+    var ax = nice(lo - pad, hi + pad, 5), bot = T + 14 + items.length * rowH;
+    function X(v) { return LB + (v - ax.lo) / (ax.hi - ax.lo) * (R - LB); }
+    var tf = o.tickfmt || fmt, vf = o.fmt || fmt, tip;
+    svg.setAttribute("aria-label", (o.title || "Interval chart") + ": " + (o.label || ""));
+    (o.bands || []).forEach(function (b) { svg.appendChild(el("rect", { x: X(b.from), y: T, width: Math.max(0, X(b.to) - X(b.from)), height: bot - T, fill: b.fill || "#eef3f9" })); if (b.label) svg.appendChild(el("text", { x: (X(b.from) + X(b.to)) / 2, y: bot - 4, "font-size": 9.5, "text-anchor": "middle", fill: C.ink2 }, b.label)); });
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, tf(t))); });
+    svg.appendChild(el("line", { x1: LB, x2: R, y1: bot, y2: bot, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    (o.refs || []).forEach(function (r, i) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + (r.left ? -4 : 4), y: T + 9 + (r.row || 0) * 11, "font-size": 9.5, "text-anchor": r.left ? "end" : "start", fill: C.ink }, r.label)); });
+    items.forEach(function (it, i) {
+      var y = T + 14 + i * rowH + rowH / 2, col = it.color || C.s[i % 3], a = it.value - (it.lo !== undefined ? it.lo : it.U || 0), b = it.value + (it.hi !== undefined ? it.hi : it.U || 0);
+      svg.appendChild(el("text", { x: LB - 8, y: y + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      if (b > a) { svg.appendChild(el("line", { x1: X(a), x2: X(b), y1: y, y2: y, stroke: col, "stroke-width": 2 })); [a, b].forEach(function (v) { svg.appendChild(el("line", { x1: X(v), x2: X(v), y1: y - 6, y2: y + 6, stroke: col, "stroke-width": 2 })); }); }
+      svg.appendChild(el("circle", { cx: X(it.value), cy: y, r: 5, fill: col, stroke: C.surf, "stroke-width": 1.5 }));
+      var hit = el("rect", { x: LB, y: y - rowH / 2, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(X(it.value), y, [it.label + ": " + vf(it.value)].concat(b > a ? ["interval " + vf(a) + " to " + vf(b)] : []).concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function hook(ids, fn) {
+    function run() { try { fn(); } catch (e) { if (window.console) console.error(e); } }
+    ids.forEach(function (id) { var e = document.getElementById(id); if (e) { e.addEventListener("input", run); e.addEventListener("change", run); } });
+    run();
+  }
+  function val(id) { var e = document.getElementById(id); return e ? parseFloat(e.value) : NaN; }
+  window.CalcPlot = { xy: xy, bars: bars, intervals: intervals, fmt: fmt, hook: hook, val: val };
+})();
+  </script>
+  <script>
+CalcPlot.hook(["vb_v", "vb_dc", "vb_fv", "vb_g", "vb_a", "vb_f0"], function () {
+  var fv = CalcPlot.val("vb_fv"), g = CalcPlot.val("vb_g"), a = CalcPlot.val("vb_a"), f0 = CalcPlot.val("vb_f0") * 1e6;
+  if (!(g > 0 && a > 0 && f0 > 0)) return;
+  function L(x) { return 20 * Math.log10(g * a * f0 / (2 * x)); }
+  CalcPlot.xy("vb_plot", { title: "Vibration-induced sideband level",
+    x: { min: 1, max: 1e4, log: true, label: "Vibration frequency f_v (Hz)", name: "f_v (Hz)" },
+    y: { label: "Sideband level (dBc)", name: "Level (dBc)" }, series: [{ f: L }],
+    points: fv > 0 && fv <= 1e4 ? [{ x: fv, y: L(fv), open: true, label: fv + " Hz", above: true }] : [],
+    caption: "Sideband level 20 log(ΓAf₀/2f<sub>v</sub>) for a constant vibration amplitude A: it falls 20 dB per decade of vibration frequency.  Valid while the sidebands are small (the modulation index is well below 1)." });
+});
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

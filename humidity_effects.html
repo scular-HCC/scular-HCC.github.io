@@ -1,0 +1,713 @@
+---
+footer: "Humidity Effects in Electrical Measurement — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Humidity Effects in Electrical Measurement</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input, .calc select { width: 10em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Humidity Effects in Electrical Measurement</h2>
+    <div class="card">
+      <p>
+        Water vapour is always present in laboratory air, and it affects electrical measurements in several ways.  Thin films of adsorbed water make the surfaces of insulators conductive, so humidity sets the leakage resistance of cables, fixtures, terminals and circuit boards; this limits high-resistance and low-current measurements.  Water absorbed into plastics, epoxies and circuit boards changes their dimensions and dielectric properties, and slowly changes the values of some resistors and voltage references.  Water vapour also raises the permittivity of air.  At the other extreme, very dry air allows static charge to build up, which disturbs sensitive measurements and can damage components.
+      </p>
+      <p>
+        This page is about what humidity does <em>to</em> electrical measurements, in the same way that <a href="thermal_effects.html">Thermal Effects</a> covers temperature and <a href="pressure_effects.html">Pressure Effects</a> covers barometric pressure.  Much of the practical advice on leakage and insulation follows the Keithley <em>Low Level Measurements Handbook</em>; guarding is described in detail on <a href="grounding_shielding.html">Grounding, Shielding and Guarding</a>.
+      </p>
+      <div class="tip">
+        <strong>The three rules.</strong>  Keep the relative humidity moderate and steady, never let surfaces fall below the dew point, and keep insulating surfaces clean.  Then guard every high-impedance node, so that the leakage that remains does not flow through the measurement.
+      </div>
+      <div class="note">
+        <strong>Scale.</strong>  The IPC surface insulation resistance test method warns that a difference of 5 % in relative humidity can change the measured insulation resistance of a circuit board by 0.5 to 1 decade.  An air capacitor open to the room changes by about 2 ppm for each 1 % change of relative humidity at 20 °C.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#devices">Humidity-Sensitive Standards and Devices</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#leakage">Leakage and High-Resistance Measurements</a></li>
+        <li><a href="#references">Voltage References and Resistors</a></li>
+        <li><a href="#capacitance">Capacitance and Dielectrics</a></li>
+        <li><a href="#static">Low Humidity and Static Charge</a></li>
+        <li><a href="#environment">The Laboratory Environment</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History of Humidity Effects in Measurement</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Humidity-Sensitive Standards and Devices</h2>
+    <div class="card">
+      <p>
+        The table shows which devices are affected and how much, using published or calculated values.  Individual units differ widely.
+      </p>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Device</th><th>Humidity sensitivity</th><th>Mechanism</th></tr>
+        <tr><td>Insulators, cables, fixtures and circuit boards</td><td>Surface resistance falls steeply at high humidity; 0.5–1 decade per 5 % RH in IPC board tests</td><td>Adsorbed water film, made conductive by ionic contamination</td></tr>
+        <tr><td>High-value resistors (above about 1 MΩ; especially 1 GΩ – 1 TΩ)</td><td>Value depends on the humidity of the preceding days or weeks (Galliana et al.)</td><td>Moisture in the resistive film, substrate and coating; surface leakage</td></tr>
+        <tr><td>Zener voltage standards (Fluke 732A)</td><td>About 0.05–0.15 µV on the 1.018 V output per 1 % RH, time constant about 19 days or more, in two of three units (Witt et al.)</td><td>Moisture absorbed by the circuit board and components</td></tr>
+        <tr><td>Zener voltage standards (Fluke 732B)</td><td>Negligible in four units studied (Nishinaka et al.); slow responses, from days to almost never settling (Tang and Sims)</td><td>As above</td></tr>
+        <tr><td>Integrated-circuit voltage references</td><td>About 0.075 ppm per % RH for one ceramic-packaged reference (Analog Devices); plastic packages are usually worse</td><td>Moisture absorption changes package stress on the die</td></tr>
+        <tr><td>Oil-filled, hermetically sealed resistance standards</td><td>Less than ±0.1 ppm for normal humidity and pressure changes (SR104 manufacturer)</td><td>Hermetic sealing</td></tr>
+        <tr><td>Capacitor with air dielectric, open to the room</td><td>About +2 ppm per % RH at 20 °C (calculated)</td><td>Permittivity of water vapour</td></tr>
+        <tr><td>Sealed standard capacitors (GenRad 1404 in dry nitrogen; AH11A fused silica)</td><td>Very small</td><td>Hermetic sealing</td></tr>
+        <tr><td>High-voltage insulation and air gaps</td><td>Flashover and corona depend on humidity and surface condition</td><td>Surface films; humidity correction factor in IEC 60060-1</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>Measures of humidity</h3>
+      <ul>
+        <li><strong>Vapour pressure \(e\)</strong>: the partial pressure of water vapour in the air.</li>
+        <li><strong>Saturation vapour pressure \(e_s(t)\)</strong>: the largest vapour pressure possible at temperature \(t\) over a flat water surface.  It roughly doubles for every 10 °C.  A widely used Magnus-type formula (WMO), with \(t\) in °C and \(e_s\) in hPa, is
+          \[ e_s(t) = 6.112\,\exp\!\left(\frac{17.62\,t}{243.12 + t}\right) \]</li>
+        <li><strong>Relative humidity</strong>: \(RH = 100\,\% \times e/e_s(t)\).  Because \(e_s\) depends strongly on temperature, the same air has a lower RH where it is warmer and a higher RH where it is cooler.</li>
+        <li><strong>Dew point \(t_d\)</strong>: the temperature to which the air must be cooled for water to condense.  Any surface colder than the dew point gets wet.</li>
+        <li><strong>Absolute humidity</strong>: the mass of water vapour per volume of air, in g/m³.</li>
+      </ul>
+      <div class="note">
+        <strong>Relative humidity is local.</strong>  An instrument that is 5 °C warmer than the room sees about 25 % less relative humidity than the room; a standard brought in from a cold vehicle may be below the dew point and collect condensation.  Let cold equipment warm up in its packaging before opening it.
+      </div>
+
+      <h3>How water gets into a measurement</h3>
+      <ul>
+        <li><strong>Adsorption on surfaces:</strong> insulator surfaces hold a film of water whose thickness grows with relative humidity.  Clean water is a poor conductor, but salts, flux residues and fingerprints dissolve in the film and make it conductive.  Below a certain humidity the surface resistance is nearly constant; above it, it falls by orders of magnitude, and the threshold is lower for contaminated (dusty) surfaces.</li>
+        <li><strong>Absorption into materials:</strong> plastics, epoxies, FR-4 circuit boards, paper and some ceramics absorb water.  They swell, which changes mechanical stress on components, and their permittivity and dielectric loss increase.  Absorption is slow, with time constants of days to months, so the effects lag behind the humidity.</li>
+        <li><strong>Electrochemical effects:</strong> moisture with ionic contamination and a dc voltage can produce galvanic voltages and current noise, and over time corrosion and conductive growths between conductors.</li>
+        <li><strong>The air itself:</strong> water vapour raises the permittivity of air and affects the breakdown and corona of high-voltage gaps.</li>
+        <li><strong>Too little water:</strong> dry air lets surfaces hold static charge (see <a href="#static">Low Humidity and Static Charge</a>).</li>
+      </ul>
+
+      <div class="calc" id="humcalc">
+        <strong>Humidity, dew point and air permittivity calculator</strong><br />
+        <label>Air temperature (°C)</label> <input id="hu_t" type="number" value="23" step="any" /><br />
+        <label>Relative humidity (%)</label> <input id="hu_rh" type="number" value="45" step="any" /><br />
+        <label>Barometric pressure (kPa)</label> <input id="hu_p" type="number" value="101.3" step="any" /><br />
+        <label>Coldest surface temperature (°C)</label> <input id="hu_s" type="number" value="15" step="any" /><br />
+        <label>Change in relative humidity (% RH)</label> <input id="hu_d" type="number" value="10" step="any" /><br />
+        <label>Device humidity coefficient (ppm per % RH)</label> <input id="hu_c" type="number" value="0.1" step="any" /><br />
+        <div class="out" id="hu_out"></div>
+        <div id="hu_plot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="leakage">
+    <h2>Leakage and High-Resistance Measurements</h2>
+    <div class="card">
+      <p>
+        Humidity matters most where impedances are highest: electrometers and picoammeters, high-value resistors and resistance standards, insulation resistance tests, ionization chambers, and the high-voltage arms of dividers.  Any insulation between a high-impedance node and another conductor is a leakage resistance \(R_L\) in parallel with the measurement.  For a resistor \(R\) measured with an unguarded fixture,
+      </p>
+      \[
+        \frac{\Delta R}{R} \approx -\frac{R}{R_L}
+      \]
+      <p>
+        so measuring 1 TΩ to 10 µΩ/Ω needs leakage resistances above 10<sup>17</sup> Ω, which no fixture achieves in humid air without guarding.
+      </p>
+      <figure>
+        <svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Surface leakage across a humid insulator, intercepted by a guard ring so that it does not flow into the measurement">
+          <rect x="60" y="150" width="540" height="40" fill="#eef3f9" stroke="#0a3d62"/>
+          <text x="330" y="176" font-size="12" text-anchor="middle" fill="#0a3d62"></text><text x="60" y="228" font-size="12" fill="#0a3d62">insulating board or terminal block</text>
+          <rect x="60" y="143" width="540" height="7" fill="#9cc3e6" opacity="0.8"/>
+          <text x="600" y="228" font-size="11" text-anchor="end" fill="#1e6091">light blue: adsorbed water film (thicker at high RH)</text>
+          <rect x="90" y="120" width="70" height="23" fill="#b03a2e"/>
+          <text x="125" y="112" font-size="12" text-anchor="middle" fill="#b03a2e">HI (e.g. 100 V)</text>
+          <rect x="290" y="120" width="40" height="23" fill="#2e9e5b"/>
+          <text x="310" y="112" font-size="12" text-anchor="middle" fill="#2e9e5b">guard</text>
+          <rect x="470" y="120" width="70" height="23" fill="#0a3d62"/>
+          <text x="505" y="112" font-size="12" text-anchor="middle" fill="#0a3d62">input (LO)</text>
+          <path d="M165 147 L285 147" stroke="#b03a2e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ha)"/>
+          <text x="225" y="168" font-size="11" text-anchor="middle" fill="#b03a2e">leakage current</text>
+          <text x="400" y="168" font-size="11" text-anchor="middle" fill="#2e9e5b">≈ 0 V across this gap</text>
+          <path d="M310 60 L310 118" stroke="#2e9e5b" stroke-width="2"/>
+          <text x="310" y="52" font-size="12" text-anchor="middle" fill="#2e9e5b">guard driven at the input potential</text>
+          <defs>
+            <marker id="ha" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b03a2e"/></marker>
+          </defs>
+        </svg>
+        <figcaption>Surface leakage on a humid insulator.  Current flowing through the water film from the high-voltage terminal is collected by the guard and returned to the source, instead of flowing into the input.  Because the guard is at nearly the same potential as the input, almost no current crosses the gap between them, however wet the surface.</figcaption>
+      </figure>
+      <h3>Remedies</h3>
+      <ul>
+        <li><strong>Guarding</strong> (see <a href="grounding_shielding.html#guarding">Grounding, Shielding and Guarding</a>) removes most of the effect of leakage, because the insulation that matters then has almost no voltage across it.</li>
+        <li><strong>Insulating materials</strong> with low water absorption and high surface resistivity: PTFE (Teflon), sapphire and polyethylene are much better than nylon, PVC or phenolic.  Keithley's handbook rates insulators for resistivity, water absorption, piezoelectric and triboelectric effects.</li>
+        <li><strong>Cleanliness:</strong> handle insulators only by their edges or with gloves, and clean them with a pure solvent such as methanol; contamination makes a humid surface much more conductive.</li>
+        <li><strong>Controlled humidity:</strong> keep the relative humidity moderate and constant.  NIST controls the humidity of its high-resistance calibrations, using saturated salt solutions in the enclosure, because humidity has significant effects on resistance standards above 1 MΩ.</li>
+        <li><strong>Long settling:</strong> high-value resistors respond to humidity over days or weeks.  Galliana, Capra and Gasparotto found that the value of a 1 GΩ to 1 TΩ standard depends more on the humidity at which it was kept in the preceding days or weeks than on the humidity during calibration.  Store and calibrate high-value standards at the same, stable humidity, and report the humidity history with the calibration.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="references">
+    <h2>Voltage References and Resistors</h2>
+    <div class="card">
+      <h3>Zener voltage standards</h3>
+      <p>
+        Witt, Reymann and Avrons (BIPM, 1995) studied the stability of Fluke 732A-type Zener standards.  Low-frequency noise limited their short-term stability, but in two of the three units studied humidity was the main cause of medium- and long-term changes: a change of 0.01 in relative humidity shifted the 1.018 V output by about 0.05 to 0.15 µV, with a time constant of about 19 days or more.  Tang and Sims at NIST found that the responses of Zeners to humidity changes have time constants from days to nearly infinite, and recommended choosing humidity-insensitive units as travelling standards.  Nishinaka and colleagues found the humidity effect negligible in four Fluke 732B standards.  When the best agreement is needed in a comparison of unpowered or shipped standards, corrections based on measured humidity coefficients and the humidity during transit have been applied.
+      </p>
+      <figure>
+        <svg viewBox="0 0 640 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A step increase in humidity followed by a slow exponential change of a Zener reference output with a time constant of about 19 days">
+          <line x1="80" y1="200" x2="600" y2="200" stroke="#0a3d62"/>
+          <g font-size="11" fill="#0a3d62"><line x1="80.0" y1="200" x2="80.0" y2="205" stroke="#0a3d62"/><text x="80.0" y="218" text-anchor="middle">0</text><line x1="184.0" y1="200" x2="184.0" y2="205" stroke="#0a3d62"/><text x="184.0" y="218" text-anchor="middle">20</text><line x1="288.0" y1="200" x2="288.0" y2="205" stroke="#0a3d62"/><text x="288.0" y="218" text-anchor="middle">40</text><line x1="392.0" y1="200" x2="392.0" y2="205" stroke="#0a3d62"/><text x="392.0" y="218" text-anchor="middle">60</text><line x1="496.0" y1="200" x2="496.0" y2="205" stroke="#0a3d62"/><text x="496.0" y="218" text-anchor="middle">80</text><line x1="600.0" y1="200" x2="600.0" y2="205" stroke="#0a3d62"/><text x="600.0" y="218" text-anchor="middle">100</text></g>
+          <polyline fill="none" stroke="#7f8c8d" stroke-width="2" points="80.0,184.0 132.0,184.0 132.0,56.0 600.0,56.0"/>
+          <polyline fill="none" stroke="#b03a2e" stroke-width="2.4" points="80.0,192.0 82.6,192.0 85.2,192.0 87.8,192.0 90.4,192.0 93.0,192.0 95.6,192.0 98.2,192.0 100.8,192.0 103.4,192.0 106.0,192.0 108.6,192.0 111.2,192.0 113.8,192.0 116.4,192.0 119.0,192.0 121.6,192.0 124.2,192.0 126.8,192.0 129.4,192.0 132.0,192.0 134.6,188.9 137.2,185.8 139.8,182.9 142.4,180.0 145.0,177.2 147.6,174.5 150.2,171.8 152.8,169.2 155.4,166.7 158.0,164.2 160.6,161.8 163.2,159.5 165.8,157.2 168.4,155.0 171.0,152.9 173.6,150.8 176.2,148.7 178.8,146.7 181.4,144.8 184.0,142.9 186.6,141.1 189.2,139.3 191.8,137.5 194.4,135.8 197.0,134.2 199.6,132.5 202.2,131.0 204.8,129.4 207.4,127.9 210.0,126.5 212.6,125.1 215.2,123.7 217.8,122.4 220.4,121.0 223.0,119.8 225.6,118.5 228.2,117.3 230.8,116.1 233.4,115.0 236.0,113.9 238.6,112.8 241.2,111.7 243.8,110.7 246.4,109.7 249.0,108.7 251.6,107.8 254.2,106.8 256.8,105.9 259.4,105.0 262.0,104.2 264.6,103.4 267.2,102.5 269.8,101.7 272.4,101.0 275.0,100.2 277.6,99.5 280.2,98.8 282.8,98.1 285.4,97.4 288.0,96.7 290.6,96.1 293.2,95.5 295.8,94.9 298.4,94.3 301.0,93.7 303.6,93.1 306.2,92.6 308.8,92.0 311.4,91.5 314.0,91.0 316.6,90.5 319.2,90.0 321.8,89.6 324.4,89.1 327.0,88.7 329.6,88.2 332.2,87.8 334.8,87.4 337.4,87.0 340.0,86.6 342.6,86.2 345.2,85.9 347.8,85.5 350.4,85.2 353.0,84.8 355.6,84.5 358.2,84.2 360.8,83.8 363.4,83.5 366.0,83.2 368.6,82.9 371.2,82.7 373.8,82.4 376.4,82.1 379.0,81.9 381.6,81.6 384.2,81.3 386.8,81.1 389.4,80.9 392.0,80.6 394.6,80.4 397.2,80.2 399.8,80.0 402.4,79.8 405.0,79.6 407.6,79.4 410.2,79.2 412.8,79.0 415.4,78.8 418.0,78.6 420.6,78.5 423.2,78.3 425.8,78.1 428.4,78.0 431.0,77.8 433.6,77.7 436.2,77.5 438.8,77.4 441.4,77.2 444.0,77.1 446.6,77.0 449.2,76.8 451.8,76.7 454.4,76.6 457.0,76.5 459.6,76.4 462.2,76.2 464.8,76.1 467.4,76.0 470.0,75.9 472.6,75.8 475.2,75.7 477.8,75.6 480.4,75.5 483.0,75.4 485.6,75.3 488.2,75.3 490.8,75.2 493.4,75.1 496.0,75.0 498.6,74.9 501.2,74.9 503.8,74.8 506.4,74.7 509.0,74.6 511.6,74.6 514.2,74.5 516.8,74.4 519.4,74.4 522.0,74.3 524.6,74.3 527.2,74.2 529.8,74.1 532.4,74.1 535.0,74.0 537.6,74.0 540.2,73.9 542.8,73.9 545.4,73.8 548.0,73.8 550.6,73.7 553.2,73.7 555.8,73.6 558.4,73.6 561.0,73.6 563.6,73.5 566.2,73.5 568.8,73.4 571.4,73.4 574.0,73.4 576.6,73.3 579.2,73.3 581.8,73.3 584.4,73.2 587.0,73.2 589.6,73.2 592.2,73.1 594.8,73.1 597.4,73.1 600.0,73.1"/>
+          <line x1="230.8" y1="116.1" x2="230.8" y2="200" stroke="#b03a2e" stroke-dasharray="3 3"/>
+          <g font-size="12">
+            <text x="142.4" y="48.0" fill="#7f8c8d">relative humidity steps up</text>
+            <text x="329.6" y="100.8" fill="#b03a2e">reference output follows slowly</text>
+            <text x="236.0" y="192" fill="#b03a2e">τ ≈ 19 days</text>
+            <text x="340" y="242" text-anchor="middle" fill="#0a3d62">time (days)</text>
+          </g>
+        </svg>
+        <figcaption>Response of a humidity-sensitive Zener reference to a step in humidity (illustrative).  Witt, Reymann and Avrons found shifts of about 0.05–0.15 µV in the 1.018 V output per 0.01 change in relative humidity, with time constants of about 19 days or more, so the output reflects the humidity of the past weeks rather than of today.</figcaption>
+      </figure>
+      <p>
+        Because the response is slow, a single day of unusual humidity has little effect, but a seasonal change (dry winters and humid summers in many climates) appears as an annual cycle in the drift of a standard.  This can be mistaken for drift or temperature effects.  Keeping the laboratory humidity constant all year is the most effective remedy, and a long record of a Zener against a Josephson standard, together with the humidity, shows whether a particular unit is sensitive.
+      </p>
+      <h3>Integrated-circuit references</h3>
+      <p>
+        Moisture absorbed by plastic packages and circuit boards changes the mechanical stress on the reference die, and the output shifts.  Analog Devices reported about 0.075 ppm per % RH for one ceramic-packaged reference.  Hermetic metal or ceramic packages, conformal coating, slots cut in the board around the reference, and sealed enclosures with desiccant reduce the effect.
+      </p>
+      <h3>Resistors and resistance standards</h3>
+      <ul>
+        <li><strong>Hermetically sealed, oil-filled standards</strong> (for example the SR104) are specified at less than ±0.1 ppm for normal humidity and pressure changes.</li>
+        <li><strong>Resistors open to the air</strong> (some air-type standard resistors, resistance boxes, decade dividers) are affected by moisture in their insulation and coatings.  Resin coatings slow but do not stop moisture; over long times, humidity can penetrate all resin coatings to some extent.</li>
+        <li><strong>High-value resistors</strong> (thick-film and metal-oxide types above about 1 MΩ) are the most sensitive, and are usually hermetically sealed when used as standards.</li>
+        <li><strong>Precision foil and wirewound components</strong> used in instruments are tested for humidity resistance; failures are mainly electrochemical, with moisture forming oxides.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="capacitance">
+    <h2>Capacitance and Dielectrics</h2>
+    <div class="card">
+      <h3>Air as a dielectric</h3>
+      <p>
+        The relative permittivity of moist air at radio frequencies follows from the refractivity equation of Smith and Weintraub (1953), with \(\varepsilon_r \approx n^2\):
+      </p>
+      \[
+        \varepsilon_r - 1 \approx 2\times10^{-6}\left(77.6\,\frac{p}{T} + 3.73\times10^{5}\,\frac{e}{T^{2}}\right)
+      \]
+      <p>
+        with \(p\) and \(e\) in hPa and \(T\) in kelvins.  The second (water vapour) term is large because water molecules have a permanent dipole moment.  At 20 °C, each 1 % of relative humidity adds about 0.23 hPa of vapour pressure, which raises \(\varepsilon_r\) by about 2 ppm, compared with about 5 ppm per kPa for pressure.  A change from 30 % to 60 % RH therefore changes an air capacitor open to the room by about 60 ppm.  This is why standard capacitors are hermetically sealed: the GenRad 1404 in dry nitrogen, the Andeen-Hagerling AH11A with a fused-silica dielectric sealed in dry nitrogen.  Open air capacitors (variable capacitors, coaxial capacitors) need corrections from measured humidity, pressure and temperature, or must be flushed with dry gas.
+      </p>
+      <h3>Solid dielectrics</h3>
+      <ul>
+        <li>Water absorbed by a dielectric (paper, some plastics, glass-epoxy) increases its permittivity, dissipation factor and dielectric absorption, and lowers its insulation resistance.</li>
+        <li>Polystyrene, polypropylene, PTFE, mica and fused silica absorb little water and are preferred for standards and for integrating and sample-and-hold capacitors.</li>
+        <li>Surface moisture on the case or terminals of a capacitor adds a lossy path in parallel, which shows up as an increased dissipation factor at low frequencies.  Three-terminal (guarded) and four-terminal-pair connections remove it from the measurement (see <a href="ac_impedance.html">AC Impedance</a>).</li>
+      </ul>
+      <h3>High voltage</h3>
+      <p>
+        Humidity affects the flashover voltage of insulators and the breakdown of air gaps, so IEC 60060-1 combines a humidity correction factor \(k_2\) with the air-density factor \(k_1\) when correcting high-voltage tests to standard conditions (see <a href="pressure_effects.html#altitude">Pressure Effects</a>).  Surface films on the insulating columns of dividers and capacitors cause leakage and corona; dividers are kept clean and dry, and outdoor measurements are avoided in condensing conditions (see <a href="high_voltage.html">High Voltage and Dividers</a>).
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="static">
+    <h2>Low Humidity and Static Charge</h2>
+    <div class="card">
+      <p>
+        At low relative humidity, surfaces lose the water film that otherwise lets static charge drain away.  Charge generated by friction between materials (the <strong>triboelectric effect</strong>), by people walking or by moving cables then builds up to high voltages.
+      </p>
+      <ul>
+        <li><strong>Electrometer measurements:</strong> charged objects near an unshielded high-impedance input induce currents as they move; flexing of cables generates triboelectric currents.  Use shielding, low-noise cables with a conductive layer under the shield, and keep cables still.</li>
+        <li><strong>Electrostatic discharge (ESD):</strong> discharges from people can damage sensitive inputs, references and semiconductor devices, or upset instruments.  Use grounded wrist straps, dissipative work surfaces and floors, and ionizers where needed.</li>
+        <li><strong>Charged insulators:</strong> charge on the surface of an insulator near a high-impedance node causes slowly decaying offsets.  Ionized air or a short period of higher humidity removes it.</li>
+      </ul>
+      <p>
+        High humidity reduces static charge but increases leakage; low humidity reduces leakage but increases static charge.  This is the reason for the moderate humidity range of electrical laboratories.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="environment">
+    <h2>The Laboratory Environment</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Relative humidity:</strong> electrical calibration laboratories typically control relative humidity between about 20 % and 50 %, often with a narrower target (for example 40 % ± 10 %).  Check the requirements of your quality system and the specifications of your instruments, which often state maximum humidity limits that become lower at higher temperatures.</li>
+        <li><strong>Stability:</strong> keep humidity steady through the seasons as well as through the day, because many effects respond over days or weeks.</li>
+        <li><strong>Dew point:</strong> keep all surfaces, including chilled-water pipes and air-conditioning outlets, above the dew point.</li>
+        <li><strong>Enclosures:</strong> sealed boxes with desiccant or dry-gas purging for the most sensitive high-resistance and capacitance measurements; change or regenerate desiccant regularly.</li>
+        <li><strong>Monitoring:</strong> record humidity continuously with a calibrated hygrometer, alongside temperature and pressure, and include it in calibration records.</li>
+        <li><strong>Arrivals:</strong> let equipment arriving from outside reach room temperature in its packaging before opening it.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <div class="tablewrap">
+      <table>
+        <tr><th>Source</th><th>Effect</th><th>Remedy</th></tr>
+        <tr><td>Surface leakage on insulators and boards</td><td>Low readings of high resistance; offset currents</td><td>Guard; use PTFE or sapphire; clean; control humidity.</td></tr>
+        <tr><td>Humidity history of high-value resistors</td><td>Value differs from the calibrated value for weeks</td><td>Store and use at the calibration humidity; record the history.</td></tr>
+        <tr><td>Humidity sensitivity of Zener references</td><td>Seasonal cycles in drift</td><td>Constant humidity all year; select insensitive units; monitor.</td></tr>
+        <tr><td>Water vapour in air capacitors</td><td>About 2 ppm per % RH</td><td>Use sealed standards; correct with the refractivity equation.</td></tr>
+        <tr><td>Moisture in dielectrics</td><td>Higher dissipation factor and dielectric absorption; lower insulation resistance</td><td>Choose low-absorption dielectrics; dry or seal.</td></tr>
+        <tr><td>Condensation</td><td>Gross leakage, corrosion, flashover</td><td>Keep surfaces above the dew point; acclimatize equipment.</td></tr>
+        <tr><td>Static charge at low humidity</td><td>Noise and offsets in electrometers; ESD damage</td><td>Shield; low-noise cables; ESD protection; avoid very dry air.</td></tr>
+        <tr><td>Electrochemical and galvanic effects</td><td>Spurious voltages and currents in contaminated, humid circuits</td><td>Clean boards and terminals; remove flux residues.</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Measuring a high-value resistor (1 GΩ or more)</h3>
+      <ol>
+        <li>Keep the resistor at the laboratory's controlled humidity for at least several days, preferably weeks, before measurement; record its humidity history.</li>
+        <li>Clean the terminals and insulators if needed and handle them only by their edges.  Let the solvent evaporate completely.</li>
+        <li>Use a guarded fixture with PTFE or sapphire insulation, and shielded, low-noise cables that do not move during the measurement.</li>
+        <li>Check the leakage of the fixture with the resistor removed, at the measurement voltage.</li>
+        <li>Apply the test voltage and wait for dielectric absorption and charging currents to settle; reverse the voltage to remove offsets (see <a href="thermal_effects.html#methods">Thermal Effects</a>).</li>
+        <li>Record temperature, humidity and pressure with the result.</li>
+      </ol>
+      <h3>Characterizing the humidity sensitivity of a standard</h3>
+      <ol>
+        <li>Place the standard in a chamber in which temperature is held constant and humidity can be set (for example with saturated salt solutions or a humidity generator).</li>
+        <li>Compare it continuously with a stable reference outside the chamber.</li>
+        <li>Change the humidity in large steps (for example 20 %, 50 %, 80 % RH) and hold each step for long enough to see the time constant, which can be weeks.</li>
+        <li>Fit an exponential response to each step to obtain the coefficient and the time constant, and check whether the change reverses.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>A calibrated hygrometer (relative humidity or dew point) with an uncertainty of a few % RH or better, recording continuously.</li>
+        <li>Humidity control with documented limits for each laboratory area.</li>
+        <li>Guarded fixtures, high-quality insulators and cleaning procedures for high-impedance measurements.</li>
+        <li>ESD protection at workstations where sensitive devices are handled.</li>
+        <li>Sealed standards (capacitors, resistors) for the highest-level work, or documented humidity corrections where open standards are used.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>Humidity effects are evaluated and combined with the other components as described on the <a href="uncertainty.html">Measurement Uncertainty</a> page.</p>
+      <h3>Example: an air-dielectric capacitor open to the room</h3>
+      <p>
+        An illustrative budget of only the environmental terms for an air-dielectric capacitor that is open to the room, at 20 °C.  The capacitance is corrected to dry air at 101.325 kPa using the measured humidity and pressure.  The humidity is measured with a standard uncertainty of 1.5 % RH and the pressure with 0.05 kPa.
+      </p>
+      <table>
+        <tr><th>Component</th><th>Distribution / basis</th><th>u (ppm, k = 1)</th></tr>
+        <tr><td>Relative humidity (u = 1.5 % RH × 2.0 ppm per % RH)</td><td>Normal</td><td>3.0</td></tr>
+        <tr><td>Pressure (u = 0.05 kPa × 5.3 ppm per kPa)</td><td>Normal</td><td>0.3</td></tr>
+        <tr><td>Refractivity equation (0.5 % of N ≈ 320, so about 3 ppm in ε<sub>r</sub>)</td><td>Rectangular, a = 3.2 ppm</td><td>1.8</td></tr>
+        <tr><td>Difference between the air inside the capacitor and the air at the hygrometer</td><td>Rectangular, a = 2 ppm</td><td>1.2</td></tr>
+        <tr><th colspan="2">Combined standard uncertainty of the environmental terms \(u_c\)</th><th>3.7</th></tr>
+        <tr><th colspan="2">Expanded uncertainty \(U\) (k = 2)</th><th>≈ 7 ppm</th></tr>
+      </table>
+      <p>
+        Without any correction, a humidity range of 30 % to 60 % RH (rectangular, half-width 30 ppm) and weather changes of ±3 kPa (half-width 16 ppm) would give a standard uncertainty of about 20 ppm.  A sealed nitrogen or fused-silica standard avoids these terms entirely, which is why they are used for the best work.  The complete budget also includes the bridge and the capacitor's calibration, drift and temperature coefficient (see <a href="ac_impedance.html">AC Impedance</a>).
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <ol>
+        <li><strong>Hygrometers</strong> are calibrated against reference chilled-mirror dew-point hygrometers or in humidity generators.  At NIST the primary standard is the Hybrid Humidity Generator, which combines the two-pressure and divided-flow methods and covers dew and frost points from −90 °C to +85 °C, with expanded uncertainties below 0.025 °C above −60 °C.</li>
+        <li><strong>Fixed points:</strong> saturated salt solutions give known relative humidities at a given temperature (tabulated by Greenspan, 1977) and are used for checks and for humidity control in small enclosures.</li>
+        <li><strong>Humidity coefficients</strong> of standards are determined in controlled-humidity chambers against references held at constant humidity, and are recorded in the laboratory's records or calibration certificates.</li>
+        <li><strong>Leakage effects</strong> are not corrected from a traceable value but removed by guarding and bounded with fixture leakage checks.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History of Humidity Effects in Measurement</h2>
+    <div class="card">
+      <p>
+        Horace-Bénédict de Saussure built the hair hygrometer in 1783, and John Frederic Daniell introduced the dew-point hygrometer in about 1820.  Leakage over damp insulation troubled electrical experimenters from the beginning; guard rings and guarded circuits, developed for electrometers and insulation testing in the 19th and early 20th centuries, remain the main defence.  Smith and Weintraub (1953) gave the refractivity of moist air at radio frequencies, which also describes the humidity sensitivity of air capacitors, and hermetically sealed nitrogen-filled capacitors became widely used capacitance standards.
+      </p>
+      <p>
+        Greenspan's 1977 table of humidity fixed points of saturated salt solutions became the standard reference for humidity control in small enclosures.  As Zener standards replaced standard cells, their humidity sensitivity was found to limit their long-term stability (Witt, Reymann and Avrons, 1995), and NIST and other laboratories characterized it in their transfer standards.  Work at INRIM (Galliana and colleagues, 2001) showed that high-value resistors respond to the humidity of the preceding weeks.  Surface insulation resistance testing of circuit boards was standardized by IPC.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1783</td><td>Hair hygrometer (de Saussure)</td></tr>
+        <tr><td>c. 1820</td><td>Dew-point hygrometer (Daniell)</td></tr>
+        <tr><td>1953</td><td>Refractivity of moist air at radio frequencies (Smith and Weintraub)</td></tr>
+        <tr><td>1977</td><td>Humidity fixed points of saturated salt solutions (Greenspan, NBS)</td></tr>
+        <tr><td>1995</td><td>Humidity as the main long-term instability of some Zener standards (Witt, Reymann and Avrons, BIPM)</td></tr>
+        <tr><td>2000 – 2001</td><td>Humidity response of Zener MAP standards (Tang and Sims, NIST)</td></tr>
+        <tr><td>2001</td><td>Humidity history of high-value resistors (Galliana, Capra and Gasparotto)</td></tr>
+        <tr><td>2010s – 2020s</td><td>NIST Hybrid Humidity Generator as the primary humidity standard</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Relative humidity (RH)</td><td>Vapour pressure as a percentage of the saturation vapour pressure at the same temperature.</td></tr>
+        <tr><td>Dew point</td><td>Temperature at which the water vapour in the air begins to condense.</td></tr>
+        <tr><td>Absolute humidity</td><td>Mass of water vapour per unit volume of air.</td></tr>
+        <tr><td>Adsorption, absorption</td><td>Water held on a surface; water taken into the bulk of a material.</td></tr>
+        <tr><td>Surface insulation resistance (SIR)</td><td>Resistance between conductors across the surface of an insulator or circuit board.</td></tr>
+        <tr><td>Guard</td><td>A conductor driven at the potential of a sensitive node, to intercept leakage current.</td></tr>
+        <tr><td>Triboelectric effect</td><td>Generation of charge by friction between materials.</td></tr>
+        <tr><td>Hermetic seal</td><td>A gas-tight seal (glass-to-metal or welded), as opposed to a resin coating that slowly lets moisture through.</td></tr>
+      </table>
+
+      <h3>References</h3>
+      <ul>
+        <li>Keithley Instruments, <em>Low Level Measurements Handbook</em>, 7th ed., Tektronix, 2014.</li>
+        <li>T. J. Witt, D. Reymann, D. Avrons, "The stability of some Zener-diode-based voltage standards," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 44, no. 2, pp. 226–229, 1995, doi:10.1109/19.377817.</li>
+        <li>Y.-h. Tang, J. E. Sims, "Complete characterization of Zener standards at 10 V for Measurement Assurance Program (MAP)," <em>IEEE Transactions on Instrumentation and Measurement</em>, vol. 50, no. 2, 2001.</li>
+        <li>H. Nishinaka, Y. Sakamoto, Y. Murayama, A. Iwasa, "The effects of the environmental conditions of some Zener voltage references," IEEE conference paper.</li>
+        <li>F. Galliana, P. P. Capra, E. Gasparotto, "Behaviour of high value standard resistors versus relative humidity: first experimental results," 11th IMEKO TC4 Symposium, Lisbon, 2001.</li>
+        <li>E. K. Smith, S. Weintraub, "The constants in the equation for atmospheric refractive index at radio frequencies," <em>Proceedings of the IRE</em>, vol. 41, no. 8, pp. 1035–1037, 1953.</li>
+        <li>L. Greenspan, "Humidity fixed points of binary saturated aqueous solutions," <em>Journal of Research of the NBS</em>, vol. 81A, no. 1, pp. 89–96, 1977, doi:10.6028/jres.081A.011.</li>
+        <li>C. W. Meyer, J. T. Herman, W. W. Miller, NIST Special Publication 250-83 Rev. 1, <em>NIST Calibration Services for Humidity Measurement</em>, 2021.</li>
+        <li>IPC-TM-650, Method 2.6.3.6, <em>Surface Insulation Resistance</em>.</li>
+        <li>World Meteorological Organization, <em>Guide to Instruments and Methods of Observation</em> (WMO-No. 8), Annex on humidity formulae.</li>
+        <li>Analog Devices, "Does my voltage reference design hold water? Methods of managing humidity and performance in precision analog systems," <em>Analog Dialogue</em>.</li>
+        <li>IEC 60060-1:2025, <em>High-voltage test techniques — Part 1: General definitions and test requirements</em>.</li>
+        <li>JCGM 100:2008, <em>Evaluation of measurement data — Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications and calibration data of the particular devices, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Humidity, dew point and air permittivity calculator
+    (function () {
+      function val(id) { return parseFloat(document.getElementById(id).value); }
+      function es(t) { return 6.112 * Math.exp(17.62 * t / (243.12 + t)); }   // hPa, over water
+      function calc() {
+        var t = val("hu_t"), rh = val("hu_rh"), p = val("hu_p") * 10, s = val("hu_s"), d = val("hu_d"), c = val("hu_c");
+        var out = document.getElementById("hu_out"), r = [];
+        if (isNaN(t) || !(rh > 0 && rh <= 100) || !(p > 0)) { out.innerHTML = "Enter a temperature, an RH between 0 and 100 % and a pressure."; return; }
+        var T = t + 273.15, e = es(t) * rh / 100;
+        var g = Math.log(rh / 100) + 17.62 * t / (243.12 + t), td = 243.12 * g / (17.62 - g);
+        var ah = e * 100 / (461.5 * T) * 1000;
+        r.push("Saturation vapour pressure = " + es(t).toFixed(2) + " hPa;  vapour pressure = " + e.toFixed(2) + " hPa");
+        r.push("Dew point = " + td.toFixed(1) + " °C;  absolute humidity = " + ah.toFixed(1) + " g/m³");
+        if (!isNaN(s)) {
+          var rhs = 100 * e / es(s);
+          r.push(s <= td ? "<span style='color:#b03a2e'>Surface at " + s + " °C is below the dew point: condensation.</span>"
+                         : "RH at the surface (" + s + " °C) = " + rhs.toFixed(0) + " %;  margin above dew point = " + (s - td).toFixed(1) + " °C");
+        }
+        var dry = 2 * 77.6 * p / T, wet = 2 * 3.73e5 * e / (T * T);
+        var per = 2 * 3.73e5 * (es(t) / 100) / (T * T);
+        r.push("Air permittivity: ε<sub>r</sub> − 1 = " + (dry + wet).toFixed(0) + " ppm (water vapour " + wet.toFixed(0) + " ppm);  air capacitor sensitivity = " + per.toFixed(2) + " ppm per % RH");
+        if (!isNaN(d)) {
+          r.push("For a change of " + d + " % RH: air capacitor changes " + (per * d).toFixed(1) + " ppm" + (!isNaN(c) ? ";  device with " + c + " ppm per % RH changes " + (c * d).toFixed(2) + " ppm (after it settles)" : ""));
+        }
+        out.innerHTML = r.join("<br />");
+      }
+      ["hu_t", "hu_rh", "hu_p", "hu_s", "hu_d", "hu_c"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+  <script>
+/* calcplot.js: small SVG plotting helper for the metrology calculators.
+   CalcPlot.xy(id, opts)        line plot (linear or log axes) with reference lines, markers and hover readout
+   CalcPlot.bars(id, opts)      horizontal bar chart with hover readout
+   CalcPlot.intervals(id, opts) values with ± intervals on a common axis (comparisons, tolerances)
+   Each call redraws the plot inside the element with the given id. */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var C = { s: ["#257de0", "#f47230", "#00b894"], ink: "#333", ink2: "#555", grid: "#e6ebf1", axis: "#333", ref: "#666", surf: "#fff", border: "#c8d1dc" };
+  var DASH = ["", "7 4", "2 3"];
+  var W = 560, H = 270, L = 66, R = 540, T = 16, B = 222;
+
+  function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; return e; }
+  function sup(n) { return "10" + String(n).replace(/-/g, "⁻").replace(/\d/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; }); }
+  function fmt(v) { if (!isFinite(v)) return "–"; var a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e5)) { var e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e); return (+m.toPrecision(3)) + "×" + sup(e); } return (+v.toPrecision(3)) + ""; }
+  function nice(lo, hi, n) {
+    if (hi === lo) { hi = lo + 1; lo = lo - 1; }
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+    var t0 = Math.floor(lo / step) * step, t1 = Math.ceil(hi / step) * step, ticks = [];
+    for (var t = t0; t <= t1 + step / 2; t += step) ticks.push(Math.abs(t) < step * 1e-9 ? 0 : t);
+    return { lo: t0, hi: t1, ticks: ticks };
+  }
+  function axis(a, lo, hi) {
+    if (a.log) {
+      var dlo = Math.floor(Math.log10(lo)), dhi = Math.ceil(Math.log10(hi)); if (dhi - dlo < 1) dhi = dlo + 1;
+      var st = Math.max(1, Math.ceil((dhi - dlo) / 7)), ticks = [];
+      for (var d = dlo; d <= dhi; d += st) ticks.push(Math.pow(10, d));
+      return { lo: Math.pow(10, dlo), hi: Math.pow(10, dhi), ticks: ticks, lab: function (v) { return sup(Math.round(Math.log10(v))); } };
+    }
+    var nn = nice(lo, hi, 5); nn.lab = function (v) { return a.tickfmt ? a.tickfmt(v) : fmt(v); }; return nn;
+  }
+  function frame(id, h) {
+    var box = document.getElementById(id); if (!box) return null;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + (h || H), role: "img", style: "width:100%;max-width:" + W + "px;background:" + C.surf + ";border:1px solid #d5dde8;border-radius:6px;margin-top:8px;display:block;font-family:inherit" });
+    box.appendChild(svg); return { box: box, svg: svg };
+  }
+  function caption(box, txt) { if (txt) { var d = document.createElement("div"); d.style.cssText = "font-size:0.85rem;color:" + C.ink2 + ";margin-top:4px;font-weight:normal"; d.innerHTML = txt; box.appendChild(d); } }
+  function tooltip(svg) {
+    var g = el("g", { visibility: "hidden", "pointer-events": "none" }), bg = el("rect", { rx: 4, fill: C.surf, stroke: C.border }), lines = [];
+    g.appendChild(bg); svg.appendChild(g);
+    return {
+      show: function (x, y, rows, xmax, ymin, ymax) {
+        while (lines.length) g.removeChild(lines.pop());
+        var w = 0; rows.forEach(function (r, i) { var t = el("text", { "font-size": 10.5, fill: C.ink }, r); g.appendChild(t); lines.push(t); w = Math.max(w, r.length * 5.9 + 14); });
+        var h = rows.length * 14 + 8, tx = x + 10 + w > xmax ? x - 10 - w : x + 10, ty = Math.min(Math.max(y - h - 6, ymin), ymax - h);
+        bg.setAttribute("x", tx); bg.setAttribute("y", ty); bg.setAttribute("width", w); bg.setAttribute("height", h);
+        lines.forEach(function (t, i) { t.setAttribute("x", tx + 7); t.setAttribute("y", ty + 15 + i * 14); });
+        g.setAttribute("visibility", "visible");
+      },
+      hide: function () { g.setAttribute("visibility", "hidden"); }
+    };
+  }
+  function svgPt(svg, ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+
+  function xy(id, o) {
+    var f = frame(id); if (!f) return; var svg = f.svg;
+    var xa = o.x, ya = o.y, ser = o.series || [], N = 160;
+    var xmin = xa.min, xmax = xa.max;
+    function xsamp(i) { return xa.log ? xmin * Math.pow(xmax / xmin, i / N) : xmin + (xmax - xmin) * i / N; }
+    // evaluate series
+    var data = ser.map(function (s) {
+      var pts = s.pts ? s.pts.slice() : []; if (s.f) for (var i = 0; i <= N; i++) { var x = xsamp(i); pts.push([x, s.f(x)]); }
+      return pts.filter(function (p) { return isFinite(p[0]) && isFinite(p[1]) && (!ya.log || p[1] > 0) && (!xa.log || p[0] > 0); });
+    });
+    var ys = []; data.forEach(function (d) { d.forEach(function (p) { if (p[0] >= xmin && p[0] <= xmax) ys.push(p[1]); }); });
+    (o.hlines || []).forEach(function (h) { if (isFinite(h.y) && (!ya.log || h.y > 0)) ys.push(h.y); });
+    (o.points || []).forEach(function (p) { if (isFinite(p.y) && (!ya.log || p.y > 0)) ys.push(p.y); });
+    if (!ys.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var ylo = ya.min !== undefined ? ya.min : Math.min.apply(null, ys), yhi = ya.max !== undefined ? ya.max : Math.max.apply(null, ys);
+    if (ya.log && ya.span) ylo = Math.max(ylo, yhi / ya.span);
+    if (!ya.log && ya.zero) { ylo = Math.min(0, ylo); yhi = Math.max(0, yhi); }
+    if (!ya.log && ylo === yhi) { ylo -= Math.abs(ylo) * 0.1 || 1; yhi += Math.abs(yhi) * 0.1 || 1; }
+    var yx = axis(ya, ylo, yhi), xx = xa.log ? axis(xa, xmin, xmax) : nice(xmin, xmax, 6);
+    if (!xa.log) { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin - 1e-12 && t <= xmax + 1e-12; }); xx.lab = function (v) { return xa.tickfmt ? xa.tickfmt(v) : fmt(v); }; }
+    else { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin * 0.999 && t <= xmax * 1.001; }); }
+    function tr(a, v, lo, hi, p0, p1) { var u = a.log ? (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) : (v - lo) / (hi - lo); return p0 + u * (p1 - p0); }
+    function X(v) { return tr(xa, v, xx.lo, xx.hi, L, R); }
+    function Y(v) { return tr(ya, v, yx.lo, yx.hi, B, T); }
+    function clipY(v) { return Math.max(T - 2, Math.min(B + 2, v)); }
+    svg.setAttribute("aria-label", (o.title || "Plot") + ": " + ya.label + " against " + xa.label);
+    // grid and axes
+    yx.ticks.forEach(function (t) { var y = Y(t); svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.grid })); svg.appendChild(el("text", { x: L - 6, y: y + 3.5, "font-size": 10, "text-anchor": "end", fill: C.ink2 }, yx.lab(t))); });
+    xx.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: B + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, xx.lab(t))); });
+    svg.appendChild(el("line", { x1: L, x2: R, y1: B, y2: B, stroke: C.axis }));
+    svg.appendChild(el("line", { x1: L, x2: L, y1: T, y2: B, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (L + R) / 2, y: B + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, xa.label));
+    svg.appendChild(el("text", { x: 13, y: (T + B) / 2, "font-size": 11, "text-anchor": "middle", fill: C.ink, transform: "rotate(-90 13 " + (T + B) / 2 + ")" }, ya.label));
+    var clipId = id + "_clip", defs = el("defs"), cp = el("clipPath", { id: clipId }); cp.appendChild(el("rect", { x: L, y: T, width: R - L, height: B - T })); defs.appendChild(cp); svg.appendChild(defs);
+    var plotG = el("g", { "clip-path": "url(#" + clipId + ")" }); svg.appendChild(plotG);
+    (o.bands || []).forEach(function (b) { var y1 = clipY(Y(b.y1)), y2 = clipY(Y(b.y2)); plotG.appendChild(el("rect", { x: L, y: Math.min(y1, y2), width: R - L, height: Math.abs(y2 - y1), fill: b.fill || "#eef3f9" })); });
+    (o.hlines || []).forEach(function (h) {
+      if (!isFinite(h.y) || (ya.log && h.y <= 0)) return; var y = Y(h.y); if (y < T - 1 || y > B + 1) return;
+      plotG.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": h.dash || "6 4" }));
+      if (h.label) svg.appendChild(el("text", { x: h.left ? L + 4 : R - 4, y: h.below ? y + 12 : y - 5, "font-size": 10, "text-anchor": h.left ? "start" : "end", fill: C.ink }, h.label));
+    });
+    (o.vlines || []).forEach(function (v) {
+      if (!isFinite(v.x) || v.x < xmin || v.x > xmax) return; var x = X(v.x);
+      plotG.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": v.dash || "6 4" }));
+      if (v.label) svg.appendChild(el("text", { x: v.right === false ? x - 4 : x + 4, y: T + 11 + (v.row || 0) * 12, "font-size": 10, "text-anchor": v.right === false ? "end" : "start", fill: C.ink }, v.label));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!d.length || s.noline) return;
+      var dd = "", pen = false;
+      d.forEach(function (p) { var y = Y(p[1]); if (!isFinite(y)) { pen = false; return; } dd += (pen ? "L" : "M") + X(p[0]).toFixed(1) + "," + y.toFixed(1); pen = true; });
+      var da = s.dash !== undefined ? s.dash : DASH[k % 3], pathAt = { d: dd, fill: "none", stroke: col, "stroke-width": s.markers ? 1.25 : 2, "stroke-linejoin": "round" };
+      if (da) pathAt["stroke-dasharray"] = da; plotG.appendChild(el("path", pathAt));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!s.markers) return;
+      d.forEach(function (p) { if (p[0] < xmin || p[0] > xmax) return; var fl = s.flag && s.flag(p); plotG.appendChild(el("circle", { cx: X(p[0]), cy: clipY(Y(p[1])), r: fl ? 5 : 4, fill: fl ? "#ec4647" : col, stroke: C.surf, "stroke-width": 1.5 })); });
+    });
+    // direct labels for series when more than one
+    if (ser.length > 1) ser.forEach(function (s, k) {
+      if (!s.label || s.nolabel) return; var d = data[k]; var at = s.labelAt !== undefined ? s.labelAt : 0.85;
+      var tx = xa.log ? xmin * Math.pow(xmax / xmin, at) : xmin + (xmax - xmin) * at, best = null;
+      d.forEach(function (p) { if (!best || Math.abs(X(p[0]) - X(tx)) < Math.abs(X(best[0]) - X(tx))) best = p; });
+      if (!best) return; var y = Y(best[1]); if (y < T || y > B) return;
+      svg.appendChild(el("text", { x: X(best[0]), y: y + (s.labelBelow ? 14 : -7), "font-size": 10.5, "text-anchor": "middle", fill: C.ink, "font-weight": 600 }, s.label));
+    });
+    (o.points || []).forEach(function (p) {
+      if (!isFinite(p.x) || !isFinite(p.y) || p.x < xmin || p.x > xmax) return; var x = X(p.x), y = Y(p.y); if (y < T - 1 || y > B + 1) return;
+      svg.appendChild(el("circle", { cx: x, cy: y, r: 5, fill: p.open ? C.surf : C.s[0], stroke: p.open ? C.s[0] : C.surf, "stroke-width": 2 }));
+      if (p.label) svg.appendChild(el("text", { x: p.left ? x - 9 : x + 9, y: p.above ? y - 8 : y + 15, "font-size": 10, "text-anchor": p.left ? "end" : "start", fill: C.ink }, p.label));
+    });
+    // hover
+    var vl = el("line", { y1: T, y2: B, stroke: "#999", visibility: "hidden" }); svg.appendChild(vl);
+    var dots = ser.map(function (s, k) { var c = el("circle", { r: 4, fill: C.s[k % 3], stroke: C.surf, "stroke-width": 1.5, visibility: "hidden" }); svg.appendChild(c); return c; });
+    var tip = tooltip(svg), hit = el("rect", { x: L, y: T, width: R - L, height: B - T, fill: "transparent" }); svg.appendChild(hit);
+    var xf = xa.fmt || fmt, yf = ya.fmt || fmt;
+    hit.addEventListener("mousemove", function (ev) {
+      var p = svgPt(svg, ev), u = (p.x - L) / (R - L), x = xa.log ? xmin * Math.pow(xmax / xmin, u) : xmin + (xmax - xmin) * u;
+      var rows = [(xa.name || xa.label) + ": " + xf(x)], anyY = null, snapX = x, discrete = ser.length && ser[0].pts && !ser[0].f;
+      if (discrete) { var best = null; data[0].forEach(function (q) { if (!best || Math.abs(X(q[0]) - p.x) < Math.abs(X(best[0]) - p.x)) best = q; }); if (best) { snapX = best[0]; rows[0] = (xa.name || xa.label) + ": " + xf(snapX); } }
+      ser.forEach(function (s, k) {
+        var yv = null;
+        if (s.f) yv = s.f(snapX); else { var b = null; data[k].forEach(function (q) { if (!b || Math.abs(q[0] - snapX) < Math.abs(b[0] - snapX)) b = q; }); if (b && Math.abs(X(b[0]) - X(snapX)) < 6) yv = b[1]; }
+        var ok = yv !== null && isFinite(yv) && (!ya.log || yv > 0);
+        if (ok) { var yy = Y(yv); if (yy >= T && yy <= B) { dots[k].setAttribute("cx", X(snapX)); dots[k].setAttribute("cy", yy); dots[k].setAttribute("visibility", "visible"); anyY = anyY === null ? yy : anyY; } else dots[k].setAttribute("visibility", "hidden"); rows.push((s.label || ya.name || ya.label) + ": " + yf(yv)); }
+        else dots[k].setAttribute("visibility", "hidden");
+      });
+      if (o.extraTip) o.extraTip(snapX).forEach(function (r) { rows.push(r); });
+      vl.setAttribute("x1", X(snapX)); vl.setAttribute("x2", X(snapX)); vl.setAttribute("visibility", "visible");
+      tip.show(X(snapX), anyY === null ? (T + B) / 2 : anyY, rows, R, T, B);
+    });
+    hit.addEventListener("mouseleave", function () { vl.setAttribute("visibility", "hidden"); dots.forEach(function (d) { d.setAttribute("visibility", "hidden"); }); tip.hide(); });
+    caption(f.box, o.caption);
+  }
+
+  function bars(id, o) {
+    var items = o.items.filter(function (it) { return isFinite(it.value) && (!o.log || it.value > 0); });
+    var rowH = 26, h = T + items.length * rowH + 46, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 170;
+    if (!items.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var vals = items.map(function (it) { return it.value; }); (o.refs || []).forEach(function (r) { vals.push(r.value); });
+    var lo = o.log ? Math.min.apply(null, vals) : Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals);
+    var ax = axis({ log: o.log, tickfmt: o.tickfmt }, lo, hi); if (o.log && o.span) ax = axis({ log: true }, Math.max(lo, hi / o.span), hi);
+    var bot = T + items.length * rowH;
+    var RB = R - 58; function X(v) { var u = o.log ? (Math.log10(Math.max(v, ax.lo)) - Math.log10(ax.lo)) / (Math.log10(ax.hi) - Math.log10(ax.lo)) : (v - ax.lo) / (ax.hi - ax.lo); return LB + u * (RB - LB); }
+    svg.setAttribute("aria-label", (o.title || "Bar chart") + ": " + (o.label || ""));
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, ax.lab(t))); });
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    var tip, vf = o.fmt || fmt, x0 = X(o.log ? ax.lo : 0);
+    items.forEach(function (it, i) {
+      var y = T + i * rowH, x1 = X(it.value), col = it.color || C.s[0];
+      svg.appendChild(el("text", { x: LB - 8, y: y + rowH / 2 + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      var bx = Math.min(x0, x1), bw = Math.max(1, Math.abs(x1 - x0));
+      svg.appendChild(el("rect", { x: bx, y: y + 5, width: bw, height: rowH - 10, rx: 3, fill: col }));
+      if (o.valueLabels !== false) svg.appendChild(el("text", { x: Math.max(x0, x1) + 5, y: y + rowH / 2 + 4, "font-size": 10, fill: C.ink }, vf(it.value)));
+      var hit = el("rect", { x: LB, y: y, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(Math.max(x0, x1), y + rowH / 2, [it.label + ": " + vf(it.value)].concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    svg.appendChild(el("line", { x1: x0, x2: x0, y1: T - 4, y2: bot, stroke: C.axis }));
+    (o.refs || []).forEach(function (r) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + 4, y: T + 6, "font-size": 10, fill: C.ink }, r.label)); });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function intervals(id, o) {
+    var items = o.items, rowH = 34, h = T + items.length * rowH + 50, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 150;
+    var vals = []; items.forEach(function (it) { vals.push(it.value - (it.lo !== undefined ? it.lo : it.U || 0), it.value + (it.hi !== undefined ? it.hi : it.U || 0)); });
+    (o.refs || []).forEach(function (r) { vals.push(r.value); }); vals = vals.filter(isFinite);
+    if (!vals.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.01 || 1;
+    var ax = nice(lo - pad, hi + pad, 5), bot = T + 14 + items.length * rowH;
+    function X(v) { return LB + (v - ax.lo) / (ax.hi - ax.lo) * (R - LB); }
+    var tf = o.tickfmt || fmt, vf = o.fmt || fmt, tip;
+    svg.setAttribute("aria-label", (o.title || "Interval chart") + ": " + (o.label || ""));
+    (o.bands || []).forEach(function (b) { svg.appendChild(el("rect", { x: X(b.from), y: T, width: Math.max(0, X(b.to) - X(b.from)), height: bot - T, fill: b.fill || "#eef3f9" })); if (b.label) svg.appendChild(el("text", { x: (X(b.from) + X(b.to)) / 2, y: bot - 4, "font-size": 9.5, "text-anchor": "middle", fill: C.ink2 }, b.label)); });
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, tf(t))); });
+    svg.appendChild(el("line", { x1: LB, x2: R, y1: bot, y2: bot, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    (o.refs || []).forEach(function (r, i) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + (r.left ? -4 : 4), y: T + 9 + (r.row || 0) * 11, "font-size": 9.5, "text-anchor": r.left ? "end" : "start", fill: C.ink }, r.label)); });
+    items.forEach(function (it, i) {
+      var y = T + 14 + i * rowH + rowH / 2, col = it.color || C.s[i % 3], a = it.value - (it.lo !== undefined ? it.lo : it.U || 0), b = it.value + (it.hi !== undefined ? it.hi : it.U || 0);
+      svg.appendChild(el("text", { x: LB - 8, y: y + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      if (b > a) { svg.appendChild(el("line", { x1: X(a), x2: X(b), y1: y, y2: y, stroke: col, "stroke-width": 2 })); [a, b].forEach(function (v) { svg.appendChild(el("line", { x1: X(v), x2: X(v), y1: y - 6, y2: y + 6, stroke: col, "stroke-width": 2 })); }); }
+      svg.appendChild(el("circle", { cx: X(it.value), cy: y, r: 5, fill: col, stroke: C.surf, "stroke-width": 1.5 }));
+      var hit = el("rect", { x: LB, y: y - rowH / 2, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(X(it.value), y, [it.label + ": " + vf(it.value)].concat(b > a ? ["interval " + vf(a) + " to " + vf(b)] : []).concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function hook(ids, fn) {
+    function run() { try { fn(); } catch (e) { if (window.console) console.error(e); } }
+    ids.forEach(function (id) { var e = document.getElementById(id); if (e) { e.addEventListener("input", run); e.addEventListener("change", run); } });
+    run();
+  }
+  function val(id) { var e = document.getElementById(id); return e ? parseFloat(e.value) : NaN; }
+  window.CalcPlot = { xy: xy, bars: bars, intervals: intervals, fmt: fmt, hook: hook, val: val };
+})();
+  </script>
+  <script>
+CalcPlot.hook(["hu_t", "hu_rh", "hu_p", "hu_s", "hu_d", "hu_c"], function () {
+  var t = CalcPlot.val("hu_t"), rh = CalcPlot.val("hu_rh"), s = CalcPlot.val("hu_s");
+  if (isNaN(t) || !(rh > 0 && rh <= 100)) return;
+  function td(R) { var g = Math.log(R / 100) + 17.62 * t / (243.12 + t); return 243.12 * g / (17.62 - g); }
+  var h = []; if (!isNaN(s)) h.push({ y: s, label: "Coldest surface " + s + " °C", left: true });
+  h.push({ y: t, label: "Air " + t + " °C", left: true, dash: "2 3" });
+  CalcPlot.xy("hu_plot", { title: "Dew point against relative humidity",
+    x: { min: 5, max: 100, label: "Relative humidity (%)", name: "RH (%)" },
+    y: { label: "Dew point (°C)", name: "Dew point (°C)" }, series: [{ f: td }], hlines: h,
+    points: [{ x: rh, y: td(rh), open: true, label: rh + " % RH", above: true, left: true }],
+    caption: "Dew point at the air temperature entered (Magnus formula).  Where the curve rises above the coldest-surface line, water condenses on that surface." });
+});
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

@@ -1,0 +1,643 @@
+---
+footer: "Measurement Assurance and Control Charts — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Measurement Assurance and Control Charts</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input, .calc select { width: 10em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Measurement Assurance and Control Charts</h2>
+    <div class="card">
+      <p>
+        A calibration certificate shows that a standard or instrument was correct on the day it was calibrated.  Measurement assurance is how a laboratory shows that its measurements stay correct between calibrations.  The main tools are check standards measured regularly and plotted on control charts, models of the drift of standards, interlaboratory comparisons and proficiency tests, and calibration intervals chosen from the data.  ISO/IEC 17025 requires a laboratory to monitor the validity of its results, and these are the usual ways of doing so.
+      </p>
+      <p>
+        This page connects to <a href="uncertainty.html">Measurement Uncertainty</a> (the statistics behind the limits), <a href="quality.html">Quality Systems</a> (the requirements), and <a href="instrument_calibration.html">Instrument Calibration</a> (calibration intervals in practice).
+      </p>
+      <div class="tip">
+        <strong>The idea in one sentence.</strong>  Measure something stable, the same way, often; plot it; and act when the points stop behaving the way they have in the past.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#devices">Check Standards and Tools</a></li>
+        <li><a href="#concepts">Control Charts</a></li>
+        <li><a href="#drift">Drift and Prediction</a></li>
+        <li><a href="#map">Measurement Assurance Programs</a></li>
+        <li><a href="#comparisons">Comparisons and Proficiency Testing</a></li>
+        <li><a href="#intervals">Calibration Intervals</a></li>
+        <li><a href="#errors">Common Mistakes</a></li>
+        <li><a href="#procedure">Setting Up a Control Chart</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Check Standards and Tools</h2>
+    <div class="card">
+      <p>
+        A <strong>check standard</strong> is a stable artifact, or a stable measurement, that is measured regularly with the same procedure as the items the laboratory calibrates.  It is not used to establish traceability; it is used to watch the measurement process.
+      </p>
+      <table>
+        <tr><th>Area</th><th>Typical check standard</th></tr>
+        <tr><td>DC voltage</td><td>A second Zener standard compared with the laboratory reference; the difference between two Zeners in a group</td></tr>
+        <tr><td>DC resistance</td><td>A stable standard resistor measured on each bridge run</td></tr>
+        <tr><td>AC-DC difference</td><td>A thermal converter that is not used as a reference, measured at a few points</td></tr>
+        <tr><td>Capacitance</td><td>A sealed capacitance standard measured on the bridge</td></tr>
+        <tr><td>Instrument calibration</td><td>A reference DMM measured on the calibrator, or a calibrator output measured on a reference DMM</td></tr>
+        <tr><td>Time and frequency</td><td>The difference between two oscillators, or between a GPS-disciplined oscillator and another independent reference</td></tr>
+      </table>
+      <p>
+        Other tools are the laboratory's history of each standard's calibrations, software or spreadsheets for control charts and regression, and participation in comparisons.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>Control Charts</h2>
+    <div class="card">
+      <p>
+        A control chart plots successive measurements of a check standard against time, with a centre line and control limits that show the variation expected from the measurement process alone.  Walter Shewhart introduced the control chart at Bell Telephone Laboratories in 1924 to distinguish ordinary (common-cause) variation from variation with an assignable (special) cause.
+      </p>
+      <h3>Individuals chart</h3>
+      <p>
+        For single measurements \(x_1, x_2, \ldots\) of a check standard, the centre line is their mean \(\bar{x}\), and the process standard deviation is estimated either directly or from the average moving range \(\overline{MR}\) (the mean of \(|x_i - x_{i-1}|\)):
+      </p>
+      \[
+        \hat{\sigma} = \frac{\overline{MR}}{1.128}, \qquad UCL = \bar{x} + 3\hat{\sigma}, \qquad LCL = \bar{x} - 3\hat{\sigma}
+      \]
+      <p>
+        The constant 1.128 (\(d_2\) for samples of two) converts the average range of pairs into a standard deviation.  The moving-range estimate is less affected by slow drift than the overall standard deviation.  Limits at ±2σ are often drawn as warning limits.
+      </p>
+      <h3>Rules for action</h3>
+      <p>
+        The simplest rule is to investigate any point outside the 3σ limits.  The Western Electric rules (1956) add rules for patterns, such as two of three successive points beyond 2σ on the same side, four of five beyond 1σ, or eight successive points on one side of the centre line.  Extra rules detect shifts and trends sooner but also give more false alarms, so a laboratory should choose its rules deliberately and write them into its procedures.
+      </p>
+      <h3>Charts for standards that drift</h3>
+      <p>
+        Zener standards and many resistors drift steadily.  A chart with a fixed centre line would then show an apparent trend that is not a fault.  Instead, plot the residuals from the drift model (below), or use a centre line that follows the predicted value.
+      </p>
+      <div class="calc" id="maccalc">
+        <strong>Control chart and drift calculator</strong><br />
+        <label>Check-standard values, in time order (one per line or comma-separated)</label><br />
+        <textarea id="ma_data" rows="5" style="width:100%; max-width: 32em;">10.000012
+10.000014
+10.000011
+10.000015
+10.000013
+10.000016
+10.000014
+10.000017
+10.000015
+10.000018
+10.000016
+10.000024</textarea><br />
+        <label>Predict the value this many steps after the last point</label> <input id="ma_k" type="number" value="6" step="1" /><br />
+        <div class="out" id="ma_out"></div>
+        <div id="ma_plot"></div>
+      </div>
+      <div class="note">
+        The calculator treats points as equally spaced in time.  It shows an individuals chart with moving-range limits and a straight-line drift fit with the residual standard deviation.  The example data drift slowly upward, and the last point is flagged.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="drift">
+    <h2>Drift and Prediction</h2>
+    <div class="card">
+      <p>
+        The calibration history of a standard is the best evidence of how it will behave.  A straight line fitted to the values against time,
+      </p>
+      \[
+        x(t) = a + b\,(t - t_0)
+      \]
+      <p>
+        gives the drift rate \(b\) and allows the value to be predicted between calibrations.  The uncertainty of the prediction grows with the time since the last calibration and with distance from the centre of the data; statistical prediction intervals from the regression show this.
+      </p>
+      <ul>
+        <li>Use enough points: a slope from two calibrations says nothing about scatter.</li>
+        <li>Look at the residuals: curvature, steps and seasonal cycles (for example from humidity, see <a href="humidity_effects.html">Humidity Effects</a>) indicate that a straight line is not adequate.</li>
+        <li>Correct each point for temperature, pressure and other known effects before fitting (see <a href="pressure_effects.html">Pressure Effects</a>).</li>
+        <li>A step after transport or repair starts a new history.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="map">
+    <h2>Measurement Assurance Programs</h2>
+    <div class="card">
+      <p>
+        In a Measurement Assurance Program (MAP), a national laboratory sends a transfer standard to a customer laboratory, which measures it as an unknown with its own system; the national laboratory measures it before and after.  The difference between the customer's result and the national laboratory's value tests the customer's whole measurement process, including its standards, procedures, equipment and operators, rather than only its reference standard.  The approach and the statistics used are described in NBS Special Publication 676 (Part I by Belanger, 1984, and Part II by Croarkin).  NIST has run MAPs for dc voltage using Zener standards as travelling standards (see <a href="dc_voltage.html">DC Voltage</a>).
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="comparisons">
+    <h2>Comparisons and Proficiency Testing</h2>
+    <div class="card">
+      <p>
+        In a proficiency test or interlaboratory comparison, several laboratories measure the same travelling artifact, and each result is compared with a reference value.  For calibration laboratories the usual performance statistic is the \(E_n\) number (ISO 13528):
+      </p>
+      \[
+        E_n = \frac{x_{lab} - x_{ref}}{\sqrt{U_{lab}^2 + U_{ref}^2}}
+      \]
+      <p>
+        where \(U\) are expanded uncertainties (k = 2).  \(|E_n| \le 1\) is normally taken as satisfactory, and \(|E_n| > 1\) calls for investigation.  A result with \(|E_n|\) much smaller than 1 every time may mean that the laboratory's uncertainty is larger than it needs to be.  Proficiency testing providers work to ISO/IEC 17043; national metrology institutes compare their standards through the key comparisons of the CIPM Mutual Recognition Arrangement.
+      </p>
+      <div class="calc" id="encalc">
+        <strong>E<sub>n</sub> calculator</strong><br />
+        <label>Laboratory result</label> <input id="en_x" type="number" value="10.000021" step="any" /><br />
+        <label>Laboratory expanded uncertainty U (k = 2)</label> <input id="en_u" type="number" value="0.000010" step="any" /><br />
+        <label>Reference value</label> <input id="en_r" type="number" value="10.000015" step="any" /><br />
+        <label>Reference expanded uncertainty U (k = 2)</label> <input id="en_ur" type="number" value="0.000004" step="any" /><br />
+        <div class="out" id="en_out"></div>
+        <div id="en_plot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="intervals">
+    <h2>Calibration Intervals</h2>
+    <div class="card">
+      <p>
+        ILAC-G24 / OIML D 10 (2022 edition, replacing 2007) gives guidance on determining and reviewing recalibration intervals, and NCSL International publishes Recommended Practice RP-1 on the same subject.  No single method suits all equipment.  Methods described in the guidance include:
+      </p>
+      <ul>
+        <li><strong>Automatic adjustment ("staircase"):</strong> lengthen the interval when an item is found within tolerance at calibration, and shorten it when it is found out of tolerance.</li>
+        <li><strong>Control chart:</strong> use the measured drift and scatter of the item to predict when it will exceed its limits.</li>
+        <li><strong>Other methods</strong> based on in-use time or on testing between calibrations, and statistical methods using the in-tolerance history of many similar items.</li>
+      </ul>
+      <p>
+        The starting interval usually comes from the manufacturer's recommendation and the laboratory's experience; it should then be reviewed using the item's own data.  For tolerance decisions at calibration, see the discussion of decision rules on <a href="uncertainty.html">Measurement Uncertainty</a> and <a href="quality.html">Quality Systems</a>.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Common Mistakes</h2>
+    <div class="card">
+      <div class="tablewrap">
+      <table>
+        <tr><th>Mistake</th><th>Consequence</th><th>Better practice</th></tr>
+        <tr><td>Control limits from too few points</td><td>False alarms or missed problems</td><td>Use at least 20 to 25 points before fixing limits; review them periodically</td></tr>
+        <tr><td>Fixed centre line for a drifting standard</td><td>Apparent trends; limits too wide</td><td>Chart residuals from a drift model</td></tr>
+        <tr><td>Check standard measured differently from customer items</td><td>The chart does not represent the real process</td><td>Use the same procedure, equipment and operators</td></tr>
+        <tr><td>Ignoring a point outside the limits</td><td>Faulty results go out</td><td>Investigate, record the cause, and assess affected results</td></tr>
+        <tr><td>Recalculating limits to include bad points</td><td>Limits widen until nothing is detected</td><td>Exclude points with assignable causes</td></tr>
+        <tr><td>Using the check standard as the reference</td><td>Loss of independence</td><td>Keep reference and check standards separate</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Setting Up a Control Chart</h2>
+    <div class="card">
+      <ol>
+        <li>Choose a stable check standard that represents the measurements of interest.</li>
+        <li>Write down exactly how it will be measured, and measure it at a fixed frequency (for example with each calibration batch, or weekly).</li>
+        <li>Collect 20 to 25 points, correct them for known effects, and look at them: remove only points with a documented cause.</li>
+        <li>Compute the centre line (or drift model) and the limits; record them.</li>
+        <li>Plot each new point when it is measured; apply the chosen rules.</li>
+        <li>When a rule is broken, stop and investigate; record the cause and the action, and decide whether calibrations since the last good point are affected.</li>
+        <li>Review the limits periodically, and compare the chart's standard deviation with the Type A component in the uncertainty budget.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>ISO/IEC 17025 requires a procedure for monitoring the validity of results, which may include check standards, control charts, replicate measurements and participation in proficiency testing or interlaboratory comparisons.</li>
+        <li>Accreditation bodies normally require participation in proficiency testing for the laboratory's scope.</li>
+        <li>Records of check-standard measurements, control limits, investigations and actions.</li>
+        <li>A documented basis for each calibration interval.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>
+        The standard deviation from a control chart of a check standard is a direct estimate of the process repeatability and reproducibility over long periods, and is a strong basis for the Type A component of the uncertainty budget.  If the chart's standard deviation is larger than the value assumed in the budget, the budget is optimistic.  Drift prediction provides the uncertainty of a standard's value between calibrations, and comparison results (through \(E_n\)) test whether the stated uncertainties are realistic.  See <a href="uncertainty.html">Measurement Uncertainty</a>.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <p>
+        Measurement assurance does not create traceability; it shows that the traceability established by calibration is being maintained.  Traceability comes from calibration of the reference standards by an accredited laboratory or national metrology institute, while check standards, control charts and comparisons give evidence that nothing has gone wrong in between.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History</h2>
+    <div class="card">
+      <p>
+        Walter Shewhart introduced the control chart at Bell Telephone Laboratories in 1924 and published <em>Economic Control of Quality of Manufactured Product</em> in 1931.  Western Electric's <em>Statistical Quality Control Handbook</em> (1956) codified rules for interpreting control charts.  At the National Bureau of Standards, Churchill Eisenhart wrote on the realistic evaluation of the precision and accuracy of instrument calibration systems (1963), and the measurement assurance approach, in which a laboratory's whole measurement process is tested with transfer standards, was developed at NBS in the 1960s and 1970s and described in NBS Special Publication 676 in the 1980s.  Proficiency testing became a standard accreditation requirement with ISO/IEC 17025 and ISO/IEC 17043, and the CIPM Mutual Recognition Arrangement (1999) introduced key comparisons between national metrology institutes.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1924</td><td>Control chart (Shewhart, Bell Telephone Laboratories)</td></tr>
+        <tr><td>1931</td><td><em>Economic Control of Quality of Manufactured Product</em> (Shewhart)</td></tr>
+        <tr><td>1956</td><td>Western Electric <em>Statistical Quality Control Handbook</em></td></tr>
+        <tr><td>1963</td><td>Eisenhart on the precision and accuracy of calibration systems (NBS)</td></tr>
+        <tr><td>1960s – 1980s</td><td>Measurement assurance programs at NBS; NBS SP 676 (1984)</td></tr>
+        <tr><td>1999</td><td>CIPM Mutual Recognition Arrangement and key comparisons</td></tr>
+        <tr><td>2022</td><td>ILAC-G24 / OIML D 10 guidance on recalibration intervals revised</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Check standard</td><td>A stable item measured regularly to monitor a measurement process.</td></tr>
+        <tr><td>Control limits</td><td>Limits (usually ±3σ) within which points are expected to fall when only common-cause variation is present.</td></tr>
+        <tr><td>Moving range</td><td>Absolute difference between successive individual values.</td></tr>
+        <tr><td>Common cause, special cause</td><td>Variation inherent in the process; variation with an identifiable cause.</td></tr>
+        <tr><td>MAP</td><td>Measurement Assurance Program: testing a laboratory's process with a transfer standard.</td></tr>
+        <tr><td>\(E_n\)</td><td>Normalized error used to judge comparison results.</td></tr>
+        <tr><td>Proficiency testing</td><td>Evaluation of a laboratory's performance by interlaboratory comparison.</td></tr>
+      </table>
+      <h3>References</h3>
+      <ul>
+        <li>B. C. Belanger, <em>Measurement Assurance Programs, Part I: General Introduction</em>, NBS Special Publication 676-I, 1984.</li>
+        <li>C. Croarkin, <em>Measurement Assurance Programs, Part II: Development and Implementation</em>, NBS Special Publication 676-II, 1984 (also listed as 1985).</li>
+        <li>NIST/SEMATECH <em>e-Handbook of Statistical Methods</em>, section on process or product monitoring and control (control charts).</li>
+        <li>W. A. Shewhart, <em>Economic Control of Quality of Manufactured Product</em>, Van Nostrand, 1931.</li>
+        <li>Western Electric Company, <em>Statistical Quality Control Handbook</em>, 1956.</li>
+        <li>ILAC-G24:2022 / OIML D 10:2022, <em>Guidelines for the determination of recalibration intervals of measuring equipment</em>.</li>
+        <li>NCSL International, RP-1, <em>Establishment and Adjustment of Calibration Intervals</em>.</li>
+        <li>ISO 13528, <em>Statistical methods for use in proficiency testing by interlaboratory comparison</em>.</li>
+        <li>ISO/IEC 17043, <em>Conformity assessment — General requirements for the competence of proficiency testing providers</em>.</li>
+        <li>ISO/IEC 17025:2017, <em>General requirements for the competence of testing and calibration laboratories</em>.</li>
+      </ul>
+      <div class="note">
+        The examples on this page are for education.  Follow your quality system and accreditation body's requirements, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Control chart and drift calculator
+    (function () {
+      function calc() {
+        var raw = document.getElementById("ma_data").value.split(/[\s,;]+/).map(parseFloat).filter(function (v) { return !isNaN(v); });
+        var k = parseFloat(document.getElementById("ma_k").value);
+        var out = document.getElementById("ma_out"), n = raw.length;
+        if (n < 3) { out.innerHTML = "Enter at least three values."; return; }
+        var mean = raw.reduce(function (a, b) { return a + b; }, 0) / n;
+        var mr = 0; for (var i = 1; i < n; i++) mr += Math.abs(raw[i] - raw[i - 1]); mr /= (n - 1);
+        var sig = mr / 1.128, ucl = mean + 3 * sig, lcl = mean - 3 * sig;
+        var flags = []; raw.forEach(function (v, i) { if (v > ucl || v < lcl) flags.push(i + 1); });
+        var sx = 0, sy = 0, sxx = 0, sxy = 0;
+        for (i = 0; i < n; i++) { sx += i; sy += raw[i]; sxx += i * i; sxy += i * raw[i]; }
+        var b = (n * sxy - sx * sy) / (n * sxx - sx * sx), a = (sy - b * sx) / n;
+        var ss = 0, res = []; for (i = 0; i < n; i++) { var r = raw[i] - (a + b * i); res.push(r); ss += r * r; }
+        var sres = Math.sqrt(ss / (n - 2));
+        var rflags = []; res.forEach(function (r, i) { if (Math.abs(r) > 3 * sres) rflags.push(i + 1); });
+        var p = function (v) { return v.toPrecision(8); };
+        var s = "Mean = " + p(mean) + ";  σ (moving range / 1.128) = " + sig.toPrecision(3) + "<br />" +
+          "Control limits: " + p(lcl) + " to " + p(ucl) + (flags.length ? ";  <span style='color:#b03a2e'>points outside: " + flags.join(", ") + "</span>" : ";  all points inside") + "<br />" +
+          "Drift fit: slope = " + b.toPrecision(3) + " per step;  residual σ = " + sres.toPrecision(3) +
+          (rflags.length ? ";  <span style='color:#b03a2e'>residuals beyond 3σ: point " + rflags.join(", ") + "</span>" : "");
+        if (k >= 0) {
+          var t = n - 1 + k, xm = sx / n, sxxc = sxx - n * xm * xm;
+          var se = sres * Math.sqrt(1 + 1 / n + (t - xm) * (t - xm) / sxxc);
+          s += "<br />Predicted value " + k + " steps after the last point = " + p(a + b * t) + " (standard error of prediction ≈ " + se.toPrecision(3) + ")";
+        }
+        out.innerHTML = s;
+      }
+      ["ma_data", "ma_k"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+
+    // En calculator
+    (function () {
+      function v(id) { return parseFloat(document.getElementById(id).value); }
+      function calc() {
+        var x = v("en_x"), u = v("en_u"), r = v("en_r"), ur = v("en_ur"), out = document.getElementById("en_out");
+        if (isNaN(x) || isNaN(r) || !(u > 0) || !(ur >= 0)) { out.innerHTML = "Enter the results and positive uncertainties."; return; }
+        var en = (x - r) / Math.sqrt(u * u + ur * ur);
+        out.innerHTML = "E<sub>n</sub> = " + en.toFixed(2) + (Math.abs(en) <= 1 ? "  (satisfactory, |E<sub>n</sub>| ≤ 1)" : "  <span style='color:#b03a2e'>(|E<sub>n</sub>| > 1: investigate)</span>");
+      }
+      ["en_x", "en_u", "en_r", "en_ur"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+  <script>
+/* calcplot.js: small SVG plotting helper for the metrology calculators.
+   CalcPlot.xy(id, opts)        line plot (linear or log axes) with reference lines, markers and hover readout
+   CalcPlot.bars(id, opts)      horizontal bar chart with hover readout
+   CalcPlot.intervals(id, opts) values with ± intervals on a common axis (comparisons, tolerances)
+   Each call redraws the plot inside the element with the given id. */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var C = { s: ["#257de0", "#f47230", "#00b894"], ink: "#333", ink2: "#555", grid: "#e6ebf1", axis: "#333", ref: "#666", surf: "#fff", border: "#c8d1dc" };
+  var DASH = ["", "7 4", "2 3"];
+  var W = 560, H = 270, L = 66, R = 540, T = 16, B = 222;
+
+  function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; return e; }
+  function sup(n) { return "10" + String(n).replace(/-/g, "⁻").replace(/\d/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; }); }
+  function fmt(v) { if (!isFinite(v)) return "–"; var a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e5)) { var e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e); return (+m.toPrecision(3)) + "×" + sup(e); } return (+v.toPrecision(3)) + ""; }
+  function nice(lo, hi, n) {
+    if (hi === lo) { hi = lo + 1; lo = lo - 1; }
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+    var t0 = Math.floor(lo / step) * step, t1 = Math.ceil(hi / step) * step, ticks = [];
+    for (var t = t0; t <= t1 + step / 2; t += step) ticks.push(Math.abs(t) < step * 1e-9 ? 0 : t);
+    return { lo: t0, hi: t1, ticks: ticks };
+  }
+  function axis(a, lo, hi) {
+    if (a.log) {
+      var dlo = Math.floor(Math.log10(lo)), dhi = Math.ceil(Math.log10(hi)); if (dhi - dlo < 1) dhi = dlo + 1;
+      var st = Math.max(1, Math.ceil((dhi - dlo) / 7)), ticks = [];
+      for (var d = dlo; d <= dhi; d += st) ticks.push(Math.pow(10, d));
+      return { lo: Math.pow(10, dlo), hi: Math.pow(10, dhi), ticks: ticks, lab: function (v) { return sup(Math.round(Math.log10(v))); } };
+    }
+    var nn = nice(lo, hi, 5); nn.lab = function (v) { return a.tickfmt ? a.tickfmt(v) : fmt(v); }; return nn;
+  }
+  function frame(id, h) {
+    var box = document.getElementById(id); if (!box) return null;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + (h || H), role: "img", style: "width:100%;max-width:" + W + "px;background:" + C.surf + ";border:1px solid #d5dde8;border-radius:6px;margin-top:8px;display:block;font-family:inherit" });
+    box.appendChild(svg); return { box: box, svg: svg };
+  }
+  function caption(box, txt) { if (txt) { var d = document.createElement("div"); d.style.cssText = "font-size:0.85rem;color:" + C.ink2 + ";margin-top:4px;font-weight:normal"; d.innerHTML = txt; box.appendChild(d); } }
+  function tooltip(svg) {
+    var g = el("g", { visibility: "hidden", "pointer-events": "none" }), bg = el("rect", { rx: 4, fill: C.surf, stroke: C.border }), lines = [];
+    g.appendChild(bg); svg.appendChild(g);
+    return {
+      show: function (x, y, rows, xmax, ymin, ymax) {
+        while (lines.length) g.removeChild(lines.pop());
+        var w = 0; rows.forEach(function (r, i) { var t = el("text", { "font-size": 10.5, fill: C.ink }, r); g.appendChild(t); lines.push(t); w = Math.max(w, r.length * 5.9 + 14); });
+        var h = rows.length * 14 + 8, tx = x + 10 + w > xmax ? x - 10 - w : x + 10, ty = Math.min(Math.max(y - h - 6, ymin), ymax - h);
+        bg.setAttribute("x", tx); bg.setAttribute("y", ty); bg.setAttribute("width", w); bg.setAttribute("height", h);
+        lines.forEach(function (t, i) { t.setAttribute("x", tx + 7); t.setAttribute("y", ty + 15 + i * 14); });
+        g.setAttribute("visibility", "visible");
+      },
+      hide: function () { g.setAttribute("visibility", "hidden"); }
+    };
+  }
+  function svgPt(svg, ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+
+  function xy(id, o) {
+    var f = frame(id); if (!f) return; var svg = f.svg;
+    var xa = o.x, ya = o.y, ser = o.series || [], N = 160;
+    var xmin = xa.min, xmax = xa.max;
+    function xsamp(i) { return xa.log ? xmin * Math.pow(xmax / xmin, i / N) : xmin + (xmax - xmin) * i / N; }
+    // evaluate series
+    var data = ser.map(function (s) {
+      var pts = s.pts ? s.pts.slice() : []; if (s.f) for (var i = 0; i <= N; i++) { var x = xsamp(i); pts.push([x, s.f(x)]); }
+      return pts.filter(function (p) { return isFinite(p[0]) && isFinite(p[1]) && (!ya.log || p[1] > 0) && (!xa.log || p[0] > 0); });
+    });
+    var ys = []; data.forEach(function (d) { d.forEach(function (p) { if (p[0] >= xmin && p[0] <= xmax) ys.push(p[1]); }); });
+    (o.hlines || []).forEach(function (h) { if (isFinite(h.y) && (!ya.log || h.y > 0)) ys.push(h.y); });
+    (o.points || []).forEach(function (p) { if (isFinite(p.y) && (!ya.log || p.y > 0)) ys.push(p.y); });
+    if (!ys.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var ylo = ya.min !== undefined ? ya.min : Math.min.apply(null, ys), yhi = ya.max !== undefined ? ya.max : Math.max.apply(null, ys);
+    if (ya.log && ya.span) ylo = Math.max(ylo, yhi / ya.span);
+    if (!ya.log && ya.zero) { ylo = Math.min(0, ylo); yhi = Math.max(0, yhi); }
+    if (!ya.log && ylo === yhi) { ylo -= Math.abs(ylo) * 0.1 || 1; yhi += Math.abs(yhi) * 0.1 || 1; }
+    var yx = axis(ya, ylo, yhi), xx = xa.log ? axis(xa, xmin, xmax) : nice(xmin, xmax, 6);
+    if (!xa.log) { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin - 1e-12 && t <= xmax + 1e-12; }); xx.lab = function (v) { return xa.tickfmt ? xa.tickfmt(v) : fmt(v); }; }
+    else { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin * 0.999 && t <= xmax * 1.001; }); }
+    function tr(a, v, lo, hi, p0, p1) { var u = a.log ? (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) : (v - lo) / (hi - lo); return p0 + u * (p1 - p0); }
+    function X(v) { return tr(xa, v, xx.lo, xx.hi, L, R); }
+    function Y(v) { return tr(ya, v, yx.lo, yx.hi, B, T); }
+    function clipY(v) { return Math.max(T - 2, Math.min(B + 2, v)); }
+    svg.setAttribute("aria-label", (o.title || "Plot") + ": " + ya.label + " against " + xa.label);
+    // grid and axes
+    yx.ticks.forEach(function (t) { var y = Y(t); svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.grid })); svg.appendChild(el("text", { x: L - 6, y: y + 3.5, "font-size": 10, "text-anchor": "end", fill: C.ink2 }, yx.lab(t))); });
+    xx.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: B + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, xx.lab(t))); });
+    svg.appendChild(el("line", { x1: L, x2: R, y1: B, y2: B, stroke: C.axis }));
+    svg.appendChild(el("line", { x1: L, x2: L, y1: T, y2: B, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (L + R) / 2, y: B + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, xa.label));
+    svg.appendChild(el("text", { x: 13, y: (T + B) / 2, "font-size": 11, "text-anchor": "middle", fill: C.ink, transform: "rotate(-90 13 " + (T + B) / 2 + ")" }, ya.label));
+    var clipId = id + "_clip", defs = el("defs"), cp = el("clipPath", { id: clipId }); cp.appendChild(el("rect", { x: L, y: T, width: R - L, height: B - T })); defs.appendChild(cp); svg.appendChild(defs);
+    var plotG = el("g", { "clip-path": "url(#" + clipId + ")" }); svg.appendChild(plotG);
+    (o.bands || []).forEach(function (b) { var y1 = clipY(Y(b.y1)), y2 = clipY(Y(b.y2)); plotG.appendChild(el("rect", { x: L, y: Math.min(y1, y2), width: R - L, height: Math.abs(y2 - y1), fill: b.fill || "#eef3f9" })); });
+    (o.hlines || []).forEach(function (h) {
+      if (!isFinite(h.y) || (ya.log && h.y <= 0)) return; var y = Y(h.y); if (y < T - 1 || y > B + 1) return;
+      plotG.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": h.dash || "6 4" }));
+      if (h.label) svg.appendChild(el("text", { x: h.left ? L + 4 : R - 4, y: h.below ? y + 12 : y - 5, "font-size": 10, "text-anchor": h.left ? "start" : "end", fill: C.ink }, h.label));
+    });
+    (o.vlines || []).forEach(function (v) {
+      if (!isFinite(v.x) || v.x < xmin || v.x > xmax) return; var x = X(v.x);
+      plotG.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": v.dash || "6 4" }));
+      if (v.label) svg.appendChild(el("text", { x: v.right === false ? x - 4 : x + 4, y: T + 11 + (v.row || 0) * 12, "font-size": 10, "text-anchor": v.right === false ? "end" : "start", fill: C.ink }, v.label));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!d.length || s.noline) return;
+      var dd = "", pen = false;
+      d.forEach(function (p) { var y = Y(p[1]); if (!isFinite(y)) { pen = false; return; } dd += (pen ? "L" : "M") + X(p[0]).toFixed(1) + "," + y.toFixed(1); pen = true; });
+      var da = s.dash !== undefined ? s.dash : DASH[k % 3], pathAt = { d: dd, fill: "none", stroke: col, "stroke-width": s.markers ? 1.25 : 2, "stroke-linejoin": "round" };
+      if (da) pathAt["stroke-dasharray"] = da; plotG.appendChild(el("path", pathAt));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!s.markers) return;
+      d.forEach(function (p) { if (p[0] < xmin || p[0] > xmax) return; var fl = s.flag && s.flag(p); plotG.appendChild(el("circle", { cx: X(p[0]), cy: clipY(Y(p[1])), r: fl ? 5 : 4, fill: fl ? "#ec4647" : col, stroke: C.surf, "stroke-width": 1.5 })); });
+    });
+    // direct labels for series when more than one
+    if (ser.length > 1) ser.forEach(function (s, k) {
+      if (!s.label || s.nolabel) return; var d = data[k]; var at = s.labelAt !== undefined ? s.labelAt : 0.85;
+      var tx = xa.log ? xmin * Math.pow(xmax / xmin, at) : xmin + (xmax - xmin) * at, best = null;
+      d.forEach(function (p) { if (!best || Math.abs(X(p[0]) - X(tx)) < Math.abs(X(best[0]) - X(tx))) best = p; });
+      if (!best) return; var y = Y(best[1]); if (y < T || y > B) return;
+      svg.appendChild(el("text", { x: X(best[0]), y: y + (s.labelBelow ? 14 : -7), "font-size": 10.5, "text-anchor": "middle", fill: C.ink, "font-weight": 600 }, s.label));
+    });
+    (o.points || []).forEach(function (p) {
+      if (!isFinite(p.x) || !isFinite(p.y) || p.x < xmin || p.x > xmax) return; var x = X(p.x), y = Y(p.y); if (y < T - 1 || y > B + 1) return;
+      svg.appendChild(el("circle", { cx: x, cy: y, r: 5, fill: p.open ? C.surf : C.s[0], stroke: p.open ? C.s[0] : C.surf, "stroke-width": 2 }));
+      if (p.label) svg.appendChild(el("text", { x: p.left ? x - 9 : x + 9, y: p.above ? y - 8 : y + 15, "font-size": 10, "text-anchor": p.left ? "end" : "start", fill: C.ink }, p.label));
+    });
+    // hover
+    var vl = el("line", { y1: T, y2: B, stroke: "#999", visibility: "hidden" }); svg.appendChild(vl);
+    var dots = ser.map(function (s, k) { var c = el("circle", { r: 4, fill: C.s[k % 3], stroke: C.surf, "stroke-width": 1.5, visibility: "hidden" }); svg.appendChild(c); return c; });
+    var tip = tooltip(svg), hit = el("rect", { x: L, y: T, width: R - L, height: B - T, fill: "transparent" }); svg.appendChild(hit);
+    var xf = xa.fmt || fmt, yf = ya.fmt || fmt;
+    hit.addEventListener("mousemove", function (ev) {
+      var p = svgPt(svg, ev), u = (p.x - L) / (R - L), x = xa.log ? xmin * Math.pow(xmax / xmin, u) : xmin + (xmax - xmin) * u;
+      var rows = [(xa.name || xa.label) + ": " + xf(x)], anyY = null, snapX = x, discrete = ser.length && ser[0].pts && !ser[0].f;
+      if (discrete) { var best = null; data[0].forEach(function (q) { if (!best || Math.abs(X(q[0]) - p.x) < Math.abs(X(best[0]) - p.x)) best = q; }); if (best) { snapX = best[0]; rows[0] = (xa.name || xa.label) + ": " + xf(snapX); } }
+      ser.forEach(function (s, k) {
+        var yv = null;
+        if (s.f) yv = s.f(snapX); else { var b = null; data[k].forEach(function (q) { if (!b || Math.abs(q[0] - snapX) < Math.abs(b[0] - snapX)) b = q; }); if (b && Math.abs(X(b[0]) - X(snapX)) < 6) yv = b[1]; }
+        var ok = yv !== null && isFinite(yv) && (!ya.log || yv > 0);
+        if (ok) { var yy = Y(yv); if (yy >= T && yy <= B) { dots[k].setAttribute("cx", X(snapX)); dots[k].setAttribute("cy", yy); dots[k].setAttribute("visibility", "visible"); anyY = anyY === null ? yy : anyY; } else dots[k].setAttribute("visibility", "hidden"); rows.push((s.label || ya.name || ya.label) + ": " + yf(yv)); }
+        else dots[k].setAttribute("visibility", "hidden");
+      });
+      if (o.extraTip) o.extraTip(snapX).forEach(function (r) { rows.push(r); });
+      vl.setAttribute("x1", X(snapX)); vl.setAttribute("x2", X(snapX)); vl.setAttribute("visibility", "visible");
+      tip.show(X(snapX), anyY === null ? (T + B) / 2 : anyY, rows, R, T, B);
+    });
+    hit.addEventListener("mouseleave", function () { vl.setAttribute("visibility", "hidden"); dots.forEach(function (d) { d.setAttribute("visibility", "hidden"); }); tip.hide(); });
+    caption(f.box, o.caption);
+  }
+
+  function bars(id, o) {
+    var items = o.items.filter(function (it) { return isFinite(it.value) && (!o.log || it.value > 0); });
+    var rowH = 26, h = T + items.length * rowH + 46, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 170;
+    if (!items.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var vals = items.map(function (it) { return it.value; }); (o.refs || []).forEach(function (r) { vals.push(r.value); });
+    var lo = o.log ? Math.min.apply(null, vals) : Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals);
+    var ax = axis({ log: o.log, tickfmt: o.tickfmt }, lo, hi); if (o.log && o.span) ax = axis({ log: true }, Math.max(lo, hi / o.span), hi);
+    var bot = T + items.length * rowH;
+    var RB = R - 58; function X(v) { var u = o.log ? (Math.log10(Math.max(v, ax.lo)) - Math.log10(ax.lo)) / (Math.log10(ax.hi) - Math.log10(ax.lo)) : (v - ax.lo) / (ax.hi - ax.lo); return LB + u * (RB - LB); }
+    svg.setAttribute("aria-label", (o.title || "Bar chart") + ": " + (o.label || ""));
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, ax.lab(t))); });
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    var tip, vf = o.fmt || fmt, x0 = X(o.log ? ax.lo : 0);
+    items.forEach(function (it, i) {
+      var y = T + i * rowH, x1 = X(it.value), col = it.color || C.s[0];
+      svg.appendChild(el("text", { x: LB - 8, y: y + rowH / 2 + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      var bx = Math.min(x0, x1), bw = Math.max(1, Math.abs(x1 - x0));
+      svg.appendChild(el("rect", { x: bx, y: y + 5, width: bw, height: rowH - 10, rx: 3, fill: col }));
+      if (o.valueLabels !== false) svg.appendChild(el("text", { x: Math.max(x0, x1) + 5, y: y + rowH / 2 + 4, "font-size": 10, fill: C.ink }, vf(it.value)));
+      var hit = el("rect", { x: LB, y: y, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(Math.max(x0, x1), y + rowH / 2, [it.label + ": " + vf(it.value)].concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    svg.appendChild(el("line", { x1: x0, x2: x0, y1: T - 4, y2: bot, stroke: C.axis }));
+    (o.refs || []).forEach(function (r) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + 4, y: T + 6, "font-size": 10, fill: C.ink }, r.label)); });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function intervals(id, o) {
+    var items = o.items, rowH = 34, h = T + items.length * rowH + 50, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 150;
+    var vals = []; items.forEach(function (it) { vals.push(it.value - (it.lo !== undefined ? it.lo : it.U || 0), it.value + (it.hi !== undefined ? it.hi : it.U || 0)); });
+    (o.refs || []).forEach(function (r) { vals.push(r.value); }); vals = vals.filter(isFinite);
+    if (!vals.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.01 || 1;
+    var ax = nice(lo - pad, hi + pad, 5), bot = T + 14 + items.length * rowH;
+    function X(v) { return LB + (v - ax.lo) / (ax.hi - ax.lo) * (R - LB); }
+    var tf = o.tickfmt || fmt, vf = o.fmt || fmt, tip;
+    svg.setAttribute("aria-label", (o.title || "Interval chart") + ": " + (o.label || ""));
+    (o.bands || []).forEach(function (b) { svg.appendChild(el("rect", { x: X(b.from), y: T, width: Math.max(0, X(b.to) - X(b.from)), height: bot - T, fill: b.fill || "#eef3f9" })); if (b.label) svg.appendChild(el("text", { x: (X(b.from) + X(b.to)) / 2, y: bot - 4, "font-size": 9.5, "text-anchor": "middle", fill: C.ink2 }, b.label)); });
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, tf(t))); });
+    svg.appendChild(el("line", { x1: LB, x2: R, y1: bot, y2: bot, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    (o.refs || []).forEach(function (r, i) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + (r.left ? -4 : 4), y: T + 9 + (r.row || 0) * 11, "font-size": 9.5, "text-anchor": r.left ? "end" : "start", fill: C.ink }, r.label)); });
+    items.forEach(function (it, i) {
+      var y = T + 14 + i * rowH + rowH / 2, col = it.color || C.s[i % 3], a = it.value - (it.lo !== undefined ? it.lo : it.U || 0), b = it.value + (it.hi !== undefined ? it.hi : it.U || 0);
+      svg.appendChild(el("text", { x: LB - 8, y: y + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      if (b > a) { svg.appendChild(el("line", { x1: X(a), x2: X(b), y1: y, y2: y, stroke: col, "stroke-width": 2 })); [a, b].forEach(function (v) { svg.appendChild(el("line", { x1: X(v), x2: X(v), y1: y - 6, y2: y + 6, stroke: col, "stroke-width": 2 })); }); }
+      svg.appendChild(el("circle", { cx: X(it.value), cy: y, r: 5, fill: col, stroke: C.surf, "stroke-width": 1.5 }));
+      var hit = el("rect", { x: LB, y: y - rowH / 2, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(X(it.value), y, [it.label + ": " + vf(it.value)].concat(b > a ? ["interval " + vf(a) + " to " + vf(b)] : []).concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function hook(ids, fn) {
+    function run() { try { fn(); } catch (e) { if (window.console) console.error(e); } }
+    ids.forEach(function (id) { var e = document.getElementById(id); if (e) { e.addEventListener("input", run); e.addEventListener("change", run); } });
+    run();
+  }
+  function val(id) { var e = document.getElementById(id); return e ? parseFloat(e.value) : NaN; }
+  window.CalcPlot = { xy: xy, bars: bars, intervals: intervals, fmt: fmt, hook: hook, val: val };
+})();
+  </script>
+  <script>
+CalcPlot.hook(["ma_data", "ma_k"], function () {
+  var raw = document.getElementById("ma_data").value.split(/[\s,;]+/).map(parseFloat).filter(function (v) { return !isNaN(v); }), n = raw.length, k = CalcPlot.val("ma_k");
+  if (n < 3) return;
+  var mean = raw.reduce(function (a, b) { return a + b; }, 0) / n, mr = 0;
+  for (var i = 1; i < n; i++) mr += Math.abs(raw[i] - raw[i - 1]); mr /= (n - 1);
+  var sig = mr / 1.128, ucl = mean + 3 * sig, lcl = mean - 3 * sig, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (i = 0; i < n; i++) { sx += i; sy += raw[i]; sxx += i * i; sxy += i * raw[i]; }
+  var b = (n * sxy - sx * sy) / (n * sxx - sx * sx), a = (sy - b * sx) / n, kk = k >= 0 ? k : 0, last = n + kk;
+  var pts = raw.map(function (v, j) { return [j + 1, v - mean]; }), d = function (v) { return v - mean; };
+  CalcPlot.xy("ma_plot", { title: "Control chart",
+    x: { min: 0.5, max: last + 0.5, label: "Measurement number", name: "Point", fmt: function (x) { return Math.round(x) + ""; }, tickfmt: function (x) { return Math.round(x) + ""; } },
+    y: { label: "Deviation from the mean", name: "Deviation" },
+    bands: [{ y1: d(lcl), y2: d(ucl) }],
+    series: [{ pts: pts, markers: true, label: "Measured", nolabel: true, flag: function (p) { return p[1] > d(ucl) || p[1] < d(lcl); } },
+             { f: function (x) { return a + b * (x - 1) - mean; }, label: "Drift fit", labelAt: 0.15, labelBelow: true }],
+    hlines: [{ y: d(ucl), label: "UCL", left: true }, { y: 0, label: "Mean " + mean.toPrecision(9), left: true, dash: "2 3" }, { y: d(lcl), label: "LCL", left: true, below: true }],
+    points: k > 0 ? [{ x: last, y: a + b * (last - 1) - mean, open: true, label: "Prediction", above: true, left: true }] : [],
+    extraTip: function (x) { var j = Math.round(x) - 1; return j >= 0 && j < n ? ["Value: " + raw[j]] : []; },
+    caption: "Individuals chart, plotted as deviation from the mean.  Shaded band: the ±3σ control limits (σ from the average moving range).  Red points fall outside the limits.  The dashed line is the straight-line drift fit, extended to the predicted value." });
+});
+CalcPlot.hook(["en_x", "en_u", "en_r", "en_ur"], function () {
+  var x = CalcPlot.val("en_x"), u = CalcPlot.val("en_u"), r = CalcPlot.val("en_r"), ur = CalcPlot.val("en_ur");
+  if ([x, u, r, ur].some(isNaN) || !(u > 0 || ur > 0)) return;
+  var en = (x - r) / Math.sqrt(u * u + ur * ur), uc = Math.sqrt(u * u + ur * ur);
+  CalcPlot.intervals("en_plot", { title: "Laboratory and reference values",
+    items: [{ label: "Laboratory ± U", value: x - r, U: u, tip: ["result " + x] }, { label: "Reference ± U", value: 0, U: ur, tip: ["value " + r] }],
+    refs: [{ value: -uc, label: "E_n = −1", left: true }, { value: uc, label: "E_n = +1" }],
+    label: "Difference from the reference value", tickfmt: CalcPlot.fmt,
+    caption: "Both results plotted relative to the reference value, with their expanded uncertainties.  The dashed lines at ±√(U<sub>lab</sub>² + U<sub>ref</sub>²) are where |E<sub>n</sub>| = 1: the laboratory dot inside them means |E<sub>n</sub>| ≤ 1 (here E<sub>n</sub> = " + en.toFixed(2) + ")." });
+});
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

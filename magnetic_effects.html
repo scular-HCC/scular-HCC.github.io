@@ -1,0 +1,578 @@
+---
+footer: "Magnetic Field and Electromagnetic Interference Effects — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magnetic Field and Electromagnetic Interference Effects</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input, .calc select { width: 10em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Magnetic Field and Electromagnetic Interference Effects</h2>
+    <div class="card">
+      <p>
+        Every laboratory sits in the Earth's magnetic field, in power-frequency fields from wiring, transformers and instruments, and in radio-frequency fields from transmitters, phones and switching electronics.  These fields reach measurements in several ways: a changing magnetic field induces voltages in any loop of wire, a steady field affects magnetic materials and some sensors, and radio-frequency energy can be rectified inside sensitive circuits and appear as a dc offset.  Superconducting standards are especially sensitive to magnetic fields.
+      </p>
+      <p>
+        This page is about what these fields do <em>to</em> electrical measurements, in the series with <a href="thermal_effects.html">Thermal Effects</a>, <a href="pressure_effects.html">Pressure Effects</a>, <a href="humidity_effects.html">Humidity Effects</a> and <a href="vibration_effects.html">Vibration and Transport Effects</a>.  The techniques for keeping interference out (grounding, shielding, guarding and twisted pairs) are covered in detail on <a href="grounding_shielding.html">Grounding, Shielding and Guarding</a>.
+      </p>
+      <div class="tip">
+        <strong>The three rules.</strong>  Keep loop areas small (twist leads together and route them together), keep sensitive measurements away from transformers, motors and high-current conductors, and check for interference by changing the setup (moving cables, switching off nearby equipment) and seeing whether the reading changes.
+      </div>
+      <div class="note">
+        <strong>Scale.</strong>  A 1 µT field at 60 Hz through a 100 cm² loop of test leads induces about 3.8 µV rms.  This is invisible on a 10 V measurement but larger than the signal in many low-level dc measurements, where it also shows up as noise or, if rectified, as an offset.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#devices">Sensitive Standards and Devices</a></li>
+        <li><a href="#concepts">General Concepts</a></li>
+        <li><a href="#lowfreq">Power-Frequency and Static Fields</a></li>
+        <li><a href="#superconducting">Superconducting Standards</a></li>
+        <li><a href="#rf">Radio-Frequency Interference</a></li>
+        <li><a href="#environment">The Laboratory Environment</a></li>
+        <li><a href="#errors">Sources of Error</a></li>
+        <li><a href="#procedure">Measurement Procedure</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#uncertainty">Uncertainty</a></li>
+        <li><a href="#traceability">Traceability</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Sensitive Standards and Devices</h2>
+    <div class="card">
+      <div class="tablewrap">
+      <table>
+        <tr><th>Device or measurement</th><th>How fields affect it</th><th>Remedy</th></tr>
+        <tr><td>Low-level dc voltage and resistance measurements</td><td>Induced ac voltage in lead loops; noise; rectified offsets in the input amplifier</td><td>Twisted leads, small loops, filtering, integration over whole power-line cycles</td></tr>
+        <tr><td>AC voltage, current and power measurements, shunts</td><td>Mutual inductance between current and voltage circuits; pickup from nearby high-current conductors</td><td>Coaxial shunts and leads, four-terminal-pair connections, separation</td></tr>
+        <tr><td>Josephson voltage standards</td><td>Magnetic flux trapped in the superconducting circuit when it is cooled can reduce or remove the quantized steps</td><td>Magnetic shields around the chip; warming the chip to release trapped flux</td></tr>
+        <tr><td>Quantum Hall resistance standards</td><td>Operated in a strong applied field; stray fields matter little, but the magnet must be stable</td><td>Superconducting magnet; reversal of field direction</td></tr>
+        <tr><td>Cryogenic and room-temperature current comparators</td><td>External fields couple into the windings and magnetic cores</td><td>Magnetic and superconducting shields around the comparator</td></tr>
+        <tr><td>Inductors, transformers, inductive voltage dividers</td><td>Coupling to nearby fields and magnetic objects; changes of core properties</td><td>Toroidal construction, shielding, fixed positions</td></tr>
+        <tr><td>Hall-effect current sensors and probes</td><td>Respond to any field, including the Earth's field and fields from other conductors</td><td>Zero (degauss) before use; keep away from other conductors</td></tr>
+        <tr><td>Atomic frequency standards</td><td>The atomic transition frequency depends on the magnetic field; manufacturers specify a magnetic sensitivity</td><td>Internal magnetic shields; keep strong magnets and transformers away</td></tr>
+        <tr><td>High-impedance and low-current inputs</td><td>Radio-frequency energy rectified in input stages appears as offset or noise</td><td>Shielding, input filtering, keeping transmitters and phones away</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>General Concepts</h2>
+    <div class="card">
+      <h3>Field sources and magnitudes</h3>
+      <ul>
+        <li><strong>The Earth's field</strong> is about 25 µT to 65 µT at the surface, depending on location (NOAA).  It is steady, but moving a magnetic object or rotating a coil in it produces changes.</li>
+        <li><strong>Conductors carrying current</strong> produce a field \(B = \mu_0 I / (2\pi r)\) at distance \(r\) from a long straight conductor: 10 A at 10 cm gives 20 µT.  Supply and return conductors run together largely cancel each other's fields.</li>
+        <li><strong>Transformers, motors and power supplies</strong> produce stray power-frequency fields that fall off quickly with distance.</li>
+        <li><strong>Radio transmitters, phones, wireless networks and switching power supplies</strong> produce electromagnetic fields at radio frequencies.</li>
+      </ul>
+      <h3>Induced voltage</h3>
+      <p>
+        By Faraday's law, a changing magnetic flux through a circuit loop of area \(A\) induces a voltage.  For a sinusoidal field of rms value \(B\) at frequency \(f\), perpendicular to the loop,
+      </p>
+      \[
+        V_{rms} = 2\pi f B A
+      \]
+      <p>
+        Twisting leads together makes the loop area nearly zero and makes the voltages induced in successive twists cancel.  A steady field induces nothing unless the loop moves, so vibrating leads in a steady field also generate voltage (see <a href="vibration_effects.html">Vibration and Transport Effects</a>).
+      </p>
+      <h3>Rejection by the instrument</h3>
+      <p>
+        Integrating digital voltmeters reject power-line pickup when the integration time is a whole number of power-line cycles; this is the normal-mode rejection described on <a href="grounding_shielding.html">Grounding, Shielding and Guarding</a>.  Rejection is good only at the power-line frequency and its harmonics, and only if the line frequency setting is correct (50 Hz or 60 Hz).
+      </p>
+      <div class="calc" id="mgcalc">
+        <strong>Magnetic pickup calculator</strong><br />
+        <label>Field (µT rms)</label> <input id="mg_b" type="number" value="1" step="any" /><br />
+        <label>Frequency (Hz)</label> <input id="mg_f" type="number" value="60" step="any" /><br />
+        <label>Loop area (cm²)</label> <input id="mg_a" type="number" value="100" step="any" /><br />
+        <label>Current in a nearby conductor (A)</label> <input id="mg_i" type="number" value="10" step="any" /><br />
+        <label>Distance from that conductor (cm)</label> <input id="mg_r" type="number" value="10" step="any" /><br />
+        <div class="out" id="mg_out"></div>
+        <div id="mg_plot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="lowfreq">
+    <h2>Power-Frequency and Static Fields</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Lead loops:</strong> the area enclosed between the HI and LO leads, and between the leads and any ground loop, collects induced voltage.  Route leads together, twist them, and avoid loops between instruments through power-line grounds.</li>
+        <li><strong>Current and voltage circuits:</strong> in ac current and power measurements, the field of the current circuit couples into the voltage-sensing circuit.  Coaxial shunts and four-terminal-pair connections, where each conductor's return runs inside or alongside it, keep the external field small (see <a href="power.html">Current, Power and Energy</a> and <a href="ac_impedance.html#fourtp">AC Impedance</a>).</li>
+        <li><strong>Nearby equipment:</strong> stray fields from transformers in power supplies, amplifiers and calibrators can couple into inductors, inductive dividers and sensitive leads.  Moving the source or rotating it often changes the coupling considerably.</li>
+        <li><strong>Magnetic materials:</strong> steel benches, racks and tools concentrate fields and can change the value of inductors and the ratio of transformers placed on or near them.  Calibrate inductance standards in a defined position, away from magnetic materials.</li>
+        <li><strong>Magnetized parts:</strong> magnetic cores, probes and some sensors can retain magnetization after exposure to a strong field or a large dc current.  Demagnetize (degauss) them according to the manufacturer's procedure.</li>
+        <li><strong>Magnetic shielding:</strong> high-permeability alloys (mu-metal and similar) divert low-frequency fields; they lose effectiveness if they saturate or are mechanically stressed.  Conducting enclosures are effective against higher-frequency fields through eddy currents (see the skin depth discussion on <a href="grounding_shielding.html#shielding">Grounding, Shielding and Guarding</a>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="superconducting">
+    <h2>Superconducting Standards</h2>
+    <div class="card">
+      <p>
+        Josephson voltage standards and cryogenic current comparators use superconducting circuits that are cooled through their transition temperature.  If a magnetic field is present when a superconducting circuit becomes superconducting, magnetic flux can become trapped in it.  In a Josephson array, trapped flux can reduce or remove the quantized voltage steps.  For this reason the chips are mounted inside magnetic shields, and the residual field inside the shield affects the behaviour of the junctions.  When flux is trapped, it can be removed by warming the chip above its transition temperature and cooling it again; some systems include a small heater near the chip for this purpose, which clears trapped flux in a few minutes.  Cryogenic current comparators likewise rely on superconducting shields, which exclude external fields once cooled.
+      </p>
+      <p>
+        Quantum Hall resistance standards are different: they need a strong, stable magnetic field (several tesla, from a superconducting magnet) to operate.  See <a href="dc_resistance.html">DC Resistance</a> and <a href="dc_voltage.html">DC Voltage</a>.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="rf">
+    <h2>Radio-Frequency Interference</h2>
+    <div class="card">
+      <p>
+        Precision dc and low-frequency instruments are not designed to measure radio frequencies, but they can still respond to them.  RF picked up by leads can be rectified by nonlinear elements (transistor junctions, protection diodes) in an input stage and appear as a dc offset or as low-frequency noise that is not obviously related to its source.  Typical sources are hand-held radios, mobile phones, wireless networks, switching power supplies, and nearby RF test equipment.
+      </p>
+      <ul>
+        <li>Measurement and laboratory equipment is designed and tested to the EMC requirements of IEC 61326-1, which uses immunity test methods such as IEC 61000-4-3 (radiated fields) and IEC 61000-4-6 (conducted disturbances).  Immunity tests check that the instrument keeps working acceptably at specified field levels; they do not guarantee that the most sensitive ranges are unaffected at the level of their specified accuracy.</li>
+        <li>Keep transmitters, including mobile phones, away from sensitive measurements, and check readings with them switched off.</li>
+        <li>Shielded and filtered leads, ferrite cores on cables, and properly terminated shields reduce RF pickup.</li>
+        <li>Switching power supplies and LED lighting can produce broadband interference; locate them away from sensitive setups or use linear supplies.</li>
+        <li>For the most sensitive work, a shielded room (Faraday cage) removes most external fields; see <a href="grounding_shielding.html">Grounding, Shielding and Guarding</a>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="environment">
+    <h2>The Laboratory Environment</h2>
+    <div class="card">
+      <ul>
+        <li>Survey power-frequency magnetic fields at sensitive benches with a field meter, and record them.</li>
+        <li>Keep transformers, motors, uninterruptible power supplies and high-current wiring away from benches used for low-level and inductance measurements.</li>
+        <li>Use non-magnetic benches and fixtures where inductors, inductive dividers or magnetic sensors are calibrated.</li>
+        <li>Establish a policy for mobile phones and radios near sensitive measurements.</li>
+        <li>Route high-current calibration leads as twisted or coaxial pairs, away from sensitive leads.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Sources of Error</h2>
+    <div class="card">
+      <div class="tablewrap">
+      <table>
+        <tr><th>Source</th><th>Effect</th><th>Remedy</th></tr>
+        <tr><td>Lead loop in an ac field</td><td>Induced voltage, noise</td><td>Twist leads; reduce loop area; integrate over whole line cycles</td></tr>
+        <tr><td>Ground loop through power-line grounds</td><td>Circulating current; offsets and noise</td><td>Single-point grounding; isolation (see Grounding page)</td></tr>
+        <tr><td>Rectified RF</td><td>DC offset that changes when sources move</td><td>Shielding, filtering, ferrites; remove sources</td></tr>
+        <tr><td>Stray field from nearby equipment</td><td>Changed inductance or ratio; pickup</td><td>Distance, orientation, shielding</td></tr>
+        <tr><td>Magnetic materials near inductive standards</td><td>Changed value</td><td>Non-magnetic fixtures; defined position</td></tr>
+        <tr><td>Trapped flux in superconducting circuits</td><td>Loss of quantized steps</td><td>Magnetic shields; thermal cycling</td></tr>
+        <tr><td>Residual magnetization of cores and probes</td><td>Offset and ratio errors</td><td>Demagnetize; zero before use</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Measurement Procedure</h2>
+    <div class="card">
+      <h3>Checking a setup for interference</h3>
+      <ol>
+        <li>With the source of the measured quantity set to zero (or replaced by a short), observe the reading and its noise.</li>
+        <li>Move the leads, change their routing, and twist them; a change in the reading shows magnetic pickup.</li>
+        <li>Switch off or move nearby equipment one item at a time, including phones and switching supplies.</li>
+        <li>Change the integration time or line-frequency setting of the meter; a strong dependence shows power-line interference.</li>
+        <li>Reverse the measured quantity (for example the current in a resistance measurement); interference that does not reverse is removed by the reversal, but its noise remains.</li>
+        <li>Record the interference level as part of the uncertainty evaluation.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li>Twisted-pair and coaxial leads, kept as short as practical.</li>
+        <li>A magnetic field meter for surveying the laboratory.</li>
+        <li>Magnetic shields and procedures for superconducting standards.</li>
+        <li>Non-magnetic fixtures for inductance and magnetic-sensor calibrations.</li>
+        <li>Documented checks for interference in low-level procedures.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="uncertainty">
+    <h2>Uncertainty</h2>
+    <div class="card">
+      <p>
+        Interference is rarely corrected; it is reduced as far as practical, and the remainder is evaluated from the zero checks above and included in the budget, usually as a rectangular distribution with a half-width equal to the largest observed effect, or as part of the Type A scatter (see <a href="uncertainty.html">Measurement Uncertainty</a>).
+      </p>
+      <h3>Example</h3>
+      <p>
+        Measuring a 10 mV signal, a zero check with the leads in their measurement position shows readings within ±0.2 µV that change when nearby equipment is switched.  The interference contribution is then a rectangular distribution with half-width 0.2 µV, or 20 µV/V of the signal, giving a standard uncertainty of about 12 µV/V.  Twisting the leads and moving a power supply reduced it to ±0.02 µV in this example, about 1.2 µV/V.  The values are illustrative.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="traceability">
+    <h2>Traceability</h2>
+    <div class="card">
+      <ol>
+        <li>Magnetic field meters used for surveys are calibrated in a known field, for example inside a Helmholtz coil whose field is calculated from its dimensions and a measured current.</li>
+        <li>Interference itself is not corrected from a traceable value; its effect is bounded by measurement in the uncertainty budget.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History</h2>
+    <div class="card">
+      <p>
+        Michael Faraday discovered electromagnetic induction in 1831, and he demonstrated electrostatic shielding with a conducting enclosure in 1836.  Telephone engineers in the late 19th century reduced interference from power and telegraph lines by using twisted pairs and balanced circuits.  High-permeability nickel-iron alloys for magnetic shielding were developed in the 1920s.  Electromagnetic compatibility became a formal discipline in the second half of the 20th century, with international immunity and emission standards for measurement equipment, such as IEC 61326, developed from the 1990s.  The development of superconducting standards from the 1970s onward made magnetic shielding and flux trapping part of everyday metrology at national laboratories.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1831</td><td>Electromagnetic induction (Faraday)</td></tr>
+        <tr><td>1836</td><td>Faraday's conducting enclosure (shielding)</td></tr>
+        <tr><td>Late 1800s</td><td>Twisted pairs and balanced lines in telephony</td></tr>
+        <tr><td>1920s</td><td>High-permeability alloys for magnetic shielding</td></tr>
+        <tr><td>1970s – 1980s</td><td>Superconducting voltage standards and current comparators at national laboratories</td></tr>
+        <tr><td>1990s – present</td><td>EMC standards for measurement and laboratory equipment (IEC 61326)</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Magnetic flux density \(B\)</td><td>Measured in tesla (T); 1 µT = 10 mG.</td></tr>
+        <tr><td>EMI, EMC</td><td>Electromagnetic interference; electromagnetic compatibility.</td></tr>
+        <tr><td>Normal-mode rejection</td><td>Rejection of interference appearing in series with the signal, usually at the power-line frequency.</td></tr>
+        <tr><td>Trapped flux</td><td>Magnetic flux held in a superconducting circuit after it has cooled through its transition.</td></tr>
+        <tr><td>Degauss</td><td>Remove residual magnetization by applying a decaying alternating field.</td></tr>
+        <tr><td>Helmholtz coil</td><td>A pair of coils that produce a nearly uniform, calculable field.</td></tr>
+      </table>
+      <h3>References</h3>
+      <ul>
+        <li>H. W. Ott, <em>Electromagnetic Compatibility Engineering</em>, Wiley, 2009.</li>
+        <li>R. Morrison, <em>Grounding and Shielding: Circuits and Interference</em>, 6th ed., Wiley/IEEE Press, 2016.</li>
+        <li>Keithley Instruments, <em>Low Level Measurements Handbook</em>, 7th ed., Tektronix, 2014.</li>
+        <li>NOAA National Centers for Environmental Information, Geomagnetism frequently asked questions.</li>
+        <li>IEC 61326-1, <em>Electrical equipment for measurement, control and laboratory use — EMC requirements — Part 1: General requirements</em>.</li>
+        <li>IEC 61000-4-3, <em>Electromagnetic compatibility — Testing and measurement techniques — Radiated, radio-frequency, electromagnetic field immunity test</em>.</li>
+        <li>JCGM 100:2008, <em>Guide to the expression of uncertainty in measurement</em> (GUM).</li>
+      </ul>
+      <div class="note">
+        The numerical values on this page are typical orders of magnitude for educational purposes.  Always consult the specifications of the particular devices, and verify the references against the originals.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Magnetic pickup calculator
+    (function () {
+      function val(id) { return parseFloat(document.getElementById(id).value); }
+      function fmtV(v) {
+        var a = Math.abs(v);
+        if (a >= 1) return v.toPrecision(3) + " V";
+        if (a >= 1e-3) return (v * 1e3).toPrecision(3) + " mV";
+        if (a >= 1e-6) return (v * 1e6).toPrecision(3) + " µV";
+        return (v * 1e9).toPrecision(3) + " nV";
+      }
+      function calc() {
+        var b = val("mg_b") * 1e-6, f = val("mg_f"), a = val("mg_a") * 1e-4, i = val("mg_i"), r = val("mg_r") * 1e-2;
+        var out = document.getElementById("mg_out"), s = [];
+        if (b >= 0 && f > 0 && a > 0) s.push("Induced voltage in the loop = 2πfBA = " + fmtV(2 * Math.PI * f * b * a) + " rms");
+        if (i > 0 && r > 0) {
+          var bc = 4e-7 * Math.PI * i / (2 * Math.PI * r);
+          s.push("Field from the conductor = " + (bc * 1e6).toPrecision(3) + " µT;  induced voltage in the loop at " + f + " Hz = " + fmtV(2 * Math.PI * f * bc * a) + " rms");
+        }
+        out.innerHTML = s.length ? s.join("<br />") : "Enter positive values.";
+      }
+      ["mg_b", "mg_f", "mg_a", "mg_i", "mg_r"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+  <script>
+/* calcplot.js: small SVG plotting helper for the metrology calculators.
+   CalcPlot.xy(id, opts)        line plot (linear or log axes) with reference lines, markers and hover readout
+   CalcPlot.bars(id, opts)      horizontal bar chart with hover readout
+   CalcPlot.intervals(id, opts) values with ± intervals on a common axis (comparisons, tolerances)
+   Each call redraws the plot inside the element with the given id. */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var C = { s: ["#257de0", "#f47230", "#00b894"], ink: "#333", ink2: "#555", grid: "#e6ebf1", axis: "#333", ref: "#666", surf: "#fff", border: "#c8d1dc" };
+  var DASH = ["", "7 4", "2 3"];
+  var W = 560, H = 270, L = 66, R = 540, T = 16, B = 222;
+
+  function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; return e; }
+  function sup(n) { return "10" + String(n).replace(/-/g, "⁻").replace(/\d/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; }); }
+  function fmt(v) { if (!isFinite(v)) return "–"; var a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e5)) { var e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e); return (+m.toPrecision(3)) + "×" + sup(e); } return (+v.toPrecision(3)) + ""; }
+  function nice(lo, hi, n) {
+    if (hi === lo) { hi = lo + 1; lo = lo - 1; }
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+    var t0 = Math.floor(lo / step) * step, t1 = Math.ceil(hi / step) * step, ticks = [];
+    for (var t = t0; t <= t1 + step / 2; t += step) ticks.push(Math.abs(t) < step * 1e-9 ? 0 : t);
+    return { lo: t0, hi: t1, ticks: ticks };
+  }
+  function axis(a, lo, hi) {
+    if (a.log) {
+      var dlo = Math.floor(Math.log10(lo)), dhi = Math.ceil(Math.log10(hi)); if (dhi - dlo < 1) dhi = dlo + 1;
+      var st = Math.max(1, Math.ceil((dhi - dlo) / 7)), ticks = [];
+      for (var d = dlo; d <= dhi; d += st) ticks.push(Math.pow(10, d));
+      return { lo: Math.pow(10, dlo), hi: Math.pow(10, dhi), ticks: ticks, lab: function (v) { return sup(Math.round(Math.log10(v))); } };
+    }
+    var nn = nice(lo, hi, 5); nn.lab = function (v) { return a.tickfmt ? a.tickfmt(v) : fmt(v); }; return nn;
+  }
+  function frame(id, h) {
+    var box = document.getElementById(id); if (!box) return null;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + (h || H), role: "img", style: "width:100%;max-width:" + W + "px;background:" + C.surf + ";border:1px solid #d5dde8;border-radius:6px;margin-top:8px;display:block;font-family:inherit" });
+    box.appendChild(svg); return { box: box, svg: svg };
+  }
+  function caption(box, txt) { if (txt) { var d = document.createElement("div"); d.style.cssText = "font-size:0.85rem;color:" + C.ink2 + ";margin-top:4px;font-weight:normal"; d.innerHTML = txt; box.appendChild(d); } }
+  function tooltip(svg) {
+    var g = el("g", { visibility: "hidden", "pointer-events": "none" }), bg = el("rect", { rx: 4, fill: C.surf, stroke: C.border }), lines = [];
+    g.appendChild(bg); svg.appendChild(g);
+    return {
+      show: function (x, y, rows, xmax, ymin, ymax) {
+        while (lines.length) g.removeChild(lines.pop());
+        var w = 0; rows.forEach(function (r, i) { var t = el("text", { "font-size": 10.5, fill: C.ink }, r); g.appendChild(t); lines.push(t); w = Math.max(w, r.length * 5.9 + 14); });
+        var h = rows.length * 14 + 8, tx = x + 10 + w > xmax ? x - 10 - w : x + 10, ty = Math.min(Math.max(y - h - 6, ymin), ymax - h);
+        bg.setAttribute("x", tx); bg.setAttribute("y", ty); bg.setAttribute("width", w); bg.setAttribute("height", h);
+        lines.forEach(function (t, i) { t.setAttribute("x", tx + 7); t.setAttribute("y", ty + 15 + i * 14); });
+        g.setAttribute("visibility", "visible");
+      },
+      hide: function () { g.setAttribute("visibility", "hidden"); }
+    };
+  }
+  function svgPt(svg, ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+
+  function xy(id, o) {
+    var f = frame(id); if (!f) return; var svg = f.svg;
+    var xa = o.x, ya = o.y, ser = o.series || [], N = 160;
+    var xmin = xa.min, xmax = xa.max;
+    function xsamp(i) { return xa.log ? xmin * Math.pow(xmax / xmin, i / N) : xmin + (xmax - xmin) * i / N; }
+    // evaluate series
+    var data = ser.map(function (s) {
+      var pts = s.pts ? s.pts.slice() : []; if (s.f) for (var i = 0; i <= N; i++) { var x = xsamp(i); pts.push([x, s.f(x)]); }
+      return pts.filter(function (p) { return isFinite(p[0]) && isFinite(p[1]) && (!ya.log || p[1] > 0) && (!xa.log || p[0] > 0); });
+    });
+    var ys = []; data.forEach(function (d) { d.forEach(function (p) { if (p[0] >= xmin && p[0] <= xmax) ys.push(p[1]); }); });
+    (o.hlines || []).forEach(function (h) { if (isFinite(h.y) && (!ya.log || h.y > 0)) ys.push(h.y); });
+    (o.points || []).forEach(function (p) { if (isFinite(p.y) && (!ya.log || p.y > 0)) ys.push(p.y); });
+    if (!ys.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var ylo = ya.min !== undefined ? ya.min : Math.min.apply(null, ys), yhi = ya.max !== undefined ? ya.max : Math.max.apply(null, ys);
+    if (ya.log && ya.span) ylo = Math.max(ylo, yhi / ya.span);
+    if (!ya.log && ya.zero) { ylo = Math.min(0, ylo); yhi = Math.max(0, yhi); }
+    if (!ya.log && ylo === yhi) { ylo -= Math.abs(ylo) * 0.1 || 1; yhi += Math.abs(yhi) * 0.1 || 1; }
+    var yx = axis(ya, ylo, yhi), xx = xa.log ? axis(xa, xmin, xmax) : nice(xmin, xmax, 6);
+    if (!xa.log) { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin - 1e-12 && t <= xmax + 1e-12; }); xx.lab = function (v) { return xa.tickfmt ? xa.tickfmt(v) : fmt(v); }; }
+    else { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin * 0.999 && t <= xmax * 1.001; }); }
+    function tr(a, v, lo, hi, p0, p1) { var u = a.log ? (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) : (v - lo) / (hi - lo); return p0 + u * (p1 - p0); }
+    function X(v) { return tr(xa, v, xx.lo, xx.hi, L, R); }
+    function Y(v) { return tr(ya, v, yx.lo, yx.hi, B, T); }
+    function clipY(v) { return Math.max(T - 2, Math.min(B + 2, v)); }
+    svg.setAttribute("aria-label", (o.title || "Plot") + ": " + ya.label + " against " + xa.label);
+    // grid and axes
+    yx.ticks.forEach(function (t) { var y = Y(t); svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.grid })); svg.appendChild(el("text", { x: L - 6, y: y + 3.5, "font-size": 10, "text-anchor": "end", fill: C.ink2 }, yx.lab(t))); });
+    xx.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: B + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, xx.lab(t))); });
+    svg.appendChild(el("line", { x1: L, x2: R, y1: B, y2: B, stroke: C.axis }));
+    svg.appendChild(el("line", { x1: L, x2: L, y1: T, y2: B, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (L + R) / 2, y: B + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, xa.label));
+    svg.appendChild(el("text", { x: 13, y: (T + B) / 2, "font-size": 11, "text-anchor": "middle", fill: C.ink, transform: "rotate(-90 13 " + (T + B) / 2 + ")" }, ya.label));
+    var clipId = id + "_clip", defs = el("defs"), cp = el("clipPath", { id: clipId }); cp.appendChild(el("rect", { x: L, y: T, width: R - L, height: B - T })); defs.appendChild(cp); svg.appendChild(defs);
+    var plotG = el("g", { "clip-path": "url(#" + clipId + ")" }); svg.appendChild(plotG);
+    (o.bands || []).forEach(function (b) { var y1 = clipY(Y(b.y1)), y2 = clipY(Y(b.y2)); plotG.appendChild(el("rect", { x: L, y: Math.min(y1, y2), width: R - L, height: Math.abs(y2 - y1), fill: b.fill || "#eef3f9" })); });
+    (o.hlines || []).forEach(function (h) {
+      if (!isFinite(h.y) || (ya.log && h.y <= 0)) return; var y = Y(h.y); if (y < T - 1 || y > B + 1) return;
+      plotG.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": h.dash || "6 4" }));
+      if (h.label) svg.appendChild(el("text", { x: h.left ? L + 4 : R - 4, y: h.below ? y + 12 : y - 5, "font-size": 10, "text-anchor": h.left ? "start" : "end", fill: C.ink }, h.label));
+    });
+    (o.vlines || []).forEach(function (v) {
+      if (!isFinite(v.x) || v.x < xmin || v.x > xmax) return; var x = X(v.x);
+      plotG.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": v.dash || "6 4" }));
+      if (v.label) svg.appendChild(el("text", { x: v.right === false ? x - 4 : x + 4, y: T + 11 + (v.row || 0) * 12, "font-size": 10, "text-anchor": v.right === false ? "end" : "start", fill: C.ink }, v.label));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!d.length || s.noline) return;
+      var dd = "", pen = false;
+      d.forEach(function (p) { var y = Y(p[1]); if (!isFinite(y)) { pen = false; return; } dd += (pen ? "L" : "M") + X(p[0]).toFixed(1) + "," + y.toFixed(1); pen = true; });
+      var da = s.dash !== undefined ? s.dash : DASH[k % 3], pathAt = { d: dd, fill: "none", stroke: col, "stroke-width": s.markers ? 1.25 : 2, "stroke-linejoin": "round" };
+      if (da) pathAt["stroke-dasharray"] = da; plotG.appendChild(el("path", pathAt));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!s.markers) return;
+      d.forEach(function (p) { if (p[0] < xmin || p[0] > xmax) return; var fl = s.flag && s.flag(p); plotG.appendChild(el("circle", { cx: X(p[0]), cy: clipY(Y(p[1])), r: fl ? 5 : 4, fill: fl ? "#ec4647" : col, stroke: C.surf, "stroke-width": 1.5 })); });
+    });
+    // direct labels for series when more than one
+    if (ser.length > 1) ser.forEach(function (s, k) {
+      if (!s.label || s.nolabel) return; var d = data[k]; var at = s.labelAt !== undefined ? s.labelAt : 0.85;
+      var tx = xa.log ? xmin * Math.pow(xmax / xmin, at) : xmin + (xmax - xmin) * at, best = null;
+      d.forEach(function (p) { if (!best || Math.abs(X(p[0]) - X(tx)) < Math.abs(X(best[0]) - X(tx))) best = p; });
+      if (!best) return; var y = Y(best[1]); if (y < T || y > B) return;
+      svg.appendChild(el("text", { x: X(best[0]), y: y + (s.labelBelow ? 14 : -7), "font-size": 10.5, "text-anchor": "middle", fill: C.ink, "font-weight": 600 }, s.label));
+    });
+    (o.points || []).forEach(function (p) {
+      if (!isFinite(p.x) || !isFinite(p.y) || p.x < xmin || p.x > xmax) return; var x = X(p.x), y = Y(p.y); if (y < T - 1 || y > B + 1) return;
+      svg.appendChild(el("circle", { cx: x, cy: y, r: 5, fill: p.open ? C.surf : C.s[0], stroke: p.open ? C.s[0] : C.surf, "stroke-width": 2 }));
+      if (p.label) svg.appendChild(el("text", { x: p.left ? x - 9 : x + 9, y: p.above ? y - 8 : y + 15, "font-size": 10, "text-anchor": p.left ? "end" : "start", fill: C.ink }, p.label));
+    });
+    // hover
+    var vl = el("line", { y1: T, y2: B, stroke: "#999", visibility: "hidden" }); svg.appendChild(vl);
+    var dots = ser.map(function (s, k) { var c = el("circle", { r: 4, fill: C.s[k % 3], stroke: C.surf, "stroke-width": 1.5, visibility: "hidden" }); svg.appendChild(c); return c; });
+    var tip = tooltip(svg), hit = el("rect", { x: L, y: T, width: R - L, height: B - T, fill: "transparent" }); svg.appendChild(hit);
+    var xf = xa.fmt || fmt, yf = ya.fmt || fmt;
+    hit.addEventListener("mousemove", function (ev) {
+      var p = svgPt(svg, ev), u = (p.x - L) / (R - L), x = xa.log ? xmin * Math.pow(xmax / xmin, u) : xmin + (xmax - xmin) * u;
+      var rows = [(xa.name || xa.label) + ": " + xf(x)], anyY = null, snapX = x, discrete = ser.length && ser[0].pts && !ser[0].f;
+      if (discrete) { var best = null; data[0].forEach(function (q) { if (!best || Math.abs(X(q[0]) - p.x) < Math.abs(X(best[0]) - p.x)) best = q; }); if (best) { snapX = best[0]; rows[0] = (xa.name || xa.label) + ": " + xf(snapX); } }
+      ser.forEach(function (s, k) {
+        var yv = null;
+        if (s.f) yv = s.f(snapX); else { var b = null; data[k].forEach(function (q) { if (!b || Math.abs(q[0] - snapX) < Math.abs(b[0] - snapX)) b = q; }); if (b && Math.abs(X(b[0]) - X(snapX)) < 6) yv = b[1]; }
+        var ok = yv !== null && isFinite(yv) && (!ya.log || yv > 0);
+        if (ok) { var yy = Y(yv); if (yy >= T && yy <= B) { dots[k].setAttribute("cx", X(snapX)); dots[k].setAttribute("cy", yy); dots[k].setAttribute("visibility", "visible"); anyY = anyY === null ? yy : anyY; } else dots[k].setAttribute("visibility", "hidden"); rows.push((s.label || ya.name || ya.label) + ": " + yf(yv)); }
+        else dots[k].setAttribute("visibility", "hidden");
+      });
+      if (o.extraTip) o.extraTip(snapX).forEach(function (r) { rows.push(r); });
+      vl.setAttribute("x1", X(snapX)); vl.setAttribute("x2", X(snapX)); vl.setAttribute("visibility", "visible");
+      tip.show(X(snapX), anyY === null ? (T + B) / 2 : anyY, rows, R, T, B);
+    });
+    hit.addEventListener("mouseleave", function () { vl.setAttribute("visibility", "hidden"); dots.forEach(function (d) { d.setAttribute("visibility", "hidden"); }); tip.hide(); });
+    caption(f.box, o.caption);
+  }
+
+  function bars(id, o) {
+    var items = o.items.filter(function (it) { return isFinite(it.value) && (!o.log || it.value > 0); });
+    var rowH = 26, h = T + items.length * rowH + 46, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 170;
+    if (!items.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var vals = items.map(function (it) { return it.value; }); (o.refs || []).forEach(function (r) { vals.push(r.value); });
+    var lo = o.log ? Math.min.apply(null, vals) : Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals);
+    var ax = axis({ log: o.log, tickfmt: o.tickfmt }, lo, hi); if (o.log && o.span) ax = axis({ log: true }, Math.max(lo, hi / o.span), hi);
+    var bot = T + items.length * rowH;
+    var RB = R - 58; function X(v) { var u = o.log ? (Math.log10(Math.max(v, ax.lo)) - Math.log10(ax.lo)) / (Math.log10(ax.hi) - Math.log10(ax.lo)) : (v - ax.lo) / (ax.hi - ax.lo); return LB + u * (RB - LB); }
+    svg.setAttribute("aria-label", (o.title || "Bar chart") + ": " + (o.label || ""));
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, ax.lab(t))); });
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    var tip, vf = o.fmt || fmt, x0 = X(o.log ? ax.lo : 0);
+    items.forEach(function (it, i) {
+      var y = T + i * rowH, x1 = X(it.value), col = it.color || C.s[0];
+      svg.appendChild(el("text", { x: LB - 8, y: y + rowH / 2 + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      var bx = Math.min(x0, x1), bw = Math.max(1, Math.abs(x1 - x0));
+      svg.appendChild(el("rect", { x: bx, y: y + 5, width: bw, height: rowH - 10, rx: 3, fill: col }));
+      if (o.valueLabels !== false) svg.appendChild(el("text", { x: Math.max(x0, x1) + 5, y: y + rowH / 2 + 4, "font-size": 10, fill: C.ink }, vf(it.value)));
+      var hit = el("rect", { x: LB, y: y, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(Math.max(x0, x1), y + rowH / 2, [it.label + ": " + vf(it.value)].concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    svg.appendChild(el("line", { x1: x0, x2: x0, y1: T - 4, y2: bot, stroke: C.axis }));
+    (o.refs || []).forEach(function (r) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + 4, y: T + 6, "font-size": 10, fill: C.ink }, r.label)); });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function intervals(id, o) {
+    var items = o.items, rowH = 34, h = T + items.length * rowH + 50, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 150;
+    var vals = []; items.forEach(function (it) { vals.push(it.value - (it.lo !== undefined ? it.lo : it.U || 0), it.value + (it.hi !== undefined ? it.hi : it.U || 0)); });
+    (o.refs || []).forEach(function (r) { vals.push(r.value); }); vals = vals.filter(isFinite);
+    if (!vals.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.01 || 1;
+    var ax = nice(lo - pad, hi + pad, 5), bot = T + 14 + items.length * rowH;
+    function X(v) { return LB + (v - ax.lo) / (ax.hi - ax.lo) * (R - LB); }
+    var tf = o.tickfmt || fmt, vf = o.fmt || fmt, tip;
+    svg.setAttribute("aria-label", (o.title || "Interval chart") + ": " + (o.label || ""));
+    (o.bands || []).forEach(function (b) { svg.appendChild(el("rect", { x: X(b.from), y: T, width: Math.max(0, X(b.to) - X(b.from)), height: bot - T, fill: b.fill || "#eef3f9" })); if (b.label) svg.appendChild(el("text", { x: (X(b.from) + X(b.to)) / 2, y: bot - 4, "font-size": 9.5, "text-anchor": "middle", fill: C.ink2 }, b.label)); });
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, tf(t))); });
+    svg.appendChild(el("line", { x1: LB, x2: R, y1: bot, y2: bot, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    (o.refs || []).forEach(function (r, i) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + (r.left ? -4 : 4), y: T + 9 + (r.row || 0) * 11, "font-size": 9.5, "text-anchor": r.left ? "end" : "start", fill: C.ink }, r.label)); });
+    items.forEach(function (it, i) {
+      var y = T + 14 + i * rowH + rowH / 2, col = it.color || C.s[i % 3], a = it.value - (it.lo !== undefined ? it.lo : it.U || 0), b = it.value + (it.hi !== undefined ? it.hi : it.U || 0);
+      svg.appendChild(el("text", { x: LB - 8, y: y + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      if (b > a) { svg.appendChild(el("line", { x1: X(a), x2: X(b), y1: y, y2: y, stroke: col, "stroke-width": 2 })); [a, b].forEach(function (v) { svg.appendChild(el("line", { x1: X(v), x2: X(v), y1: y - 6, y2: y + 6, stroke: col, "stroke-width": 2 })); }); }
+      svg.appendChild(el("circle", { cx: X(it.value), cy: y, r: 5, fill: col, stroke: C.surf, "stroke-width": 1.5 }));
+      var hit = el("rect", { x: LB, y: y - rowH / 2, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(X(it.value), y, [it.label + ": " + vf(it.value)].concat(b > a ? ["interval " + vf(a) + " to " + vf(b)] : []).concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function hook(ids, fn) {
+    function run() { try { fn(); } catch (e) { if (window.console) console.error(e); } }
+    ids.forEach(function (id) { var e = document.getElementById(id); if (e) { e.addEventListener("input", run); e.addEventListener("change", run); } });
+    run();
+  }
+  function val(id) { var e = document.getElementById(id); return e ? parseFloat(e.value) : NaN; }
+  window.CalcPlot = { xy: xy, bars: bars, intervals: intervals, fmt: fmt, hook: hook, val: val };
+})();
+  </script>
+  <script>
+CalcPlot.hook(["mg_b", "mg_f", "mg_a", "mg_i", "mg_r"], function () {
+  var b = CalcPlot.val("mg_b") * 1e-6, f = CalcPlot.val("mg_f"), a = CalcPlot.val("mg_a") * 1e-4, i = CalcPlot.val("mg_i"), r = CalcPlot.val("mg_r");
+  if (!(f > 0 && a > 0 && i > 0 && r > 0)) return;
+  function vind(rc) { return 2 * Math.PI * f * (2e-7 * i / (rc * 1e-2)) * a * 1e6; }
+  var h = b > 0 ? [{ y: 2 * Math.PI * f * b * a * 1e6, label: "Uniform field " + CalcPlot.fmt(b * 1e6) + " µT", left: true, below: true }] : [];
+  CalcPlot.xy("mg_plot", { title: "Pickup against distance from a conductor",
+    x: { min: 0.5, max: 1000, log: true, label: "Distance from the conductor (cm)", name: "r (cm)" },
+    y: { log: true, span: 1e6, label: "Induced voltage in the loop (µV rms)", name: "V (µV rms)" },
+    series: [{ f: vind }], hlines: h, points: [{ x: r, y: vind(r), open: true, label: r + " cm", above: true }],
+    caption: "Field of a long straight conductor (B = µ₀I/2πr) through the loop area entered.  Doubling the distance halves the pickup.  Dashed line: pickup from the uniform field entered above." });
+});
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

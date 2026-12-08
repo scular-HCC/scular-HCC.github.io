@@ -1,0 +1,610 @@
+---
+footer: "Laser Safety in the Metrology Lab — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laser Safety in the Metrology Lab</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input, .calc select { width: 10em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Laser Safety in the Metrology Lab</h2>
+    <div class="card">
+      <p>
+        Lasers appear in electrical metrology labs more and more: tunable and swept lasers for optical resonator measurements, broadband sources and interrogators for fiber Bragg gratings (FBGs), fiber-coupled sources for photonic temperature and thermal-converter sensors, HeNe and diode lasers for alignment, and the lasers inside optical frequency combs and distance meters.  Most of these work at low power and inside fiber, but the beam is often invisible, and a few minutes of carelessness with a connector, a microscope or an amplifier can injure an eye.  This page covers the hazards, laser classes, controls, and a dedicated section on <a href="#fiber1550">1550 nm fiber-coupled systems</a> such as the FBG and fiber-resonator thermal converters described on <a href="optical.html#sensor">Optical and Fiber Optic</a>.
+      </p>
+      <div class="tip">
+        <strong>Three rules.</strong>  (1) Know the class and wavelength of every source on the bench, and treat invisible beams as on unless proved off.  (2) Never look into a fiber end, connector or beam, and never use a magnifier or direct-view microscope on a fiber that might be lit.  (3) Turn the source off or block it before making or breaking a connection, and cap every open port.
+      </div>
+      <div class="note">
+        <strong>Scope.</strong>  This page is an introduction for education.  Your organization's laser safety program, its Laser Safety Officer (LSO), the product's manual and the standards (IEC 60825, ANSI Z136) govern.  Numerical limits quoted here are for illustration; use the current standards for any hazard evaluation.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#devices">Lasers in the Lab</a></li>
+        <li><a href="#concepts">How Lasers Injure</a></li>
+        <li><a href="#classes">Laser Classes</a></li>
+        <li><a href="#mpe">Exposure Limits and Optical Density</a></li>
+        <li><a href="#fiber1550">1550 nm and Fiber-Coupled Systems</a></li>
+        <li><a href="#fbgtc">Example: Fiber-Coupled FBG Thermal Converter</a></li>
+        <li><a href="#controls">Controls</a></li>
+        <li><a href="#errors">Common Mistakes</a></li>
+        <li><a href="#procedure">Safe Work Practices</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Lasers in the Lab</h2>
+    <div class="card">
+      <table>
+        <tr><th>Source</th><th>Typical wavelength</th><th>Notes</th></tr>
+        <tr><td>Tunable and swept external-cavity lasers</td><td>1260 nm – 1640 nm bands, often around 1550 nm</td><td>Fiber-coupled; used to sweep resonators and FBGs</td></tr>
+        <tr><td>Broadband sources (SLED, ASE)</td><td>Around 1310 nm or 1550 nm</td><td>Used with spectrometers and FBG interrogators; ASE sources are based on erbium-doped fiber</td></tr>
+        <tr><td>DFB lasers</td><td>1310 nm, 1550 nm</td><td>Fixed wavelength, fiber-coupled</td></tr>
+        <tr><td>Erbium-doped fiber amplifiers (EDFA)</td><td>Output around 1550 nm; pumped at 980 nm or 1480 nm</td><td>Raise the power of a source, sometimes to well above the levels of the source alone</td></tr>
+        <tr><td>Visual fault locators</td><td>Red, about 635 nm – 650 nm</td><td>Visible light injected into fiber to find breaks</td></tr>
+        <tr><td>HeNe and diode alignment lasers</td><td>633 nm, 532 nm, 650 nm</td><td>Free beams; visible</td></tr>
+        <tr><td>Frequency combs, laser trackers and interferometers</td><td>Various</td><td>Check each product's class and label</td></tr>
+      </table>
+      <p>
+        Optical power meters and their calibration are covered on <a href="optical.html">Optical and Fiber Optic</a>.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>How Lasers Injure</h2>
+    <div class="card">
+      <p>
+        Injury depends on wavelength, power or energy, exposure time, and the size of the beam where it meets the eye or skin.
+      </p>
+      <ul>
+        <li><strong>Retinal hazard region, about 400 nm to 1400 nm.</strong>  Visible and near-infrared light passes through the front of the eye and is focused onto the retina, which concentrates the irradiance enormously (by a factor often quoted as up to about 100,000).  A small, collimated beam is therefore the most dangerous case.  In the near infrared (for example 850 nm, 980 nm, 1064 nm and 1310 nm) the beam is invisible, so the blink reflex gives no protection.</li>
+        <li><strong>Beyond about 1400 nm</strong> (including 1550 nm), light is absorbed in the cornea, lens and fluids at the front of the eye and does not reach the retina.  The hazard is heating of the cornea and lens, and of the skin.  Allowed exposures are much higher than in the retinal hazard region, which is why 1550 nm is often called "eye-safer."  It is not harmless: at high enough power it burns.</li>
+        <li><strong>Ultraviolet</strong> causes photochemical damage to the cornea and lens and to skin.</li>
+        <li><strong>Non-beam hazards</strong> often cause more injuries than the beam: electrical hazards in laser power supplies, fire, fumes from materials struck by a high-power beam, and, for fiber work, glass slivers from cleaving.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="classes">
+    <h2>Laser Classes</h2>
+    <div class="card">
+      <p>
+        Laser products are classified by the accessible emission under IEC 60825-1 (current edition 2014).  In the U.S., the FDA's Center for Devices and Radiological Health regulates laser products under 21 CFR 1040.10 and, under Laser Notice 56 (2019), accepts classification to IEC 60825-1 Ed. 3; older U.S. products may be labelled with Roman numerals (I, II, IIIa, IIIb, IV).
+      </p>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Class</th><th>Meaning (summary)</th></tr>
+        <tr><td>1</td><td>Safe under reasonably foreseeable conditions, including viewing with optical instruments.  Many products are Class 1 because a higher-class laser is fully enclosed.</td></tr>
+        <tr><td>1C</td><td>Intended for contact application to skin or tissue (added in 2014); not relevant to most metrology labs.</td></tr>
+        <tr><td>1M</td><td>Safe for the naked eye, but possibly hazardous if viewed with magnifying or collecting optics.  Diverging beams, such as the light from a fiber end, are often in this class.</td></tr>
+        <tr><td>2</td><td>Visible, low power (1 mW for continuous visible beams); eye protection normally provided by aversion responses such as blinking.</td></tr>
+        <tr><td>2M</td><td>Visible; like Class 2 for the naked eye but possibly hazardous with optics.</td></tr>
+        <tr><td>3R</td><td>Up to five times the Class 1 limit (invisible) or Class 2 limit (visible); low but real risk of injury with direct viewing.</td></tr>
+        <tr><td>3B</td><td>Direct viewing hazardous; diffuse reflections normally not.  Upper limit for continuous beams 0.5 W.</td></tr>
+        <tr><td>4</td><td>Direct and diffuse reflections hazardous; skin and fire hazard.</td></tr>
+      </table>
+      </div>
+      <p>
+        For optical fiber communication systems, IEC 60825-2 assigns a <em>hazard level</em> (1, 1M, 2, 2M, 3R, 3B, 4) to each accessible location, such as a connector or a broken fiber, rather than classifying the whole system, and restricts which levels are allowed in unrestricted, restricted and controlled locations.  In the U.S., ANSI Z136.2 covers optical fiber communication systems.
+      </p>
+      <div class="note">
+        The class of an instrument applies to its accessible emission under the conditions in the standard.  A Class 1 interrogator connected to a fiber network, followed by an amplifier or opened up for service, may present a higher hazard at some location.  Assess the system as it is actually used.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="mpe">
+    <h2>Exposure Limits and Optical Density</h2>
+    <div class="card">
+      <p>
+        The <strong>maximum permissible exposure</strong> (MPE) is the level of laser radiation to which a person may be exposed without hazardous effect.  It depends on wavelength and exposure time and is given in ANSI Z136.1 and IEC 60825-1.  For example, for the 1.5 µm to 1.8 µm band, the ANSI Z136.1 table for the eye gives (as reproduced in regulations that adopt it):
+      </p>
+      <table>
+        <tr><th>Exposure time</th><th>MPE (eye), 1.5 µm – 1.8 µm</th></tr>
+        <tr><td>1 ns to 10 s</td><td>1.0 J/cm² (radiant exposure)</td></tr>
+        <tr><td>10 s to 30 000 s</td><td>0.1 W/cm² (irradiance)</td></tr>
+      </table>
+      <p>
+        The neighbouring 1.4 µm to 1.5 µm band has lower limits for short exposures, and the retinal hazard region has far lower limits, so check the table for the actual wavelength.  The MPE is evaluated over a specified limiting aperture, which differs between wavelength regions; see the standard.
+      </p>
+      <p>
+        <strong>Laser protective eyewear</strong> is specified by its optical density at the laser wavelength,
+      </p>
+      \[
+        OD = \log_{10}\!\left(\frac{H_0}{\text{MPE}}\right)
+      \]
+      <p>
+        where \(H_0\) is the worst-case exposure at the eye.  Eyewear must be marked for the wavelength in use; eyewear for 1064 nm or visible lasers may give little protection at 1550 nm.  For low-power, fully fiber-coupled setups, engineering controls often make eyewear unnecessary, but that decision belongs to the LSO.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="fiber1550">
+    <h2>1550 nm and Fiber-Coupled Systems</h2>
+    <div class="card">
+      <h3>What is different about fiber</h3>
+      <p>
+        In a fiber-coupled system the light is enclosed in glass, so in normal operation there is no accessible beam.  The hazard appears at <strong>open connectors, unused coupler or splitter ports, broken or cleaved fibers, and inside instruments</strong>.  Light leaving a single-mode fiber diverges: for standard single-mode fiber at 1550 nm (mode field diameter about 10 µm), the far-field half-angle to the 1/e² points is roughly
+      </p>
+      \[
+        \theta \approx \frac{\lambda}{\pi w_0} \approx \frac{1.55\ \mu\text{m}}{\pi \times 5.2\ \mu\text{m}} \approx 0.095\ \text{rad} \;(\text{about } 5.4^\circ)
+      \]
+      <p>
+        so the beam radius grows by about 1 mm for every centimetre from the end, and the irradiance falls with the square of distance.  This is why a bare fiber is often hazard level 1M: harmless to the unaided eye at normal viewing distances at low power, but dangerous if the diverging light is collected by a lens, loupe, or direct-view microscope and delivered into the eye.  Multimode fibers have a larger numerical aperture and diverge faster.
+      </p>
+      <h3>Why 1550 nm still needs care</h3>
+      <ul>
+        <li><strong>Invisible.</strong>  There is no visual warning that the fiber is lit; infrared cards or viewers, or a power meter, are needed to check.</li>
+        <li><strong>Power can be high.</strong>  Tunable lasers and ASE sources are usually milliwatts, but EDFAs and fiber lasers can deliver hundreds of milliwatts or more into a single fiber.</li>
+        <li><strong>Other wavelengths share the fiber.</strong>  1310 nm sources, 980 nm pump light inside amplifiers, and visual fault locators are in the retinal hazard region.  A "1550 nm system" may not be only 1550 nm.</li>
+        <li><strong>Connector damage and fire.</strong>  At high power, dirt on a connector end face can absorb light and burn, damaging the connector, and at powers on the order of a watt or more in standard fiber a self-propagating "fiber fuse" can destroy the fiber back toward the source.  High-power fiber can ignite material if it breaks.</li>
+        <li><strong>Glass slivers.</strong>  Cleaved fiber fragments are nearly invisible and easily penetrate skin or eyes.  Collect them in a marked container, do not eat or drink at the bench, and wash hands.</li>
+      </ul>
+      <h3>Inspecting connectors safely</h3>
+      <p>
+        Connector end faces must be inspected and cleaned for good measurements, but a direct-view fiber microscope looking at a lit fiber can focus the light into the eye.  Use a <strong>video inspection probe</strong>, which puts the image on a screen, and still disconnect or turn off the source first.  Some direct-view scopes include laser filters, but manufacturers generally still say not to use them on active fibers.  IEC 61300-3-35 describes connector inspection methods.
+      </p>
+      <div class="calc" id="lscalc">
+        <strong>Light from a single-mode fiber end (simplified illustration)</strong><br />
+        <label>Optical power in the fiber (mW)</label> <input id="ls_p" type="number" value="10" step="any" /><br />
+        <label>Wavelength (nm)</label> <input id="ls_l" type="number" value="1550" step="any" /><br />
+        <label>Mode field diameter (µm)</label> <input id="ls_m" type="number" value="10.4" step="any" /><br />
+        <label>Distance from the fiber end (cm)</label> <input id="ls_z" type="number" value="1" step="any" /><br />
+        <label>Comparison irradiance (W/cm²)</label> <input id="ls_e" type="number" value="0.1" step="any" /><br />
+        <div class="out" id="ls_out"></div>
+        <div id="ls_plot"></div>
+      </div>
+      <div class="note">
+        The calculator uses a Gaussian far-field model and gives the peak (on-axis) irradiance.  The default comparison value is the ANSI Z136.1 long-exposure eye MPE for 1.5 µm – 1.8 µm quoted above; it does not apply at other wavelengths, and it does not apply when optics collect the light.  A real hazard evaluation uses the standard's apertures, exposure times and correction factors.  This is an illustration of how quickly the irradiance falls with distance, not a safety determination.
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="fbgtc">
+    <h2>Example: Fiber-Coupled FBG Thermal Converter</h2>
+    <div class="card">
+      <p>
+        In a fiber-optic thermal converter, an electrical heater warms a region whose temperature is read by an FBG or another fiber resonator, interrogated with a 1550 nm source through fiber (see <a href="optical.html#sensor">Optical and Fiber Optic</a> and <a href="ac-dcdifference.html">AC-DC Difference</a>).  Such a setup combines optical and electrical hazards, and the following points apply to it.  The actual source power and class must be taken from the equipment in use; nothing here should be read as a statement about any particular instrument.
+      </p>
+      <table>
+        <tr><th>Part of the setup</th><th>Hazard</th><th>Control</th></tr>
+        <tr><td>Source or interrogator (tunable laser, swept laser, ASE/SLED)</td><td>Light at the output connector and any open port</td><td>Check the label and manual for class and maximum output; switch off or disable emission before connecting; cap unused outputs</td></tr>
+        <tr><td>Couplers, splitters and circulators (including the split to sensing and reference resonators)</td><td>Unused or unterminated ports emit part of the source power</td><td>Terminate or cap every port; label which ports are live</td></tr>
+        <tr><td>Connectors at the converter</td><td>Light during connection and inspection</td><td>Source off while connecting; video inspection only; clean with the source off</td></tr>
+        <tr><td>Bare or cleaved fiber near the heater</td><td>Glass slivers; light from a broken fiber</td><td>Sliver container; protective jacket or tubing over bare fiber; inspect after handling</td></tr>
+        <tr><td>Optical amplifier, if used to raise the signal</td><td>Much higher power at the output and beyond</td><td>Reassess the hazard level downstream of the amplifier; interlock or lock out the amplifier when opening connections</td></tr>
+        <tr><td>Heater circuit driven by a calibrator</td><td>Electrical shock at calibrator voltages</td><td>See <a href="electrical_safety.html">Electrical Safety</a>; standby before changing connections</td></tr>
+      </table>
+      <p>
+        One advantage of an optical readout is that the fiber is an electrical insulator, so the sensing element does not need a conductive connection to the readout instrument.  It does not remove the electrical hazard at the heater input, which still carries the calibration signal.
+      </p>
+      <h3>Optical power and the measurement</h3>
+      <p>
+        Light absorbed near the sensing element also heats it.  For metrology this is an error source to keep small and constant (see <a href="optical.html">Optical and Fiber Optic</a>); for safety, the useful consequence is that sensor interrogation normally needs only modest power, and using no more power than the measurement requires reduces both the hazard and the self-heating.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="controls">
+    <h2>Controls</h2>
+    <div class="card">
+      <p>
+        Laser safety follows the usual order of controls: engineering controls first, then administrative controls, then personal protective equipment.
+      </p>
+      <ul>
+        <li><strong>Engineering:</strong> keep beams enclosed or in fiber; use beam stops and enclosures for free beams; interlocks and key switches on Class 3B and 4 sources; shutters and emission indicators; caps on unused ports; keep free beams below or above eye level.</li>
+        <li><strong>Administrative:</strong> a laser safety program with an LSO; standard operating procedures; training; controlled areas and warning signs for Class 3B and 4; an inventory of sources with their classes and wavelengths.</li>
+        <li><strong>Personal protective equipment:</strong> eyewear with the correct optical density at every wavelength present, chosen with the LSO.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Common Mistakes</h2>
+    <div class="card">
+      <div class="tablewrap">
+      <table>
+        <tr><th>Mistake</th><th>Hazard</th><th>Better practice</th></tr>
+        <tr><td>Looking into a connector to see if light is present</td><td>Eye exposure; infrared is invisible anyway</td><td>Use a power meter or infrared card</td></tr>
+        <tr><td>Direct-view microscope on a live fiber</td><td>The microscope collects and focuses the light into the eye</td><td>Video inspection probe, source off</td></tr>
+        <tr><td>Assuming "1550 nm is eye-safe"</td><td>Corneal and skin burns at high power; other wavelengths in the system</td><td>Know the power and every wavelength present</td></tr>
+        <tr><td>Open ports on couplers and splitters</td><td>Unexpected emission</td><td>Cap or terminate every port</td></tr>
+        <tr><td>Eyewear for the wrong wavelength</td><td>False sense of protection</td><td>Check the OD marking at each wavelength</td></tr>
+        <tr><td>Bypassing an interlock during alignment</td><td>Exposure to a Class 3B or 4 beam</td><td>Use an approved alignment procedure with reduced power</td></tr>
+        <tr><td>Leaving fiber scraps on the bench</td><td>Glass slivers in skin or eyes</td><td>Sliver container, clean-up after each job</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Safe Work Practices</h2>
+    <div class="card">
+      <ol>
+        <li>Identify every source on the setup: class, wavelength(s), maximum power, and where the light can be accessed.</li>
+        <li>Check with the LSO whether the setup needs a controlled area, eyewear, or a written procedure.</li>
+        <li>Turn off or disable emission before connecting, disconnecting, cleaning or inspecting connectors.</li>
+        <li>Confirm the light is off with a power meter rather than by looking.</li>
+        <li>Inspect end faces with a video probe; clean, then reinspect.</li>
+        <li>Cap all unused ports and connectors; route and secure fibers so they cannot be bent sharply or broken.</li>
+        <li>Turn the source on only when the optical path is closed; increase power only as far as the measurement needs.</li>
+        <li>Dispose of fiber scraps in a sliver container.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li><strong>ANSI Z136.1-2022</strong>, <em>Safe Use of Lasers</em>: the parent U.S. standard, with MPEs, classification-based controls and LSO duties.  OSHA refers to the Z136 series.</li>
+        <li><strong>ANSI Z136.2</strong>, <em>Safe Use of Optical Fiber Communication Systems Utilizing Laser Diode and LED Sources</em>, used together with Z136.1.  (Editions are listed as 2012 by ANSI; check the current edition.)</li>
+        <li><strong>ANSI Z136.8</strong>, <em>Safe Use of Lasers in Research, Development, or Testing</em>.</li>
+        <li><strong>IEC 60825-1:2014</strong>, <em>Safety of laser products — Part 1: Equipment classification and requirements</em>.</li>
+        <li><strong>IEC 60825-2:2021</strong>, <em>Safety of laser products — Part 2: Safety of optical fibre communication systems (OFCS)</em>.</li>
+        <li><strong>21 CFR 1040.10 and 1040.11</strong> (FDA laser product performance standard) and FDA Laser Notice 56.</li>
+        <li><strong>IEC 61300-3-35</strong>, fiber optic connector end-face visual inspection.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History</h2>
+    <div class="card">
+      <p>
+        Theodore Maiman demonstrated the first laser, a ruby laser, in 1960.  Laser safety standards followed within about a decade: ANSI Z136.1 was first published in 1973, the U.S. federal laser product performance standard took effect in 1976, and IEC 825 (later renumbered IEC 60825-1) was first published in the 1980s.  With the growth of optical fiber communication, separate guidance for fiber systems followed in ANSI Z136.2 and IEC 60825-2.  The 2014 edition of IEC 60825-1 revised the limits, and in 2019 the FDA's Laser Notice 56 allowed U.S. products to be classified under it.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1960</td><td>First laser (Maiman, ruby)</td></tr>
+        <tr><td>1973</td><td>First edition of ANSI Z136.1</td></tr>
+        <tr><td>1976</td><td>U.S. laser product performance standard (21 CFR 1040) in effect</td></tr>
+        <tr><td>1980s</td><td>IEC 825, later IEC 60825-1</td></tr>
+        <tr><td>2014</td><td>IEC 60825-1 Ed. 3, adding Class 1C</td></tr>
+        <tr><td>2019</td><td>FDA Laser Notice 56</td></tr>
+        <tr><td>2021 – 2022</td><td>IEC 60825-2:2021; ANSI Z136.1-2022</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>MPE</td><td>Maximum permissible exposure: the exposure that should not cause injury.</td></tr>
+        <tr><td>AEL</td><td>Accessible emission limit: the maximum emission allowed for a laser class.</td></tr>
+        <tr><td>Hazard level</td><td>The fiber-system counterpart of a class, assigned to each accessible location (IEC 60825-2).</td></tr>
+        <tr><td>LSO</td><td>Laser Safety Officer, with authority over the laser safety program.</td></tr>
+        <tr><td>OD</td><td>Optical density of protective eyewear, \(-\log_{10}\) of the transmittance.</td></tr>
+        <tr><td>Retinal hazard region</td><td>About 400 nm to 1400 nm, where the eye focuses light onto the retina.</td></tr>
+        <tr><td>Mode field diameter</td><td>The diameter of the light distribution in a single-mode fiber.</td></tr>
+        <tr><td>Fiber fuse</td><td>A self-propagating damage wave in a fiber carrying high optical power.</td></tr>
+      </table>
+      <h3>References</h3>
+      <ul>
+        <li>ANSI Z136.1-2022, <em>American National Standard for Safe Use of Lasers</em>, Laser Institute of America.</li>
+        <li>ANSI Z136.2, <em>Safe Use of Optical Fiber Communication Systems Utilizing Laser Diode and LED Sources</em>.</li>
+        <li>IEC 60825-1:2014, <em>Safety of laser products — Part 1: Equipment classification and requirements</em>.</li>
+        <li>IEC 60825-2:2021, <em>Safety of laser products — Part 2: Safety of optical fibre communication systems (OFCS)</em>.</li>
+        <li>U.S. FDA, 21 CFR 1040.10; Laser Notice No. 56, <em>Laser Products – Conformance with IEC 60825-1 Ed. 3 and IEC 60601-2-22 Ed. 3.1</em>, 2019.</li>
+        <li>OSHA, <em>Laser Hazards</em> (Technical Manual Section III, Chapter 6, and standards page).</li>
+        <li>IEC 61300-3-35, <em>Fibre optic interconnecting devices and passive components — Basic test and measurement procedures — Part 3-35: Examinations and measurements — Visual inspection of fibre optic connectors and fibre-stub transceivers</em>.</li>
+      </ul>
+      <div class="note">
+        This page is for education and does not replace training, your organization's laser safety program, or the standards themselves.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fiber end irradiance illustration
+    (function () {
+      function v(id) { return parseFloat(document.getElementById(id).value); }
+      function calc() {
+        var P = v("ls_p") * 1e-3, lam = v("ls_l") * 1e-9, mfd = v("ls_m") * 1e-6, z = v("ls_z") * 1e-2, E = v("ls_e"), out = document.getElementById("ls_out");
+        if (!(P > 0) || !(lam > 0) || !(mfd > 0) || !(z > 0) || !(E > 0)) { out.innerHTML = "Enter positive values."; return; }
+        var w0 = mfd / 2, th = lam / (Math.PI * w0), zr = Math.PI * w0 * w0 / lam;
+        var w = w0 * Math.sqrt(1 + (z / zr) * (z / zr));
+        var I = 2 * P / (Math.PI * w * w) / 1e4; // W/cm^2
+        var zs = Math.sqrt(2 * P / (Math.PI * E * 1e4)) / th; // distance where peak irradiance equals E (far field)
+        out.innerHTML = "Divergence half-angle ≈ " + (th * 1e3).toFixed(0) + " mrad (" + (th * 180 / Math.PI).toFixed(1) + "°);  beam radius at " + v("ls_z") + " cm ≈ " + (w * 1e3).toFixed(2) + " mm<br />" +
+          "Peak irradiance ≈ " + I.toPrecision(3) + " W/cm² " + (I > E ? "<span style='color:#b03a2e'>(above the comparison value)</span>" : "(below the comparison value)") +
+          "<br />Distance at which the peak irradiance falls to the comparison value ≈ " + (zs * 100).toPrecision(2) + " cm";
+      }
+      ["ls_p", "ls_l", "ls_m", "ls_z", "ls_e"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+  <script>
+/* calcplot.js: small SVG plotting helper for the metrology calculators.
+   CalcPlot.xy(id, opts)        line plot (linear or log axes) with reference lines, markers and hover readout
+   CalcPlot.bars(id, opts)      horizontal bar chart with hover readout
+   CalcPlot.intervals(id, opts) values with ± intervals on a common axis (comparisons, tolerances)
+   Each call redraws the plot inside the element with the given id. */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var C = { s: ["#257de0", "#f47230", "#00b894"], ink: "#333", ink2: "#555", grid: "#e6ebf1", axis: "#333", ref: "#666", surf: "#fff", border: "#c8d1dc" };
+  var DASH = ["", "7 4", "2 3"];
+  var W = 560, H = 270, L = 66, R = 540, T = 16, B = 222;
+
+  function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; return e; }
+  function sup(n) { return "10" + String(n).replace(/-/g, "⁻").replace(/\d/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; }); }
+  function fmt(v) { if (!isFinite(v)) return "–"; var a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e5)) { var e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e); return (+m.toPrecision(3)) + "×" + sup(e); } return (+v.toPrecision(3)) + ""; }
+  function nice(lo, hi, n) {
+    if (hi === lo) { hi = lo + 1; lo = lo - 1; }
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+    var t0 = Math.floor(lo / step) * step, t1 = Math.ceil(hi / step) * step, ticks = [];
+    for (var t = t0; t <= t1 + step / 2; t += step) ticks.push(Math.abs(t) < step * 1e-9 ? 0 : t);
+    return { lo: t0, hi: t1, ticks: ticks };
+  }
+  function axis(a, lo, hi) {
+    if (a.log) {
+      var dlo = Math.floor(Math.log10(lo)), dhi = Math.ceil(Math.log10(hi)); if (dhi - dlo < 1) dhi = dlo + 1;
+      var st = Math.max(1, Math.ceil((dhi - dlo) / 7)), ticks = [];
+      for (var d = dlo; d <= dhi; d += st) ticks.push(Math.pow(10, d));
+      return { lo: Math.pow(10, dlo), hi: Math.pow(10, dhi), ticks: ticks, lab: function (v) { return sup(Math.round(Math.log10(v))); } };
+    }
+    var nn = nice(lo, hi, 5); nn.lab = function (v) { return a.tickfmt ? a.tickfmt(v) : fmt(v); }; return nn;
+  }
+  function frame(id, h) {
+    var box = document.getElementById(id); if (!box) return null;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + (h || H), role: "img", style: "width:100%;max-width:" + W + "px;background:" + C.surf + ";border:1px solid #d5dde8;border-radius:6px;margin-top:8px;display:block;font-family:inherit" });
+    box.appendChild(svg); return { box: box, svg: svg };
+  }
+  function caption(box, txt) { if (txt) { var d = document.createElement("div"); d.style.cssText = "font-size:0.85rem;color:" + C.ink2 + ";margin-top:4px;font-weight:normal"; d.innerHTML = txt; box.appendChild(d); } }
+  function tooltip(svg) {
+    var g = el("g", { visibility: "hidden", "pointer-events": "none" }), bg = el("rect", { rx: 4, fill: C.surf, stroke: C.border }), lines = [];
+    g.appendChild(bg); svg.appendChild(g);
+    return {
+      show: function (x, y, rows, xmax, ymin, ymax) {
+        while (lines.length) g.removeChild(lines.pop());
+        var w = 0; rows.forEach(function (r, i) { var t = el("text", { "font-size": 10.5, fill: C.ink }, r); g.appendChild(t); lines.push(t); w = Math.max(w, r.length * 5.9 + 14); });
+        var h = rows.length * 14 + 8, tx = x + 10 + w > xmax ? x - 10 - w : x + 10, ty = Math.min(Math.max(y - h - 6, ymin), ymax - h);
+        bg.setAttribute("x", tx); bg.setAttribute("y", ty); bg.setAttribute("width", w); bg.setAttribute("height", h);
+        lines.forEach(function (t, i) { t.setAttribute("x", tx + 7); t.setAttribute("y", ty + 15 + i * 14); });
+        g.setAttribute("visibility", "visible");
+      },
+      hide: function () { g.setAttribute("visibility", "hidden"); }
+    };
+  }
+  function svgPt(svg, ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+
+  function xy(id, o) {
+    var f = frame(id); if (!f) return; var svg = f.svg;
+    var xa = o.x, ya = o.y, ser = o.series || [], N = 160;
+    var xmin = xa.min, xmax = xa.max;
+    function xsamp(i) { return xa.log ? xmin * Math.pow(xmax / xmin, i / N) : xmin + (xmax - xmin) * i / N; }
+    // evaluate series
+    var data = ser.map(function (s) {
+      var pts = s.pts ? s.pts.slice() : []; if (s.f) for (var i = 0; i <= N; i++) { var x = xsamp(i); pts.push([x, s.f(x)]); }
+      return pts.filter(function (p) { return isFinite(p[0]) && isFinite(p[1]) && (!ya.log || p[1] > 0) && (!xa.log || p[0] > 0); });
+    });
+    var ys = []; data.forEach(function (d) { d.forEach(function (p) { if (p[0] >= xmin && p[0] <= xmax) ys.push(p[1]); }); });
+    (o.hlines || []).forEach(function (h) { if (isFinite(h.y) && (!ya.log || h.y > 0)) ys.push(h.y); });
+    (o.points || []).forEach(function (p) { if (isFinite(p.y) && (!ya.log || p.y > 0)) ys.push(p.y); });
+    if (!ys.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var ylo = ya.min !== undefined ? ya.min : Math.min.apply(null, ys), yhi = ya.max !== undefined ? ya.max : Math.max.apply(null, ys);
+    if (ya.log && ya.span) ylo = Math.max(ylo, yhi / ya.span);
+    if (!ya.log && ya.zero) { ylo = Math.min(0, ylo); yhi = Math.max(0, yhi); }
+    if (!ya.log && ylo === yhi) { ylo -= Math.abs(ylo) * 0.1 || 1; yhi += Math.abs(yhi) * 0.1 || 1; }
+    var yx = axis(ya, ylo, yhi), xx = xa.log ? axis(xa, xmin, xmax) : nice(xmin, xmax, 6);
+    if (!xa.log) { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin - 1e-12 && t <= xmax + 1e-12; }); xx.lab = function (v) { return xa.tickfmt ? xa.tickfmt(v) : fmt(v); }; }
+    else { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin * 0.999 && t <= xmax * 1.001; }); }
+    function tr(a, v, lo, hi, p0, p1) { var u = a.log ? (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) : (v - lo) / (hi - lo); return p0 + u * (p1 - p0); }
+    function X(v) { return tr(xa, v, xx.lo, xx.hi, L, R); }
+    function Y(v) { return tr(ya, v, yx.lo, yx.hi, B, T); }
+    function clipY(v) { return Math.max(T - 2, Math.min(B + 2, v)); }
+    svg.setAttribute("aria-label", (o.title || "Plot") + ": " + ya.label + " against " + xa.label);
+    // grid and axes
+    yx.ticks.forEach(function (t) { var y = Y(t); svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.grid })); svg.appendChild(el("text", { x: L - 6, y: y + 3.5, "font-size": 10, "text-anchor": "end", fill: C.ink2 }, yx.lab(t))); });
+    xx.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: B + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, xx.lab(t))); });
+    svg.appendChild(el("line", { x1: L, x2: R, y1: B, y2: B, stroke: C.axis }));
+    svg.appendChild(el("line", { x1: L, x2: L, y1: T, y2: B, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (L + R) / 2, y: B + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, xa.label));
+    svg.appendChild(el("text", { x: 13, y: (T + B) / 2, "font-size": 11, "text-anchor": "middle", fill: C.ink, transform: "rotate(-90 13 " + (T + B) / 2 + ")" }, ya.label));
+    var clipId = id + "_clip", defs = el("defs"), cp = el("clipPath", { id: clipId }); cp.appendChild(el("rect", { x: L, y: T, width: R - L, height: B - T })); defs.appendChild(cp); svg.appendChild(defs);
+    var plotG = el("g", { "clip-path": "url(#" + clipId + ")" }); svg.appendChild(plotG);
+    (o.bands || []).forEach(function (b) { var y1 = clipY(Y(b.y1)), y2 = clipY(Y(b.y2)); plotG.appendChild(el("rect", { x: L, y: Math.min(y1, y2), width: R - L, height: Math.abs(y2 - y1), fill: b.fill || "#eef3f9" })); });
+    (o.hlines || []).forEach(function (h) {
+      if (!isFinite(h.y) || (ya.log && h.y <= 0)) return; var y = Y(h.y); if (y < T - 1 || y > B + 1) return;
+      plotG.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": h.dash || "6 4" }));
+      if (h.label) svg.appendChild(el("text", { x: h.left ? L + 4 : R - 4, y: h.below ? y + 12 : y - 5, "font-size": 10, "text-anchor": h.left ? "start" : "end", fill: C.ink }, h.label));
+    });
+    (o.vlines || []).forEach(function (v) {
+      if (!isFinite(v.x) || v.x < xmin || v.x > xmax) return; var x = X(v.x);
+      plotG.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": v.dash || "6 4" }));
+      if (v.label) svg.appendChild(el("text", { x: v.right === false ? x - 4 : x + 4, y: T + 11 + (v.row || 0) * 12, "font-size": 10, "text-anchor": v.right === false ? "end" : "start", fill: C.ink }, v.label));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!d.length || s.noline) return;
+      var dd = "", pen = false;
+      d.forEach(function (p) { var y = Y(p[1]); if (!isFinite(y)) { pen = false; return; } dd += (pen ? "L" : "M") + X(p[0]).toFixed(1) + "," + y.toFixed(1); pen = true; });
+      var da = s.dash !== undefined ? s.dash : DASH[k % 3], pathAt = { d: dd, fill: "none", stroke: col, "stroke-width": s.markers ? 1.25 : 2, "stroke-linejoin": "round" };
+      if (da) pathAt["stroke-dasharray"] = da; plotG.appendChild(el("path", pathAt));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!s.markers) return;
+      d.forEach(function (p) { if (p[0] < xmin || p[0] > xmax) return; var fl = s.flag && s.flag(p); plotG.appendChild(el("circle", { cx: X(p[0]), cy: clipY(Y(p[1])), r: fl ? 5 : 4, fill: fl ? "#ec4647" : col, stroke: C.surf, "stroke-width": 1.5 })); });
+    });
+    // direct labels for series when more than one
+    if (ser.length > 1) ser.forEach(function (s, k) {
+      if (!s.label || s.nolabel) return; var d = data[k]; var at = s.labelAt !== undefined ? s.labelAt : 0.85;
+      var tx = xa.log ? xmin * Math.pow(xmax / xmin, at) : xmin + (xmax - xmin) * at, best = null;
+      d.forEach(function (p) { if (!best || Math.abs(X(p[0]) - X(tx)) < Math.abs(X(best[0]) - X(tx))) best = p; });
+      if (!best) return; var y = Y(best[1]); if (y < T || y > B) return;
+      svg.appendChild(el("text", { x: X(best[0]), y: y + (s.labelBelow ? 14 : -7), "font-size": 10.5, "text-anchor": "middle", fill: C.ink, "font-weight": 600 }, s.label));
+    });
+    (o.points || []).forEach(function (p) {
+      if (!isFinite(p.x) || !isFinite(p.y) || p.x < xmin || p.x > xmax) return; var x = X(p.x), y = Y(p.y); if (y < T - 1 || y > B + 1) return;
+      svg.appendChild(el("circle", { cx: x, cy: y, r: 5, fill: p.open ? C.surf : C.s[0], stroke: p.open ? C.s[0] : C.surf, "stroke-width": 2 }));
+      if (p.label) svg.appendChild(el("text", { x: p.left ? x - 9 : x + 9, y: p.above ? y - 8 : y + 15, "font-size": 10, "text-anchor": p.left ? "end" : "start", fill: C.ink }, p.label));
+    });
+    // hover
+    var vl = el("line", { y1: T, y2: B, stroke: "#999", visibility: "hidden" }); svg.appendChild(vl);
+    var dots = ser.map(function (s, k) { var c = el("circle", { r: 4, fill: C.s[k % 3], stroke: C.surf, "stroke-width": 1.5, visibility: "hidden" }); svg.appendChild(c); return c; });
+    var tip = tooltip(svg), hit = el("rect", { x: L, y: T, width: R - L, height: B - T, fill: "transparent" }); svg.appendChild(hit);
+    var xf = xa.fmt || fmt, yf = ya.fmt || fmt;
+    hit.addEventListener("mousemove", function (ev) {
+      var p = svgPt(svg, ev), u = (p.x - L) / (R - L), x = xa.log ? xmin * Math.pow(xmax / xmin, u) : xmin + (xmax - xmin) * u;
+      var rows = [(xa.name || xa.label) + ": " + xf(x)], anyY = null, snapX = x, discrete = ser.length && ser[0].pts && !ser[0].f;
+      if (discrete) { var best = null; data[0].forEach(function (q) { if (!best || Math.abs(X(q[0]) - p.x) < Math.abs(X(best[0]) - p.x)) best = q; }); if (best) { snapX = best[0]; rows[0] = (xa.name || xa.label) + ": " + xf(snapX); } }
+      ser.forEach(function (s, k) {
+        var yv = null;
+        if (s.f) yv = s.f(snapX); else { var b = null; data[k].forEach(function (q) { if (!b || Math.abs(q[0] - snapX) < Math.abs(b[0] - snapX)) b = q; }); if (b && Math.abs(X(b[0]) - X(snapX)) < 6) yv = b[1]; }
+        var ok = yv !== null && isFinite(yv) && (!ya.log || yv > 0);
+        if (ok) { var yy = Y(yv); if (yy >= T && yy <= B) { dots[k].setAttribute("cx", X(snapX)); dots[k].setAttribute("cy", yy); dots[k].setAttribute("visibility", "visible"); anyY = anyY === null ? yy : anyY; } else dots[k].setAttribute("visibility", "hidden"); rows.push((s.label || ya.name || ya.label) + ": " + yf(yv)); }
+        else dots[k].setAttribute("visibility", "hidden");
+      });
+      if (o.extraTip) o.extraTip(snapX).forEach(function (r) { rows.push(r); });
+      vl.setAttribute("x1", X(snapX)); vl.setAttribute("x2", X(snapX)); vl.setAttribute("visibility", "visible");
+      tip.show(X(snapX), anyY === null ? (T + B) / 2 : anyY, rows, R, T, B);
+    });
+    hit.addEventListener("mouseleave", function () { vl.setAttribute("visibility", "hidden"); dots.forEach(function (d) { d.setAttribute("visibility", "hidden"); }); tip.hide(); });
+    caption(f.box, o.caption);
+  }
+
+  function bars(id, o) {
+    var items = o.items.filter(function (it) { return isFinite(it.value) && (!o.log || it.value > 0); });
+    var rowH = 26, h = T + items.length * rowH + 46, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 170;
+    if (!items.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var vals = items.map(function (it) { return it.value; }); (o.refs || []).forEach(function (r) { vals.push(r.value); });
+    var lo = o.log ? Math.min.apply(null, vals) : Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals);
+    var ax = axis({ log: o.log, tickfmt: o.tickfmt }, lo, hi); if (o.log && o.span) ax = axis({ log: true }, Math.max(lo, hi / o.span), hi);
+    var bot = T + items.length * rowH;
+    var RB = R - 58; function X(v) { var u = o.log ? (Math.log10(Math.max(v, ax.lo)) - Math.log10(ax.lo)) / (Math.log10(ax.hi) - Math.log10(ax.lo)) : (v - ax.lo) / (ax.hi - ax.lo); return LB + u * (RB - LB); }
+    svg.setAttribute("aria-label", (o.title || "Bar chart") + ": " + (o.label || ""));
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, ax.lab(t))); });
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    var tip, vf = o.fmt || fmt, x0 = X(o.log ? ax.lo : 0);
+    items.forEach(function (it, i) {
+      var y = T + i * rowH, x1 = X(it.value), col = it.color || C.s[0];
+      svg.appendChild(el("text", { x: LB - 8, y: y + rowH / 2 + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      var bx = Math.min(x0, x1), bw = Math.max(1, Math.abs(x1 - x0));
+      svg.appendChild(el("rect", { x: bx, y: y + 5, width: bw, height: rowH - 10, rx: 3, fill: col }));
+      if (o.valueLabels !== false) svg.appendChild(el("text", { x: Math.max(x0, x1) + 5, y: y + rowH / 2 + 4, "font-size": 10, fill: C.ink }, vf(it.value)));
+      var hit = el("rect", { x: LB, y: y, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(Math.max(x0, x1), y + rowH / 2, [it.label + ": " + vf(it.value)].concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    svg.appendChild(el("line", { x1: x0, x2: x0, y1: T - 4, y2: bot, stroke: C.axis }));
+    (o.refs || []).forEach(function (r) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + 4, y: T + 6, "font-size": 10, fill: C.ink }, r.label)); });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function intervals(id, o) {
+    var items = o.items, rowH = 34, h = T + items.length * rowH + 50, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 150;
+    var vals = []; items.forEach(function (it) { vals.push(it.value - (it.lo !== undefined ? it.lo : it.U || 0), it.value + (it.hi !== undefined ? it.hi : it.U || 0)); });
+    (o.refs || []).forEach(function (r) { vals.push(r.value); }); vals = vals.filter(isFinite);
+    if (!vals.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.01 || 1;
+    var ax = nice(lo - pad, hi + pad, 5), bot = T + 14 + items.length * rowH;
+    function X(v) { return LB + (v - ax.lo) / (ax.hi - ax.lo) * (R - LB); }
+    var tf = o.tickfmt || fmt, vf = o.fmt || fmt, tip;
+    svg.setAttribute("aria-label", (o.title || "Interval chart") + ": " + (o.label || ""));
+    (o.bands || []).forEach(function (b) { svg.appendChild(el("rect", { x: X(b.from), y: T, width: Math.max(0, X(b.to) - X(b.from)), height: bot - T, fill: b.fill || "#eef3f9" })); if (b.label) svg.appendChild(el("text", { x: (X(b.from) + X(b.to)) / 2, y: bot - 4, "font-size": 9.5, "text-anchor": "middle", fill: C.ink2 }, b.label)); });
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, tf(t))); });
+    svg.appendChild(el("line", { x1: LB, x2: R, y1: bot, y2: bot, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    (o.refs || []).forEach(function (r, i) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + (r.left ? -4 : 4), y: T + 9 + (r.row || 0) * 11, "font-size": 9.5, "text-anchor": r.left ? "end" : "start", fill: C.ink }, r.label)); });
+    items.forEach(function (it, i) {
+      var y = T + 14 + i * rowH + rowH / 2, col = it.color || C.s[i % 3], a = it.value - (it.lo !== undefined ? it.lo : it.U || 0), b = it.value + (it.hi !== undefined ? it.hi : it.U || 0);
+      svg.appendChild(el("text", { x: LB - 8, y: y + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      if (b > a) { svg.appendChild(el("line", { x1: X(a), x2: X(b), y1: y, y2: y, stroke: col, "stroke-width": 2 })); [a, b].forEach(function (v) { svg.appendChild(el("line", { x1: X(v), x2: X(v), y1: y - 6, y2: y + 6, stroke: col, "stroke-width": 2 })); }); }
+      svg.appendChild(el("circle", { cx: X(it.value), cy: y, r: 5, fill: col, stroke: C.surf, "stroke-width": 1.5 }));
+      var hit = el("rect", { x: LB, y: y - rowH / 2, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(X(it.value), y, [it.label + ": " + vf(it.value)].concat(b > a ? ["interval " + vf(a) + " to " + vf(b)] : []).concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function hook(ids, fn) {
+    function run() { try { fn(); } catch (e) { if (window.console) console.error(e); } }
+    ids.forEach(function (id) { var e = document.getElementById(id); if (e) { e.addEventListener("input", run); e.addEventListener("change", run); } });
+    run();
+  }
+  function val(id) { var e = document.getElementById(id); return e ? parseFloat(e.value) : NaN; }
+  window.CalcPlot = { xy: xy, bars: bars, intervals: intervals, fmt: fmt, hook: hook, val: val };
+})();
+  </script>
+  <script>
+CalcPlot.hook(["ls_p", "ls_l", "ls_m", "ls_z", "ls_e"], function () {
+  var P = CalcPlot.val("ls_p") * 1e-3, lam = CalcPlot.val("ls_l") * 1e-9, mfd = CalcPlot.val("ls_m") * 1e-6, z0 = CalcPlot.val("ls_z"), E = CalcPlot.val("ls_e");
+  if (!(P > 0) || !(lam > 0) || !(mfd > 0) || !(E > 0)) return;
+  var w0 = mfd / 2, zr = Math.PI * w0 * w0 / lam;
+  function irr(zcm) { var z = zcm * 1e-2, w = w0 * Math.sqrt(1 + (z / zr) * (z / zr)); return 2 * P / (Math.PI * w * w) / 1e4; }
+  var zc = Math.sqrt(Math.max(0, (2 * P / (Math.PI * E * 1e4)) / (w0 * w0) - 1)) * zr * 100, pts = [];
+  if (zc > 0.1 && zc < 100) pts.push({ x: zc, y: E, label: "≈ " + zc.toPrecision(2) + " cm", left: true });
+  if (z0 >= 0.1 && z0 <= 100) pts.push({ x: z0, y: irr(z0), open: true });
+  CalcPlot.xy("ls_plot", { title: "Peak irradiance against distance from the fiber end",
+    x: { min: 0.1, max: 100, log: true, label: "Distance from fiber end (cm)", name: "Distance (cm)" },
+    y: { log: true, label: "Peak irradiance (W/cm²)", name: "Irradiance (W/cm²)" },
+    series: [{ f: irr }], hlines: [{ y: E, label: "Comparison value " + E + " W/cm²" }], points: pts,
+    caption: "Peak irradiance against distance (both axes logarithmic).  Solid line: the fiber output; dashed line: the comparison value; open circle: the distance entered above; filled circle: where the two cross.  Hover over the plot to read values." });
+});
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>

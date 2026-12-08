@@ -1,0 +1,551 @@
+---
+footer: "Electrical Safety in the Calibration Lab — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electrical Safety in the Calibration Lab</title>
+
+    <!-- Link to shared stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Page-specific styles -->
+  <style>
+    .card h3 { color: #0a3d62; margin-top: 1.4em; margin-bottom: 0.4em; }
+    .card h3:first-child { margin-top: 0; }
+    .card h4 { color: #0a3d62; margin-top: 1.1em; margin-bottom: 0.3em; }
+    .tablewrap { overflow-x: auto; }
+    .card table { width: 100%; border-collapse: collapse; margin: 1em 0; text-align: left; font-size: 0.95rem; }
+    .card th, .card td { border: 1px solid #d5dde8; padding: 6px 10px; vertical-align: top; }
+    .card th { background: #eef3f9; color: #0a3d62; }
+    .card figure { margin: 1.2em 0; text-align: center; }
+    .card figure svg { max-width: 100%; height: auto; }
+    .card figcaption { font-size: 0.9rem; color: #555; margin-top: 0.4em; text-align: center; }
+    .note { background: #fff8e6; border-left: 4px solid #f0a500; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .tip { background: #eaf6ee; border-left: 4px solid #2e9e5b; padding: 10px 14px; margin: 1em 0; border-radius: 4px; text-align: left; }
+    .toc ul { columns: 2; margin: 0; }
+    .card ol, .card ul { text-align: left; }
+    .calc { background: #eef3f9; border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; margin: 1em 0; text-align: left; }
+    .calc label { display: inline-block; min-width: 16em; margin: 3px 0; font-size: 0.95rem; }
+    .calc input, .calc select { width: 10em; padding: 3px 6px; font-size: 0.95rem; }
+    .calc .out { margin-top: 8px; font-weight: 600; color: #0a3d62; }
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .calc label { min-width: 100%; }
+    }
+  </style>
+
+</head>
+
+<body>
+
+{% include header.html %}
+
+ <!-- PAGE CONTENT -->
+<div class="section">
+    <h2>Electrical Safety in the Calibration Lab</h2>
+    <div class="card">
+      <p>
+        A calibration laboratory routinely handles voltages and currents that can injure or kill: multifunction calibrators that can source around 1000 V and tens of amperes, high-voltage dividers and hipot testers, charged capacitors, current transformers, and instruments connected to building power.  Many calibrations also require covers to be removed and adjustments to be made on energized equipment.  This page summarizes the hazards and the standards that govern them.  It is an introduction, not a substitute for the laboratory's safety program, training, or the standards themselves.
+      </p>
+      <div class="tip">
+        <strong>Three rules.</strong>  (1) Treat every terminal as live until you have proved it is not.  (2) Use test equipment and leads rated for the voltage and the measurement category of the circuit.  (3) Remove energy before connecting or disconnecting, and discharge stored energy before touching.
+      </div>
+      <div class="note">
+        <strong>Scope.</strong>  Requirements differ between countries and organizations.  The U.S. references here are NFPA 70E and OSHA; elsewhere, national regulations and IEC standards apply.  Always follow your organization's procedures.
+      </div>
+    </div>
+
+    <div class="card toc">
+      <h3>Contents</h3>
+      <ul>
+        <li><a href="#devices">Hazardous Equipment in the Lab</a></li>
+        <li><a href="#concepts">Shock, Arc Flash and Burns</a></li>
+        <li><a href="#categories">Measurement Categories</a></li>
+        <li><a href="#stored">Stored Energy</a></li>
+        <li><a href="#other">Other Laboratory Hazards</a></li>
+        <li><a href="#errors">Common Mistakes</a></li>
+        <li><a href="#procedure">Safe Work Practices</a></li>
+        <li><a href="#requirements">Requirements</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#additional">Additional information</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="devices">
+    <h2>Hazardous Equipment in the Lab</h2>
+    <div class="card">
+      <table>
+        <tr><th>Equipment</th><th>Main hazard</th><th>See</th></tr>
+        <tr><td>Multifunction and high-voltage calibrators</td><td>Hazardous voltage at the output terminals, often with enough current to be lethal</td><td><a href="instrument_calibration.html">Instrument Calibration</a></td></tr>
+        <tr><td>High-voltage dividers, hipot and insulation testers</td><td>Shock; stored charge after the test</td><td><a href="high_voltage.html">High Voltage</a></td></tr>
+        <tr><td>Current sources, shunts, transconductance amplifiers</td><td>Hot shunts and leads; high voltage if the current loop is opened</td><td><a href="power.html">Current, Power and Energy</a></td></tr>
+        <tr><td>Current transformers</td><td>Very high voltage if the secondary is opened while the primary carries current</td><td><a href="power.html">Current, Power and Energy</a></td></tr>
+        <tr><td>Large capacitors and capacitor banks, power supplies</td><td>Stored energy; voltage recovery after discharge</td><td><a href="#stored">Stored Energy</a></td></tr>
+        <tr><td>Units under test with covers removed</td><td>Exposed mains and internal high voltages</td><td>Manufacturer's service manual</td></tr>
+        <tr><td>Lasers and optical sources</td><td>Eye and skin injury</td><td><a href="laser_safety.html">Laser Safety</a></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="concepts">
+    <h2>Shock, Arc Flash and Burns</h2>
+    <div class="card">
+      <h3>Electric shock</h3>
+      <p>
+        The effect of current through the body depends on its magnitude, its path, its frequency and how long it flows; IEC 60479-1 describes these effects.  The current that flows depends on the voltage and on the body's impedance, which is non-linear and falls with higher voltage, wet skin and larger contact area.  Because of this, there is no single "safe" voltage.  For equipment design, IEC 61010-1 treats voltages above 30 V rms, 42.4 V peak or 60 V dc in normal conditions as potentially hazardous live.  Humidity and sweat lower skin resistance (see <a href="humidity_effects.html">Humidity Effects</a>).
+      </p>
+      <h3>Arc flash and arc blast</h3>
+      <p>
+        A fault that draws an arc releases intense heat and light and can throw molten metal and pressure waves.  Arc flash is mainly a concern on power distribution equipment with high available fault current, such as panels and switchgear, not on the outputs of bench calibrators, which have limited current.  NFPA 70E requires an arc flash risk assessment for work where the hazard exists, and IEEE 1584 gives methods for calculating incident energy.
+      </p>
+      <h3>Burns and heat</h3>
+      <p>
+        Shunts, resistors and leads carrying high currents become hot, and a short circuit across a low-impedance source (for example a battery or a high-current output) can heat a ring, watch band or tool very quickly.  Remove metal jewellery when working on energized circuits.
+      </p>
+      <h3>Approach boundaries</h3>
+      <p>
+        NFPA 70E defines a limited approach boundary and a restricted approach boundary for shock, and an arc flash boundary.  Unqualified persons stay outside the limited approach boundary unless escorted, and only qualified persons using appropriate protective equipment cross the restricted approach boundary.  The distances depend on the voltage and are tabulated in the standard.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="categories">
+    <h2>Measurement Categories</h2>
+    <div class="card">
+      <p>
+        A meter connected to building power can see transient overvoltages far larger than the working voltage, for example from lightning or switching.  The closer the connection is to the source of the installation, the higher the possible transient and the energy behind it.  IEC 61010-2-030 (formerly IEC 61010-1) defines measurement categories, and test equipment and accessories are rated with a category and a voltage, for example CAT III 1000 V.
+      </p>
+      <table>
+        <tr><th>Category</th><th>Where</th><th>Examples</th></tr>
+        <tr><td>Not CAT rated (formerly CAT I, now often marked "CAT O" or "no category")</td><td>Circuits not directly connected to mains</td><td>Calibrator outputs, battery circuits, electronics inside equipment powered through an isolating supply</td></tr>
+        <tr><td>CAT II</td><td>Circuits directly connected to the low-voltage installation at socket outlets and similar points</td><td>Household appliances, portable tools, outlets</td></tr>
+        <tr><td>CAT III</td><td>The building installation</td><td>Distribution panels, circuit breakers, fixed wiring, permanently installed motors</td></tr>
+        <tr><td>CAT IV</td><td>The source of the low-voltage installation</td><td>Service entrance, utility meters, overhead or underground service lines</td></tr>
+      </table>
+      <p>
+        Higher categories require withstanding higher impulse voltages.  Manufacturers' summaries list impulse withstand values such as the following (consult IEC 61010 for the definitive values and test conditions; summaries differ in detail):
+      </p>
+      <table>
+        <tr><th>Working voltage (line to earth)</th><th>CAT II</th><th>CAT III</th><th>CAT IV</th></tr>
+        <tr><td>300 V</td><td>2.5 kV</td><td>4 kV</td><td>6 kV</td></tr>
+        <tr><td>600 V</td><td>4 kV</td><td>6 kV</td><td>8 kV</td></tr>
+        <tr><td>1000 V</td><td>6 kV</td><td>8 kV</td><td>12 kV</td></tr>
+      </table>
+      <div class="note">
+        The voltage rating alone is not enough: a meter rated CAT II 1000 V is not suitable for a CAT III 600 V circuit.  The rating of the whole measuring system is the lowest rating of the meter, leads, probes and clips.  Above 2000 m altitude the clearances assumed in the standard may not be adequate (see <a href="pressure_effects.html#altitude">Pressure Effects</a>).
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="stored">
+    <h2>Stored Energy</h2>
+    <div class="card">
+      <p>
+        A capacitor charged to voltage \(V\) stores energy and charge
+      </p>
+      \[
+        W = \tfrac{1}{2} C V^2, \qquad Q = C V
+      \]
+      <p>
+        and, discharged through resistance \(R\), its voltage falls as \(V(t) = V_0 e^{-t/RC}\).  The time to fall to a safe voltage \(V_s\) is
+      </p>
+      \[
+        t = RC \,\ln\!\left(\frac{V_0}{V_s}\right)
+      \]
+      <p>
+        Bleeder resistors in equipment are designed to discharge capacitors, but they can fail open.  Always check with a meter and then short the terminals with a grounding stick or shorting strap.  Capacitors with solid or liquid dielectrics can recover a significant voltage after being briefly shorted, because of dielectric absorption, so leave the shorting strap in place while working and on stored capacitors.  High-voltage cables and dividers can also hold charge after a test (see <a href="high_voltage.html">High Voltage</a>).
+      </p>
+      <div class="calc" id="escalc">
+        <strong>Capacitor stored energy and discharge time</strong><br />
+        <label>Capacitance (µF)</label> <input id="es_c" type="number" value="100" step="any" /><br />
+        <label>Voltage V<sub>0</sub> (V)</label> <input id="es_v" type="number" value="1000" step="any" /><br />
+        <label>Discharge resistance (kΩ)</label> <input id="es_r" type="number" value="100" step="any" /><br />
+        <label>Target voltage V<sub>s</sub> (V)</label> <input id="es_s" type="number" value="60" step="any" /><br />
+        <div class="out" id="es_out"></div>
+        <div id="es_plot"></div>
+      </div>
+      <div class="note">
+        The default target of 60 V is the dc level from the IEC 61010-1 definition above; your procedure may require a lower value.  The calculation assumes an ideal capacitor and resistor and ignores dielectric absorption.
+      </div>
+      <h3>Current transformers</h3>
+      <p>
+        A current transformer drives its secondary current into whatever load is connected.  If the secondary is opened while the primary carries current, the core saturates and a high voltage can appear across the secondary terminals, dangerous to people and to the transformer's insulation.  Short the secondary before disconnecting the burden or the measuring instrument (see <a href="power.html">Current, Power and Energy</a>).  Similarly, interrupting a high-current dc loop with inductance can produce a large voltage spike.
+      </p>
+    </div>
+  </div>
+
+  <div class="section" id="other">
+    <h2>Other Laboratory Hazards</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Cryogens.</strong> Josephson voltage standards use liquid helium or cryocoolers.  Liquid helium and liquid nitrogen can cause cold burns and, when they evaporate in a closed room, can displace oxygen; oxygen monitoring and ventilation are normally required (see <a href="dc_voltage.html">DC Voltage</a>).</li>
+        <li><strong>Lasers.</strong> Optical sources are classified under IEC 60825-1; infrared fiber sources are invisible.  Never look into a fiber end or connector (see <a href="laser_safety.html">Laser Safety</a> and <a href="optical.html">Optical and Fiber Optic</a>).</li>
+        <li><strong>Hazardous materials.</strong> Saturated standard cells contain mercury and cadmium compounds; old equipment may contain other hazardous materials.  Follow local rules for handling and disposal.</li>
+        <li><strong>Heavy equipment.</strong> Calibrators and standards are often heavy; use proper lifting and secure racks (see <a href="vibration_effects.html">Vibration, Shock and Transport</a>).</li>
+        <li><strong>Electrostatic discharge.</strong> ESD is mainly a hazard to sensitive equipment rather than to people at the energies involved in a laboratory (see <a href="humidity_effects.html#static">Humidity Effects</a>).</li>
+        <li><strong>RF exposure.</strong> High-power RF sources and amplifiers can exceed exposure limits near open waveguides and antennas (see <a href="rf_power.html">RF and Microwave Power</a>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="errors">
+    <h2>Common Mistakes</h2>
+    <div class="card">
+      <div class="tablewrap">
+      <table>
+        <tr><th>Mistake</th><th>Hazard</th><th>Better practice</th></tr>
+        <tr><td>Assuming a calibrator output is off because the display shows standby</td><td>Shock if the output is still active or the setting is changed by someone else</td><td>Check the output state and verify with a meter; keep hands off terminals while operating</td></tr>
+        <tr><td>Leads or probes with a lower rating than the meter</td><td>Insulation breakdown in a transient</td><td>Rate the whole system; inspect leads before use</td></tr>
+        <tr><td>Meter left in current mode and connected across a voltage</td><td>Short circuit, blown fuse or arc</td><td>Check the function and terminals before connecting; use meters with high-energy fuses</td></tr>
+        <tr><td>Trusting a bleeder resistor</td><td>Shock from a charged capacitor</td><td>Measure, then short, and leave shorted</td></tr>
+        <tr><td>Opening a CT secondary</td><td>High voltage on the secondary</td><td>Short the secondary first</td></tr>
+        <tr><td>Working alone on energized high-voltage equipment</td><td>No one to help after an accident</td><td>Follow the laboratory's rules for a second person</td></tr>
+        <tr><td>Defeating interlocks on high-voltage test setups</td><td>Access to live parts</td><td>Keep interlocks working; document any authorized bypass</td></tr>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="procedure">
+    <h2>Safe Work Practices</h2>
+    <div class="card">
+      <ol>
+        <li>Plan the work: identify the voltages, currents and stored energy involved, and whether the work can be done de-energized.</li>
+        <li>Inspect test equipment, leads and protective equipment before use; check the ratings.</li>
+        <li>Where equipment must be de-energized, follow the laboratory's lockout/tagout procedure, then test for absence of voltage with a meter verified on a known source before and after the test.</li>
+        <li>Make connections with the source off or in standby; connect the ground or low side first and disconnect it last.</li>
+        <li>Use one hand where practical when probing energized circuits, and keep the other away from grounded metal.</li>
+        <li>Mark and barricade high-voltage test areas; use interlocks and warning lights.</li>
+        <li>After the test, turn off the source, wait, verify with a meter, and discharge and ground before touching.</li>
+        <li>Report incidents and near misses.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="section" id="requirements">
+    <h2>Requirements</h2>
+    <div class="card">
+      <ul>
+        <li><strong>NFPA 70E</strong>, <em>Standard for Electrical Safety in the Workplace</em> (2024 edition): electrical safety program, training and qualification, risk assessment for shock and arc flash, approach boundaries, energized work permits, and personal protective equipment.</li>
+        <li><strong>OSHA 29 CFR 1910.147</strong> (control of hazardous energy, lockout/tagout) and <strong>29 CFR 1910.331–1910.335</strong> (electrical safety-related work practices).</li>
+        <li><strong>IEC 61010-1</strong> and <strong>IEC 61010-2-030</strong>: safety requirements for electrical equipment for measurement, control and laboratory use, and for testing and measuring circuits (measurement categories).  IEC 61010-031 covers hand-held probe assemblies.</li>
+        <li><strong>IEC 60479-1</strong>: effects of current on human beings and livestock.</li>
+        <li><strong>IEC 60825-1</strong>: safety of laser products.</li>
+        <li>The manufacturer's safety instructions for each calibrator and unit under test.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="history">
+    <h2>History</h2>
+    <div class="card">
+      <p>
+        Electrical safety practice developed from industrial experience and accident investigation.  NFPA 70E was first published in 1979 to support OSHA's electrical requirements.  Ralph Lee's 1982 paper "The Other Electrical Hazard: Electric Arc Blast Burns" drew attention to arc flash, which later NFPA 70E editions and IEEE 1584 (2002) addressed.  OSHA's lockout/tagout standard was published in 1989.  IEC 61010-1 for laboratory and measuring equipment was first issued around 1990, and measurement categories, based on the insulation coordination principles of IEC 60664, became the basis for rating test equipment.
+      </p>
+      <table>
+        <tr><th>Year</th><th>Development</th></tr>
+        <tr><td>1979</td><td>First edition of NFPA 70E</td></tr>
+        <tr><td>1982</td><td>Ralph Lee, arc blast burns (IEEE Transactions on Industry Applications)</td></tr>
+        <tr><td>1989</td><td>OSHA lockout/tagout standard, 29 CFR 1910.147</td></tr>
+        <tr><td>c. 1990</td><td>IEC 61010-1, safety of measurement, control and laboratory equipment</td></tr>
+        <tr><td>2002</td><td>IEEE 1584, arc flash hazard calculations</td></tr>
+        <tr><td>2024</td><td>Current edition of NFPA 70E</td></tr>
+      </table>
+      <p style="font-size: 0.9rem;">Dates are approximate.</p>
+    </div>
+  </div>
+
+  <div class="section" id="additional">
+    <h2>Additional information</h2>
+    <div class="card">
+      <h3>Glossary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>Hazardous live</td><td>Capable of giving a dangerous shock under normal or fault conditions (IEC 61010-1).</td></tr>
+        <tr><td>Measurement category</td><td>Rating of test equipment according to the part of the installation it may be connected to.</td></tr>
+        <tr><td>Arc flash</td><td>Release of energy from an electric arc caused by a fault.</td></tr>
+        <tr><td>Lockout/tagout</td><td>Procedure for isolating energy sources and preventing re-energization during work.</td></tr>
+        <tr><td>Qualified person</td><td>A person trained to recognize and avoid electrical hazards for the work concerned.</td></tr>
+        <tr><td>Bleeder resistor</td><td>A resistor that discharges a capacitor after power is removed.</td></tr>
+        <tr><td>Dielectric absorption</td><td>Slow recovery of voltage on a capacitor after a brief discharge.</td></tr>
+      </table>
+      <h3>References</h3>
+      <ul>
+        <li>NFPA 70E, <em>Standard for Electrical Safety in the Workplace</em>, 2024 edition, National Fire Protection Association.</li>
+        <li>OSHA, 29 CFR 1910.147, <em>The control of hazardous energy (lockout/tagout)</em>; 29 CFR 1910 Subpart S, electrical safety-related work practices.</li>
+        <li>IEC 61010-1, <em>Safety requirements for electrical equipment for measurement, control, and laboratory use — Part 1: General requirements</em>.</li>
+        <li>IEC 61010-2-030, <em>Particular requirements for equipment having testing or measuring circuits</em>.</li>
+        <li>IEC 60479-1, <em>Effects of current on human beings and livestock — Part 1: General aspects</em>.</li>
+        <li>IEEE 1584, <em>Guide for Performing Arc-Flash Hazard Calculations</em>.</li>
+        <li>R. H. Lee, "The Other Electrical Hazard: Electric Arc Blast Burns," <em>IEEE Transactions on Industry Applications</em>, vol. IA-18, no. 3, 1982.</li>
+        <li>Manufacturers' application notes on measurement categories (for example Fluke and Hioki).</li>
+      </ul>
+      <div class="note">
+        This page is for education and does not replace training, your organization's safety program, or the standards themselves.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Capacitor energy and discharge calculator
+    (function () {
+      function v(id) { return parseFloat(document.getElementById(id).value); }
+      function calc() {
+        var C = v("es_c") * 1e-6, V = v("es_v"), R = v("es_r") * 1e3, Vs = v("es_s"), out = document.getElementById("es_out");
+        if (!(C > 0) || !(V > 0) || !(R > 0) || !(Vs > 0)) { out.innerHTML = "Enter positive values."; return; }
+        var W = 0.5 * C * V * V, Q = C * V, tau = R * C;
+        var s = "Stored energy W = " + W.toPrecision(3) + " J;  charge Q = " + (Q * 1e3).toPrecision(3) + " mC;  time constant RC = " + tau.toPrecision(3) + " s";
+        if (Vs < V) { var t = tau * Math.log(V / Vs); s += "<br />Time to fall to " + Vs + " V = " + t.toPrecision(3) + " s (" + (t / tau).toFixed(1) + " time constants)"; }
+        else s += "<br />The voltage is already at or below the target.";
+        out.innerHTML = s;
+      }
+      ["es_c", "es_v", "es_r", "es_s"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+  </script>
+
+  <script>
+/* calcplot.js: small SVG plotting helper for the metrology calculators.
+   CalcPlot.xy(id, opts)        line plot (linear or log axes) with reference lines, markers and hover readout
+   CalcPlot.bars(id, opts)      horizontal bar chart with hover readout
+   CalcPlot.intervals(id, opts) values with ± intervals on a common axis (comparisons, tolerances)
+   Each call redraws the plot inside the element with the given id. */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var C = { s: ["#257de0", "#f47230", "#00b894"], ink: "#333", ink2: "#555", grid: "#e6ebf1", axis: "#333", ref: "#666", surf: "#fff", border: "#c8d1dc" };
+  var DASH = ["", "7 4", "2 3"];
+  var W = 560, H = 270, L = 66, R = 540, T = 16, B = 222;
+
+  function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; return e; }
+  function sup(n) { return "10" + String(n).replace(/-/g, "⁻").replace(/\d/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; }); }
+  function fmt(v) { if (!isFinite(v)) return "–"; var a = Math.abs(v); if (a !== 0 && (a < 1e-3 || a >= 1e5)) { var e = Math.floor(Math.log10(a)), m = v / Math.pow(10, e); return (+m.toPrecision(3)) + "×" + sup(e); } return (+v.toPrecision(3)) + ""; }
+  function nice(lo, hi, n) {
+    if (hi === lo) { hi = lo + 1; lo = lo - 1; }
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / n))), err = span / n / step;
+    if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+    var t0 = Math.floor(lo / step) * step, t1 = Math.ceil(hi / step) * step, ticks = [];
+    for (var t = t0; t <= t1 + step / 2; t += step) ticks.push(Math.abs(t) < step * 1e-9 ? 0 : t);
+    return { lo: t0, hi: t1, ticks: ticks };
+  }
+  function axis(a, lo, hi) {
+    if (a.log) {
+      var dlo = Math.floor(Math.log10(lo)), dhi = Math.ceil(Math.log10(hi)); if (dhi - dlo < 1) dhi = dlo + 1;
+      var st = Math.max(1, Math.ceil((dhi - dlo) / 7)), ticks = [];
+      for (var d = dlo; d <= dhi; d += st) ticks.push(Math.pow(10, d));
+      return { lo: Math.pow(10, dlo), hi: Math.pow(10, dhi), ticks: ticks, lab: function (v) { return sup(Math.round(Math.log10(v))); } };
+    }
+    var nn = nice(lo, hi, 5); nn.lab = function (v) { return a.tickfmt ? a.tickfmt(v) : fmt(v); }; return nn;
+  }
+  function frame(id, h) {
+    var box = document.getElementById(id); if (!box) return null;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    var svg = el("svg", { viewBox: "0 0 " + W + " " + (h || H), role: "img", style: "width:100%;max-width:" + W + "px;background:" + C.surf + ";border:1px solid #d5dde8;border-radius:6px;margin-top:8px;display:block;font-family:inherit" });
+    box.appendChild(svg); return { box: box, svg: svg };
+  }
+  function caption(box, txt) { if (txt) { var d = document.createElement("div"); d.style.cssText = "font-size:0.85rem;color:" + C.ink2 + ";margin-top:4px;font-weight:normal"; d.innerHTML = txt; box.appendChild(d); } }
+  function tooltip(svg) {
+    var g = el("g", { visibility: "hidden", "pointer-events": "none" }), bg = el("rect", { rx: 4, fill: C.surf, stroke: C.border }), lines = [];
+    g.appendChild(bg); svg.appendChild(g);
+    return {
+      show: function (x, y, rows, xmax, ymin, ymax) {
+        while (lines.length) g.removeChild(lines.pop());
+        var w = 0; rows.forEach(function (r, i) { var t = el("text", { "font-size": 10.5, fill: C.ink }, r); g.appendChild(t); lines.push(t); w = Math.max(w, r.length * 5.9 + 14); });
+        var h = rows.length * 14 + 8, tx = x + 10 + w > xmax ? x - 10 - w : x + 10, ty = Math.min(Math.max(y - h - 6, ymin), ymax - h);
+        bg.setAttribute("x", tx); bg.setAttribute("y", ty); bg.setAttribute("width", w); bg.setAttribute("height", h);
+        lines.forEach(function (t, i) { t.setAttribute("x", tx + 7); t.setAttribute("y", ty + 15 + i * 14); });
+        g.setAttribute("visibility", "visible");
+      },
+      hide: function () { g.setAttribute("visibility", "hidden"); }
+    };
+  }
+  function svgPt(svg, ev) { var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+
+  function xy(id, o) {
+    var f = frame(id); if (!f) return; var svg = f.svg;
+    var xa = o.x, ya = o.y, ser = o.series || [], N = 160;
+    var xmin = xa.min, xmax = xa.max;
+    function xsamp(i) { return xa.log ? xmin * Math.pow(xmax / xmin, i / N) : xmin + (xmax - xmin) * i / N; }
+    // evaluate series
+    var data = ser.map(function (s) {
+      var pts = s.pts ? s.pts.slice() : []; if (s.f) for (var i = 0; i <= N; i++) { var x = xsamp(i); pts.push([x, s.f(x)]); }
+      return pts.filter(function (p) { return isFinite(p[0]) && isFinite(p[1]) && (!ya.log || p[1] > 0) && (!xa.log || p[0] > 0); });
+    });
+    var ys = []; data.forEach(function (d) { d.forEach(function (p) { if (p[0] >= xmin && p[0] <= xmax) ys.push(p[1]); }); });
+    (o.hlines || []).forEach(function (h) { if (isFinite(h.y) && (!ya.log || h.y > 0)) ys.push(h.y); });
+    (o.points || []).forEach(function (p) { if (isFinite(p.y) && (!ya.log || p.y > 0)) ys.push(p.y); });
+    if (!ys.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var ylo = ya.min !== undefined ? ya.min : Math.min.apply(null, ys), yhi = ya.max !== undefined ? ya.max : Math.max.apply(null, ys);
+    if (ya.log && ya.span) ylo = Math.max(ylo, yhi / ya.span);
+    if (!ya.log && ya.zero) { ylo = Math.min(0, ylo); yhi = Math.max(0, yhi); }
+    if (!ya.log && ylo === yhi) { ylo -= Math.abs(ylo) * 0.1 || 1; yhi += Math.abs(yhi) * 0.1 || 1; }
+    var yx = axis(ya, ylo, yhi), xx = xa.log ? axis(xa, xmin, xmax) : nice(xmin, xmax, 6);
+    if (!xa.log) { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin - 1e-12 && t <= xmax + 1e-12; }); xx.lab = function (v) { return xa.tickfmt ? xa.tickfmt(v) : fmt(v); }; }
+    else { xx.lo = xmin; xx.hi = xmax; xx.ticks = xx.ticks.filter(function (t) { return t >= xmin * 0.999 && t <= xmax * 1.001; }); }
+    function tr(a, v, lo, hi, p0, p1) { var u = a.log ? (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) : (v - lo) / (hi - lo); return p0 + u * (p1 - p0); }
+    function X(v) { return tr(xa, v, xx.lo, xx.hi, L, R); }
+    function Y(v) { return tr(ya, v, yx.lo, yx.hi, B, T); }
+    function clipY(v) { return Math.max(T - 2, Math.min(B + 2, v)); }
+    svg.setAttribute("aria-label", (o.title || "Plot") + ": " + ya.label + " against " + xa.label);
+    // grid and axes
+    yx.ticks.forEach(function (t) { var y = Y(t); svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.grid })); svg.appendChild(el("text", { x: L - 6, y: y + 3.5, "font-size": 10, "text-anchor": "end", fill: C.ink2 }, yx.lab(t))); });
+    xx.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: B + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, xx.lab(t))); });
+    svg.appendChild(el("line", { x1: L, x2: R, y1: B, y2: B, stroke: C.axis }));
+    svg.appendChild(el("line", { x1: L, x2: L, y1: T, y2: B, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (L + R) / 2, y: B + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, xa.label));
+    svg.appendChild(el("text", { x: 13, y: (T + B) / 2, "font-size": 11, "text-anchor": "middle", fill: C.ink, transform: "rotate(-90 13 " + (T + B) / 2 + ")" }, ya.label));
+    var clipId = id + "_clip", defs = el("defs"), cp = el("clipPath", { id: clipId }); cp.appendChild(el("rect", { x: L, y: T, width: R - L, height: B - T })); defs.appendChild(cp); svg.appendChild(defs);
+    var plotG = el("g", { "clip-path": "url(#" + clipId + ")" }); svg.appendChild(plotG);
+    (o.bands || []).forEach(function (b) { var y1 = clipY(Y(b.y1)), y2 = clipY(Y(b.y2)); plotG.appendChild(el("rect", { x: L, y: Math.min(y1, y2), width: R - L, height: Math.abs(y2 - y1), fill: b.fill || "#eef3f9" })); });
+    (o.hlines || []).forEach(function (h) {
+      if (!isFinite(h.y) || (ya.log && h.y <= 0)) return; var y = Y(h.y); if (y < T - 1 || y > B + 1) return;
+      plotG.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": h.dash || "6 4" }));
+      if (h.label) svg.appendChild(el("text", { x: h.left ? L + 4 : R - 4, y: h.below ? y + 12 : y - 5, "font-size": 10, "text-anchor": h.left ? "start" : "end", fill: C.ink }, h.label));
+    });
+    (o.vlines || []).forEach(function (v) {
+      if (!isFinite(v.x) || v.x < xmin || v.x > xmax) return; var x = X(v.x);
+      plotG.appendChild(el("line", { x1: x, x2: x, y1: T, y2: B, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": v.dash || "6 4" }));
+      if (v.label) svg.appendChild(el("text", { x: v.right === false ? x - 4 : x + 4, y: T + 11 + (v.row || 0) * 12, "font-size": 10, "text-anchor": v.right === false ? "end" : "start", fill: C.ink }, v.label));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!d.length || s.noline) return;
+      var dd = "", pen = false;
+      d.forEach(function (p) { var y = Y(p[1]); if (!isFinite(y)) { pen = false; return; } dd += (pen ? "L" : "M") + X(p[0]).toFixed(1) + "," + y.toFixed(1); pen = true; });
+      var da = s.dash !== undefined ? s.dash : DASH[k % 3], pathAt = { d: dd, fill: "none", stroke: col, "stroke-width": s.markers ? 1.25 : 2, "stroke-linejoin": "round" };
+      if (da) pathAt["stroke-dasharray"] = da; plotG.appendChild(el("path", pathAt));
+    });
+    data.forEach(function (d, k) {
+      var s = ser[k], col = C.s[k % 3]; if (!s.markers) return;
+      d.forEach(function (p) { if (p[0] < xmin || p[0] > xmax) return; var fl = s.flag && s.flag(p); plotG.appendChild(el("circle", { cx: X(p[0]), cy: clipY(Y(p[1])), r: fl ? 5 : 4, fill: fl ? "#ec4647" : col, stroke: C.surf, "stroke-width": 1.5 })); });
+    });
+    // direct labels for series when more than one
+    if (ser.length > 1) ser.forEach(function (s, k) {
+      if (!s.label || s.nolabel) return; var d = data[k]; var at = s.labelAt !== undefined ? s.labelAt : 0.85;
+      var tx = xa.log ? xmin * Math.pow(xmax / xmin, at) : xmin + (xmax - xmin) * at, best = null;
+      d.forEach(function (p) { if (!best || Math.abs(X(p[0]) - X(tx)) < Math.abs(X(best[0]) - X(tx))) best = p; });
+      if (!best) return; var y = Y(best[1]); if (y < T || y > B) return;
+      svg.appendChild(el("text", { x: X(best[0]), y: y + (s.labelBelow ? 14 : -7), "font-size": 10.5, "text-anchor": "middle", fill: C.ink, "font-weight": 600 }, s.label));
+    });
+    (o.points || []).forEach(function (p) {
+      if (!isFinite(p.x) || !isFinite(p.y) || p.x < xmin || p.x > xmax) return; var x = X(p.x), y = Y(p.y); if (y < T - 1 || y > B + 1) return;
+      svg.appendChild(el("circle", { cx: x, cy: y, r: 5, fill: p.open ? C.surf : C.s[0], stroke: p.open ? C.s[0] : C.surf, "stroke-width": 2 }));
+      if (p.label) svg.appendChild(el("text", { x: p.left ? x - 9 : x + 9, y: p.above ? y - 8 : y + 15, "font-size": 10, "text-anchor": p.left ? "end" : "start", fill: C.ink }, p.label));
+    });
+    // hover
+    var vl = el("line", { y1: T, y2: B, stroke: "#999", visibility: "hidden" }); svg.appendChild(vl);
+    var dots = ser.map(function (s, k) { var c = el("circle", { r: 4, fill: C.s[k % 3], stroke: C.surf, "stroke-width": 1.5, visibility: "hidden" }); svg.appendChild(c); return c; });
+    var tip = tooltip(svg), hit = el("rect", { x: L, y: T, width: R - L, height: B - T, fill: "transparent" }); svg.appendChild(hit);
+    var xf = xa.fmt || fmt, yf = ya.fmt || fmt;
+    hit.addEventListener("mousemove", function (ev) {
+      var p = svgPt(svg, ev), u = (p.x - L) / (R - L), x = xa.log ? xmin * Math.pow(xmax / xmin, u) : xmin + (xmax - xmin) * u;
+      var rows = [(xa.name || xa.label) + ": " + xf(x)], anyY = null, snapX = x, discrete = ser.length && ser[0].pts && !ser[0].f;
+      if (discrete) { var best = null; data[0].forEach(function (q) { if (!best || Math.abs(X(q[0]) - p.x) < Math.abs(X(best[0]) - p.x)) best = q; }); if (best) { snapX = best[0]; rows[0] = (xa.name || xa.label) + ": " + xf(snapX); } }
+      ser.forEach(function (s, k) {
+        var yv = null;
+        if (s.f) yv = s.f(snapX); else { var b = null; data[k].forEach(function (q) { if (!b || Math.abs(q[0] - snapX) < Math.abs(b[0] - snapX)) b = q; }); if (b && Math.abs(X(b[0]) - X(snapX)) < 6) yv = b[1]; }
+        var ok = yv !== null && isFinite(yv) && (!ya.log || yv > 0);
+        if (ok) { var yy = Y(yv); if (yy >= T && yy <= B) { dots[k].setAttribute("cx", X(snapX)); dots[k].setAttribute("cy", yy); dots[k].setAttribute("visibility", "visible"); anyY = anyY === null ? yy : anyY; } else dots[k].setAttribute("visibility", "hidden"); rows.push((s.label || ya.name || ya.label) + ": " + yf(yv)); }
+        else dots[k].setAttribute("visibility", "hidden");
+      });
+      if (o.extraTip) o.extraTip(snapX).forEach(function (r) { rows.push(r); });
+      vl.setAttribute("x1", X(snapX)); vl.setAttribute("x2", X(snapX)); vl.setAttribute("visibility", "visible");
+      tip.show(X(snapX), anyY === null ? (T + B) / 2 : anyY, rows, R, T, B);
+    });
+    hit.addEventListener("mouseleave", function () { vl.setAttribute("visibility", "hidden"); dots.forEach(function (d) { d.setAttribute("visibility", "hidden"); }); tip.hide(); });
+    caption(f.box, o.caption);
+  }
+
+  function bars(id, o) {
+    var items = o.items.filter(function (it) { return isFinite(it.value) && (!o.log || it.value > 0); });
+    var rowH = 26, h = T + items.length * rowH + 46, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 170;
+    if (!items.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var vals = items.map(function (it) { return it.value; }); (o.refs || []).forEach(function (r) { vals.push(r.value); });
+    var lo = o.log ? Math.min.apply(null, vals) : Math.min(0, Math.min.apply(null, vals)), hi = Math.max.apply(null, vals);
+    var ax = axis({ log: o.log, tickfmt: o.tickfmt }, lo, hi); if (o.log && o.span) ax = axis({ log: true }, Math.max(lo, hi / o.span), hi);
+    var bot = T + items.length * rowH;
+    var RB = R - 58; function X(v) { var u = o.log ? (Math.log10(Math.max(v, ax.lo)) - Math.log10(ax.lo)) / (Math.log10(ax.hi) - Math.log10(ax.lo)) : (v - ax.lo) / (ax.hi - ax.lo); return LB + u * (RB - LB); }
+    svg.setAttribute("aria-label", (o.title || "Bar chart") + ": " + (o.label || ""));
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, ax.lab(t))); });
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    var tip, vf = o.fmt || fmt, x0 = X(o.log ? ax.lo : 0);
+    items.forEach(function (it, i) {
+      var y = T + i * rowH, x1 = X(it.value), col = it.color || C.s[0];
+      svg.appendChild(el("text", { x: LB - 8, y: y + rowH / 2 + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      var bx = Math.min(x0, x1), bw = Math.max(1, Math.abs(x1 - x0));
+      svg.appendChild(el("rect", { x: bx, y: y + 5, width: bw, height: rowH - 10, rx: 3, fill: col }));
+      if (o.valueLabels !== false) svg.appendChild(el("text", { x: Math.max(x0, x1) + 5, y: y + rowH / 2 + 4, "font-size": 10, fill: C.ink }, vf(it.value)));
+      var hit = el("rect", { x: LB, y: y, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(Math.max(x0, x1), y + rowH / 2, [it.label + ": " + vf(it.value)].concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    svg.appendChild(el("line", { x1: x0, x2: x0, y1: T - 4, y2: bot, stroke: C.axis }));
+    (o.refs || []).forEach(function (r) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T - 4, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + 4, y: T + 6, "font-size": 10, fill: C.ink }, r.label)); });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function intervals(id, o) {
+    var items = o.items, rowH = 34, h = T + items.length * rowH + 50, f = frame(id, h); if (!f) return; var svg = f.svg, LB = o.labelWidth || 150;
+    var vals = []; items.forEach(function (it) { vals.push(it.value - (it.lo !== undefined ? it.lo : it.U || 0), it.value + (it.hi !== undefined ? it.hi : it.U || 0)); });
+    (o.refs || []).forEach(function (r) { vals.push(r.value); }); vals = vals.filter(isFinite);
+    if (!vals.length) { caption(f.box, "Nothing to plot for these inputs."); return; }
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.01 || 1;
+    var ax = nice(lo - pad, hi + pad, 5), bot = T + 14 + items.length * rowH;
+    function X(v) { return LB + (v - ax.lo) / (ax.hi - ax.lo) * (R - LB); }
+    var tf = o.tickfmt || fmt, vf = o.fmt || fmt, tip;
+    svg.setAttribute("aria-label", (o.title || "Interval chart") + ": " + (o.label || ""));
+    (o.bands || []).forEach(function (b) { svg.appendChild(el("rect", { x: X(b.from), y: T, width: Math.max(0, X(b.to) - X(b.from)), height: bot - T, fill: b.fill || "#eef3f9" })); if (b.label) svg.appendChild(el("text", { x: (X(b.from) + X(b.to)) / 2, y: bot - 4, "font-size": 9.5, "text-anchor": "middle", fill: C.ink2 }, b.label)); });
+    ax.ticks.forEach(function (t) { var x = X(t); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.grid })); svg.appendChild(el("text", { x: x, y: bot + 14, "font-size": 10, "text-anchor": "middle", fill: C.ink2 }, tf(t))); });
+    svg.appendChild(el("line", { x1: LB, x2: R, y1: bot, y2: bot, stroke: C.axis }));
+    svg.appendChild(el("text", { x: (LB + R) / 2, y: bot + 34, "font-size": 11, "text-anchor": "middle", fill: C.ink }, o.label || ""));
+    (o.refs || []).forEach(function (r, i) { var x = X(r.value); svg.appendChild(el("line", { x1: x, x2: x, y1: T, y2: bot, stroke: C.ref, "stroke-width": 1.5, "stroke-dasharray": "6 4" })); if (r.label) svg.appendChild(el("text", { x: x + (r.left ? -4 : 4), y: T + 9 + (r.row || 0) * 11, "font-size": 9.5, "text-anchor": r.left ? "end" : "start", fill: C.ink }, r.label)); });
+    items.forEach(function (it, i) {
+      var y = T + 14 + i * rowH + rowH / 2, col = it.color || C.s[i % 3], a = it.value - (it.lo !== undefined ? it.lo : it.U || 0), b = it.value + (it.hi !== undefined ? it.hi : it.U || 0);
+      svg.appendChild(el("text", { x: LB - 8, y: y + 4, "font-size": 10.5, "text-anchor": "end", fill: C.ink }, it.label));
+      if (b > a) { svg.appendChild(el("line", { x1: X(a), x2: X(b), y1: y, y2: y, stroke: col, "stroke-width": 2 })); [a, b].forEach(function (v) { svg.appendChild(el("line", { x1: X(v), x2: X(v), y1: y - 6, y2: y + 6, stroke: col, "stroke-width": 2 })); }); }
+      svg.appendChild(el("circle", { cx: X(it.value), cy: y, r: 5, fill: col, stroke: C.surf, "stroke-width": 1.5 }));
+      var hit = el("rect", { x: LB, y: y - rowH / 2, width: R - LB, height: rowH, fill: "transparent" });
+      hit.addEventListener("mousemove", function () { tip.show(X(it.value), y, [it.label + ": " + vf(it.value)].concat(b > a ? ["interval " + vf(a) + " to " + vf(b)] : []).concat(it.tip || []), R, 2, h - 2); });
+      hit.addEventListener("mouseleave", function () { tip.hide(); }); svg.appendChild(hit);
+    });
+    tip = tooltip(svg);
+    caption(f.box, o.caption);
+  }
+
+  function hook(ids, fn) {
+    function run() { try { fn(); } catch (e) { if (window.console) console.error(e); } }
+    ids.forEach(function (id) { var e = document.getElementById(id); if (e) { e.addEventListener("input", run); e.addEventListener("change", run); } });
+    run();
+  }
+  function val(id) { var e = document.getElementById(id); return e ? parseFloat(e.value) : NaN; }
+  window.CalcPlot = { xy: xy, bars: bars, intervals: intervals, fmt: fmt, hook: hook, val: val };
+})();
+  </script>
+  <script>
+CalcPlot.hook(["es_c", "es_v", "es_r", "es_s"], function () {
+  var C = CalcPlot.val("es_c") * 1e-6, V = CalcPlot.val("es_v"), R = CalcPlot.val("es_r") * 1e3, Vs = CalcPlot.val("es_s");
+  if (!(C > 0) || !(V > 0) || !(R > 0) || !(Vs > 0)) return;
+  var tau = R * C, ts = Vs < V ? tau * Math.log(V / Vs) : 0, tmax = Math.max(5 * tau, ts * 1.25);
+  CalcPlot.xy("es_plot", { title: "Capacitor discharge",
+    x: { min: 0, max: tmax, label: "Time after discharge starts (s)", name: "t (s)" },
+    y: { min: 0, label: "Capacitor voltage (V)", name: "V (V)", zero: true },
+    series: [{ f: function (t) { return V * Math.exp(-t / tau); } }],
+    hlines: [{ y: Vs, label: "Target " + Vs + " V" }],
+    points: ts > 0 ? [{ x: ts, y: Vs, label: "t ≈ " + CalcPlot.fmt(ts) + " s", above: true }] : [],
+    caption: "Ideal exponential discharge through the resistance entered.  Real capacitors can recover voltage afterwards (dielectric absorption): keep them shorted." });
+});
+  </script>
+
+ {% include footer.html %}
+
+</body>
+</html>
