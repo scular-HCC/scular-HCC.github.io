@@ -801,9 +801,77 @@ footer: "AC-DC Difference — Stefan"
         <li>Measure the response exponent \(n\) of each converter if not already known (see <a href="#n-exponent">Measuring the Response Exponent n</a>).</li>
         <li>Set the ac source to the test frequency and adjust its level so that the standard's ac output is close to its dc output.</li>
         <li>Run the switching sequence, recording both converter outputs at each step.</li>
-        <li>Calculate \(\varepsilon_S\), \(\varepsilon_T\), and \(\delta_T\) for each cycle; report the mean and standard deviation of the mean.</li>
+        <li>Calculate \(\varepsilon_S\), \(\varepsilon_T\), and \(\delta_T\) for each cycle; report the mean and standard deviation of the mean (see <a href="#analysis">Analysing a comparison run</a>).</li>
         <li>Repeat for each voltage and frequency point.  It is good practice to repeat a point after interchanging the converters on the tee (see below).</li>
       </ol>
+
+      <h3 id="analysis">Analysing a comparison run (worked example)</h3>
+      <p>
+        The readings from a run are turned into a result in four steps: form a drift-free ac and dc value for each cycle, calculate the ac-dc difference for each cycle, screen the cycles, and average.
+      </p>
+      <p>
+        <strong>1. One value per cycle, with drift removed.</strong>  Take each group of five consecutive readings with the pattern AC, DC±, AC, DC∓, AC, taken at equal time spacing.  For each converter form
+      </p>
+      \[
+        E_{ac} = \frac{E_{AC1} + 2E_{AC2} + E_{AC3}}{4}, \qquad E_{dc} = \frac{E_{DC+} + E_{DC-}}{2}
+      \]
+      <p>
+        Both averages are centred on the same moment (the middle reading), so any drift that is linear in time over the cycle cancels.  The next cycle starts at the last AC reading of this one.  Then calculate \(\varepsilon_S\) and \(\varepsilon_T\) with the <a href="#concepts">comparison equation</a>, and for each cycle
+      </p>
+      \[
+        \delta_{T,i} = \delta_S + \varepsilon_{S,i} - \varepsilon_{T,i}
+      \]
+      <p>
+        <strong>2. Look at the diagnostics.</strong>  The dc reversal difference of each converter, \((E_{DC+} - E_{DC-})/(n\,E_{dc})\), should be steady from cycle to cycle; a change points to a connection, thermal or source problem.  The raw outputs show how much the system drifted; a large or curved drift means the cancellation is less complete and the settling or warm-up may be inadequate.
+      </p>
+      <p>
+        <strong>3. Screen for outliers with a rule fixed in advance.</strong>  A common choice is to flag a cycle whose result is more than three times a robust estimate of the scatter from the median (here \(3 \times 1.4826 \times\) the median absolute deviation, which is not inflated by the outlier itself).  Investigate a flagged cycle: a glitch in one reading (for example from a switching transient or interference) is a reason to exclude it, and the number of cycles excluded is reported.  Results should never be dropped only to make the scatter smaller.
+      </p>
+      <p>
+        <strong>4. Average.</strong>  The result is the mean of the \(N\) accepted cycles, with Type A standard uncertainty \(s/\sqrt{N}\).  With few cycles, use a Student-t factor when stating an expanded uncertainty.  Neighbouring cycles share one AC reading and residual drift may not be perfectly linear, so cycles are not fully independent; repeating the run on another day, and after interchanging the converters on the tee, gives a more realistic estimate of the repeatability.  The Type A result is then combined with the Type B components (see <a href="#uncertainty">Uncertainty</a>).
+      </p>
+
+      <div class="calc" id="cmcalc">
+        <strong>Comparison run analysis</strong><br />
+        <label>Response exponent of the standard n<sub>S</sub></label> <input id="cm_ns" type="number" value="2.00" step="any" /><br />
+        <label>Response exponent of the test converter n<sub>T</sub></label> <input id="cm_nt" type="number" value="1.85" step="any" /><br />
+        <label>AC-DC difference of the standard δ<sub>S</sub> (µV/V)</label> <input id="cm_ds" type="number" value="2" step="any" /><br />
+        <label>Readings: one per line, "AC|DC+|DC− &nbsp;E<sub>S</sub> &nbsp;E<sub>T</sub>" (any unit, the same for every line)</label><br />
+        <textarea id="cm_data" rows="10" style="width: 100%; max-width: 26em; font-family: monospace;">
+AC   100.000587 6.9998728
+DC+  100.000289 7.0001133
+AC   100.000834 6.9998659
+DC−  100.000316 6.9998799
+AC   100.001212 6.9998644
+DC−  100.000560 6.9998752
+AC   100.001357 6.9998635
+DC+  100.001165 7.0001061
+AC   100.001635 6.9998480
+DC+  100.001376 7.0000980
+AC   100.002015 6.9998521
+DC−  100.001406 6.9998605
+AC   100.002295 6.9998504
+DC−  100.001627 6.9999453
+AC   100.002588 6.9998504
+DC+  100.002229 7.0000859
+AC   100.002823 6.9998409
+DC+  100.002572 7.0000867
+AC   100.003098 6.9998334
+DC−  100.002474 6.9998544
+AC   100.003360 6.9998352
+DC−  100.002801 6.9998385
+AC   100.003682 6.9998364
+DC+  100.003279 7.0000732
+AC   100.003955 6.9998231
+</textarea><br />
+        <span style="display: inline-block; margin: 6px 0;"><input id="cm_ex" type="checkbox" checked /> Exclude flagged cycles from the result</span><br />
+        <div class="out" id="cm_out"></div>
+        <div id="cm_plot"></div>
+        <div id="cm_plot2"></div>
+      </div>
+      <div class="note">
+        The default readings are simulated, not measured: a standard with δ<sub>S</sub> = 2 µV/V and a test converter with a true δ<sub>T</sub> of 15 µV/V, an ac source set 5 µV/V high, linear drift in the source and both converters, dc reversal differences, random noise, and one glitch in a dc reading of the test converter.  Six cycles are used (AC, DC+, AC, DC− alternating with AC, DC−, AC, DC+).  "DC-" may be typed with an ordinary hyphen.
+      </div>
 
       <h3>The tee and the reference plane</h3>
       <p>
@@ -1687,6 +1755,65 @@ CalcPlot.hook(["th_tau", "th_f", "th_rh", "th_v", "th_rth", "th_a", "th_sig"], f
       caption: "White noise averages down as 1/√t until the floor set by flicker noise and drift; past that point more cycles, not longer readings, reduce the uncertainty." });
   }
   ["fb_tau", "fb_ts", "fb_dv", "fb_eps", "fb_dl", "fb_n", "fb_s1", "fb_r", "fb_fl", "fb_tm", "fb_ut"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+  calc();
+})();
+(function () {
+  function v(id) { return parseFloat(document.getElementById(id).value); }
+  function f3(x) { return String(+x.toPrecision(3)); }
+  function median(a) { var b = a.slice().sort(function (x, y) { return x - y; }), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; }
+  function calc() {
+    var ns = v("cm_ns"), nt = v("cm_nt"), ds = v("cm_ds"), ex = document.getElementById("cm_ex").checked, out = document.getElementById("cm_out");
+    var rows = document.getElementById("cm_data").value.split(/\n/).map(function (l) {
+      var a = l.trim().split(/[\s,;]+/); if (a.length < 3) return null;
+      var lab = a[0].toUpperCase().replace("−", "-"), es = parseFloat(a[1]), et = parseFloat(a[2]);
+      return (lab === "AC" || lab === "DC+" || lab === "DC-") && isFinite(es) && isFinite(et) ? { lab: lab, s: es, t: et } : null; }).filter(Boolean);
+    if (!(ns > 0 && nt > 0) || isNaN(ds)) { out.innerHTML = "Enter positive response exponents and the standard's ac-dc difference."; return; }
+    var cyc = [];
+    for (var i = 0; i + 4 < rows.length; ) {
+      var w = rows.slice(i, i + 5), labs = w.map(function (r) { return r.lab; }).join(" ");
+      if (labs === "AC DC+ AC DC- AC" || labs === "AC DC- AC DC+ AC") {
+        var p = w[1].lab === "DC+" ? w[1] : w[3], m = w[1].lab === "DC-" ? w[1] : w[3], c = { start: i + 1 };
+        ["s", "t"].forEach(function (k) {
+          var n = k === "s" ? ns : nt, eac = (w[0][k] + 2 * w[2][k] + w[4][k]) / 4, edc = (p[k] + m[k]) / 2;
+          c["e" + k] = (eac - edc) / (n * edc); c["r" + k] = (p[k] - m[k]) / (n * edc);
+        });
+        c.d = ds * 1e-6 + c.es - c.et; cyc.push(c); i += 4;
+      } else i += 1;
+    }
+    if (cyc.length < 2) { out.innerHTML = "Found " + cyc.length + " complete cycle(s).  Enter readings in the pattern AC, DC+, AC, DC−, AC, … (at least two cycles)."; document.getElementById("cm_plot").innerHTML = ""; document.getElementById("cm_plot2").innerHTML = ""; return; }
+    var ds_ = cyc.map(function (c) { return c.d * 1e6; }), med = median(ds_), mad = median(ds_.map(function (x) { return Math.abs(x - med); })) * 1.4826;
+    cyc.forEach(function (c) { c.flag = mad > 0 && Math.abs(c.d * 1e6 - med) > 3 * mad; });
+    var use = cyc.filter(function (c) { return !(ex && c.flag); }), N = use.length;
+    var mean = 0; use.forEach(function (c) { mean += c.d * 1e6 / N; });
+    var s = 0; use.forEach(function (c) { s += Math.pow(c.d * 1e6 - mean, 2); }); s = N > 1 ? Math.sqrt(s / (N - 1)) : NaN;
+    // naive: all AC vs all DC, no drift correction
+    function avg(k, lab) { var a = rows.filter(function (r) { return lab === "AC" ? r.lab === "AC" : r.lab !== "AC"; }); var t = 0; a.forEach(function (r) { t += r[k]; }); return t / a.length; }
+    var nv = ds + 1e6 * ((avg("s", "AC") - avg("s", "DC")) / (ns * avg("s", "DC")) - (avg("t", "AC") - avg("t", "DC")) / (nt * avg("t", "DC")));
+    var rs = 0, rt = 0; cyc.forEach(function (c) { rs += c.rs * 1e6 / cyc.length; rt += c.rt * 1e6 / cyc.length; });
+    var nf = cyc.filter(function (c) { return c.flag; }).length;
+    var txt = cyc.length + " cycles found;  per-cycle δ<sub>T</sub> (µV/V): " + cyc.map(function (c, k) { return (k + 1) + ": " + f3(c.d * 1e6) + (c.flag ? " (flagged)" : ""); }).join(",  ") +
+      "<br />Median " + f3(med) + " µV/V;  robust scatter " + f3(mad) + " µV/V;  " + nf + " cycle" + (nf === 1 ? "" : "s") + " flagged" + (nf ? (ex ? " and excluded" : " but kept") : "") +
+      "<br /><strong>Result: δ<sub>T</sub> = " + f3(mean) + " µV/V from " + N + " cycles;  s = " + (isFinite(s) ? f3(s) : "–") + " µV/V;  Type A u = s/√N = " + (isFinite(s) ? f3(s / Math.sqrt(N)) : "–") + " µV/V</strong>" +
+      "<br />Mean dc reversal difference: standard " + f3(rs) + " µV/V, test " + f3(rt) + " µV/V (input-equivalent, DC+ minus DC−)" +
+      "<br />Without drift correction (all AC readings against all DC readings): δ<sub>T</sub> = " + f3(nv) + " µV/V, a bias of " + f3(nv - mean) + " µV/V";
+    out.innerHTML = txt;
+    var pts = cyc.map(function (c, k) { return [k + 1, c.d * 1e6]; });
+    CalcPlot.xy("cm_plot", { title: "AC-DC difference of the test converter, cycle by cycle",
+      x: { min: 0.5, max: cyc.length + 0.5, label: "Cycle", name: "cycle", fmt: function (x) { return Math.round(x) + ""; } },
+      y: { label: "δ_T (µV/V)", name: "δ_T (µV/V)" },
+      series: [{ pts: pts, markers: true, noline: true, nolabel: true }],
+      hlines: isFinite(s) ? [{ y: mean, label: "mean " + f3(mean), left: true }, { y: mean + 3 * s, dash: "2 3" }, { y: mean - 3 * s, dash: "2 3" }] : [{ y: mean, label: "mean" }],
+      points: cyc.filter(function (c) { return c.flag; }).map(function (c) { return { x: cyc.indexOf(c) + 1, y: c.d * 1e6, open: true, label: "flagged", above: true }; }),
+      caption: "Dots: one result per cycle.  Dashed line: mean of the accepted cycles; dotted lines: mean ± 3s.  Open circles: cycles flagged by the 3 × robust-scatter rule." });
+    var s0 = rows[0].s, t0 = rows[0].t, ac = [], dc = [], act = [], dct = [];
+    rows.forEach(function (r, k) { var y = (r.s / s0 - 1) * 1e6 / ns, yt = (r.t / t0 - 1) * 1e6 / nt; (r.lab === "AC" ? ac : dc).push([k + 1, y]); (r.lab === "AC" ? act : dct).push([k + 1, yt]); });
+    CalcPlot.xy("cm_plot2", { title: "Raw readings (input-equivalent, relative to the first reading)",
+      x: { min: 0.5, max: rows.length + 0.5, label: "Reading number", name: "reading", fmt: function (x) { return Math.round(x) + ""; } },
+      y: { label: "Change (µV/V)", name: "µV/V" },
+      series: [{ pts: ac, markers: true, label: "standard, AC", labelAt: 0.9 }, { pts: dc, markers: true, label: "standard, DC", labelAt: 0.9, labelBelow: true }, { pts: act, markers: true, label: "test, AC", labelAt: 0.5 }],
+      caption: "The standard's AC and DC readings drift together; the symmetric weighting removes the linear part.  The test converter's DC readings (not shown, to keep the chart readable) are offset by its larger reversal difference." });
+  }
+  ["cm_ns", "cm_nt", "cm_ds", "cm_data", "cm_ex"].forEach(function (id) { var e = document.getElementById(id); e.addEventListener("input", calc); e.addEventListener("change", calc); });
   calc();
 })();
   </script>
