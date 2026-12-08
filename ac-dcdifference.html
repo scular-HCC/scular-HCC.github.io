@@ -72,6 +72,7 @@ footer: "AC-DC Difference — Stefan"
       <ul>
         <li><a href="#devices">AC-DC Difference Devices</a></li>
         <li><a href="#errors">Sources of AC-DC Difference</a></li>
+        <li><a href="#design">Thermal Design and Modelling of Thermal Converters</a></li>
         <li><a href="#concepts">General Concepts</a></li>
         <li><a href="#n-exponent">Measuring the Response Exponent n</a></li>
         <li><a href="#frdc">Fast-Reversed DC (FRDC)</a></li>
@@ -209,7 +210,7 @@ footer: "AC-DC Difference — Stefan"
         <tr>
           <td>Low frequency (below ~40 Hz)</td>
           <td>Thermal ripple</td>
-          <td>The instantaneous heating power varies at twice the signal frequency.  When the heater thermal time constant is not long compared to the period, the heater temperature follows the power, and the nonlinear thermocouple response no longer gives the true average.  The output also becomes noisy.</td>
+          <td>The instantaneous heating power varies at twice the signal frequency.  When the heater thermal time constant is not long compared to the period, the heater temperature follows the power, and the nonlinear thermocouple response no longer gives the true average.  The output also becomes noisy.  See <a href="#design">Thermal Design and Modelling</a>.</td>
         </tr>
         <tr>
           <td>Mid frequency</td>
@@ -222,6 +223,143 @@ footer: "AC-DC Difference — Stefan"
           <td>Stray capacitance and inductance of the range resistor and leads, skin effect in the heater, losses in insulating materials, and the electrical length of the connector and tee cause the voltage at the heater to differ from the voltage at the reference plane.  Above about 1 MHz these effects dominate.</td>
         </tr>
       </table>
+    </div>
+  </div>
+
+  <div class="section" id="design">
+    <h2>Thermal Design and Modelling of Thermal Converters</h2>
+    <div class="card">
+      <p>
+        Every thermal converter, whether a single-junction thermoelement, a thin-film MJTC, a solid-state RMS sensor or a photonic converter such as the FBG thermal converter, works the same way: the input heats a resistor, and a sensor measures the resulting temperature rise.  A simple thermal model explains most of the behaviour described above: the output level, the response exponent \(n\), the settling time, and the low-frequency error.  It also shows what changes, and what does not, when the thermocouple is replaced by an optical sensor.
+      </p>
+
+      <figure>
+        <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thermal model of a converter: heater power flows through a thermal resistance to the heat sink, with a heat capacity in parallel; the sensor reads the heater temperature">
+          <rect x="20" y="85" width="120" height="50" rx="6" fill="#eef3f9" stroke="#0a3d62"/>
+          <text x="80" y="106" text-anchor="middle" font-size="12">Heater</text>
+          <text x="80" y="123" text-anchor="middle" font-size="12">P = V²/R<tspan baseline-shift="sub" font-size="9">h</tspan></text>
+          <line x1="140" y1="110" x2="230" y2="110" stroke="#333" stroke-width="2"/>
+          <circle cx="230" cy="110" r="5" fill="#0a3d62"/>
+          <text x="222" y="100" text-anchor="end" font-size="12">T<tspan baseline-shift="sub" font-size="9">0</tspan> + ΔT</text>
+          <!-- thermal resistance -->
+          <line x1="230" y1="110" x2="300" y2="110" stroke="#333" stroke-width="2"/>
+          <rect x="300" y="100" width="90" height="20" fill="#fff" stroke="#333" stroke-width="2"/>
+          <text x="345" y="140" text-anchor="middle" font-size="12">R<tspan baseline-shift="sub" font-size="9">th</tspan> (K/W)</text>
+          <line x1="390" y1="110" x2="470" y2="110" stroke="#333" stroke-width="2"/>
+          <!-- heat capacity -->
+          <line x1="230" y1="110" x2="230" y2="160" stroke="#333" stroke-width="2"/>
+          <line x1="212" y1="160" x2="248" y2="160" stroke="#333" stroke-width="2"/>
+          <line x1="212" y1="168" x2="248" y2="168" stroke="#333" stroke-width="2"/>
+          <line x1="230" y1="168" x2="230" y2="195" stroke="#333" stroke-width="2"/>
+          <text x="258" y="168" font-size="12">C<tspan baseline-shift="sub" font-size="9">th</tspan> (J/K)</text>
+          <!-- sink -->
+          <rect x="470" y="85" width="140" height="50" rx="6" fill="#f3f3f3" stroke="#666"/>
+          <text x="540" y="106" text-anchor="middle" font-size="12">Heat sink</text>
+          <text x="540" y="123" text-anchor="middle" font-size="12">(frame, bulb, mount) T<tspan baseline-shift="sub" font-size="9">0</tspan></text>
+          <line x1="230" y1="195" x2="540" y2="195" stroke="#333" stroke-width="2"/>
+          <line x1="540" y1="135" x2="540" y2="195" stroke="#333" stroke-width="2"/>
+          <!-- sensor -->
+          <line x1="230" y1="58" x2="230" y2="105" stroke="#b03a2e" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <rect x="150" y="18" width="160" height="40" rx="6" fill="#fff" stroke="#b03a2e"/>
+          <text x="230" y="34" text-anchor="middle" font-size="11">Sensor: thermocouples,</text>
+          <text x="230" y="52" text-anchor="middle" font-size="11">transistor, FBG or resonator</text>
+          <text x="410" y="64" text-anchor="middle" font-size="11" fill="#555">heat loss by conduction (leads, wires,</text>
+          <text x="410" y="78" text-anchor="middle" font-size="11" fill="#555">membrane, fiber), gas and radiation</text>
+        </svg>
+        <figcaption>Lumped thermal model.  Heater power flows to the heat sink through the thermal resistance R<sub>th</sub>; the heat capacity C<sub>th</sub> sets how fast the temperature follows changes in power.  The sensor reads the heater temperature.</figcaption>
+      </figure>
+
+      <h3>Steady state: the heat balance</h3>
+      <p>
+        With a dc or rms voltage \(V\) on a heater of resistance \(R_h\), the dissipated power is \(P = V^2/R_h\), and in steady state the heater rises above the heat-sink temperature \(T_0\) by
+      </p>
+      \[
+        \Delta T = P\,R_{th}, \qquad \frac{1}{R_{th}} = G_{cond} + G_{gas} + G_{rad}
+      \]
+      <p>
+        where the thermal conductances are for conduction along the heater leads, thermocouple wires, membrane or fiber (\(G_{cond}\)), conduction through any gas around the heater (\(G_{gas}\)), and radiation.  For small temperature rises radiation can be linearized as \(G_{rad} \approx 4\varepsilon\sigma A T^3\), with emissivity \(\varepsilon\), area \(A\) and the Stefan–Boltzmann constant \(\sigma\).  The sensor then converts \(\Delta T\) into an output:
+      </p>
+      <table>
+        <tr><th>Sensor</th><th>Output</th><th>Typical sensitivity</th></tr>
+        <tr><td>Thermocouple(s)</td><td>\(E = N S \Delta T\) for \(N\) junction pairs with Seebeck coefficient \(S\)</td><td>Tens of µV/K per junction pair, depending on the materials</td></tr>
+        <tr><td>Fiber Bragg grating</td><td>\(\Delta\lambda_B = (d\lambda/dT)\,\Delta T\)</td><td>About 10 pm/K at 1550 nm (silica fiber); see <a href="optical.html#fbg">Optical: FBG interrogation</a></td></tr>
+        <tr><td>Silicon photonic resonator</td><td>\(\Delta\lambda_0 = (d\lambda/dT)\,\Delta T\)</td><td>Several times the silica value; see <a href="optical.html#sensing">Optical: Resonance-Based Sensing</a></td></tr>
+      </table>
+      <p>
+        <strong>Design consequences.</strong>  A larger \(R_{th}\) gives more temperature rise, and more output, per watt; this is why thermoelements are sealed in vacuum (removing \(G_{gas}\)) and why MJTCs put the heater on a thin membrane.  Removing the gas also removes the converter's sensitivity to pressure (see <a href="pressure_effects.html#thermal">Pressure Effects</a>).  The heater must run hot enough to give a usable output but not so hot that it drifts or burns out, which is why each converter has a rated input.
+      </p>
+
+      <h3>Where the response exponent comes from</h3>
+      <p>
+        If \(R_h\), \(R_{th}\) and the sensor sensitivity were all constant, the output would be exactly proportional to \(V^2\) and \(n = 2\).  In practice each depends on temperature:
+      </p>
+      <ul>
+        <li><strong>Heater temperature coefficient.</strong>  With voltage drive, a heater whose resistance rises with temperature dissipates less power than \(V^2/R_h(T_0)\), so the output grows more slowly than \(V^2\) and \(n < 2\).  With current drive the effect has the opposite sign.</li>
+        <li><strong>Radiation and conduction.</strong>  Radiation grows as \(T^4\) and material conductivities change with temperature, so \(R_{th}\) falls as the heater gets hotter.</li>
+        <li><strong>Sensor nonlinearity.</strong>  Seebeck coefficients, and the temperature sensitivity of an FBG, vary with temperature.</li>
+      </ul>
+      <p>
+        A single-junction thermoelement runs its heater well above ambient, so these effects are large and its \(n\) differs noticeably from 2 and changes with level.  Thin-film MJTCs are designed for a uniform temperature along the heater and typically use heater alloys with a low temperature coefficient, which helps keep their \(n\) close to 2 (see <a href="#n-exponent">Measuring the Response Exponent n</a>).  The calculator below includes only the heater-coefficient effect, to show the direction and size of one contribution.
+      </p>
+
+      <h3>Dynamic response and the low-frequency error</h3>
+      <p>
+        With heat capacity \(C_{th}\), the heater temperature obeys a first-order equation with thermal time constant \(\tau = R_{th}C_{th}\):
+      </p>
+      \[
+        C_{th}\,\frac{d\,\Delta T}{dt} + \frac{\Delta T}{R_{th}} = P(t)
+      \]
+      <p>
+        For a sinusoidal input \(V\sqrt{2}\sin\omega t\), the power is \(P(t) = P_0\,(1 - \cos 2\omega t)\): a mean value plus a component at twice the signal frequency with the same amplitude.  The heater temperature therefore has a ripple at \(2\omega\) whose amplitude, relative to the mean temperature rise, is
+      </p>
+      \[
+        m = \frac{1}{\sqrt{1 + (2\omega\tau)^2}}
+      \]
+      <p>
+        This is the same factor used in published models of thermal voltage converters as first-order low-pass filters.  The ripple itself averages to zero, but because the sensor output, heater resistance and heat losses are not linear in temperature, a ripple shifts the average output slightly away from its dc value.  That shift is the low-frequency ac-dc difference.  It becomes negligible when \(2\omega\tau \gg 1\), which is why converters with longer time constants reach lower frequencies, and why measurements below about 40 Hz need converters designed for them and longer settling times.  Because the error depends on the nonlinearity as well as on \(m\), the calculator below reports the ripple and not a predicted ac-dc difference.
+      </p>
+      <p>
+        The same time constant sets the settling time after each switch between ac and dc: the output approaches its final value as \(e^{-t/\tau}\), so reaching 1 µV/V of the final value takes about \(14\tau\) (\(\ln 10^6 \approx 13.8\)), plus the settling of the electronics.
+      </p>
+
+      <h3>Thermoelectric effects</h3>
+      <p>
+        Direct current in the heater carries heat by the Thomson effect along any temperature gradient, and by the Peltier effect at junctions of dissimilar metals, and the direction of that heat flow reverses with polarity.  The result is the dc reversal difference, removed to first order by averaging DC+ and DC−; the second-order residue is what fast-reversed dc measures (see <a href="#frdc">FRDC</a>).  MJTCs reduce these effects by making the heater temperature uniform over most of its length and by sensing it with many junctions electrically insulated from it.
+      </p>
+
+      <h3>Applying the model to a photonic or FBG thermal converter</h3>
+      <ul>
+        <li><strong>Same thermal physics.</strong>  The heater, \(R_{th}\), \(C_{th}\), ripple and response exponent behave as above; only the sensor changes.  The fiber adds heat capacity and a conduction path, so it is part of \(C_{th}\) and \(R_{th}\).</li>
+        <li><strong>No thermocouple on the heater.</strong>  There is no electrical connection between the heater circuit and the sensor, which removes coupling through a thermocouple.  Thermoelectric effects in the heater and its leads are still present, so DC+ and DC− averaging is still required.</li>
+        <li><strong>Isothermal sensing region.</strong>  An FBG averages temperature over its length (typically millimetres).  A temperature gradient along the grating chirps it and broadens its reflection peak, which complicates peak detection; the grating should sit in a region of uniform temperature.</li>
+        <li><strong>No mechanical stress on the grating.</strong>  Thermal expansion of a rigid mount strains the fiber and shifts the Bragg wavelength by about as much per microstrain as a 0.1 K change; the grating must be mounted so that heating does not strain it (see <a href="optical.html#fbg">FBG interrogation</a>).</li>
+        <li><strong>Required wavelength resolution.</strong>  Because \(\delta E/E = n\,\delta V/V\), resolving a relative input change \(\delta V/V\) needs a wavelength resolution of \(n\,(\delta V/V)\,\Delta\lambda_B\), where \(\Delta\lambda_B\) is the shift produced by the heating.  The calculator computes this.</li>
+      </ul>
+
+      <div class="calc" id="thcalc">
+        <strong>Thermal converter model (illustrative)</strong><br />
+        <label>Heater resistance R<sub>h</sub> at T<sub>0</sub> (Ω)</label> <input id="th_rh" type="number" value="100" step="any" /><br />
+        <label>Input voltage V (rms or dc, V)</label> <input id="th_v" type="number" value="0.5" step="any" /><br />
+        <label>Thermal resistance R<sub>th</sub> (K/mW)</label> <input id="th_rth" type="number" value="60" step="any" /><br />
+        <label>Thermal time constant τ (s)</label> <input id="th_tau" type="number" value="1" step="any" /><br />
+        <label>Heater temperature coefficient (ppm/K)</label> <input id="th_a" type="number" value="100" step="any" /><br />
+        <label>Signal frequency f (Hz)</label> <input id="th_f" type="number" value="10" step="any" /><br />
+        <label>Thermocouple pairs N × Seebeck S (µV/K)</label> <input id="th_ns" type="number" value="45" step="any" /><br />
+        <label>Optical sensor sensitivity (pm/K)</label> <input id="th_s" type="number" value="10" step="any" /><br />
+        <label>Input resolution wanted δV/V (µV/V)</label> <input id="th_r" type="number" value="1" step="any" /><br />
+        <div class="out" id="th_out"></div>
+        <div id="th_plot"></div>
+      </div>
+      <div class="note">
+        The default values are illustrative of a single-junction thermoelement (a few milliwatts, a temperature rise of order 100 K, an output of several millivolts) and are not the specification of any particular device; replace them with measured values.  The model is a single lumped thermal resistance and capacitance with voltage drive and a constant heater temperature coefficient; it ignores radiation nonlinearity, sensor nonlinearity and all electrical (high-frequency) effects.
+      </div>
+
+      <h3>Measuring the model parameters</h3>
+      <ul>
+        <li><strong>\(R_{th}\):</strong> measure the heater resistance at two small currents to get its temperature rise from its own temperature coefficient, or measure the sensor output against known heater power and use the sensor's calibrated sensitivity.</li>
+        <li><strong>\(\tau\):</strong> apply a step in dc power and fit the exponential approach of the output.  Multi-exponential behaviour (fast heater, slower mount) is common; the slowest significant term governs settling.</li>
+        <li><strong>\(n\):</strong> measure directly as described in <a href="#n-exponent">Measuring the Response Exponent n</a>; the model explains it but does not replace the measurement.</li>
+      </ul>
     </div>
   </div>
 
@@ -1229,6 +1367,39 @@ CalcPlot.hook(["sh_tau", "sh_f"], function () {
     series: [{ f: d }], points: [{ x: fk, y: d(fk), open: true, label: fk + " kHz", left: true, above: true }],
     hlines: [{ y: 1, label: "1 µA/A" }],
     caption: "The error grows as f² (a slope of two decades per decade) until ωτ approaches 1.  Open circle: the frequency entered." });
+});
+  </script>
+
+  <script>
+(function () {
+  function v(id) { return parseFloat(document.getElementById(id).value); }
+  function calc() {
+    var R0 = v("th_rh"), V = v("th_v"), Rth = v("th_rth") * 1e3, tau = v("th_tau"), a = v("th_a") * 1e-6, f = v("th_f"), ns = v("th_ns") * 1e-6, s = v("th_s"), r = v("th_r") * 1e-6;
+    var out = document.getElementById("th_out");
+    if (!(R0 > 0 && V > 0 && Rth > 0 && tau > 0 && f > 0) || isNaN(a)) { out.innerHTML = "Enter positive values (the temperature coefficient may be zero or negative)."; return; }
+    var k = V * V * Rth / R0, dT = Math.abs(a) > 1e-12 ? (-1 + Math.sqrt(1 + 4 * a * k)) / (2 * a) : k;
+    if (!(dT > 0)) { out.innerHTML = "No physical solution for these values."; return; }
+    var P = V * V / (R0 * (1 + a * dT)), n = 2 * (1 + a * dT) / (1 + 2 * a * dT), m = 1 / Math.sqrt(1 + Math.pow(4 * Math.PI * f * tau, 2));
+    var s1 = "Heater power P = " + (P * 1e3).toPrecision(3) + " mW;  temperature rise ΔT = " + dT.toPrecision(3) + " K;  response exponent n ≈ " + n.toFixed(3) + " (heater coefficient only)";
+    if (ns > 0) s1 += "<br />Thermocouple output E = " + (ns * dT * 1e3).toPrecision(3) + " mV;  resolution needed for " + (r * 1e6) + " µV/V of input: " + (n * r * ns * dT * 1e9).toPrecision(3) + " nV";
+    if (s > 0) s1 += "<br />Optical sensor shift Δλ = " + String(+(s * dT).toPrecision(3)) + " pm;  wavelength resolution needed for " + (r * 1e6) + " µV/V of input: " + (n * r * s * dT * 1e3).toPrecision(3) + " fm";
+    s1 += "<br />At " + f + " Hz: 2ωτ = " + (4 * Math.PI * f * tau).toPrecision(3) + ";  temperature ripple at 2f = " + (m * 100).toPrecision(3) + " % of ΔT (" + (m * dT).toPrecision(3) + " K peak)";
+    s1 += ";  settling to 1 µV/V after a step ≈ " + (13.8 * tau).toPrecision(3) + " s";
+    out.innerHTML = s1;
+  }
+  ["th_rh", "th_v", "th_rth", "th_tau", "th_a", "th_f", "th_ns", "th_s", "th_r"].forEach(function (id) { document.getElementById(id).addEventListener("input", calc); });
+  calc();
+})();
+CalcPlot.hook(["th_tau", "th_f", "th_rh", "th_v", "th_rth", "th_a"], function () {
+  var tau = CalcPlot.val("th_tau"), f = CalcPlot.val("th_f");
+  if (!(tau > 0)) return;
+  function m(x) { return 100 / Math.sqrt(1 + Math.pow(4 * Math.PI * x * tau, 2)); }
+  CalcPlot.xy("th_plot", { title: "Temperature ripple against signal frequency",
+    x: { min: 0.01, max: 1000, log: true, label: "Signal frequency (Hz)", name: "f (Hz)" },
+    y: { log: true, span: 1e5, label: "Ripple at 2f (% of ΔT)", name: "Ripple (%)" },
+    series: [{ f: m }], vlines: [{ x: 1 / (4 * Math.PI * tau), label: "2ωτ = 1" }],
+    points: f >= 0.01 && f <= 1000 ? [{ x: f, y: m(f), open: true, label: f + " Hz", above: true }] : [],
+    caption: "Relative temperature ripple m = 1/√(1 + (2ωτ)²) for the time constant entered.  Above 2ωτ = 1 it falls in proportion to 1/f; a longer time constant moves the whole curve to lower frequencies." });
 });
   </script>
 

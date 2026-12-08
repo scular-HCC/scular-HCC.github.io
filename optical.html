@@ -84,6 +84,7 @@ footer: "Optical and Fiber Optic Measurements — Stefan"
         <li><a href="#resonators">Optical Resonators</a></li>
         <li><a href="#concepts">General Concepts</a></li>
         <li><a href="#sensing">Resonance-Based Sensing</a></li>
+        <li><a href="#fbg">Fiber Bragg Grating Interrogation</a></li>
         <li><a href="#errors">Sources of Error</a></li>
         <li><a href="#procedure">Measurement Procedure</a></li>
         <li><a href="#requirements">Requirements</a></li>
@@ -261,7 +262,7 @@ footer: "Optical and Fiber Optic Measurements — Stefan"
 
       <h3>Fiber Bragg gratings</h3>
       <p>
-        An FBG is a periodic change of the core refractive index with period \(\Lambda\), which reflects a narrow band centered on the Bragg wavelength \(\lambda_B = 2 n_{eff}\Lambda\).  The Bragg wavelength shifts with temperature (about 10 pm/K at 1550 nm) and strain (about 1.2 pm per microstrain), so an FBG measures both together; separating them needs a second, strain-free reference grating.
+        An FBG is a periodic change of the core refractive index with period \(\Lambda\), which reflects a narrow band centered on the Bragg wavelength \(\lambda_B = 2 n_{eff}\Lambda\).  The Bragg wavelength shifts with temperature (about 10 pm/K at 1550 nm) and strain (about 1.2 pm per microstrain), so an FBG measures both together; separating them needs a second, strain-free reference grating.  Interrogation, peak detection, stability and calibration are covered in <a href="#fbg">Fiber Bragg Grating Interrogation</a>.
       </p>
     </div>
   </div>
@@ -402,6 +403,98 @@ footer: "Optical and Fiber Optic Measurements — Stefan"
         <tr><td>Phase (interferometric) readout</td><td>Track the phase of fringes from a low-finesse cavity.</td><td>Large dynamic range, absolute cavity length.</td><td>Needs broadband source or wide sweep.</td></tr>
       </table>
       </div>
+    </div>
+  </div>
+
+  <div class="section" id="fbg">
+    <h2>Fiber Bragg Grating Interrogation</h2>
+    <div class="card">
+      <p>
+        An FBG sensor is only as good as the system that reads its Bragg wavelength.  This section covers how FBGs are interrogated, how the peak is located, what distorts the spectrum, and how to keep a grating stable and calibrated.  It applies directly to the FBG thermal converter, where the grating reads the temperature of the heated region (see <a href="ac-dcdifference.html#design">AC-DC: Thermal Design and Modelling</a> and <a href="#sensor">Basis for a Fiber Optic Sensor</a>).
+      </p>
+
+      <h3>Sensitivities and cross-sensitivity</h3>
+      <p>
+        For a silica-fiber FBG near 1550 nm, the Bragg wavelength shifts by roughly 10 pm/K with temperature (Kersey et al. report about 13.7 pm/K; the value depends on the fiber) and about 1.2 pm per microstrain.  So
+      </p>
+      \[
+        1\ \mu\varepsilon \;\approx\; 0.1\ \text{K equivalent}
+      \]
+      <p>
+        and an unintended strain of 10 µε, easily produced by an adhesive, a coating or thermal expansion of a mount, looks like a temperature change of about 1 K.  A grating used as a thermometer must therefore be mechanically free: held loosely in a tube or groove, or attached at one end only.  Because the temperature response is slightly nonlinear over wide ranges, calibrations over large spans are usually fitted with a polynomial rather than a single coefficient.
+      </p>
+
+      <h3>Interrogator types</h3>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Method</th><th>How it works</th><th>Strengths</th><th>Limitations</th></tr>
+        <tr><td>Broadband source + spectrometer</td><td>An ASE or SLED source illuminates the grating; a diffraction-grating spectrometer with a detector array records the reflected spectrum.</td><td>No moving parts; fast; many gratings at once.</td><td>Pixel spacing and spectrometer drift limit absolute accuracy; needs a wavelength reference and peak fitting.</td></tr>
+        <tr><td>Swept (tunable) laser + photodiode</td><td>A laser sweeps across the grating; the reflected or transmitted power is recorded against wavelength.</td><td>High resolution and signal-to-noise; suits narrow or phase-shifted gratings.</td><td>Sweep nonlinearity and laser wavelength error must be referenced (gas cell, etalon) during each sweep.</td></tr>
+        <tr><td>Tunable Fabry–Pérot filter</td><td>A scanning filter selects a narrow band from a broadband source.</td><td>Compact; common in commercial interrogators.</td><td>Filter hysteresis and drift; needs a reference.</td></tr>
+        <tr><td>Edge filter (ratiometric)</td><td>The grating's reflection is passed through a filter with a sloped response; the ratio of two detector signals tracks wavelength.</td><td>Fast and simple; good for dynamic signals.</td><td>Small range; sensitive to filter temperature and source changes.</td></tr>
+        <tr><td>Interferometric</td><td>An unbalanced interferometer converts wavelength change to phase.</td><td>Very high resolution for small, fast changes.</td><td>Relative only; drift at low frequency unless stabilized.</td></tr>
+      </table>
+      </div>
+      <p>
+        For metrology, the interrogator's wavelength scale must be referenced to something traceable: the absorption lines of an acetylene or hydrogen cyanide gas cell (see <a href="#devices">Wavelength references</a>), a temperature-controlled reference grating or etalon, or a wavelength meter.  Recording the reference in the same sweep as the sensor removes most interrogator drift.
+      </p>
+
+      <h3>Finding the peak</h3>
+      <p>
+        The interrogator samples the reflection spectrum at discrete wavelengths, and a peak-detection algorithm estimates the Bragg wavelength from those samples, usually to a small fraction of the sample spacing.  Published comparisons show that the choice of algorithm affects precision, bias and the apparent sensitivity, and that the best choice depends on the spectrum shape, noise and sampling.
+      </p>
+      <div class="tablewrap">
+      <table>
+        <tr><th>Algorithm</th><th>Idea</th><th>Typical behaviour</th></tr>
+        <tr><td>Maximum sample</td><td>Take the wavelength of the largest sample.</td><td>Resolution limited to the sample spacing; not suitable for metrology on its own.</td></tr>
+        <tr><td>Centroid</td><td>Weighted mean wavelength of the samples above a threshold.</td><td>Simple and precise; biased if the peak is asymmetric or the threshold window is not centred.</td></tr>
+        <tr><td>Gaussian or polynomial fit</td><td>Fit a model to the samples near the peak (for example a parabola to the logarithm of three samples).</td><td>Sub-sample precision; bias if the model does not match the grating's actual shape.</td></tr>
+        <tr><td>Cross-correlation</td><td>Correlate the measured spectrum with a reference spectrum and find the shift.</td><td>Robust to noise and to distorted shapes; measures shifts relative to the reference.</td></tr>
+        <tr><td>Full model fit</td><td>Fit the coupled-mode or measured template shape.</td><td>Most accurate when the shape is known; slower.</td></tr>
+      </table>
+      </div>
+      <div class="calc" id="pkcalc">
+        <strong>Peak-detection comparison (simulated spectrum)</strong><br />
+        <label>Grating bandwidth, FWHM (pm)</label> <input id="pk_w" type="number" value="200" step="any" /><br />
+        <label>Sample spacing (pm)</label> <input id="pk_d" type="number" value="20" step="any" /><br />
+        <label>Peak signal-to-noise ratio</label> <input id="pk_snr" type="number" value="100" step="any" /><br />
+        <label>True peak offset from a sample (pm)</label> <input id="pk_o" type="number" value="7" step="any" /><br />
+        <label>Centroid threshold (% of peak)</label> <input id="pk_t" type="number" value="50" step="any" /><br />
+        <label>Temperature sensitivity (pm/K)</label> <input id="pk_s" type="number" value="10" step="any" /><br />
+        <div class="out" id="pk_out"></div>
+        <div id="pk_plot"></div>
+      </div>
+      <div class="note">
+        The calculator simulates a Gaussian reflection peak with added white noise, runs each algorithm on 400 noisy spectra, and reports the bias (mean error) and the standard deviation of the estimates, together with the equivalent temperature error.  A real grating is not exactly Gaussian, so real biases can differ; the point is to compare the methods and to see how sampling and noise matter.  The noise sequence is fixed so results repeat.
+      </div>
+
+      <h3>What distorts the spectrum</h3>
+      <ul>
+        <li><strong>Temperature gradient or nonuniform strain along the grating.</strong>  Different parts of the grating reflect at different wavelengths, so the peak broadens and can become asymmetric (chirped), which biases centroid and fit estimates.  Keep the grating in an isothermal, strain-free region.</li>
+        <li><strong>Birefringence and polarization.</strong>  Asymmetry of the fiber or of the UV-written index change makes the two polarizations see slightly different Bragg wavelengths.  The measured peak then depends on the state of polarization, which can change when fibers move.  Use polarization scrambling or averaging, or polarization-maintaining components, and keep fibers fixed.</li>
+        <li><strong>Source spectrum ripple and fiber reflections.</strong>  Ripple in a broadband source or interference from connector reflections adds structure to the spectrum.  Normalize by the source spectrum, use angled (APC) connectors and isolators.</li>
+        <li><strong>Side lobes and multiple gratings.</strong>  Side lobes of uniform gratings, or overlapping spectra from other gratings, pull the estimate; apodized gratings and adequate wavelength spacing between gratings avoid this.</li>
+        <li><strong>Optical power changes.</strong>  Changes in source power or bend loss scale the spectrum.  Most peak algorithms are insensitive to scale, but thresholded methods are not if the threshold is fixed in absolute power.</li>
+      </ul>
+
+      <h3>Stability, coatings and annealing</h3>
+      <ul>
+        <li><strong>Grating decay.</strong>  Part of the UV-induced index change in gratings written in germanosilicate (especially hydrogen-loaded) fiber decays with time and temperature, shifting and weakening the grating.  Annealing at a temperature above the intended use temperature removes the unstable part, after which the grating is much more stable in use (Erdogan et al., 1994).</li>
+        <li><strong>Coatings and adhesives.</strong>  Polymer coatings and adhesives expand with temperature and some absorb moisture (polyimide in particular), so they can strain the fiber and add hysteresis and humidity sensitivity (see <a href="humidity_effects.html">Humidity Effects</a>).  For thermometry, strip or loosely sleeve the grating region, or characterize the coated grating's humidity response.</li>
+        <li><strong>Check for hysteresis</strong> by cycling temperature up and down during calibration and comparing the two branches.</li>
+      </ul>
+
+      <h3>Calibrating an FBG temperature sensor</h3>
+      <ol>
+        <li>Anneal the grating (if not already done) and mount it strain-free, as it will be used.</li>
+        <li>Place it with a calibrated reference thermometer (for example an SPRT or calibrated PRT) in a stirred bath or an equalizing block (see <a href="temperature.html">Temperature</a>).</li>
+        <li>Record the Bragg wavelength, with the wavelength reference measured in the same sweep, at several temperatures, rising and falling.</li>
+        <li>Fit wavelength against temperature (often a second-order polynomial over wide ranges) and examine the residuals and hysteresis.</li>
+        <li>Repeat after some time, or after thermal cycling, to establish stability.</li>
+      </ol>
+      <p>
+        For an FBG thermal converter, an absolute temperature calibration is not essential: the ac-dc comparison uses the change in wavelength between ac and dc heating, which needs a stable, repeatable and linear-enough response rather than an absolute temperature.  The stability and resolution requirements are set by the converter model on the <a href="ac-dcdifference.html#design">AC-DC page</a>.
+      </p>
     </div>
   </div>
 
@@ -785,6 +878,9 @@ footer: "Optical and Fiber Optic Measurements — Stefan"
         <li>S. L. Gilbert, W. C. Swann, et al., <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication260-133e2.pdf"><em>Standard Reference Materials: SRM 2517a, Wavelength Reference Absorption Cell — Acetylene</em></a>, NIST SP 260-133.</li>
         <li>W. Bogaerts et al., "Silicon microring resonators," <em>Laser &amp; Photonics Reviews</em>, vol. 6, pp. 47–73, 2012.</li>
         <li>A. D. Kersey et al., "Fiber grating sensors," <em>Journal of Lightwave Technology</em>, vol. 15, no. 8, pp. 1442–1463, 1997.</li>
+        <li>T. Erdogan, V. Mizrahi, P. J. Lemaire, D. Monroe, "Decay of ultraviolet-induced fiber Bragg gratings," <em>Journal of Applied Physics</em>, vol. 76, pp. 73–80, 1994.</li>
+        <li>C. Tosi, "Review and analysis of peak tracking techniques for fiber Bragg grating sensors," <em>Sensors</em>, vol. 17, no. 10, 2368, 2017.</li>
+        <li>N. Negri et al., "Benchmark for peak detection algorithms in fiber Bragg grating interrogation and a new neural network for its performance improvement," <em>Sensors</em>, vol. 11, no. 4, pp. 3466–3482, 2011.</li>
         <li>K. J. Vahala, "Optical microcavities," <em>Nature</em>, vol. 424, pp. 839–846, 2003.</li>
         <li>A. Yariv, "Universal relations for coupling of optical power between microresonators and dielectric waveguides," <em>Electronics Letters</em>, vol. 36, 2000.</li>
         <li>E. D. Black, "An introduction to Pound–Drever–Hall laser frequency stabilization," <em>American Journal of Physics</em>, vol. 69, 2001.</li>
@@ -1080,6 +1176,63 @@ CalcPlot.hook(["q_l", "q_w", "q_f", "q_n", "q_s", "q_r"], function () {
     hlines: [{ y: 0.5, label: "Half depth (FWHM = " + w + " pm)", left: true, dash: "2 3" }],
     caption: "Lorentzian resonance with the linewidth entered, and the same resonance after a temperature change that shifts it by one linewidth (shift = sensitivity × ΔT).  A narrower line makes the same shift easier to resolve." });
 });
+  </script>
+
+  <script>
+(function () {
+  function v(id) { return parseFloat(document.getElementById(id).value); }
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function run() {
+    var w = v("pk_w"), d = v("pk_d"), snr = v("pk_snr"), o = v("pk_o"), th = v("pk_t") / 100, sens = v("pk_s"), out = document.getElementById("pk_out");
+    if (!(w > 0 && d > 0 && snr > 0 && th > 0 && th < 1 && sens > 0) || isNaN(o)) { out.innerHTML = "Enter positive values and a threshold between 0 and 100 %."; return null; }
+    if (w / d < 2) { out.innerHTML = "The sample spacing should be well below the bandwidth (at least 2 samples per FWHM)."; return null; }
+    var K = Math.ceil(2 * w / d), xs = [], g = 4 * Math.LN2 / (w * w), sig = 1 / snr, R = rng(12345), N = 400;
+    for (var j = -K; j <= K; j++) xs.push(j * d);
+    var ref = xs.map(function (x) { return Math.exp(-g * x * x); });
+    function gauss() { var u = 1 - R(), u2 = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * u2); }
+    var names = ["Maximum sample", "Centroid (above threshold)", "3-point Gaussian", "Gaussian fit (above threshold)", "Cross-correlation"], est = names.map(function () { return []; }), example = null;
+    for (var t = 0; t < N; t++) {
+      var y = xs.map(function (x) { return Math.exp(-g * (x - o) * (x - o)) + sig * gauss(); });
+      if (!example) example = y.slice();
+      var im = 0; for (j = 1; j < y.length; j++) if (y[j] > y[im]) im = j;
+      est[0].push(xs[im]);
+      var sw = 0, sx = 0; for (j = 0; j < y.length; j++) if (y[j] > th) { sw += y[j] - th; sx += (y[j] - th) * xs[j]; }
+      est[1].push(sw > 0 ? sx / sw : NaN);
+      if (im > 0 && im < y.length - 1 && y[im - 1] > 0 && y[im + 1] > 0) { var a = Math.log(y[im - 1]), b = Math.log(y[im]), c = Math.log(y[im + 1]), den = a - 2 * b + c; est[2].push(den !== 0 ? xs[im] + d * (a - c) / (2 * den) : NaN); } else est[2].push(NaN);
+      // weighted least-squares parabola on ln(y) for samples above threshold, weights y^2
+      var S = [0, 0, 0, 0, 0], T = [0, 0, 0];
+      for (j = 0; j < y.length; j++) if (y[j] > th) { var x = xs[j] - xs[im], wt = y[j] * y[j], L = Math.log(y[j]); for (var p = 0; p < 5; p++) S[p] += wt * Math.pow(x, p); for (p = 0; p < 3; p++) T[p] += wt * L * Math.pow(x, p); }
+      var M = [[S[0], S[1], S[2]], [S[1], S[2], S[3]], [S[2], S[3], S[4]]], det = function (m) { return m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]); };
+      var D = det(M);
+      if (Math.abs(D) > 0) { var rep = function (k) { return M.map(function (r, i) { var q = r.slice(); q[k] = T[i]; return q; }); }; var c1 = det(rep(1)) / D, c2 = det(rep(2)) / D; est[3].push(c2 < 0 ? xs[im] - c1 / (2 * c2) : NaN); } else est[3].push(NaN);
+      var best = -1e9, kb = 0, C = [];
+      for (var k = -K; k <= K; k++) { var s = 0; for (j = 0; j < y.length; j++) { var i2 = j - k; if (i2 >= 0 && i2 < ref.length) s += y[j] * ref[i2]; } C.push(s); if (s > best) { best = s; kb = k; } }
+      var ci = kb + K; if (ci > 0 && ci < C.length - 1) { var den2 = C[ci - 1] - 2 * C[ci] + C[ci + 1]; est[4].push(den2 !== 0 ? (kb + (C[ci - 1] - C[ci + 1]) / (2 * den2)) * d : NaN); } else est[4].push(kb * d);
+    }
+    var res = names.map(function (nm, i) {
+      var e = est[i].filter(isFinite).map(function (x) { return x - o; }), n = e.length;
+      var m = e.reduce(function (p, q) { return p + q; }, 0) / n, sd = Math.sqrt(e.reduce(function (p, q) { return p + (q - m) * (q - m); }, 0) / (n - 1));
+      return { name: nm, bias: m, sd: sd, rms: Math.sqrt(m * m + sd * sd), n: n };
+    });
+    out.innerHTML = res.map(function (r) { return r.name + ": bias " + r.bias.toFixed(2) + " pm, s.d. " + r.sd.toFixed(2) + " pm → about " + String(+(r.rms / sens * 1000).toPrecision(2)) + " mK" + (r.n < N ? " (" + (N - r.n) + " failed)" : ""); }).join("<br />");
+    return { xs: xs, y: example, o: o, w: w, res: res, g: g };
+  }
+  function draw() {
+    var r = run(); if (!r) return;
+    CalcPlot.xy("pk_plot", { title: "Sampled grating spectrum",
+      x: { min: -2 * r.w, max: 2 * r.w, label: "Wavelength offset (pm)", name: "Offset (pm)" },
+      y: { min: -0.1, max: 1.15, label: "Normalized reflection", name: "Reflection" },
+      series: [{ f: function (x) { return Math.exp(-r.g * (x - r.o) * (x - r.o)); }, label: "True peak shape", nolabel: true }, { pts: r.xs.map(function (x, i) { return [x, r.y[i]]; }), markers: true, noline: true, label: "Noisy samples", nolabel: true }],
+      hlines: [{ y: v("pk_t") / 100, label: "Centroid threshold", left: true }], vlines: [{ x: r.o, label: "True centre" }],
+      caption: "One of the simulated spectra: the dots are what the interrogator records, the line is the true reflection peak." });
+    CalcPlot.bars("pk_plot2", { title: "Error by algorithm", items: r.res.map(function (q) { return { label: q.name, value: q.rms, tip: ["bias " + q.bias.toFixed(2) + " pm", "s.d. " + q.sd.toFixed(2) + " pm"] }; }),
+      log: true, labelWidth: 190, fmt: function (x) { return x.toPrecision(2) + " pm"; }, label: "RMS error of the estimated centre (pm, logarithmic scale)",
+      caption: "Root-mean-square error (bias and scatter combined) over 400 simulated spectra.  Divide by the temperature sensitivity to get the temperature error." });
+  }
+  var box = document.getElementById("pk_plot"), b2 = document.createElement("div"); b2.id = "pk_plot2"; box.parentNode.insertBefore(b2, box.nextSibling);
+  ["pk_w", "pk_d", "pk_snr", "pk_o", "pk_t", "pk_s"].forEach(function (id) { document.getElementById(id).addEventListener("input", draw); });
+  draw();
+})();
   </script>
 
  {% include footer.html %}
