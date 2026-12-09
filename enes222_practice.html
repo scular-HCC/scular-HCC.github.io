@@ -1,0 +1,62 @@
+---
+footer: "Signals — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENES-222 Practice Problems</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="Signals/practice/practice.css" />
+
+  <!-- KaTeX for equations (same version as the lecture slides) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+        integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+          integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+</head>
+<body>
+
+{% include header.html %}
+
+<main class="pp-wrap">
+  <div class="pp-intro">
+    <h2>ENES-222 Practice Problems</h2>
+    <p>Elements of Discrete Signal Analysis. Pick a chapter and lecture, try each problem by hand,
+       and reveal the solution one step at a time. Open a hint before each step if you need a nudge.</p>
+  </div>
+
+  <div class="pp-layout">
+    <aside class="pp-side pp-card" aria-label="Choose problems">
+      <label class="pp-field" for="pp-chapter">Chapter</label>
+      <select id="pp-chapter"></select>
+
+      <label class="pp-field" for="pp-lecture">Lecture</label>
+      <select id="pp-lecture"></select>
+
+      <h4 class="pp-label">Problems</h4>
+      <ul class="pp-list" id="pp-list"></ul>
+      <p class="pp-count" id="pp-count" aria-live="polite"></p>
+
+      <div class="pp-side-buttons">
+        <button type="button" id="pp-random">🎲 Random problem</button>
+        <button type="button" id="pp-resetall">Reset my progress</button>
+      </div>
+    </aside>
+
+    <section id="pp-main" aria-label="Current problem"></section>
+  </div>
+</main>
+
+{% include footer.html %}
+
+<!-- Question bank: catalog first, then one file per lecture, then the page logic -->
+<script src="Signals/practice/catalog.js"></script>
+<script src="Signals/practice/data/lecture01.js"></script>
+<script src="Signals/practice/data/lecture02.js"></script>
+<script defer src="Signals/practice/practice.js"></script>
+</body>
+</html>
