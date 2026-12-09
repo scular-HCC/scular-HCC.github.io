@@ -61,6 +61,9 @@
 /* question body */
 .pp-label { margin: 0 0 8px; color: #0a3d62; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
 .pp-question { font-size: 1.05rem; }
+.pp-question img { display: block; margin: 12px auto; max-width: 100%; width: 340px; height: auto; }
+.pp-work table, .pp-question table { border-collapse: collapse; margin: 8px 0; }
+.pp-work th, .pp-work td, .pp-question th, .pp-question td { border: 1px solid #c9d4e1; padding: 3px 10px; text-align: center; }
 .pp-figure { margin: 12px 0; text-align: center; }
 .pp-figure img { max-width: 100%; width: 340px; height: auto; }
 .pp-choices { border: 0; padding: 0; margin: 12px 0 0; }
@@ -89,3 +92,4 @@
 .pp-done { display: inline-flex; gap: 8px; align-items: center; margin-top: 14px; font-weight: 600; cursor: pointer; }
 .pp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .katex-display { margin: 0.5em 0; overflow-x: auto; overflow-y: hidden; }
+.pp-correct { margin: 6px 0 0; padding-left: 1.2em; }

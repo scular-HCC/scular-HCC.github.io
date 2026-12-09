@@ -54,7 +54,9 @@
       window.renderMathInElement(el, {
         delimiters: [
           { left: "$$", right: "$$", display: true },
-          { left: "$", right: "$", display: false }
+          { left: "\\[", right: "\\]", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false }
         ],
         throwOnError: false
       });
@@ -98,6 +100,7 @@
               (done[q.id] ? '<span class="pp-sr">(understood)</span>' : "") + "</button></li>";
     });
     elList.innerHTML = html || '<li class="pp-empty">No questions yet for this selection.</li>';
+    typeset(elList);
     var n = state.list.length, d = state.list.filter(function (q) { return done[q.id]; }).length;
     elCount.textContent = n ? d + " of " + n + " marked understood" : "";
   }
@@ -105,6 +108,7 @@
   /* ---------- main panel ---------- */
   function stars(n) {
     var labels = ["", "Basic", "Standard", "Challenge"];
+    if (!n) return "";
     return '<span class="pp-diff" title="Difficulty: ' + labels[n] + '">' +
            "●●●".slice(0, n) + '<span class="pp-diff-off">' + "●●●".slice(0, 3 - n) + "</span> " + labels[n] + "</span>";
   }
@@ -120,6 +124,15 @@
               lec.nb + '" target="_blank" rel="noopener">Lecture ' + lec.num + " notebook</a>";
     }
     return html + "</span></div>";
+  }
+
+  /* For generated questions whose answer is only letters, spell out the correct choices. */
+  function correctChoices(q) {
+    if (!q.choices || !q.correct || /[a-z]{3}/.test(q.answer.replace(/<[^>]+>/g, ""))) return "";
+    var labs = q.labels || LETTERS.slice(0, q.choices.length).split("");
+    return '<ul class="pp-correct">' + q.correct.map(function (c) {
+      return "<li><b>" + c + "</b> " + q.choices[labs.indexOf(c)] + "</li>";
+    }).join("") + "</ul>";
   }
 
   function renderQuestion() {
@@ -140,16 +153,17 @@
 
     // question
     html += '<div class="pp-card"><h4 class="pp-label">Question</h4><div class="pp-question">' + q.question + "</div>";
-    if (q.figure) {
-      html += '<figure class="pp-figure"><img src="' + BASE + q.figure.src + '" alt="' + q.figure.alt.replace(/"/g, "&quot;") + '"></figure>';
-    }
+    (q.figures || (q.figure ? [q.figure] : [])).forEach(function (f) {
+      html += '<figure class="pp-figure"><img src="' + BASE + f.src + '" alt="' + f.alt.replace(/"/g, "&quot;") + '"></figure>';
+    });
     if (q.choices) {
       var type = q.multi ? "checkbox" : "radio";
       html += '<fieldset class="pp-choices"><legend>' + (q.multi ? "Select all that apply:" : "Select one:") + "</legend>";
       q.choices.forEach(function (c, i) {
-        html += '<label class="pp-choice"><input type="' + type + '" name="pp-choice" value="' + LETTERS[i] + '"' +
-                (state.picked.indexOf(LETTERS[i]) >= 0 ? " checked" : "") + "> " +
-                "<b>" + LETTERS[i] + ".</b> <span>" + c + "</span></label>";
+        var lab = q.labels ? q.labels[i] : LETTERS[i];
+        html += '<label class="pp-choice"><input type="' + type + '" name="pp-choice" value="' + lab + '"' +
+                (state.picked.indexOf(lab) >= 0 ? " checked" : "") + "> " +
+                "<b>" + lab + (q.labels ? "" : ".") + "</b> <span>" + c + "</span></label>";
       });
       html += '</fieldset><div class="pp-checkrow"><button type="button" id="pp-checkans">Check my answer</button>' +
               '<span id="pp-feedback" role="status" aria-live="polite"' +
@@ -184,7 +198,7 @@
 
     var finished = state.revealed >= q.steps.length;
     html += '<div class="pp-answer' + (finished ? " is-shown" : "") + '"><h4 class="pp-label">Final answer</h4>' +
-            (finished ? "<div>" + q.answer + "</div>"
+            (finished ? "<div>" + q.answer + "</div>" + correctChoices(q)
                       : '<div class="pp-muted">Shown after the last step. <span aria-hidden="true">🔒</span></div>') + "</div>";
     html += '<label class="pp-done"><input type="checkbox" id="pp-done"' + (done[q.id] ? " checked" : "") +
             "> I understand this problem</label></div>";

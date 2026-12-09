@@ -1,0 +1,685 @@
+# ENES-222 practice problems: step titles and hints
+#
+# One block per worksheet question:   == wNN QN
+# then one line per solution step:    Step title :: hint shown before that step
+#
+# The steps themselves come from the worked solutions in the worksheet
+# solution notebooks; run  build_from_worksheets.py <Worksheets> --dump
+# to see them. The number of lines must match the number of steps.
+# Math: $...$ (KaTeX). Lectures 1 and 2 are hand-written in data/lecture01.js
+# and data/lecture02.js, so their questions are not listed here.
+
+== w03 Q4
+The rule for powers :: What does raising $z$ to the $n$th power do to its angle? And what angle must a real number have?
+Find which n work, and test the choices :: Set $n \cdot 3\pi/7$ equal to a multiple of $\pi$. Since 3 and 7 share no factor, what must be true of $n$?
+
+== w03 Q6
+Powers in polar form :: Write $z = re^{j\theta}$. What are the modulus and angle of $z^n$? What do equally spaced points on a circle have in common?
+Read the points off the figure :: What is the radius, the angle of the first point, and the spacing between neighbouring points?
+Raise to the sixth power :: Compute $z_k^6$. Remember $e^{j2k\pi} = 1$ for any integer $k$.
+Why the cube fails :: Compute $z_k^3$ for two neighbouring points. Is it the same for every $k$?
+
+== w04 Q1
+The inverse Euler relations :: Look for the patterns $e^{j\theta} + e^{-j\theta}$ and $e^{j\theta} - e^{-j\theta}$. What real functions are they?
+Evaluate each group :: Use $\cos(\pi/3) = \sin(\pi/6) = 1/2$.
+Combine :: Don't forget the factor $j$ in front of the second group: what is $j \cdot j$?
+
+== w04 Q2
+Where the maxima are :: At a peak of $A\cos(\Omega t + \phi)$, what must the total argument $\Omega t + \phi$ equal?
+Period and frequency :: The ticks sit under two neighbouring peaks. The gap between them is one period $T$; then $\Omega = 2\pi/T$.
+Solve for the phase :: Set $\Omega(0.5) + \phi = 2k\pi$ and reduce the result to $(-\pi, \pi]$.
+Check against the plot :: Substitute your $\phi$ and evaluate $x(t)$ at a peak and at the trough between the peaks.
+
+== w04 Q3
+Work with the phase angle :: Let $\theta = \Omega t + \phi$. One full period is $\theta$ advancing by $2\pi$, so a fraction of a period is the same fraction of $2\pi$.
+(i) gives the amplitude :: Over which interval of $\theta$ is $\cos\theta \ge 3/A$? Set its width equal to $1/6$ of $2\pi$.
+(ii) gives the frequency :: At which phase is $x = 3.0$ on the falling edge, and at which is $x = 0$? Divide the phase change by $0.02$ s.
+(iii) gives the phase :: Use $x(0) = A\cos\phi = -\sqrt3$ with the $A$ you found. Two angles satisfy it.
+Choose the root :: Differentiate: $x'(0) = -A\Omega\sin\phi$. Which sign of $\sin\phi$ makes this positive?
+
+== w04 Q4
+Sum-to-product :: Which identity turns $\cos\alpha + \cos\beta$ into a product?
+Apply it :: Compute $(\alpha + \beta)/2$ and $(\alpha - \beta)/2$, then simplify with $\cos(\pi/6) = \sqrt3/2$.
+Phasor check :: Add the two phasors $Ae^{j\pi/6}$ and $Ae^{-j\pi/6}$. Can adding equal-frequency sinusoids change the frequency?
+
+== w05 Q1
+Period of a discrete-time sinusoid :: The sequence repeats after $N$ samples when $\omega N$ is a multiple of $2\pi$.
+Find N and list one period :: With $\omega = \pi/4$, what is the smallest $N$? Tabulate $\cos(\pi n/4)$ for $n = 0, \dots, N-1$.
+Count the distinct values :: Which values in your table repeat? The question asks for distinct values, not the period.
+
+== w05 Q2
+When does the pattern repeat? :: The samples repeat every $N$ samples exactly when $\omega = 2\pi k/N$ for an integer $k$.
+Read the period off the plot :: Where do the tall positive bars recur? How many bars are in one repeating block?
+Test the choices :: Write each choice as $2\pi k/N$. Which one gives a period of exactly 7?
+Spot check :: Compute a few samples of $\cos(4\pi n/7 + \phi)$ and compare them with the bar heights.
+
+== w05 Q3
+Samples per period :: If $m$ samples fit in one analog period, how are $T$ and $T_s$ related?
+Count on the plot :: Follow the curve from one peak to the next and count the sample dots.
+Rule out the others :: How many samples per cycle would each other choice give? Would that match the plot?
+
+== w05 Q4
+Discrete frequency from sampling :: Sampling gives $\omega = \Omega T_s$. Also recall that cosine is even: $\cos(-\theta) = \cos\theta$.
+Compute ω :: Use $T_s = T/7$ from Question 3 and $\Omega = 2\pi/T$.
+Reduce the other choices :: Subtract $2\pi$ from each frequency to bring it into $(-\pi, \pi]$, then use evenness to flip signs.
+Finish the check :: Evenness flips the sign of the frequency and the phase together. Which choices end up as $3\cos(2\pi n/7 + \phi)$?
+
+== w05 Q5
+Watch the phase sign :: The target phase is $-1.7$ but the analog phase is $+1.7$. What must the discrete frequency reduce to for the signs to match?
+Test each sampling period :: Compute $\omega = 200\pi T_s$ for each choice and reduce it to $(-\pi, \pi]$. Which give $-0.7\pi$?
+
+== w05 Q6
+When are the samples constant? :: Samples are constant when $\omega = 2\pi f/f_s$ is a multiple of $2\pi$. What does that say about $f$ and $f_s$?
+Test each rate :: Here $f = 21$ Hz. Compute $\omega = 42\pi/f_s$ for each choice and reduce modulo $2\pi$.
+Interpret :: How many cycles of $x(t)$ pass between consecutive samples at the rate that works?
+
+== w06 Q1
+The two alias families :: Aliases of $f$ at rate $f_s$ are $f + kf_s$ (same phase) and $-f + kf_s$ (phase negated).
+List the aliases of 70 Hz :: Write out the first few members of each family with $f_s = 500$.
+Check each choice :: Is each choice in one of your two lists? Test $f - 70$ and $f + 70$ for multiples of 500.
+
+== w06 Q2
+Alias condition for a pair :: Two frequencies alias when their difference or their sum is a multiple of $f_s$.
+Apply it to f and 7f :: Write $7f - f$ and $7f + f$ as $kf_s$.
+Take the largest rate :: Use $k = 1$ in each family and keep the larger $f_s$. Check it by computing both discrete frequencies.
+
+== w06 Q3
+Base frequency and candidates :: Invert $\omega = 2\pi f/f_s$ to get the base frequency, then list both alias families.
+Pick the one in the band :: Which candidate lies in $[500, 750]$ Hz, and which family is it in? That decides the phase sign.
+
+== w06 Q4
+Same lists, new band :: Use the two alias lists from Question 3, now with the band $[750, 1000]$ Hz.
+Frequency and phase :: Which candidate lies in the band? Its family tells you whether the phase sign flips.
+Why the choices come in pairs :: Why do the answer options differ only in the sign of the phase?
+
+== w06 Q5
+Sample each component :: Sampling is linear: sample each sinusoid separately and add. A component at $f$ maps to $\omega = 2\pi f/50$, reduced modulo $2\pi$.
+Test A and B :: Compute $\omega$ for each component and reduce to $(-\pi, \pi]$. Do the reduced frequencies all equal $\pm 0.2\pi$, and do the amplitudes add to 7?
+Test C and D :: Same test. Watch for a sum with the right amplitude but the wrong frequency.
+Why the phases didn't matter :: What would a folded alias do to a nonzero phase?
+
+== w06 Q6
+What "no aliasing" requires :: Two band frequencies alias if their difference or their sum is a multiple of $f_s$. What ranges do the differences and the sums cover?
+Test each rate :: For each $f_s$, is it larger than 200, and does any multiple of it fall in $[1500, 1900]$?
+Concrete failures :: For a failing rate, find two band frequencies (or one frequency with itself) whose sum is a multiple of $f_s$.
+Connect to Nyquist :: Compare the working rate with $2f_{\max}$.
+
+== w07 Q1
+Definition of linearity :: Check additivity and homogeneity. A quick counterexample: try a negative scalar $c$.
+Test A and B :: Is A an inner product $\mathbf{a}^T\mathbf{x}$? For B, try $\mathbf{x} = (1,0,0)$ with $c = -1$.
+Test C and D :: Can a length be negative? For D, what happens to the angle when you double $\mathbf{x}$?
+
+== w07 Q2
+Rows hold the coefficients :: Row $i$ of $\mathbf{A}$ holds the coefficients that produce output $y_i$.
+Build each row :: Write each output $y_i$ as $a x_1 + b x_2 + c x_3$ and read off $[a\ b\ c]$.
+Check by columns :: Compute $\mathbf{A}\mathbf{e}_1$ and compare it with $A(1,0,0)$.
+
+== w07 Q3
+Apply the matrix :: Multiply $\mathbf{A}$ by a general vector $(x_1, x_2)$. What happens to the coordinates? Which points don't move?
+Rule out the others :: Is $\mathbf{A}$ invertible (a projection isn't)? What does the rotation-by-$\pi/2$ matrix look like? Check $\det\mathbf{A}$.
+
+== w07 Q4
+Row-by-column :: Entry $i$ of $\mathbf{Ax}$ is the inner product of row $i$ of $\mathbf{A}$ with $\mathbf{x}$.
+Compute both entries :: Multiply and add carefully, watching the signs. Check the dimensions: $(2\times3)(3\times1)$.
+
+== w07 Q5
+Columns are images of basis vectors :: The first column of $\mathbf{A}$ is $\mathbf{A}\mathbf{e}_1$. Can you build $\mathbf{e}_1$ from the two vectors whose images you know?
+Set up the combination :: Find $\alpha, \beta$ with $\alpha(5,2) + \beta(2,1) = (1,0)$: two equations, two unknowns.
+Solve and apply linearity :: Solve for $\alpha$ and $\beta$, then use $\mathbf{A}(\alpha\mathbf{a} + \beta\mathbf{b}) = \alpha\mathbf{A}\mathbf{a} + \beta\mathbf{A}\mathbf{b}$.
+
+== w07 Q6
+Size and what the data covers :: What sizes are the inputs and outputs, so how big is $\mathbf{A}$? Look at the third component of both inputs.
+Write the facts in terms of columns :: $\mathbf{A}\mathbf{x} = x_1\mathbf{a}_1 + x_2\mathbf{a}_2 + x_3\mathbf{a}_3$. Write both given facts this way.
+Solve for the columns :: Add the two equations to eliminate $\mathbf{a}_1$. Can anything be learned about $\mathbf{a}_3$?
+
+== w08 Q1
+Size of the product :: What size is $(2\times3)(3\times2)$? Entry $(i,k)$ is row $i$ of $\mathbf{A}$ times column $k$ of $\mathbf{B}$.
+Compute the four entries :: Work out $c_{11}, c_{12}, c_{21}, c_{22}$, watching the signs.
+Pick the choice :: The choices only differ in signs. Which single entry decides it?
+
+== w08 Q2
+Commuting is the exception :: Matrix multiplication is not commutative in general. Look for a counterexample or a reason in each case.
+Test (i) and (ii) :: For (i), try two simple $2\times2$ matrices with a single 1. For (ii), what is the $(i,i)$ entry of a product of diagonal matrices?
+Test (iii) and (iv) :: For (iii), apply both orders to $\mathbf{e}_2$. For (iv), what do two rotations do when composed in either order?
+
+== w08 Q3
+Rotation rules :: How do powers and products of rotation matrices combine their angles?
+Identify the two angles :: Compare each matrix with the standard form $\mathbf{R}(\theta)$. Note where the minus sign is in $\mathbf{B}$.
+Set up the target :: Which rotation is $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$? Write the condition on $m$ and $n$.
+Test each pair :: Compute $m\pi/8 - 3n\pi/7$ for each pair and reduce modulo $2\pi$.
+Interpret :: What is $\mathbf{B}^{14}$? Where does the rotation come from?
+
+== w08 Q4
+Inner vs outer product :: What size is $\mathbf{a}^T\mathbf{b}$ for column vectors? What size is $\mathbf{a}\mathbf{b}^T$?
+Simplify C and test :: Both factors are inner products, and $\mathbf{b}^T\mathbf{a} = \mathbf{a}^T\mathbf{b}$. What kind of object is $\mathbf{C}$, and what properties does it have?
+
+== w08 Q5
+Left multiplication picks rows :: Row $i$ of $\mathbf{PA}$ combines the rows of $\mathbf{A}$ with weights from row $i$ of $\mathbf{P}$. Which row of $\mathbf{P}$ selects row $k$ of $\mathbf{A}$?
+Match rows :: For each row of $\mathbf{B}$, find the row of $\mathbf{A}$ it equals and write the matching row of $\mathbf{P}$.
+Compare with the choices :: Which choice matches? Is $\mathbf{P}$ a permutation matrix here?
+
+== w08 Q6
+Undoing a permutation :: Right multiplication permutes columns. What is the inverse of a permutation matrix?
+Solve for Q :: Multiply $\mathbf{B} = \mathbf{AP}$ on the right by $\mathbf{P}^{-1}$.
+Verify by tracking columns :: Where does each column of $\mathbf{A}$ go in $\mathbf{AP}$? Does $\mathbf{Q}$ put them back?
+
+== w09 Q1
+Determinant first :: When is a square matrix invertible? If it's singular, how many solutions can $\mathbf{Ax} = \mathbf{b}$ have?
+Compute det A :: Compute $ad - bc$. How are the two rows related? What is the column space?
+Test (i) and (ii) :: Does $\mathbf{b}$ lie on the line spanned by $(1,3)$? If yes, can you find a nonzero $\mathbf{x}$ with $\mathbf{Ax} = \mathbf{0}$?
+Test (iii) and (iv) :: What is $\det\mathbf{A}^T$?
+
+== w09 Q2
+Undo a rotation :: How do you undo a counterclockwise rotation by $\theta$?
+Write R(−θ) :: Substitute $-\theta$, using $\cos(-\theta) = \cos\theta$ and $\sin(-\theta) = -\sin\theta$.
+Check it's the transpose :: Multiply $\mathbf{A}\mathbf{A}^T$ and simplify with $\cos^2 + \sin^2 = 1$.
+Rule out the others :: Which choices aren't rotation matrices? What is the determinant of (iv)?
+
+== w09 Q3
+Read the facts backwards :: If $\mathbf{Ax} = \mathbf{y}$, what is $\mathbf{A}^{-1}\mathbf{y}$? The columns of $\mathbf{A}^{-1}$ are $\mathbf{A}^{-1}\mathbf{e}_1$ and $\mathbf{A}^{-1}\mathbf{e}_2$.
+Invert the given facts :: Rewrite both facts as $\mathbf{A}^{-1}(\text{output}) = \text{input}$.
+Build the columns :: The first fact gives column 1 directly. Write $\mathbf{e}_2$ as a combination of $(1,1)$ and $(1,0)$ and use linearity.
+
+== w09 Q4
+Use one entry :: No need to invert anything: which single entry of $\mathbf{L}\mathbf{L}^{-1} = \mathbf{I}$ involves $c$?
+Compute that entry :: Multiply row 4 of $\mathbf{L}$ by column 1 of $\mathbf{L}^{-1}$ and set it equal to 0.
+Cross-check :: Check the $(3,1)$ entry the same way. Does the pattern hold?
+
+== w09 Q5
+Write T using permutations :: Relate the new matrix to the old one using row/column reversals, swaps and the transpose, then invert factor by factor: $(\mathbf{XY})^{-1} = \mathbf{Y}^{-1}\mathbf{X}^{-1}$.
+Reverse and transpose :: What does reversing both the rows and columns of $\mathbf{L}$ give? Then transpose it.
+Identify the last swap :: Compare your matrix with the target. Which two rows differ?
+Invert the product :: Reverse the order of the factors, and use $(\mathbf{L}^T)^{-1} = (\mathbf{L}^{-1})^T$.
+Apply the permutations :: Reverse the rows and columns of $\mathbf{M}^T$, then swap columns 2 and 3.
+Sanity check :: Try numbers for $a, \dots, f$ to confirm the pattern.
+
+== w09 Q6
+The table's convention :: How is the multiplier $m$ used: what is added to which row, and what should become zero?
+Confirm on row 2 :: Apply $m = -1$ to row 2 with the pivot row. Do you get the printed row?
+Solve for c :: What multiplier zeroes the leading 3 of row 3, using the pivot 4?
+Check the rest of the row :: Apply your $c$ to the remaining entries. Do they match the bottom row?
+
+== w09 Q7
+Finish the elimination :: Apply the next multiplier $m = 3/8$ to eliminate the $x_2$ entry of the third row. What happens in the $x_3$ column and on the right-hand side?
+Solve for x₃ :: What equation does the third row now say?
+Back-substitute (optional) :: Use $x_3$ in row 2 to get $x_2$, then row 1 for $x_1$.
+
+== w10 Q1
+Right angle means zero inner product :: Which two vectors does the right-angle marker sit between? Express the dashed segment as a vector.
+Expand and test :: Expand $\langle \mathbf{a}, \mathbf{b} - \mathbf{a}\rangle = 0$. What does it say about $\langle \mathbf{a}, \mathbf{b}\rangle$? Test each statement.
+
+== w10 Q2
+Angle formula :: How is $\cos\theta$ related to the inner product and the norms?
+Compute :: Find $\langle\mathbf{a},\mathbf{b}\rangle$, $\|\mathbf{a}\|$ and $\|\mathbf{b}\|$. Then which standard angle has that cosine?
+The trap :: Did you take square roots of the squared norms?
+
+== w10 Q3
+Projection formula :: What is the projection of $\mathbf{b}$ onto $\mathbf{a}$ in terms of $\langle\mathbf{a},\mathbf{b}\rangle$ and $\|\mathbf{a}\|^2$?
+Compute :: Find the inner product and $\|\mathbf{a}\|^2$, then the scalar multiple of $\mathbf{a}$.
+Interpret the sign :: What does a negative coefficient mean geometrically?
+
+== w10 Q4
+Pythagoras for orthogonal vectors :: When the vectors are mutually orthogonal, what happens to the cross terms in $\|\sum c_i\mathbf{u}_i\|^2$?
+Compute :: Square each coefficient and multiply by the squared norm. Does the sign of $-2$ matter?
+
+== w10 Q5
+Keep the cross terms :: These vectors are not orthogonal. Expand $\|\mathbf{u}+\mathbf{v}+\mathbf{w}\|^2 = \langle\mathbf{x},\mathbf{x}\rangle$ fully.
+Compute :: Each inner product is $\|\mathbf{u}\|\|\mathbf{v}\|\cos(\pi/3)$. How many squared-norm terms and cross terms are there?
+
+== w10 Q6
+Orthogonal columns shortcut :: Instead of inverting, check whether the columns are orthogonal. If so, how is $x_k$ found from $\mathbf{b}$?
+Check column 2 :: Compute the inner product of column 2 with each other column.
+Find x₂ :: Compute $\langle\mathbf{m}_2,\mathbf{b}\rangle / \|\mathbf{m}_2\|^2$ and simplify.
+
+== w11 Q1
+Complex inner product :: In this course's convention, which argument of $\langle\mathbf{u},\mathbf{v}\rangle$ gets conjugated?
+Set up the sum :: Conjugate each entry of $\mathbf{u}$ and multiply by the matching entry of $\mathbf{v}$.
+Evaluate :: Expand $(2-j)(j)$ using $j^2 = -1$, then add all three terms.
+The trap :: What would you get if you forgot to conjugate?
+
+== w11 Q2
+Norm of a complex vector :: Add the vectors first. What is $|z|^2$ for a complex entry $z$?
+Compute :: Form $\mathbf{u}+\mathbf{v}$ entry by entry, then add $(\text{Re})^2 + (\text{Im})^2$ for each entry.
+
+== w11 Q3
+Orthogonality kills cross terms :: For expansions over an orthogonal set, $\langle\mathbf{x},\mathbf{y}\rangle$ reduces to a single sum. Which coefficients get conjugated?
+Sum the coefficient products :: List the coefficients of $\mathbf{x}$ and $\mathbf{y}$, then compute $\sum a_i^* b_i$. Careful with $(2j)^*$.
+Include the norms :: Every $\|\mathbf{u}_i\|^2$ is 4. Don't forget to multiply by it.
+The trap :: Which choice is what you get if you forget the factor of 4?
+
+== w11 Q4
+Orthogonal columns :: Are the columns of the matrix orthogonal? If so, each $c_k$ is an inner product with column $k$ divided by its squared norm.
+Use column 3 :: Write the last column, conjugate it, and take its inner product with $\mathbf{s}$.
+Why the formula is valid :: Check that column 3 is orthogonal to another column, and that its squared norm is 4.
+
+== w11 Q5
+Projection in an orthogonal basis :: Projecting onto $\text{span}\{\mathbf{u},\mathbf{v}\}$: which terms of the expansion survive?
+Error vector and its norm :: What is left in $\mathbf{s} - \hat{\mathbf{s}}$? Its norm is the coefficient's magnitude times $\|\mathbf{w}\|$.
+
+== w11 Q6
+Least squares onto a single vector :: The best $a$ is a projection coefficient. How does Pythagoras give the residual norm?
+Form s :: Multiply the matrix by the coefficient vector, row by row.
+Residual :: With $a$ found, compute $\|\mathbf{s} - \hat{\mathbf{s}}\|^2$ entry by entry.
+Shortcut :: Which coefficient carries the $\mathbf{v}_0$ component? Use $\|\mathbf{s}\|^2 - 4|c_0|^2$.
+
+== w12 Q1
+What makes a DFT frequency :: $\omega$ is a DFT frequency for length $N$ when $\omega = 2\pi k/N$. What must $\omega N/2\pi$ be?
+First frequency :: Compute $\omega N/2\pi$ for $\omega = 7\pi/12$. What must divide $N$?
+Second frequency :: Do the same for $\omega' = 11\pi/28$. Note the gcds.
+Smallest N :: $N$ must be divisible by both numbers. Find their lcm and check the resulting $k$ values are integers.
+
+== w12 Q2
+Entries of V :: Every entry of $\mathbf{V}$ is $e^{j2\pi kn/N}$. Write the given number in polar form.
+Modulus and angle :: Check it lies on the unit circle. Which quadrant, and what angle?
+Condition on N :: Set the angle equal to $2\pi m/N$ for an integer $m$. What must divide $N$?
+Smallest N :: What is the smallest such $N$?
+
+== w12 Q3
+The middle bin :: For $N = 6$ and $k = 3$, simplify $e^{-j2\pi kn/N}$.
+Alternating sum :: Compute $\sum (-1)^n s[n]$ carefully with the signs.
+Reality check :: For a real signal, must this bin be real? Which choices does that rule out?
+
+== w12 Q4
+Coefficient pattern :: Write the coefficients of $x_0, \dots, x_7$ in order. They are powers of what number?
+Match to the DFT kernel :: The coefficients in $X[k]$ are $(e^{-j2\pi k/8})^n$. For which $k$ is the base equal to $j$?
+Bring k into range :: Pick the integer that puts $k$ in $0, \dots, 7$ and verify.
+Cross-check by symmetry :: Compare with the pattern for $X[2]$. How are $X[2]$ and $X[6]$ related for real $\mathbf{x}$?
+
+== w12 Q5
+Split into two exponentials :: Write the cosine with Euler's relation. Is $\omega_0$ one of the DFT frequencies $2\pi k/N$?
+Find the nonzero bins :: Compute $\omega_0 N/2\pi$. Which bin is the negative-frequency partner? Count the zeros.
+What if it weren't a DFT frequency? :: What happens to the spectrum when $\omega_0$ falls between DFT frequencies?
+
+== w12 Q6
+Test A and B :: How big is the DFT matrix? What does the synthesis equation say $|X[k]|$ and $\angle X[k]$ represent?
+Test C and D :: Try a simple example like $[1\ 1\ 1\ 1]$ or $[1\ 2\ 0\ 0]$ to test each claim.
+
+== w13 Q1
+Identify the matrix :: Compare the $(1,1)$ entry with the DFT matrix $\mathbf{W}$. Is this $\mathbf{W}$ or its conjugate?
+DFT of s :: Apply $\mathbf{W}$ to $\mathbf{s} = \mathbf{W}^*\mathbf{r}$. What is $\mathbf{W}\mathbf{W}^*$?
+Conjugate both sides :: Take the complex conjugate of $\mathbf{s} = \mathbf{W}^*\mathbf{r}$. What DFT pair do you get?
+Rule out A :: Is $\mathbf{W}^*\mathbf{r}$ equal to $\mathbf{W}\mathbf{r}$ in general?
+
+== w13 Q2
+Read the plot :: Which bins are nonzero? What are $X[0]$ and $X[4]$ for $N = 8$ in terms of the signal?
+What kind of signal? :: A DFT supported only on $k = 0$ and $k = 4$ means $x[n] = \alpha + \beta(-1)^n$. Scan A and B for that pattern.
+Check C and D :: What periodic pattern does each have, and which bins would that occupy?
+
+== w13 Q3
+What the plot says :: Nonzero bins at $k = 5$ and $k = 7$ with $N = 12$: what frequency is that? The DFT is real. What does that force about the phase?
+Test each choice :: For $A\cos(\omega n + \phi)$, $X[5] = \tfrac{NA}{2}e^{j\phi}$. Which choices give a real $X[5]$?
+
+== w13 Q4
+Read amplitude, frequency, phase :: How do $A$, $\omega$ and $\phi$ relate to $|X[k]|$, $k$ and $\angle X[k]$ for a single real sinusoid?
+Apply to the plots :: Read $N$, the positive-frequency bin, its magnitude and its phase, and substitute.
+The distractors :: Which choices forget the $2/N$, and which forget the $2\pi$ in $\omega = 2\pi k/N$?
+
+== w13 Q5
+Sine in exponentials :: Write $\sin\theta$ with Euler's relation. Where does a sine of amplitude $A$ put its DFT values?
+DC term :: What does a constant 5 contribute, and at which bin?
+Which bins? :: Compute $\omega_0 N/2\pi$ for $\omega_0 = 3\pi/7$, $N = 14$.
+Values at those bins :: Each has magnitude $NA/2$. What is the phase of a sine at the positive-frequency bin?
+Check the distractors :: Which choices swap the signs, and which use the wrong bins?
+
+== w13 Q6
+Conjugate symmetry :: For real $\mathbf{x}$ of length 8, how is $X[8-k]$ related to $X[k]$?
+Fill in the bins :: Pair each unknown $X_5, X_6, X_7$ with its partner bin.
+The middle bin and the choices :: Which bin pairs with itself? What does that force? Now test each statement.
+
+== w14 Q1
+Order of operations :: In $\mathbf{P}^2\mathbf{R}\mathbf{x}$, which operator acts first?
+Circular reversal :: Which entry does $\mathbf{R}$ keep fixed? Flip the rest.
+Shift down twice :: Move every entry two places toward higher $n$, wrapping around.
+Check one entry :: Use $(\mathbf{P}^2\mathbf{R}\mathbf{x})[0] = (\mathbf{R}\mathbf{x})[-2]$.
+
+== w14 Q2
+Find the multiplier :: Compare $\mathbf{y}$ and $\mathbf{x}$ entry by entry. $y[n]$ equals $x[n]$ times what power?
+Write it with W :: Express $-j$ as a power of $W = e^{j\pi/4}$.
+Equivalent powers :: For $N = 8$, $\mathbf{F}^8 = \mathbf{I}$. Which other choice is the same operator?
+
+== w14 Q3
+Even-index mask :: Find an expression in $(-1)^n$ that is 1 for even $n$ and 0 for odd $n$.
+Which power gives (−1)ⁿ? :: For $N = 8$, which power of $\mathbf{F}$ multiplies $x[n]$ by $(-1)^n$?
+Build y :: Combine $\mathbf{x}$ and that modulated vector.
+Why the others fail :: What does $(\mathbf{F}^2 + \mathbf{F}^{-2})/2$ multiply $x[n]$ by?
+
+== w14 Q4
+Modulation pair :: What do a modulation and its inverse add up to?
+Compute :: Both operators are diagonal. Simplify $W^{6n} + W^{-6n}$ with $N = 32$.
+The distractors :: Does the sign convention matter? Which combination of $\mathbf{F}^6$ and $\mathbf{F}^{-6}$ would give a sine?
+
+== w14 Q5
+Spot the relationship :: Compare $\mathbf{y}$ with $\mathbf{x}$ reversed and with $\mathbf{x}$ conjugated. Which DFT identity applies?
+Reverse and conjugate x :: Reverse $\mathbf{x}$ circularly (keep entry 0), then conjugate. Do you get $\mathbf{y}$?
+Transform :: What does conjugating and reversing in time do in frequency?
+
+== w14 Q6
+Express s in terms of x :: Compare $\mathbf{s}$ with $\mathbf{x}$ and with $\mathbf{y}$ from Question 5.
+Line them up :: Write $\mathbf{x}$ and $\mathbf{y}$ side by side.
+Try averaging :: Does $(\mathbf{x} + \mathbf{y})/2$ give $\mathbf{s}$?
+Real part :: Is $\mathbf{s}$ the real part of $\mathbf{x}$? Write $\text{Re}\{\mathbf{x}\}$ using $\mathbf{x}^*$.
+Transform term by term :: What is the DFT of $\mathbf{x}^*$ (conjugation without reversal)?
+
+== w15 Q1
+Break it into two operations :: Look at the order of the letters, then at the signs. Which two operations, each with a known DFT rule, produce this vector?
+Reverse first :: What is the DFT of the circular reversal $\mathbf{R}\mathbf{x}$?
+Then the alternating sign :: For $N = 8$, multiplying by $(-1)^n$ is modulation by $W^{4n}$. What does that do to the spectrum?
+Shift the spectrum :: Shift your reversed spectrum circularly by 4 places.
+Sanity check: V[0] :: $V[0]$ is just the sum of the new vector's entries. Write it out.
+Compare with X[4] :: For $N = 8$, $X[4]$ is the alternating sum of $\mathbf{x}$. Does it match $V[0]$?
+
+== w15 Q2
+See the multiplier as a spectrum :: Divide the target spectrum by $\mathbf{X}$ entry by entry. Can the multiplier be written as $2\cos(2\pi k\cdot 2/6)$?
+Back to the time domain :: Multiplying $X[k]$ by $W^{2k} + W^{-2k}$ corresponds to what in time? Tabulate $x[n+2] + x[n-2]$.
+
+== w15 Q3
+Magnitudes bin by bin :: Which operations multiply each bin by a unit-magnitude number, and which move energy between bins?
+Test (i) and (ii) :: What is the DFT of a reversal of a real signal? Of a delay?
+Test (iii) and (iv) :: What does modulation by $\mathbf{F}$ do to the bins? What is the DFT of the even part?
+
+== w15 Q4
+Modulation rules :: How do $2x[n]\cos(\omega_0 n)$ and $2x[n]\sin(\omega_0 n)$ transform?
+Find the shift :: Compare where the nonzero bins sit in the two plots. How far has each cluster moved?
+Cosine or sine? :: Write $X = jU$ with $U$ real. Which rule gives a real $\mathbf{Y}$?
+Check the sign :: Evaluate $U[k-6] - U[k+6]$ at $k = 10$ and $k = 2$.
+Compare with the plot :: Do your values match the plotted $Y$? What would the negated sine give?
+
+== w15 Q5
+Symmetry rules :: What spectral symmetry corresponds to a real signal? A real odd signal? A real even signal?
+What about x? :: $\mathbf{X}$ is purely imaginary. Is $U$ odd or even? What does that say about $\mathbf{x}$?
+What about y? :: $\mathbf{y}$ is $\mathbf{x}$ times a real sine. Is it real? What is odd × odd?
+
+== w15 Q6
+Duality :: What do you get if you take the DFT of a spectrum?
+Relate v to X :: Multiply $X[k]$ by $j^k$. Does it give the new vector?
+Transform :: Write $j^k = e^{j2\pi k/4}$ and combine it with the DFT kernel.
+Use the synthesis formula :: Rearrange $x[m] = \frac1N\sum_k X[k]e^{j2\pi km/N}$ to identify $\sum_k X[k]e^{-j2\pi km/N}$.
+Evaluate :: Compute $4x[1-n]$ for $n = 0, 1, 2, 3$, with indices mod 4.
+Check the first entry :: The DFT at 0 is the sum of the vector's entries.
+
+== w16 Q1
+One output sample :: Write the circular convolution sum for $y[3]$ with $N = 4$.
+Expand :: List the four products $h[m]x[3-m]$.
+The classic slip :: Which entry of $\mathbf{h}$ pairs with $a$?
+
+== w16 Q2
+Dual of the convolution theorem :: Multiplication in time corresponds to what in frequency? Don't forget the factor.
+Use the single nonzero entry :: $\mathbf{Y}$ has one nonzero bin. What does convolving with it do?
+Shift X :: Shift $\mathbf{X}$ circularly by one place.
+
+== w16 Q3
+Circulant matrix :: Each column is the previous one shifted down. Which vector generates the convolution: the first row or the first column?
+Test A and B :: Which choice uses the first column?
+Test C and D :: The inverse-DFT form of the theorem carries a factor $N$. Where can it be absorbed?
+
+== w16 Q4
+Transform pairs :: Recall the DFTs of $\mathbf{R}\mathbf{x}$, $\mathbf{P}^m\mathbf{x}$ and $\mathbf{F}^m\mathbf{x}$ for real $\mathbf{x}$.
+Test A and B :: Convolution becomes a product. Is $X[k]^2$ real? Is $X[k]X[k]^*$?
+Test C and D :: Do the phase factors cancel in C? What does D multiply together?
+
+== w16 Q5
+Repetition rule :: If a length-$L$ block is repeated $r$ times, where is the DFT nonzero?
+Test A and B :: Is each a whole number of repetitions? Is the repeated block the original $[a\ b\ c\ d]$ or a scramble?
+Test C and D :: Same questions for C and D.
+
+== w16 Q6
+Count the frequencies :: Write each term with Euler's relations. Which frequencies appear? When does each give exactly one bin?
+Condition on N :: Require the finest frequency $\pi/3$ to be a DFT frequency. What must divide $N$?
+Test the lengths :: Which choices have $N$ divisible by 6?
+
+== w17 Q1
+Write X[k] :: With only three nonzero samples, write $X[k]$ as a short sum.
+Write the length-4 DFT :: Write $U[m]$ for $[a\ 0\ c\ b]$ the same way.
+Simplify :: Use $e^{-j2\pi m} = 1$ to rewrite the last exponential.
+Match the two :: Which $k$ (as a multiple of $m$) makes $X[k]$ equal $U[m]$?
+Read off the entries :: Evaluate the index for $m = 0, 1, 2, 3$, mod 12.
+
+== w17 Q2
+When do DFTs line up? :: When does the $M$-point DFT appear among the bins of the $N$-point DFT?
+Find N :: Both 12 and 32 must divide $N$. What is their lcm?
+Check :: Which bins hold each smaller DFT? Why are the other choices wrong or not the smallest?
+
+== w17 Q3
+Discrete frequencies :: Convert both analog frequencies to $\omega = 2\pi f/f_s$.
+Condition on L :: Require each $\omega$ to be $2\pi k/L$. What must divide $L$? Take the lcm.
+
+== w17 Q4
+From bins to sinusoids :: How do frequency, amplitude, phase and DC relate to $k$, $|S[k]|$, $\angle S[k]$ and $S[0]$?
+Read the stems :: What are $N$, and the magnitude and phase at each nonzero bin?
+DC term :: Magnitude 12 with phase $\pi$: what is $S[0]$? Divide by $N$.
+First sinusoid :: Convert $k = 2$ to Hz, then find the amplitude and phase.
+Second sinusoid :: Same for $k = 5$, then assemble $s(t)$.
+The distractors :: Which choices forget the scale factors or the DC sign?
+
+== w17 Q5
+Axis to frequency :: The axis shows $\omega/2\pi$ over $[0, 1)$. How do you convert to Hz?
+Read the peak :: Where is the first peak? Why are there two peaks? Use $f < 50$ Hz.
+
+== w17 Q6
+Zero-padded exponential :: What shape does zero-padding a truncated complex exponential produce, and where is it centred?
+Read the main lobe :: How many main lobes are there, and what does that say about the signal? Where is the centre?
+The axis trap :: Which choice comes from misreading the axis range?
+
+== w18 Q1
+Fundamental of a sum :: When is a sum of sinusoids periodic, and how is its fundamental frequency found from the component frequencies?
+Compute the gcd :: Find $\gcd(18, 24, 96)$, two numbers at a time.
+Check the harmonics :: Write each frequency as a multiple of your $f_0$. What is the period?
+
+== w18 Q2
+Condition for periodicity :: For a common period to exist, what must be true of the ratio $f_1/f_2$?
+Check the ratio :: Is $\sqrt2/2$ rational?
+
+== w18 Q3
+Period from the plot :: Find $T_0$ on the time axis first, then $\Omega_0 = 2\pi/T_0$.
+Measure T₀ :: The plot shows two periods. Where does the waveform start repeating?
+The distractors :: Which choice uses the whole window as one period? Which confuses $f_0$ with $\Omega_0$?
+
+== w18 Q4
+Count the wiggles :: How many maxima per period can a DC offset plus a single sinusoid have?
+Look at one period :: Count the local maxima between $t = 0$ and $t = 0.4$. What does that say about $M$?
+
+== w18 Q5
+Reality condition :: What relation between $X_{-k}$ and $X_k$ makes $x(t)$ real? What about $X_0$?
+Test each case :: Check $X_{-k} = X_k^*$ pair by pair. For C and D, compare $X_{-k}$ with $X_k^*$ as formulas.
+
+== w18 Q6
+What ifft synthesises :: Scaled by $N$, with the real part taken, what does entry $k$ of `b` become? At which index must each sinusoid go?
+Harmonic numbers :: Convert each angular frequency to Hz, find $f_0$ as their gcd, and divide each frequency by $f_0$.
+Build b :: Put each $A_k e^{j\phi_k}$ at its harmonic index, with zeros in the empty slots. How long must `b` be?
+The distractors :: What does each wrong choice do to the frequencies or the period?
+
+== w19 Q1
+Inner product of periodic signals :: Over what interval do you integrate when the periods are 3 and 6? Recall the $1/T_0$ normalisation.
+Read the waveforms :: Write $x(t)$ and $y(t)$ piecewise over one common period.
+Integrate the product :: Where are both nonzero? Add up height × length, then divide by $T_0$.
+
+== w19 Q2
+DC coefficient :: $X_0$ is the average value. How is it computed?
+Signed area :: Read the levels and interval lengths over one period, add the signed areas, divide by $T_0$.
+
+== w19 Q3
+Relate the two waveforms :: Compare $s(t)$ and $x(t)$. Is one a shifted, scaled or lifted copy of the other?
+Find the relation :: Compare the ranges and the peak positions of the two triangle waves.
+Effect on the coefficients :: Which coefficient does adding a constant change?
+Conclusion :: At how many indices do the coefficients differ?
+
+== w19 Q4
+Recognise coefficient integrals :: What is $\Omega_0$ for $T_0 = 2$? How is $\int_{T_0} s(t)e^{-jk\Omega_0 t}dt$ related to $S_k$?
+Write the sine as exponentials :: Replace $\sin(3\Omega_0 t)$ using Euler. Which coefficient does each exponential pick out?
+Simplify :: Use $1/j = -j$.
+Watch the sign :: Which $S$ does $e^{+j3\Omega_0 t}$ pair with?
+
+== w19 Q5
+Use evenness :: The signal is even. What does that make $S_k$, and which integral do you need?
+Read the signal :: Find $T_0$, $\Omega_0$ and the piecewise levels over one period.
+Set up the integral :: Split into the outer pulses and the middle pulse, using symmetry.
+Evaluate :: Use $\int\cos(at)\,dt = \sin(at)/a$ with $a = k\pi/4$.
+Combine :: Substitute both integrals and simplify.
+
+== w19 Q6
+Ideal lowpass :: Which frequencies does an ideal lowpass with cutoff $f_c$ pass?
+Read the pulse train :: Find $T_0$, the pulse height and width, then $f_0$ and $\Omega_0$.
+Which harmonics survive? :: Compare $f_0$, $2f_0$, … with 0.2 Hz. Then compute $X_0$.
+Fundamental coefficient :: Compute $X_1$ by integrating over the pulse. The pulse is even, so only the cosine part survives.
+Recombine :: Combine the $k = \pm1$ terms into a real cosine. What amplitude does it have?
+The distractors :: Which choice forgets the doubling?
+
+== w20 Q1
+Even and odd parts :: How are the coefficients of the even and odd parts of $x$ related to $X_k$ and $X_{-k}$?
+Read the plots :: Write $x(t)$ and $y(t)$ piecewise over one period.
+Build the odd part :: Tabulate $x(t)$, $x(-t)$ and their half-difference on each interval.
+Compare and conclude :: Is $y$ the odd part? What do real odd signals have as coefficients?
+
+== w20 Q2
+Shift plus constant :: Try to write $x$ as a shifted copy of $r$ plus a constant, then use the shift rule and the DC rule.
+Read the waveforms :: Write $r(t)$ and $x(t)$ piecewise over one period.
+Find the shift and lift :: Try $r(t+1) + 1$ interval by interval. Does it match $x(t)$?
+Transform :: An advance by 1 multiplies $R_k$ by what factor? What happens to the DC term?
+The distractors :: Which choice has a delay instead of an advance?
+
+== w20 Q3
+Sum of shifted copies :: Can $y$ be written as a sum of shifted copies of $x$? Each shift adds a phase factor.
+Check x(t−1) + x(t+1) :: Tabulate the two shifted triangles at a few points and compare with $y(t)$.
+Transform :: Add the two phase factors with $\Omega_0 = \pi/4$. What do they combine into?
+The distractors :: Where does the factor 2 come from, and why $\pi k/4$?
+
+== w20 Q4
+Modulation by a sine :: What does multiplying by $\sin(m\Omega_0 t)$ do to the coefficients?
+Describe y :: How do the humps of $y(t)$ line up with the pulses of $r(t)$?
+Guess the product :: What sine, multiplied by $r(t)$, gives those humps?
+Check the signs :: On each interval, multiply the sign of $r$ by the sign of the sine.
+Harmonic index and rule :: Write the sine's frequency as $m\Omega_0$ and apply the modulation rule.
+
+== w20 Q5
+Modulation shifts frequencies :: Multiplying by a cosine at $f_c$ turns a component at $f$ into which frequencies?
+Count the components of s :: What is $f_0$? How many components (DC plus harmonics) does $s$ have? What is the carrier frequency?
+Count after modulation :: How many sinusoids does the DC term become? How many does each harmonic become?
+
+== w21 Q1
+Symmetric coefficients :: About which index are the coefficients symmetric? Factor out that delay.
+Factor :: Write $H(e^{j\omega})$ and pull out $e^{-j2\omega}$.
+Pair the terms :: Use $e^{j\theta} + e^{-j\theta} = 2\cos\theta$.
+The distractors :: Which sign must the exponent have for a delay?
+
+== w21 Q2
+Run it backwards :: Expand each sine with $2j\sin\theta = e^{j\theta} - e^{-j\theta}$.
+Expand each term :: Multiply out each term, combining the exponents.
+Read off the coefficients :: Collect the powers of $e^{-j\omega}$. What is $\mathbf{b}$?
+The trap :: Which choice has every sign flipped?
+
+== w21 Q3
+When is the output independent of A? :: The output amplitude is $A|H(e^{j\omega})|$. When does it not depend on $A$?
+Find the null :: Where does the plotted magnitude touch zero?
+Convert :: Convert $\omega/2\pi$ to $\omega$.
+Check the others :: Convert each other choice to $\omega/2\pi$ and look at the plot.
+
+== w21 Q4
+Sinusoidal response :: How does a filter change the amplitude and phase of a cosine input?
+Magnitude and angle :: Compute $|\sqrt3 - j|$ and its angle.
+Quadrant and output :: Which quadrant is $\sqrt3 - j$ in? Write $y[n]$.
+The trap :: Which choice inverts the ratio inside the arctan?
+
+== w21 Q5
+Compute |H| for each :: Each candidate is symmetric. Factor out $e^{-j\omega}$ and find $|H|$ at $\omega = 0$ and $\pi$, and any nulls.
+Compare with the plot :: Does the plot have nulls? Is its minimum zero? What is the ratio of minimum to maximum?
+Second check :: Evaluate your choice at $\omega/2\pi = 0.2$ and compare with the plot.
+
+== w21 Q6
+Linear phase :: For a linear-phase FIR filter of order $M$, what does the slope of the phase tell you? What does the value at $\omega = 0$ tell you?
+Slope :: Measure the phase drop between the jumps over the corresponding change in $\omega$. What is $M$?
+Intercept :: What is the phase at $\omega = 0$? Is that consistent with symmetric or antisymmetric coefficients?
+Confirm directly :: Factor $e^{-j3\omega/2}$ out of $H$ for $\mathbf{b} = (1, a, -a, -1)$ and pair the terms into sines.
+
+== w22 Q1
+Exponential input :: Exponentials are eigen-sequences. How is the output found from the system function?
+Evaluate H :: Write the input as $z_0^n$. What is $z_0$? Evaluate $H(z_0)$.
+Write the output :: Multiply the input by $H(z_0)$.
+The distractors :: Can an eigen-sequence response be time-shifted?
+
+== w22 Q2
+Real part of an exponential :: Write the real input as the real part of $z_0^n$, apply the eigen-sequence rule, then take the real part again.
+Polar form of z₀ :: Find $|z_0|$ and $\angle z_0$ for $-1 + j\sqrt3$. Does $\text{Re}\{z_0^n\}$ match $x[n]$?
+Polar form of H(z₀) :: Find the magnitude and angle of $(\sqrt2 + j\sqrt2)/4$.
+Assemble the output :: Multiply in polar form and take the real part. How does the factor $\tfrac12$ combine with $2^n$?
+
+== w22 Q3
+Cascade rule :: What is the system function of two filters in series?
+Write both system functions :: Write $H_1(z)$ and $H_2(z)$ as polynomials in $z^{-1}$.
+Multiply :: Expand the product. Which terms cancel?
+Why it works :: Which geometric-series identity is this?
+
+== w22 Q4
+Periodic input :: A periodic input gives an output with the same period. Reduce $n = 26$ modulo 4. What does $x[n-4]$ equal?
+Read the stem plot :: Find $x[0], x[1], x[2], x[3]$. The "0" label marks $n = 0$.
+Simplify the equation :: Use $x[n-4] = x[n]$ to merge two terms.
+Evaluate :: Compute $y[2]$, reducing indices mod 4.
+
+== w22 Q5
+Folded coefficients :: For a period-$L$ input, which combination of the coefficients matters? Which $\mathbf{b}$ fold down to $[5\ 4\ 3\ 2\ 1]$?
+Fold each candidate :: Add each coefficient beyond index 4 onto index $m \bmod 5$. Which ones give $[5\ 4\ 3\ 2\ 1]$?
+
+== w22 Q6
+What the samples give you :: The samples are at multiples of $\pi/16$. Which DFT length is that? Can those samples determine all 61 coefficients?
+Test each input :: Which frequencies does each input contain? Are they all multiples of $\pi/16$?
+
+== w23 Q1
+Output length rule :: When does the first nonzero output appear, and when the last, for an order-$M$ filter?
+Read the input :: Which samples of the input are nonzero? Add the order to the last one.
+Why the ends are nonzero :: What are $y[n_1]$ and $y[n_2]$ in terms of $b_0$, $b_5$ and the input?
+
+== w23 Q2
+Read the table :: Each row is the reversed coefficient vector slid one place. How is $y_i$ formed?
+Compute y₃ :: Which input values sit above $3, 5, 1$ in the $y_3$ row?
+Check the whole table :: What is $\mathbf{b}$ (un-reversed)? Convolve to confirm.
+
+== w23 Q3
+Runs of ones :: For an input of $L$ ones, what does $x[n] - x[n-4]$ look like? How many zeros sit in the middle?
+Match the plot :: Count the zero samples between the $+1$'s and $-1$'s. Solve for $L$.
+
+== w23 Q4
+Linearity and time invariance :: If the new input is $\alpha x[n] + \beta x[n-d]$, what is the new output?
+Find α, β, d :: Try $\tilde{x}[n] = x[n] - 2x[n-4]$. Tabulate it. Does it match? Look for the tell-tale zero.
+Write the output :: Apply the same combination to $y$.
+In vector form :: Pad $\mathbf{c}$ and subtract the delayed copy. How long is the result?
+
+== w23 Q5
+No aliasing condition :: When does circular convolution of zero-padded vectors equal linear convolution?
+Choose the length :: How long is $\mathbf{b} * \mathbf{s}$, and how long is the requested vector? Pad each vector to that length.
+
+== w23 Q6
+Test A and B :: Can a finite-length circular convolution reproduce a linear convolution of finite sequences? An arbitrary infinite one?
+Test C and D :: Recall the folded-coefficient result for periodic inputs. What is the impulse response of a cascade?
+
+== w24 Q1
+Decompose into impulses :: Write the input as a sum of scaled, shifted impulses. What does each produce?
+Read the plot :: Which samples are nonzero, and at what $n$? Use the "0" label.
+Write the output :: Replace each $\delta[n-d]$ with $h[n-d]$.
+The distractors :: Why are the choices with $\delta$ in place of $h$ wrong?
+
+== w24 Q2
+Impulse response = coefficients :: For an FIR filter, how is $b_k$ related to $h[k]$? What about the delays that are missing?
+Tabulate :: List $h[k]$ for $k = 0, \dots, 5$, including zeros.
+The distractors :: What goes wrong if the zeros are dropped?
+
+== w24 Q3
+Turn the input into an impulse :: What simple filter, applied to the alternating step, produces $\delta[n]$? Try adding $x$ to its own delay.
+Apply it to both sides :: LTI systems commute. If $\mathbf{x} * \mathbf{g} = \boldsymbol\delta$, what is $\mathbf{h}$ in terms of $\mathbf{y}$ and $\mathbf{g}$?
+Compute h :: Convolve $\delta[n] + \delta[n-1]$ with itself.
+Check :: Does $\mathbf{x} * \mathbf{h}$ give $\mathbf{y}$?
+
+== w24 Q4
+Eigen-sequences :: Which sequences does every LTI filter reproduce up to a scale factor?
+Test A and B :: Is $3^n$ an exponential for all $n$? What does a filter do to the phase of a cosine?
+Test C and D :: What is the response to $\boldsymbol\delta$? What does a delay of 5 do to a period-5 signal?
+
+== w24 Q5
+One-sided exponential :: When does $y[n] = H(a)a^n$ hold for an input that starts at $n = 0$?
+Write the output :: Write $y[n]$ as a sum over the six taps, keeping the step function.
+Find n₀ :: For which $n$ is every step function equal to 1?
+
+== w24 Q6
+Formulas from the plots :: Write $|H|$ and $\angle H$ as formulas, then use the sinusoidal response rule.
+Magnitude :: Find the straight line through the peak and the zero of the triangle.
+Phase :: What is the slope of the phase line?
+Test A and B :: What is the impulse response of this filter like? For B, substitute $\omega_0$ into $|H|$ and $\angle H$.
+Test C and D :: What is $|H|$ above $\pi/3$? Which frequencies does a period-5 input contain?
