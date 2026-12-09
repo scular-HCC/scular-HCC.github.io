@@ -8,6 +8,8 @@
  * To add a new lecture's questions:
  *   1. Create data/lectureNN.js (copy lecture01.js as a template).
  *   2. Add a <script> tag for it in enes222_practice.html.
+ * Practice variants (two per worksheet question) live in
+ * data/variants/lectureNN.js; they set variantOf to the original's id.
  */
 window.ENES222 = {
   chapters: [
@@ -47,8 +49,25 @@ window.ENES222 = {
 
   questions: [],
 
-  /* Attach a lecture's questions. Each question gets lecture = n. */
+  /* Attach a lecture's questions. Each question gets lecture = n.
+     A question with variantOf: "<id>" is a practice variant of that question:
+     it inherits ref, slide, topic and difficulty when it does not set them,
+     and is listed right after the original (and its earlier variants). */
   addQuestions: function (lecture, list) {
-    list.forEach(function (q) { q.lecture = lecture; window.ENES222.questions.push(q); });
+    var qs = window.ENES222.questions;
+    list.forEach(function (q) {
+      q.lecture = lecture;
+      var at = -1, orig = null;
+      if (q.variantOf) {
+        qs.forEach(function (o, i) {
+          if (o.id === q.variantOf) { orig = o; at = i; }
+          else if (o.variantOf === q.variantOf) at = i;
+        });
+      }
+      if (!orig) { qs.push(q); return; }
+      ["ref", "slide", "topic", "difficulty"].forEach(function (k) { if (q[k] === undefined) q[k] = orig[k]; });
+      if (!q.source) q.source = "Practice variant of " + orig.source;
+      qs.splice(at + 1, 0, q);
+    });
   }
 };

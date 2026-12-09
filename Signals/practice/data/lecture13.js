@@ -27,6 +27,7 @@ ENES222.addQuestions(13, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{x} = [\\,0\\ \\ 1\\ \\ 2\\ \\ 3\\ \\ 4\\ \\ 3\\ \\ 2\\ \\ 1\\,]^T\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{x} = [\\,5\\ \\ 1\\ \\ 5\\ \\ 1\\ \\ 5\\ \\ 1\\ \\ 5\\ \\ 1\\,]^T\\)</span>",
@@ -56,6 +57,7 @@ ENES222.addQuestions(13, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(x[n] = \\cos(5\\pi n/6)\\)</span>",
    "<span class=\"math inline\">\\(x[n] = \\sin(5\\pi n/6)\\)</span>",
@@ -90,6 +92,7 @@ ENES222.addQuestions(13, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(s[n] = 8\\cos\\left(\\dfrac{\\pi n}{12} + 0.5\\right)\\)</span>",
    "<span class=\"math inline\">\\(s[n] = 8\\cos\\left(\\dfrac{\\pi n}{6} + 0.5\\right)\\)</span>",
@@ -134,6 +137,7 @@ ENES222.addQuestions(13, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(Y[0] = 70\\)</span>, <span class=\"math inline\">\\(Y[3] = 14j\\)</span> and <span class=\"math inline\">\\(Y[11] = -14j\\)</span>",
    "<span class=\"math inline\">\\(Y[0] = 70\\)</span>, <span class=\"math inline\">\\(Y[6] = 14j\\)</span> and <span class=\"math inline\">\\(Y[8] = -14j\\)</span>",
@@ -168,6 +172,7 @@ ENES222.addQuestions(13, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(X_4\\)</span> is not necessarily real-valued.",
    "The values <span class=\"math inline\">\\(X_5\\)</span>, <span class=\"math inline\">\\(X_6\\)</span> and <span class=\"math inline\">\\(X_7\\)</span> are arbitrary (i.e., unrestricted).",

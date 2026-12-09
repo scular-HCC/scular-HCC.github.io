@@ -32,6 +32,7 @@ ENES222.addQuestions(14, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\([\\,a\\ \\ h\\ \\ g\\ \\ f\\ \\ e\\ \\ d\\ \\ c\\ \\ b\\,]^T\\)</span>",
    "<span class=\"math inline\">\\([\\,g\\ \\ h\\ \\ a\\ \\ b\\ \\ c\\ \\ d\\ \\ e\\ \\ f\\,]^T\\)</span>",
@@ -66,6 +67,7 @@ ENES222.addQuestions(14, [
    }
   ],
   "answer": "<b>C and D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{y} = \\mathbf{F}\\mathbf{x}\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{y} = \\mathbf{F}^2\\mathbf{x}\\)</span>",
@@ -107,6 +109,7 @@ ENES222.addQuestions(14, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{y} = (\\mathbf{F}^2\\mathbf{x} + \\mathbf{F}^{-2}\\mathbf{x})/2\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{y} = (\\mathbf{F}^2\\mathbf{x} - \\mathbf{F}^{-2}\\mathbf{x})/2\\)</span>",
@@ -141,6 +144,7 @@ ENES222.addQuestions(14, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(y[n] = 2x[n]\\cos(3\\pi n/8)\\)</span>",
    "<span class=\"math inline\">\\(y[n] = 2x[n]\\sin(3\\pi n/8)\\)</span>",
@@ -175,6 +179,7 @@ ENES222.addQuestions(14, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{Y} = \\mathbf{R}\\mathbf{X}\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{Y} = \\mathbf{X}^{*}\\)</span>",
@@ -219,6 +224,7 @@ ENES222.addQuestions(14, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{S} = (\\mathbf{X} + \\mathbf{R}\\mathbf{X})/2\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{S} = (\\mathbf{X} + \\mathbf{X}^{*})/2\\)</span>",

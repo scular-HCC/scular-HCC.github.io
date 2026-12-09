@@ -22,6 +22,7 @@ ENES222.addQuestions(3, [
    }
   ],
   "answer": "<b>A and D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(n = 28\\)</span>",
    "<span class=\"math inline\">\\(n = 17\\)</span>",
@@ -63,6 +64,7 @@ ENES222.addQuestions(3, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(z^3 = 8j\\)</span>",
    "<span class=\"math inline\">\\(z^3 = -8j\\)</span>",
@@ -97,6 +99,7 @@ ENES222.addQuestions(3, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(0\\)</span>",
    "<span class=\"math inline\">\\(2\\)</span>",
@@ -136,6 +139,7 @@ ENES222.addQuestions(3, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(0\\)</span>",
    "<span class=\"math inline\">\\(\\pi\\)</span>",
@@ -180,6 +184,7 @@ ENES222.addQuestions(3, [
    }
   ],
   "answer": "<b><span class=\"math inline\">\\(A = 2\\sqrt3\\)</span>, <span class=\"math inline\">\\(\\Omega = \\dfrac{50\\pi}{3}\\)</span> rad/s (i.e. <span class=\"math inline\">\\(f = 25/3 \\approx 8.33\\)</span> Hz), <span class=\"math inline\">\\(\\phi = -\\dfrac{2\\pi}{3}\\)</span>.</b>",
+  "difficulty": 3,
   "id": "L03-5"
  }
 ]);

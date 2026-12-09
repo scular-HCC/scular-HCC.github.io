@@ -32,6 +32,7 @@ ENES222.addQuestions(22, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(y[n] = 2^n \\cdot \\cos(2\\pi n/3 + \\pi/4)\\)</span>",
    "<span class=\"math inline\">\\(y[n] = 2^n \\cdot \\cos(2\\pi n/3 - \\pi/4)\\)</span>",
@@ -71,6 +72,7 @@ ENES222.addQuestions(22, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(y[n] = 2x[n] + x[n-2] - x[n-3] + x[n-4]\\)</span>",
    "<span class=\"math inline\">\\(y[n] = x[n] - x[n-1] + x[n-2] - x[n-3] + x[n-4] - x[n-5]\\)</span>",
@@ -110,6 +112,7 @@ ENES222.addQuestions(22, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(-3\\)</span>",
    "<span class=\"math inline\">\\(-7\\)</span>",
@@ -139,6 +142,7 @@ ENES222.addQuestions(22, [
    }
   ],
   "answer": "<b>A, B and D</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\([\\,5\\ \\ 4\\ \\ 3\\ \\ 2\\ \\ 1\\,]^T\\)</span>",
    "<span class=\"math inline\">\\([\\,4\\ \\ 4\\ \\ 3\\ \\ 2\\ \\ 1\\ \\ 1\\,]^T\\)</span>",
@@ -171,6 +175,7 @@ ENES222.addQuestions(22, [
    }
   ],
   "answer": "<b>A, B and D</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(x[n] = \\cos(3\\pi n/8)\\)</span> for all <span class=\"math inline\">\\(n\\)</span>",
    "<span class=\"math inline\">\\(x[\\,\\cdot\\,]\\)</span> is an arbitrary periodic sequence of period <span class=\"math inline\">\\(L = 4\\)</span>",

@@ -32,6 +32,7 @@ ENES222.addQuestions(12, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(77\\)</span>",
    "<span class=\"math inline\">\\(84\\)</span>",
@@ -71,6 +72,7 @@ ENES222.addQuestions(12, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(6\\)</span>",
    "<span class=\"math inline\">\\(8\\)</span>",
@@ -105,6 +107,7 @@ ENES222.addQuestions(12, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(12\\)</span>",
    "<span class=\"math inline\">\\(16\\)</span>",
@@ -144,6 +147,7 @@ ENES222.addQuestions(12, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(X[1]\\)</span>",
    "<span class=\"math inline\">\\(X[2]\\)</span>",
@@ -178,6 +182,7 @@ ENES222.addQuestions(12, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "None",
    "One",
@@ -207,6 +212,7 @@ ENES222.addQuestions(12, [
    }
   ],
   "answer": "<b>A and B</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{x}\\)</span> and <span class=\"math inline\">\\(\\mathbf{X}\\)</span> are vectors of the same length.",
    "<span class=\"math inline\">\\(\\mathbf{X}\\)</span> contains information about the amplitude and phase of standard sinusoidal vectors which, when summed together, produce the signal vector <span class=\"math inline\">\\(\\mathbf{x}\\)</span>.",
@@ -248,6 +254,7 @@ ENES222.addQuestions(12, [
    }
   ],
   "answer": "<b>C and D</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{s}\\)</span> is the discrete Fourier transform (DFT) of <span class=\"math inline\">\\(\\mathbf{r}\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{r}\\)</span> is the DFT of <span class=\"math inline\">\\(\\mathbf{s}\\)</span>",

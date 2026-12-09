@@ -27,6 +27,7 @@ ENES222.addQuestions(16, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(a + 2b + 4c + 8d\\)</span>",
    "<span class=\"math inline\">\\(a + 8b + 4c + 2d\\)</span>",
@@ -61,6 +62,7 @@ ENES222.addQuestions(16, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{S} = [\\,0\\ \\ -4\\ \\ 0\\ \\ 0\\,]^T\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{S} = [\\,0\\ \\ -1\\ \\ 0\\ \\ 0\\,]^T\\)</span>",
@@ -95,6 +97,7 @@ ENES222.addQuestions(16, [
    }
   ],
   "answer": "<b>B and C</b>",
+  "difficulty": 3,
   "choices": [
    "The DFT of <span class=\"math inline\">\\(\\boldsymbol{\\sigma}\\)</span> is the element-wise product of the DFTs of <span class=\"math inline\">\\(\\boldsymbol{\\epsilon}\\)</span> and <span class=\"math inline\">\\([\\,5\\ \\ 1\\ \\ 3\\ \\ -1\\,]^T\\)</span>.",
    "The DFT of <span class=\"math inline\">\\(\\boldsymbol{\\sigma}\\)</span> is the element-wise product of the DFTs of <span class=\"math inline\">\\(\\boldsymbol{\\epsilon}\\)</span> and <span class=\"math inline\">\\([\\,5\\ \\ -1\\ \\ 3\\ \\ 1\\,]^T\\)</span>.",
@@ -131,6 +134,7 @@ ENES222.addQuestions(16, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{x} \\circledast \\mathbf{x}\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{x} \\circledast \\mathbf{R}\\mathbf{x}\\)</span>",
@@ -166,6 +170,7 @@ ENES222.addQuestions(16, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{x} = [\\,a\\ \\ b\\ \\ c\\ \\ d\\ \\ a\\ \\ b\\,]^T\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{x} = [\\,a\\ \\ d\\ \\ b\\ \\ c\\ \\ a\\ \\ d\\ \\ b\\ \\ c\\,]^T\\)</span>",
@@ -201,6 +206,7 @@ ENES222.addQuestions(16, [
    }
   ],
   "answer": "<b>A and D</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(x[0:5]\\)</span>",
    "<span class=\"math inline\">\\(x[0:6]\\)</span>",

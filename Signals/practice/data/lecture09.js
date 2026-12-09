@@ -32,6 +32,7 @@ ENES222.addQuestions(9, [
    }
   ],
   "answer": "<b>(ii)</b>",
+  "difficulty": 2,
   "choices": [
    "The equation <span class=\"math inline\">\\(\\mathbf{Ax} = \\mathbf{b}\\)</span>, where <span class=\"math inline\">\\(\\mathbf{b} = [\\,1\\ \\ 0\\,]^T\\)</span>, has a solution.",
    "The equation <span class=\"math inline\">\\(\\mathbf{Ax} = \\mathbf{b}\\)</span>, where <span class=\"math inline\">\\(\\mathbf{b} = [\\,1\\ \\ 3\\,]^T\\)</span>, has multiple solutions.",
@@ -78,6 +79,7 @@ ENES222.addQuestions(9, [
    }
   ],
   "answer": "<b>(iii)</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(\\begin{bmatrix} \\sin\\theta &amp; \\cos\\theta \\\\ \\cos\\theta &amp; -\\sin\\theta \\end{bmatrix}\\)</span>",
    "<span class=\"math inline\">\\(\\begin{bmatrix} \\sin\\theta &amp; \\cos\\theta \\\\ \\cos\\theta &amp; \\sin\\theta \\end{bmatrix}\\)</span>",
@@ -118,6 +120,7 @@ ENES222.addQuestions(9, [
    }
   ],
   "answer": "<b>(iv)</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\begin{bmatrix} 2 &amp; -1 \\\\ 3 &amp; 4 \\end{bmatrix}\\)</span>",
    "<span class=\"math inline\">\\(\\begin{bmatrix} 2 &amp; 1 \\\\ 3 &amp; 0 \\end{bmatrix}\\)</span>",
@@ -158,6 +161,7 @@ ENES222.addQuestions(9, [
    }
   ],
   "answer": "<b>(iii)</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(0\\)</span>",
    "<span class=\"math inline\">\\(3\\)</span>",
@@ -213,6 +217,7 @@ ENES222.addQuestions(9, [
    }
   ],
   "answer": "<b>(iii)</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(\\begin{bmatrix} s &amp; t &amp; 0 \\\\ q &amp; r &amp; p \\\\ 0 &amp; u &amp; 0 \\end{bmatrix}\\)</span>",
    "<span class=\"math inline\">\\(\\begin{bmatrix} t &amp; 0 &amp; s \\\\ r &amp; p &amp; q \\\\ u &amp; 0 &amp; 0 \\end{bmatrix}\\)</span>",
@@ -258,6 +263,7 @@ ENES222.addQuestions(9, [
    }
   ],
   "answer": "<b>(ii)</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(3/4\\)</span>",
    "<span class=\"math inline\">\\(-3/4\\)</span>",
@@ -298,6 +304,7 @@ ENES222.addQuestions(9, [
    }
   ],
   "answer": "<b>(iv)</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(-3\\)</span>",
    "<span class=\"math inline\">\\(-1\\)</span>",

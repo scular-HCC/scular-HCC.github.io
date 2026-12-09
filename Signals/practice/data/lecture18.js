@@ -27,6 +27,7 @@ ENES222.addQuestions(18, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(2\\)</span> Hz",
    "<span class=\"math inline\">\\(3\\)</span> Hz",
@@ -56,6 +57,7 @@ ENES222.addQuestions(18, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 1,
   "choices": [
    "periodic with fundamental frequency <span class=\"math inline\">\\(\\sqrt{2}\\)</span> Hz",
    "periodic with fundamental frequency <span class=\"math inline\">\\(2 - \\sqrt{2}\\)</span> Hz",
@@ -90,6 +92,7 @@ ENES222.addQuestions(18, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(0.4\\pi\\)</span>",
    "<span class=\"math inline\">\\(0.8\\pi\\)</span>",
@@ -119,6 +122,7 @@ ENES222.addQuestions(18, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(M = 0\\)</span>",
    "<span class=\"math inline\">\\(M = 1\\)</span>",
@@ -148,6 +152,7 @@ ENES222.addQuestions(18, [
    }
   ],
   "answer": "<b>B and D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(X_0 = 1\\)</span>, <span class=\"math inline\">\\(X_1 = 4\\)</span>, <span class=\"math inline\">\\(X_3 = -5\\)</span>; all other <span class=\"math inline\">\\(X_k\\)</span>’s are zero",
    "<span class=\"math inline\">\\(X_0 = 7\\)</span>, <span class=\"math inline\">\\(X_2 = 3\\)</span>, <span class=\"math inline\">\\(X_{-2} = 3\\)</span>, <span class=\"math inline\">\\(X_3 = 5 + j\\)</span>, <span class=\"math inline\">\\(X_{-3} = 5 - j\\)</span>; all other <span class=\"math inline\">\\(X_k\\)</span>’s are zero",
@@ -189,6 +194,7 @@ ENES222.addQuestions(18, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 3,
   "choices": [
    "<code>b = [ -3   5.8*exp(j*0.7)   0.4*exp(-j*2.4)   4.6*exp(j*1.3) ].'</code>",
    "<code>b = [ -3  0  5.8*exp(j*0.7)  0  0.4*exp(-j*2.4)  0  4.6*exp(j*1.3) ].'</code>",

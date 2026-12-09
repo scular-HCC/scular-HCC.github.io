@@ -267,6 +267,9 @@ def letters(answer, labels):
 
 
 # ---------------------------------------------------------------- hints
+DIFFICULTY = {}   # (worksheet, question) -> 1 basic, 2 standard, 3 challenge
+
+
 def read_hints(path):
     hints, key = {}, None
     if not os.path.exists(path):
@@ -275,10 +278,12 @@ def read_hints(path):
         line = raw.rstrip("\n")
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        m = re.match(r"==\s*w(\d+)\s+Q(\d+)", line)
+        m = re.match(r"==\s*w(\d+)\s+Q(\d+)(?:\s+\[([123])\])?", line)
         if m:
             key = (int(m.group(1)), int(m.group(2)))
             hints[key] = []
+            if m.group(3):
+                DIFFICULTY[key] = int(m.group(3))
             continue
         title, _, hint = line.partition("::")
         hints[key].append((title.strip(), hint.strip()))
@@ -362,6 +367,8 @@ def build(ws_dir, dump=False):
             "steps": steps,
             "answer": "<b>" + answer + "</b>",
         }
+        if (p["w"], p["n"]) in DIFFICULTY:
+            q["difficulty"] = DIFFICULTY[(p["w"], p["n"])]
         if choices:
             q["choices"] = choices
             if p["labels"] and p["labels"][0] != "A":

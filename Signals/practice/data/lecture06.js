@@ -27,6 +27,7 @@ ENES222.addQuestions(6, [
    }
   ],
   "answer": "<b>A and B</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(430\\)</span>",
    "<span class=\"math inline\">\\(570\\)</span>",
@@ -63,6 +64,7 @@ ENES222.addQuestions(6, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(f_s = f\\)</span>",
    "<span class=\"math inline\">\\(f_s = 6f\\)</span>",
@@ -92,6 +94,7 @@ ENES222.addQuestions(6, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(x(t) = \\cos(1120\\pi t - 1.7)\\)</span>",
    "<span class=\"math inline\">\\(x(t) = \\cos(1140\\pi t - 1.7)\\)</span>",
@@ -126,6 +129,7 @@ ENES222.addQuestions(6, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(x(t) = \\cos(1640\\pi t - 1.7)\\)</span>",
    "<span class=\"math inline\">\\(x(t) = \\cos(1860\\pi t - 1.7)\\)</span>",
@@ -165,6 +169,7 @@ ENES222.addQuestions(6, [
    }
   ],
   "answer": "<b>A and D</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(x(t) = 3\\cos(10\\pi t) + 4\\cos(190\\pi t)\\)</span>",
    "<span class=\"math inline\">\\(x(t) = \\cos(10\\pi t) + 6\\cos(40\\pi t)\\)</span>",
@@ -206,6 +211,7 @@ ENES222.addQuestions(6, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(f_s = 2000\\)</span>",
    "<span class=\"math inline\">\\(f_s = 1600\\)</span>",

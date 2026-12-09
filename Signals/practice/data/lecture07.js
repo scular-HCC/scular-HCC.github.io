@@ -27,6 +27,7 @@ ENES222.addQuestions(7, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(y = x_1 + x_2 + x_3\\)</span>",
    "<span class=\"math inline\">\\(y = \\begin{cases} x_1, &amp; x_1 \\ge 0 \\\\ 0, &amp; x_1 &lt; 0 \\end{cases}\\)</span>",
@@ -62,6 +63,7 @@ ENES222.addQuestions(7, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(\\begin{bmatrix} 1 &amp; 0 &amp; 0 \\\\ 0 &amp; 2 &amp; 0 \\\\ 0 &amp; 0 &amp; 3 \\end{bmatrix}\\)</span>",
    "<span class=\"math inline\">\\(\\begin{bmatrix} 1 &amp; 0 &amp; 0 \\\\ 0 &amp; 2 &amp; 0 \\\\ 0 &amp; 0 &amp; 1 \\end{bmatrix}\\)</span>",
@@ -91,6 +93,7 @@ ENES222.addQuestions(7, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 1,
   "choices": [
    "Projection of a point on the horizontal (<span class=\"math inline\">\\(x_1\\)</span>) axis.",
    "Projection of a point on the vertical (<span class=\"math inline\">\\(x_2\\)</span>) axis.",
@@ -120,6 +123,7 @@ ENES222.addQuestions(7, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(\\begin{bmatrix} 1 \\\\ 3 \\end{bmatrix}\\)</span>",
    "<span class=\"math inline\">\\(\\begin{bmatrix} 4 \\\\ 2 \\end{bmatrix}\\)</span>",
@@ -154,6 +158,7 @@ ENES222.addQuestions(7, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{u} + \\mathbf{v}\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{u} - \\mathbf{v}\\)</span>",
@@ -188,6 +193,7 @@ ENES222.addQuestions(7, [
    }
   ],
   "answer": "<b>B, C and D</b>",
+  "difficulty": 3,
   "choices": [
    "The dimensions of <span class=\"math inline\">\\(\\mathbf{A}\\)</span> cannot be determined based on the given information.",
    "<span class=\"math inline\">\\(\\mathbf{A}\\)</span> is a <span class=\"math inline\">\\(3 \\times 3\\)</span> matrix.",
@@ -225,6 +231,7 @@ ENES222.addQuestions(7, [
    }
   ],
   "answer": "<b>(ii)</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(\\begin{bmatrix} 1 &amp; 7 \\\\ -7 &amp; 7 \\end{bmatrix}\\)</span>",
    "<span class=\"math inline\">\\(\\begin{bmatrix} -1 &amp; 7 \\\\ 7 &amp; 7 \\end{bmatrix}\\)</span>",
@@ -260,6 +267,7 @@ ENES222.addQuestions(7, [
    }
   ],
   "answer": "<b>(ii) and (iii)</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{C}\\)</span> is an <span class=\"math inline\">\\(n \\times n\\)</span> matrix",
    "<span class=\"math inline\">\\(\\mathbf{C}\\)</span> is scalar (i.e., <span class=\"math inline\">\\(1 \\times 1\\)</span>)",

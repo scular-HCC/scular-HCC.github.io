@@ -32,6 +32,7 @@ ENES222.addQuestions(24, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(h[n] = (-1)^n\\)</span>",
    "<span class=\"math inline\">\\(h[n] = \\delta[n] + \\delta[n-1]\\)</span>",
@@ -76,6 +77,7 @@ ENES222.addQuestions(24, [
    }
   ],
   "answer": "<b>B, C and D</b>",
+  "difficulty": 3,
   "choices": [
    "If <span class=\"math inline\">\\(x[\\,\\cdot\\,] = \\delta[\\,\\cdot\\,]\\)</span>, then <span class=\"math inline\">\\(y[\\,\\cdot\\,]\\)</span> has finite duration.",
    "If, for all <span class=\"math inline\">\\(n\\)</span>, <span class=\"math inline\">\\(x[n] = \\cos(\\omega_0 n)\\)</span>, where <span class=\"math inline\">\\(0 \\le \\omega_0 \\le \\pi/3\\)</span>, then <span class=\"math display\">\\[(\\forall n) \\qquad y[n] = A\\left(1 - \\frac{3\\omega_0}{\\pi}\\right)\\cos\\left(\\omega_0\\left(n - \\frac{3}{2}\\right)\\right)\\]</span>",

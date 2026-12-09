@@ -27,6 +27,7 @@ ENES222.addQuestions(19, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(1/2\\)</span>",
    "<span class=\"math inline\">\\(1\\)</span>",
@@ -56,6 +57,7 @@ ENES222.addQuestions(19, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(0\\)</span>",
    "<span class=\"math inline\">\\(1/5\\)</span>",
@@ -95,6 +97,7 @@ ENES222.addQuestions(19, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(S_k = X_k\\)</span> for all indices <span class=\"math inline\">\\(k\\)</span> (in <span class=\"math inline\">\\(\\mathbf{Z}\\)</span>).",
    "<span class=\"math inline\">\\(S_k = X_k\\)</span> for all indices <span class=\"math inline\">\\(k\\)</span> but one.",
@@ -134,6 +137,7 @@ ENES222.addQuestions(19, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(2j(S_3 - S_{-3})\\)</span>",
    "<span class=\"math inline\">\\(2j(S_{-3} - S_3)\\)</span>",
@@ -178,6 +182,7 @@ ENES222.addQuestions(19, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(S_k = \\dfrac{\\sin(k\\pi/4) - \\sin(k\\pi/2)}{k\\pi}\\)</span>",
    "<span class=\"math inline\">\\(S_k = \\dfrac{\\sin(k\\pi/4) - 2\\sin(k\\pi/2)}{k\\pi}\\)</span>",
@@ -227,6 +232,7 @@ ENES222.addQuestions(19, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(y(t) = 1\\)</span>",
    "<span class=\"math inline\">\\(y(t) = 1 + \\dfrac{3\\sqrt{3}}{2\\pi}\\cos(\\pi t/3)\\)</span>",

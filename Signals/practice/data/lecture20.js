@@ -32,6 +32,7 @@ ENES222.addQuestions(20, [
    }
   ],
   "answer": "<b>B and D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(Y_k = (X_k + X_{-k})/2\\)</span>",
    "<span class=\"math inline\">\\(Y_k = (X_k - X_{-k})/2\\)</span>",
@@ -78,6 +79,7 @@ ENES222.addQuestions(20, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(X_k = R_k e^{jk\\pi/4}\\)</span> for all <span class=\"math inline\">\\(k\\)</span>",
    "<span class=\"math inline\">\\(X_k = R_k e^{-jk\\pi/4}\\)</span> for all <span class=\"math inline\">\\(k\\)</span>",
@@ -117,6 +119,7 @@ ENES222.addQuestions(20, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(X_k \\cos(\\pi k/4)\\)</span>",
    "<span class=\"math inline\">\\(X_k \\cos(\\pi k/2)\\)</span>",
@@ -161,6 +164,7 @@ ENES222.addQuestions(20, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(\\dfrac{R_{k-2} - R_{k+2}}{2j}\\)</span>",
    "<span class=\"math inline\">\\(\\dfrac{R_{k-4} - R_{k+4}}{2j}\\)</span>",
@@ -195,6 +199,7 @@ ENES222.addQuestions(20, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 2,
   "choices": [
    "eleven real sinusoids with frequencies in the band <span class=\"math inline\">\\([1{,}000, 1{,}500]\\)</span> Hz",
    "twenty-one real sinusoids with frequencies in the band <span class=\"math inline\">\\([500, 1{,}500]\\)</span> Hz",

@@ -22,6 +22,7 @@ ENES222.addQuestions(10, [
    }
   ],
   "answer": "<b>B and D</b>",
+  "difficulty": 2,
   "choices": [
    "Vectors <span class=\"math inline\">\\(\\mathbf{a}\\)</span> and <span class=\"math inline\">\\(\\mathbf{b}\\)</span> are orthogonal.",
    "Vectors <span class=\"math inline\">\\(\\mathbf{a}\\)</span> and <span class=\"math inline\">\\(\\mathbf{b} - \\mathbf{a}\\)</span> are orthogonal.",
@@ -58,6 +59,7 @@ ENES222.addQuestions(10, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(\\pi/3\\)</span>",
    "<span class=\"math inline\">\\(\\cos^{-1}(-1/8)\\)</span>",
@@ -92,6 +94,7 @@ ENES222.addQuestions(10, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{b} - \\mathbf{a}\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{a}\\)</span>",
@@ -121,6 +124,7 @@ ENES222.addQuestions(10, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(10\\)</span>",
    "<span class=\"math inline\">\\(14\\)</span>",
@@ -150,6 +154,7 @@ ENES222.addQuestions(10, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(6\\)</span>",
    "<span class=\"math inline\">\\(12\\)</span>",
@@ -184,6 +189,7 @@ ENES222.addQuestions(10, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(\\dfrac{b_1 + 2b_2 + 3b_3 - 4b_4}{2}\\)</span>",
    "<span class=\"math inline\">\\(\\dfrac{b_1 + 2b_2 - 3b_3 + 4b_4}{4}\\)</span>",

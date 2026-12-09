@@ -27,6 +27,7 @@ ENES222.addQuestions(8, [
    }
   ],
   "answer": "<b>(ii) and (iv)</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{A}\\)</span> and <span class=\"math inline\">\\(\\mathbf{B}\\)</span> are square matrices of the same size.",
    "<span class=\"math inline\">\\(\\mathbf{A}\\)</span> and <span class=\"math inline\">\\(\\mathbf{B}\\)</span> are diagonal matrices of the same size.",
@@ -79,6 +80,7 @@ ENES222.addQuestions(8, [
    }
   ],
   "answer": "<b>(iv)</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\((8, 7)\\)</span>",
    "<span class=\"math inline\">\\((8, 14)\\)</span>",
@@ -119,6 +121,7 @@ ENES222.addQuestions(8, [
    }
   ],
   "answer": "<b>(iii)</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\begin{bmatrix} 0 &amp; 0 &amp; 1 &amp; 0 \\\\ 0 &amp; 0 &amp; 1 &amp; 0 \\\\ 0 &amp; 1 &amp; 0 &amp; 0 \\\\ 0 &amp; 0 &amp; 0 &amp; 1 \\end{bmatrix}\\)</span>",
    "<span class=\"math inline\">\\(\\begin{bmatrix} 0 &amp; 1 &amp; 0 &amp; 0 \\\\ 0 &amp; 1 &amp; 0 &amp; 0 \\\\ 0 &amp; 0 &amp; 1 &amp; 0 \\\\ 0 &amp; 0 &amp; 0 &amp; 1 \\end{bmatrix}\\)</span>",
@@ -159,6 +162,7 @@ ENES222.addQuestions(8, [
    }
   ],
   "answer": "<b>(i)</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\begin{bmatrix} 0 &amp; 0 &amp; 1 \\\\ 1 &amp; 0 &amp; 0 \\\\ 0 &amp; 1 &amp; 0 \\end{bmatrix}\\)</span>",
    "<span class=\"math inline\">\\(\\begin{bmatrix} 0 &amp; 0 &amp; 1 \\\\ 0 &amp; 1 &amp; 0 \\\\ 1 &amp; 0 &amp; 0 \\end{bmatrix}\\)</span>",

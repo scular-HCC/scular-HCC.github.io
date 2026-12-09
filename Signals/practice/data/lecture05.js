@@ -27,6 +27,7 @@ ENES222.addQuestions(5, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(T_s = T\\)</span>",
    "<span class=\"math inline\">\\(T_s = T/2\\)</span>",
@@ -66,6 +67,7 @@ ENES222.addQuestions(5, [
    }
   ],
   "answer": "<b>B and D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(x[n] = 3\\cos\\left(\\dfrac{\\pi n}{7} + \\phi\\right)\\)</span>",
    "<span class=\"math inline\">\\(x[n] = 3\\cos\\left(\\dfrac{2\\pi n}{7} + \\phi\\right)\\)</span>",
@@ -97,6 +99,7 @@ ENES222.addQuestions(5, [
    }
   ],
   "answer": "<b>B and D</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(3.5\\)</span> ms",
    "<span class=\"math inline\">\\(6.5\\)</span> ms",

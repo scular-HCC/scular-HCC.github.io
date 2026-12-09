@@ -32,6 +32,7 @@ ENES222.addQuestions(21, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(H(e^{j\\omega}) = e^{j2\\omega}(4 - 3\\cos\\omega + \\cos 2\\omega)\\)</span>",
    "<span class=\"math inline\">\\(H(e^{j\\omega}) = e^{j2\\omega}(4 - 6\\cos\\omega + 2\\cos 2\\omega)\\)</span>",
@@ -71,6 +72,7 @@ ENES222.addQuestions(21, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(y[n] = x[n] - 3x[n-1] + 3x[n-2] - x[n-3]\\)</span>",
    "<span class=\"math inline\">\\(y[n] = 2x[n] - 6x[n-1] + 6x[n-2] - 2x[n-3]\\)</span>",
@@ -110,6 +112,7 @@ ENES222.addQuestions(21, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(\\pi/6\\)</span>",
    "<span class=\"math inline\">\\(\\pi/3\\)</span>",
@@ -149,6 +152,7 @@ ENES222.addQuestions(21, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(y[n] = \\sqrt{3}\\,e^{-j\\omega_0 n}\\)</span>",
    "<span class=\"math inline\">\\(y[n] = 2\\cos(\\omega_0 n - \\pi/6)\\)</span>",
@@ -183,6 +187,7 @@ ENES222.addQuestions(21, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(y[n] = x[n] + x[n-2]\\)</span>",
    "<span class=\"math inline\">\\(y[n] = x[n] + x[n-1] + x[n-2]\\)</span>",
@@ -222,6 +227,7 @@ ENES222.addQuestions(21, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(y[n] = x[n] + ax[n-1] + ax[n-2] + x[n-3]\\)</span>",
    "<span class=\"math inline\">\\(y[n] = x[n] + ax[n-1] + bx[n-2] + ax[n-3] + x[n-4]\\)</span>",
@@ -261,6 +267,7 @@ ENES222.addQuestions(21, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(y[n] = 3 \\cdot 2^{-n}\\)</span>",
    "<span class=\"math inline\">\\(y[n] = 3 \\cdot 2^{-n+4}\\)</span>",
@@ -300,6 +307,7 @@ ENES222.addQuestions(21, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\tilde{y}[0:10] = [\\mathbf{c}\\,;\\,\\mathbf{0}_3] - [\\mathbf{0}_3\\,;\\,2\\mathbf{c}]\\)</span>; <span class=\"math inline\">\\(y[n] = 0\\)</span> for all other <span class=\"math inline\">\\(n\\)</span>",
    "<span class=\"math inline\">\\(\\tilde{y}[0:11] = [\\mathbf{c}\\,;\\,\\mathbf{0}_4] - [\\mathbf{0}_4\\,;\\,2\\mathbf{c}]\\)</span>; <span class=\"math inline\">\\(y[n] = 0\\)</span> for all other <span class=\"math inline\">\\(n\\)</span>",
@@ -334,6 +342,7 @@ ENES222.addQuestions(21, [
    }
   ],
   "answer": "<b>A and D</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{h}\\)</span> is arbitrary; <span class=\"math inline\">\\(x[n] = 3^n\\)</span> for all <span class=\"math inline\">\\(n\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{h}\\)</span> is arbitrary; <span class=\"math inline\">\\(x[n] = \\cos(\\pi n/6)\\)</span> for all <span class=\"math inline\">\\(n\\)</span>",

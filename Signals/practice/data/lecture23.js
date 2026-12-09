@@ -27,6 +27,7 @@ ENES222.addQuestions(23, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\((0, 12)\\)</span>",
    "<span class=\"math inline\">\\((0, 13)\\)</span>",
@@ -61,6 +62,7 @@ ENES222.addQuestions(23, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(8\\)</span>",
    "<span class=\"math inline\">\\(-2\\)</span>",
@@ -90,6 +92,7 @@ ENES222.addQuestions(23, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(x[0:5] = [\\,1\\ \\ 1\\ \\ 1\\ \\ 1\\ \\ 1\\ \\ 1\\,]^T\\)</span>; <span class=\"math inline\">\\(x[n] = 0\\)</span> for all other <span class=\"math inline\">\\(n\\)</span>",
    "<span class=\"math inline\">\\(x[0:3] = [\\,1\\ \\ 1\\ \\ 1\\ \\ 1\\,]^T\\)</span>; <span class=\"math inline\">\\(x[n] = 0\\)</span> for all other <span class=\"math inline\">\\(n\\)</span>",
@@ -119,6 +122,7 @@ ENES222.addQuestions(23, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\([\\mathbf{b}\\,;\\,\\mathbf{0}_8] \\circledast [\\mathbf{s}\\,;\\,\\mathbf{0}_5]\\)</span>",
    "<span class=\"math inline\">\\([\\mathbf{b}\\,;\\,\\mathbf{0}_9] \\circledast [\\mathbf{s}\\,;\\,\\mathbf{0}_6]\\)</span>",
@@ -148,6 +152,7 @@ ENES222.addQuestions(23, [
    }
   ],
   "answer": "<b>A, C and D</b>",
+  "difficulty": 3,
   "choices": [
    "The response of a FIR filter to any input sequence of finite duration.",
    "The response of a FIR filter to any input sequence of infinite duration.",
@@ -190,6 +195,7 @@ ENES222.addQuestions(23, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(y[n] = 2\\delta[n+1] + \\delta[n-1]\\)</span>",
    "<span class=\"math inline\">\\(y[n] = 2\\delta[n-1] + \\delta[n+1]\\)</span>",
@@ -224,6 +230,7 @@ ENES222.addQuestions(23, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{b} = [\\,3\\ \\ -1\\ \\ 1\\ \\ -3\\,]^T\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{b} = [\\,-3\\ \\ 1\\ \\ -1\\ \\ 3\\,]^T\\)</span>",
@@ -258,6 +265,7 @@ ENES222.addQuestions(23, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(0\\)</span>",
    "<span class=\"math inline\">\\(4\\)</span>",

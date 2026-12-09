@@ -37,6 +37,7 @@ ENES222.addQuestions(17, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\([\\,X_0\\ \\ X_3\\ \\ X_2\\ \\ X_1\\,]^T\\)</span>",
    "<span class=\"math inline\">\\([\\,X_0\\ \\ 0\\ \\ X_2\\ \\ X_1\\,]^T\\)</span>",
@@ -71,6 +72,7 @@ ENES222.addQuestions(17, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(N = 44\\)</span>",
    "<span class=\"math inline\">\\(N = 96\\)</span>",
@@ -100,6 +102,7 @@ ENES222.addQuestions(17, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(20\\)</span>",
    "<span class=\"math inline\">\\(40\\)</span>",
@@ -149,6 +152,7 @@ ENES222.addQuestions(17, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(s(t) = 12 + 12\\cos(20\\pi t - 2.1) + 9.6\\cos(50\\pi t + 0.9)\\)</span>",
    "<span class=\"math inline\">\\(s(t) = 0.5 + \\cos(20\\pi t - 2.1) + 0.8\\cos(50\\pi t + 0.9)\\)</span>",
@@ -178,6 +182,7 @@ ENES222.addQuestions(17, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(15\\)</span> Hz",
    "<span class=\"math inline\">\\(20\\)</span> Hz",
@@ -212,6 +217,7 @@ ENES222.addQuestions(17, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\((0.21)\\pi\\)</span>",
    "<span class=\"math inline\">\\((0.32)\\pi\\)</span>",

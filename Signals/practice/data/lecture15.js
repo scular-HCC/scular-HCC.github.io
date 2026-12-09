@@ -42,6 +42,7 @@ ENES222.addQuestions(15, [
    }
   ],
   "answer": "<b>(iii)</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\([\\,A\\ \\ -H\\ \\ G\\ \\ -F\\ \\ E\\ \\ -D\\ \\ C\\ \\ -B\\,]^T\\)</span>",
    "<span class=\"math inline\">\\([\\,E\\ \\ -D\\ \\ C\\ \\ -B\\ \\ A\\ \\ -H\\ \\ G\\ \\ -F\\,]^T\\)</span>",
@@ -77,6 +78,7 @@ ENES222.addQuestions(15, [
    }
   ],
   "answer": "<b>(iii)</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{x} = [\\,2a\\ \\ -b\\ \\ -c\\ \\ 2e\\ \\ -f\\ \\ -g\\,]^T\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{x} = [\\,b + f\\ \\ c + a\\ \\ d + b\\ \\ e + c\\ \\ f + d\\ \\ a + e\\,]^T\\)</span>",
@@ -117,6 +119,7 @@ ENES222.addQuestions(15, [
    }
   ],
   "answer": "<b>(i) and (ii)</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\mathbf{s} = \\mathbf{R}\\mathbf{x}\\)</span>",
    "<span class=\"math inline\">\\(\\mathbf{s} = \\mathbf{P}\\mathbf{x}\\)</span>",
@@ -169,6 +172,7 @@ ENES222.addQuestions(15, [
    }
   ],
   "answer": "<b>(iii)</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(y[n] = 2x[n]\\cos(\\pi n/4)\\)</span>",
    "<span class=\"math inline\">\\(y[n] = 2x[n]\\cos(\\pi n/2)\\)</span>",
@@ -209,6 +213,7 @@ ENES222.addQuestions(15, [
    }
   ],
   "answer": "<b>(iii)</b>",
+  "difficulty": 2,
   "choices": [
    "Only one of the two vectors is real-valued.",
    "Both vectors are real-valued, but neither one is circularly symmetric.",
@@ -264,6 +269,7 @@ ENES222.addQuestions(15, [
    }
   ],
   "answer": "<b>(iii)</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\([\\,4\\ \\ 2\\ \\ 16\\ \\ 32\\,]^T\\)</span>",
    "<span class=\"math inline\">\\([\\,4\\ \\ 32\\ \\ 16\\ \\ 8\\,]^T\\)</span>",

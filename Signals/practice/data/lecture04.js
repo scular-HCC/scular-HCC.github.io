@@ -27,6 +27,7 @@ ENES222.addQuestions(4, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(2A\\cos(\\Omega t)\\)</span>",
    "<span class=\"math inline\">\\(A\\cos(\\Omega t)\\)</span>",
@@ -61,6 +62,7 @@ ENES222.addQuestions(4, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(4\\)</span>",
    "<span class=\"math inline\">\\(5\\)</span>",
@@ -100,6 +102,7 @@ ENES222.addQuestions(4, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(\\omega = 4\\pi/7\\)</span>",
    "<span class=\"math inline\">\\(\\omega = 5\\pi/7\\)</span>",
@@ -134,6 +137,7 @@ ENES222.addQuestions(4, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(f_s = 5.0\\)</span>",
    "<span class=\"math inline\">\\(f_s = 6.0\\)</span>",

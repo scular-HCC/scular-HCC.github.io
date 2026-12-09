@@ -32,6 +32,7 @@ ENES222.addQuestions(11, [
    }
   ],
   "answer": "<b>D</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(7 + j\\)</span>",
    "<span class=\"math inline\">\\(7 - j\\)</span>",
@@ -61,6 +62,7 @@ ENES222.addQuestions(11, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 1,
   "choices": [
    "<span class=\"math inline\">\\(43\\)</span>",
    "<span class=\"math inline\">\\(51\\)</span>",
@@ -100,6 +102,7 @@ ENES222.addQuestions(11, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(-2 + 3j\\)</span>",
    "<span class=\"math inline\">\\(-2 - j\\)</span>",
@@ -134,6 +137,7 @@ ENES222.addQuestions(11, [
    }
   ],
   "answer": "<b>B</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(s_0 + s_1 + s_2 + s_3\\)</span>",
    "<span class=\"math inline\">\\(s_0 + js_1 - s_2 - js_3\\)</span>",
@@ -163,6 +167,7 @@ ENES222.addQuestions(11, [
    }
   ],
   "answer": "<b>A</b>",
+  "difficulty": 2,
   "choices": [
    "<span class=\"math inline\">\\(6\\)</span>",
    "<span class=\"math inline\">\\(12\\)</span>",
@@ -202,6 +207,7 @@ ENES222.addQuestions(11, [
    }
   ],
   "answer": "<b>C</b>",
+  "difficulty": 3,
   "choices": [
    "<span class=\"math inline\">\\(0\\)</span>",
    "<span class=\"math inline\">\\(11\\)</span>",
