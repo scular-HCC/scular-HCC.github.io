@@ -18,3 +18,10 @@
 .mono { font-family: Consolas, "Courier New", monospace; }
 .ov { text-decoration: overline; }
 pre.pp-code { background: #f4f8fc; border-left: 3px solid #1e6091; padding: 8px 12px; overflow-x: auto; font-size: 0.92rem; }
+
+/* figures drawn by figures.js */
+.ckt-fig { margin: 10px 0 12px; }
+.ckt-fig svg { max-width: 100%; height: auto; display: block; }
+.ckt-row { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: flex-end; }
+.ckt-row .ckt-fig { margin: 4px 0; }
+.ckt-row table { margin: 4px 0; }

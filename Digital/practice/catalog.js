@@ -8,6 +8,10 @@
  * To add a new lecture's questions:
  *   1. Create data/lectureNN.js (copy lecture01.js as a template).
  *   2. Add a <script> tag for it in enes246_practice.html.
+ * A second, similar problem for each Set 2 question lives in data/variants/lectureNN.js
+ * (variantOf: the original's id). Logic diagrams, waveforms, bit fields, block and
+ * state diagrams are drawn by figures.js (ENES246.gates, .timing, .bits, .block,
+ * .states, .levels); see the notes at the top of that file.
  *
  * Question fields (see lecture01.js for examples):
  *   topic, ref, slide           title, lecture section, slide (= PDF page) to review
@@ -82,14 +86,31 @@ window.ENES246 = {
     return h + "</table>";
   },
 
-  /* Attach a lecture's questions. Each question gets lecture = n and an id like L06-3. */
+  /* Attach a lecture's questions. Each question gets lecture = n and an id like L06-3.
+     A question with variantOf: "<id>" is a second, similar problem: it inherits ref,
+     slide, topic and difficulty when it does not set them, gets the id "<id>b" by
+     default, and is listed right after the original. */
   addQuestions: function (lecture, list) {
+    var qs = window.ENES246.questions;
     list.forEach(function (q, i) {
       q.lecture = lecture;
-      if (!q.id) q.id = "L" + (lecture < 10 ? "0" : "") + lecture + "-" + (i + 1);
-      if (!q.source) q.source = "Lecture " + lecture + " practice";
       q.steps = q.steps.map(function (s) { return Array.isArray(s) ? { title: s[0], hint: s[1], work: s[2] } : s; });
-      window.ENES246.questions.push(q);
+      var at = -1, orig = null;
+      if (q.variantOf) {
+        qs.forEach(function (o, k) {
+          if (o.id === q.variantOf) { orig = o; at = k; }
+          else if (o.variantOf === q.variantOf) at = k;
+        });
+      }
+      if (!orig) {
+        if (!q.id) q.id = "L" + (lecture < 10 ? "0" : "") + lecture + "-" + (i + 1);
+        if (!q.source) q.source = "Lecture " + lecture + " practice";
+        qs.push(q); return;
+      }
+      if (!q.id) q.id = orig.id + "b";
+      ["ref", "slide", "topic", "difficulty"].forEach(function (k) { if (q[k] === undefined) q[k] = orig[k]; });
+      if (!q.source) q.source = "Second practice problem";
+      qs.splice(at + 1, 0, q);
     });
   }
 };
