@@ -1,0 +1,10 @@
+/* ENES-205 Practice Problems: additions to the shared practice styles
+   (Signals/practice/practice.css and Digital/practice/practice.css are loaded first). */
+.pp-question .ckt, .pp-work .ckt { background: #f4f8fc; border-left: 3px solid #1e6091; padding: 6px 12px; margin: 8px 0; }
+.pp-question .ckt li, .pp-work .ckt li { margin: 2px 0; }
+.ang { white-space: nowrap; }
+.ckt-fig { margin: 10px 0 12px; }
+.ckt-fig svg { max-width: 100%; height: auto; display: block; }
+.ckt-fig figcaption { font-size: 0.85rem; color: #5b6b80; margin-top: 2px; }
+.ckt-row { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: flex-end; }
+.ckt-row .ckt-fig { margin: 4px 0; }

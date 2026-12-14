@@ -1,0 +1,79 @@
+---
+footer: "Circuits — Stefan"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENES-205 Practice Problems</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="Signals/practice/practice.css" />
+  <link rel="stylesheet" href="Digital/practice/practice.css" />
+  <link rel="stylesheet" href="Circuits/practice/practice.css" />
+</head>
+<body>
+
+{% include header.html %}
+
+<main class="pp-wrap">
+  <div class="pp-intro">
+    <h2>ENES-205 Practice Problems</h2>
+    <p>Electric Circuits. Pick an exam unit and lecture, try each problem by hand, check your answer,
+       and reveal the solution one step at a time. Open a hint before each step if you need a nudge.
+       Typed numeric answers are accepted within 1%, so round to three significant figures.</p>
+  </div>
+
+  <div class="pp-layout">
+    <aside class="pp-side pp-card" aria-label="Choose problems">
+      <label class="pp-field" for="pp-chapter">Exam unit</label>
+      <select id="pp-chapter"></select>
+
+      <label class="pp-field" for="pp-lecture">Lecture</label>
+      <select id="pp-lecture"></select>
+
+      <h4 class="pp-label">Problems</h4>
+      <ul class="pp-list" id="pp-list"></ul>
+      <div class="pp-progress-wrap"><progress id="pp-progress" value="0" max="1" aria-label="Problems marked understood"></progress></div>
+      <p class="pp-count" id="pp-count" aria-live="polite"></p>
+
+      <div class="pp-side-buttons">
+        <button type="button" id="pp-random">🎲 Random problem</button>
+        <button type="button" id="pp-resetall">Reset my progress</button>
+      </div>
+    </aside>
+
+    <section id="pp-main" aria-label="Current problem"></section>
+  </div>
+</main>
+
+{% include footer.html %}
+
+<!-- Question bank: catalog first, then one file per lecture, then the page logic -->
+<script src="Circuits/practice/catalog.js"></script>
+<script src="Circuits/practice/schematic.js"></script>
+<script src="Circuits/practice/data/lecture01.js"></script>
+<script src="Circuits/practice/data/lecture02.js"></script>
+<script src="Circuits/practice/data/lecture03.js"></script>
+<script src="Circuits/practice/data/lecture04.js"></script>
+<script src="Circuits/practice/data/lecture05.js"></script>
+<script src="Circuits/practice/data/lecture06.js"></script>
+<script src="Circuits/practice/data/lecture07.js"></script>
+<script src="Circuits/practice/data/lecture08.js"></script>
+<script src="Circuits/practice/data/lecture09.js"></script>
+<script src="Circuits/practice/data/lecture10.js"></script>
+<script src="Circuits/practice/data/lecture11.js"></script>
+<script src="Circuits/practice/data/variants/lecture01.js"></script>
+<script src="Circuits/practice/data/variants/lecture02.js"></script>
+<script src="Circuits/practice/data/variants/lecture03.js"></script>
+<script src="Circuits/practice/data/variants/lecture04.js"></script>
+<script src="Circuits/practice/data/variants/lecture05.js"></script>
+<script src="Circuits/practice/data/variants/lecture06.js"></script>
+<script src="Circuits/practice/data/variants/lecture07.js"></script>
+<script src="Circuits/practice/data/variants/lecture08.js"></script>
+<script src="Circuits/practice/data/variants/lecture09.js"></script>
+<script src="Circuits/practice/data/variants/lecture10.js"></script>
+<script src="Circuits/practice/data/variants/lecture11.js"></script>
+<script defer src="Circuits/practice/practice.js"></script>
+</body>
+</html>
