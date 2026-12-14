@@ -181,5 +181,253 @@ ENES205.addQuestions(4, [
     `<p>C ✔ (turning off a dependent source gives the wrong R<sub>Th</sub>). D is false: power does not superpose. E ✔</p>`]
   ],
   answer: `<b>A, C and E</b>`
+ },
+
+ /* ---- Set 2 (December 2026): more problems aligned with the lecture examples and Your-turn exercises ---- */
+ {
+  topic: `Counting node-voltage equations`, ref: `Lecture 4 §4.1 — essential nodes; concept check 1`, slide: 4, difficulty: 1,
+  question: `<p>How many node-voltage (KCL) equations does the node-voltage method need for this circuit?</p>${ENES205.ckt({"w": 5.4, "h": 2.4, "alt": "60 V source through 10 Ω to node v_1; 10 Ω from v_1 to the reference; 5 Ω between v_1 and v_2; 25 Ω from v_2 to the reference; a 4 A source pointing up into v_2", "parts": [["V", 0, 0, 0, 2.4, "60 V", {"side": "l"}], ["R", 0, 0, 1.8, 0, "10 Ω"], ["dot", 1.8, 0], ["t", 1.8, -0.4, "v_1"], ["R", 1.8, 0, 1.8, 2.4, "10 Ω", {"side": "l"}], ["R", 1.8, 0, 3.8, 0, "5 Ω"], ["dot", 3.8, 0], ["t", 3.8, -0.4, "v_2"], ["R", 3.8, 0, 3.8, 2.4, "25 Ω", {"side": "l"}], ["w", 3.8, 0, 5.2, 0], ["I", 5.2, 2.4, 5.2, 0, "4 A"], ["w", 0, 2.4, 5.2, 2.4], ["dot", 1.8, 2.4], ["dot", 3.8, 2.4], ["gnd", 2.8, 2.4]]})}`,
+  choices: [`3`, `1`, `2`, `4`],
+  correct: ["C"],
+  steps: [
+   [`Count essential nodes`, `An essential node joins three or more elements.`,
+    `<p>v<sub>1</sub>, v<sub>2</sub> and the bottom rail join three or more elements; the node between the 60 V source and its 10 Ω joins only two. n<sub>e</sub> = 3</p>`],
+   [`Equations`, `One node is the reference: n<sub>e</sub> − 1 KCL equations.`,
+    `<p><b>2</b> equations</p>`]
+  ],
+  answer: `<b>2</b>`
+ },
+ {
+  topic: `Two node voltages`, ref: `Lecture 4 §4.2–4.4 — Your turn 1, node equations`, slide: 7, difficulty: 2,
+  question: `<p>Find v<sub>1</sub>.</p>${ENES205.ckt({"w": 5.6, "h": 2.4, "alt": "11 A source pointing up into node v_1; 5 Ω from v_1 to the reference; 2 Ω between v_1 and v_2; 10 Ω from v_2 to the reference; 4 Ω from v_2 to the + terminal of a 8 V source whose − terminal is on the reference", "parts": [["I", 0, 2.4, 0, 0, "11 A", {"side": "l"}], ["w", 0, 0, 1.4, 0], ["dot", 1.4, 0], ["t", 1.4, -0.4, "v_1"], ["R", 1.4, 0, 1.4, 2.4, "5 Ω", {"side": "l"}], ["R", 1.4, 0, 3.4, 0, "2 Ω"], ["dot", 3.4, 0], ["t", 3.4, -0.4, "v_2"], ["R", 3.4, 0, 3.4, 2.4, "10 Ω", {"side": "l"}], ["R", 3.4, 0, 5.4, 0, "4 Ω"], ["V", 5.4, 0, 5.4, 2.4, "8 V"], ["w", 0, 2.4, 5.4, 2.4], ["dot", 1.4, 2.4], ["dot", 3.4, 2.4], ["gnd", 2.4, 2.4]]})}`,
+  input: {kind: "num", accept: [30.0], unit: "V", label: "v<sub>1</sub>"},
+  steps: [
+   [`KCL at node 1 (leaving = +)`, `(this node − other node)/R for every resistor; the source current enters.`,
+    `<p>v<sub>1</sub>/5 + (v<sub>1</sub> − v<sub>2</sub>)/2 − 11 = 0</p>`],
+   [`KCL at node 2`, `The 4 Ω branch current is (v<sub>2</sub> − 8)/4.`,
+    `<p>(v<sub>2</sub> − v<sub>1</sub>)/2 + v<sub>2</sub>/10 + (v<sub>2</sub> − 8)/4 = 0</p>`],
+   [`Solve`, `Two equations, two unknowns.`,
+    `<p><b>v<sub>1</sub> = 30 V</b>, v<sub>2</sub> = 20 V</p>`]
+  ],
+  answer: `<b>v<sub>1</sub> = 30 V</b>`
+ },
+ {
+  topic: `Power of a voltage source from node voltages`, ref: `Lecture 4 §4.2–4.4 — Your turn 1, is the source absorbing?`, slide: 8, difficulty: 2,
+  question: `<p>Find the power <b>absorbed</b> by the 6 V source (negative if it delivers).</p>${ENES205.ckt({"w": 5.6, "h": 2.4, "alt": "8 A source pointing up into node v_1; 4 Ω from v_1 to the reference; 2 Ω between v_1 and v_2; 12 Ω from v_2 to the reference; 3 Ω from v_2 to the + terminal of a 6 V source whose − terminal is on the reference", "parts": [["I", 0, 2.4, 0, 0, "8 A", {"side": "l"}], ["w", 0, 0, 1.4, 0], ["dot", 1.4, 0], ["t", 1.4, -0.4, "v_1"], ["R", 1.4, 0, 1.4, 2.4, "4 Ω", {"side": "l"}], ["R", 1.4, 0, 3.4, 0, "2 Ω"], ["dot", 3.4, 0], ["t", 3.4, -0.4, "v_2"], ["R", 3.4, 0, 3.4, 2.4, "12 Ω", {"side": "l"}], ["R", 3.4, 0, 5.4, 0, "3 Ω"], ["V", 5.4, 0, 5.4, 2.4, "6 V"], ["w", 0, 2.4, 5.4, 2.4], ["dot", 1.4, 2.4], ["dot", 3.4, 2.4], ["gnd", 2.4, 2.4]]})}`,
+  input: {kind: "num", accept: [13.1429], unit: "W", label: "Power absorbed by the 6 V source"},
+  steps: [
+   [`Node equations`, `KCL at v<sub>1</sub> and v<sub>2</sub>.`,
+    `<p>v<sub>1</sub>/4 + (v<sub>1</sub> − v<sub>2</sub>)/2 = 8<br>(v<sub>2</sub> − v<sub>1</sub>)/2 + v<sub>2</sub>/12 + (v<sub>2</sub> − 6)/3 = 0</p><p>v<sub>1</sub> = 19 V, v<sub>2</sub> = 12.6 V</p>`],
+   [`Current into the source's + terminal`, `Through the 3 Ω, from v<sub>2</sub> toward the source.`,
+    `<p>i = (12.6 − 6)/3 = 2.19 A</p>`],
+   [`Power`, `Current entering + : p = +vi.`,
+    `<p>p = 6 × 2.19 = <b>13.1 W</b> (absorbs)</p>`]
+  ],
+  answer: `<b>13.1 W</b> absorbed`
+ },
+ {
+  topic: `A known node voltage`, ref: `Lecture 4 §4.2–4.4 — special case: a voltage source to the reference`, slide: 9, difficulty: 1,
+  question: `<p>Find v<sub>2</sub>.</p>${ENES205.ckt({"w": 4.2, "h": 2.4, "alt": "20 V source from the reference up to node v_1; 4 Ω from v_1 to v_2; 12 Ω from v_2 to the reference; 3 A source pointing up into v_2", "parts": [["V", 0, 0, 0, 2.4, "20 V", {"side": "l"}], ["dot", 0, 0], ["t", 0, -0.4, "v_1"], ["R", 0, 0, 2.2, 0, "4 Ω"], ["dot", 2.2, 0], ["t", 2.2, -0.4, "v_2"], ["R", 2.2, 0, 2.2, 2.4, "12 Ω", {"side": "l"}], ["w", 2.2, 0, 4, 0], ["I", 4, 2.4, 4, 0, "3 A"], ["w", 0, 2.4, 4, 2.4], ["dot", 2.2, 2.4], ["gnd", 1.1, 2.4]]})}`,
+  input: {kind: "num", accept: [24.0], unit: "V", label: "v<sub>2</sub>"},
+  steps: [
+   [`Node 1 is known`, `A voltage source between a node and the reference fixes that node voltage: no KCL needed there.`,
+    `<p>v<sub>1</sub> = 20 V</p>`],
+   [`KCL at node 2`, `Leaving = +.`,
+    `<p>(v<sub>2</sub> − 20)/4 + v<sub>2</sub>/12 − 3 = 0</p>`],
+   [`Solve`, `One equation, one unknown.`,
+    `<p>v<sub>2</sub>(0.3333) = 8 ⇒ <b>v<sub>2</sub> = 24 V</b></p>`]
+  ],
+  answer: `<b>v<sub>2</sub> = 24 V</b>`
+ },
+ {
+  topic: `Power of a source inside a supernode`, ref: `Lecture 4 §4.2–4.4 — Example 2, a supernode`, slide: 10, difficulty: 2,
+  question: `<p>Find the power <b>absorbed</b> by the 10 V source.</p>${ENES205.ckt({"w": 4.6, "h": 2.4, "alt": "11 A source pointing up into node 1; 2 Ω from node 1 to the reference; 10 V source from node 1 (+) to node 2 (−); 4 Ω from node 2 to the reference", "parts": [["I", 0, 2.4, 0, 0, "11 A", {"side": "l"}], ["w", 0, 0, 1.4, 0], ["dot", 1.4, 0], ["t", 1.4, -0.4, "v_1"], ["R", 1.4, 0, 1.4, 2.4, "2 Ω", {"side": "l"}], ["V", 1.4, 0, 3.6, 0, "10 V"], ["dot", 3.6, 0], ["t", 3.6, -0.4, "v_2"], ["R", 3.6, 0, 3.6, 2.4, "4 Ω"], ["w", 0, 2.4, 3.6, 2.4], ["dot", 1.4, 2.4], ["gnd", 2.5, 2.4]]})}`,
+  input: {kind: "num", accept: [20.0], unit: "W", label: "Power absorbed by the 10 V source"},
+  steps: [
+   [`Supernode`, `The source joins nodes 1 and 2: one KCL for both, plus the constraint.`,
+    `<p>v<sub>1</sub> − v<sub>2</sub> = 10; &nbsp; −11 + v<sub>1</sub>/2 + v<sub>2</sub>/4 = 0</p>`],
+   [`Solve`, `Substitute v<sub>1</sub> = v<sub>2</sub> + 10.`,
+    `<p>v<sub>2</sub> = 8 V, v<sub>1</sub> = 18 V</p>`],
+   [`Source current and power`, `KCL at node 2: all of the 4 Ω current comes through the source, entering its + terminal.`,
+    `<p>i = 8/4 = 2 A, p = +10 × 2 = <b>20 W</b></p>`]
+  ],
+  answer: `<b>20 W</b> absorbed`
+ },
+ {
+  topic: `A current source on the outside of a mesh`, ref: `Lecture 4 §4.5–4.7 — Your turn 2, a known mesh current`, slide: 15, difficulty: 2,
+  question: `<p>Find the mesh current i<sub>1</sub>.</p>${ENES205.ckt({"w": 4.4, "h": 2.4, "alt": "Mesh 1: 20 V source and 2 Ω; 3 Ω shared between the meshes; mesh 2: 4 Ω along the top and a 5 A current source on the right side pointing down (clockwise for mesh 2)", "parts": [["V", 0, 0, 0, 2.4, "20 V", {"side": "l"}], ["R", 0, 0, 2.2, 0, "2 Ω"], ["R", 2.2, 0, 2.2, 2.4, "3 Ω", {"side": "l"}], ["R", 2.2, 0, 4.4, 0, "4 Ω"], ["I", 4.4, 0, 4.4, 2.4, "5 A"], ["w", 0, 2.4, 4.4, 2.4], ["dot", 2.2, 0], ["dot", 2.2, 2.4], ["mesh", 0.8, 1.2, "i_1"], ["mesh", 3.5, 1.2, "i_2"]]})}`,
+  input: {kind: "num", accept: [7.0], unit: "A", label: "i<sub>1</sub>"},
+  steps: [
+   [`Mesh 2 is known`, `The current source is in mesh 2 only and points clockwise.`,
+    `<p>i<sub>2</sub> = 5 A</p>`],
+   [`KVL, mesh 1`, `Shared resistor: own current minus the neighbour's.`,
+    `<p>−20 + 2i<sub>1</sub> + 3(i<sub>1</sub> − 5) = 0</p>`],
+   [`Solve`, `One equation.`,
+    `<p>5i<sub>1</sub> = 35 ⇒ <b>i<sub>1</sub> = 7 A</b></p>`]
+  ],
+  answer: `<b>i<sub>1</sub> = 7 A</b>`
+ },
+ {
+  topic: `Power of a current source in a mesh`, ref: `Lecture 4 §4.5–4.7 — Your turn 2, the source voltage from mesh 2`, slide: 16, difficulty: 2,
+  question: `<p>Find the power <b>absorbed</b> by the 5 A source (negative if it delivers).</p>${ENES205.ckt({"w": 4.4, "h": 2.4, "alt": "Mesh 1: 20 V source and 2 Ω; 3 Ω shared between the meshes; mesh 2: 4 Ω along the top and a 5 A current source on the right side pointing down (clockwise for mesh 2)", "parts": [["V", 0, 0, 0, 2.4, "20 V", {"side": "l"}], ["R", 0, 0, 2.2, 0, "2 Ω"], ["R", 2.2, 0, 2.2, 2.4, "3 Ω", {"side": "l"}], ["R", 2.2, 0, 4.4, 0, "4 Ω"], ["I", 4.4, 0, 4.4, 2.4, "5 A"], ["w", 0, 2.4, 4.4, 2.4], ["dot", 2.2, 0], ["dot", 2.2, 2.4], ["mesh", 0.8, 1.2, "i_1"], ["mesh", 3.5, 1.2, "i_2"]]})}`,
+  input: {kind: "num", accept: [-70.0], unit: "W", label: "Power absorbed"},
+  steps: [
+   [`Mesh currents`, `i<sub>2</sub> is fixed by the source; KVL around mesh 1 gives i<sub>1</sub>.`,
+    `<p>i<sub>2</sub> = 5 A, i<sub>1</sub> = (20 + 3·5)/5 = 7 A</p>`],
+   [`Voltage across the source`, `Label v as a drop in the mesh-2 direction (+ at the top) and write KVL around mesh 2.`,
+    `<p>4(5) + v + 3(5 − 7) = 0 ⇒ v = −14 V</p>`],
+   [`Power`, `The source current enters the + of v: p = +vi.`,
+    `<p>p = (−14)(5) = <b>−70 W</b> (delivers)</p>`]
+  ],
+  answer: `<b>−70 W</b> absorbed`
+ },
+ {
+  topic: `Two mesh currents: the second source`, ref: `Lecture 4 §4.5–4.7 — Example 3, power of each source`, slide: 12, difficulty: 2,
+  question: `<p>Find the power <b>absorbed</b> by the 25 V source (negative if it delivers).</p>${ENES205.ckt({"w": 4.4, "h": 2.4, "alt": "Mesh 1: 50 V source and 5 Ω; 10 Ω shared; mesh 2: 5 Ω and a 25 V source on the right with + on top", "parts": [["V", 0, 0, 0, 2.4, "50 V", {"side": "l"}], ["R", 0, 0, 2.2, 0, "5 Ω"], ["R", 2.2, 0, 2.2, 2.4, "10 Ω", {"side": "l"}], ["R", 2.2, 0, 4.4, 0, "5 Ω"], ["V", 4.4, 0, 4.4, 2.4, "25 V"], ["w", 0, 2.4, 4.4, 2.4], ["dot", 2.2, 0], ["dot", 2.2, 2.4], ["mesh", 0.8, 1.2, "i_1"], ["mesh", 3.5, 1.2, "i_2"]]})}`,
+  input: {kind: "num", accept: [25.0], unit: "W", label: "Power absorbed by the 25 V source"},
+  steps: [
+   [`Mesh equations`, `Clockwise; shared resistor uses own minus neighbour.`,
+    `<p>Mesh 1: 15i<sub>1</sub> − 10i<sub>2</sub> = 50<br>Mesh 2: −10i<sub>1</sub> + 15i<sub>2</sub> = −25</p>`],
+   [`Solve`, `Two equations.`,
+    `<p>i<sub>1</sub> = 4 A, i<sub>2</sub> = 1 A</p>`],
+   [`Power`, `i<sub>2</sub> flows down the right side, into the source's + terminal: p = +vi.`,
+    `<p>p = 25 × 1 = <b>25 W</b> (absorbs)</p>`]
+  ],
+  answer: `<b>25 W</b> absorbed`
+ },
+ {
+  topic: `Voltage across a shared current source`, ref: `Lecture 4 §4.5–4.7 — Example 4, a supermesh`, slide: 14, difficulty: 3,
+  question: `<p>Find the voltage v across the current source.</p>${ENES205.ckt({"w": 4.4, "h": 2.4, "alt": "Mesh 1: 36 V source and 4 Ω; a 4 A current source pointing down in the shared branch; mesh 2: 4 Ω along the top and 2 Ω on the right; v is the voltage across the current source, + on top", "parts": [["V", 0, 0, 0, 2.4, "36 V", {"side": "l"}], ["R", 0, 0, 2.2, 0, "4 Ω"], ["I", 2.2, 0, 2.2, 2.4, "4 A", {"side": "l"}], ["R", 2.2, 0, 4.4, 0, "4 Ω"], ["R", 4.4, 0, 4.4, 2.4, "2 Ω"], ["w", 0, 2.4, 4.4, 2.4], ["dot", 2.2, 0], ["dot", 2.2, 2.4], ["mesh", 0.8, 1.2, "i_1"], ["mesh", 3.5, 1.2, "i_2"], ["pm", 2.6, 0.75, 2.6, 1.65, "v"]]})}`,
+  input: {kind: "num", accept: [12.0], unit: "V", label: "v"},
+  steps: [
+   [`Supermesh`, `The source sits between the meshes and points down, like i<sub>1</sub>.`,
+    `<p>i<sub>1</sub> − i<sub>2</sub> = 4; KVL around the outside: −36 + 4i<sub>1</sub> + 6i<sub>2</sub> = 0</p>`],
+   [`Solve`, `Substitute i<sub>1</sub> = i<sub>2</sub> + 4.`,
+    `<p>i<sub>2</sub> = 2 A, i<sub>1</sub> = 6 A</p>`],
+   [`Source voltage`, `KVL around mesh 1 alone, through the source.`,
+    `<p>−36 + 4(6) + v = 0 ⇒ <b>v = 12 V</b></p>`]
+  ],
+  answer: `<b>v = 12 V</b>`
+ },
+ {
+  topic: `Source transformation`, ref: `Lecture 4 §4.9 — source transformations; concept check 3`, slide: 19, difficulty: 1,
+  question: `<p>Which circuit is equivalent at terminals a, b?</p>${ENES205.ckt({"w": 2.6, "h": 2.2, "alt": "10 V source in series with 5 Ω between terminals a and b", "parts": [["V", 0, 0, 0, 2.2, "10 V", {"side": "l"}], ["R", 0, 0, 2.4, 0, "5 Ω"], ["term", 2.4, 0, "a", "r"], ["w", 0, 2.2, 2.4, 2.2], ["term", 2.4, 2.2, "b", "r"]]})}`,
+  choices: [`2 A source in parallel with 5 Ω, arrow toward b`, `50 A source in parallel with 5 Ω, arrow toward a`, `2 A source in series with 5 Ω`, `2 A source in parallel with 5 Ω, arrow toward a`],
+  correct: ["D"],
+  steps: [
+   [`Same R, related sources`, `v<sub>s</sub> = R i<sub>s</sub>; a series R becomes a parallel R and vice versa.`,
+    `<p>i<sub>s</sub> = v<sub>s</sub>/R = 10/5 = 2 A</p>`],
+   [`Direction`, `The current arrow points toward the + terminal.`,
+    `<p><b>2 A source in parallel with 5 Ω, arrow toward a</b></p>`]
+  ],
+  answer: `<b>2 A source in parallel with 5 Ω, arrow toward a</b>`
+ },
+ {
+  topic: `Thévenin voltage with a current source`, ref: `Lecture 4 §4.10–4.11 — Your turn 3(a), v<sub>oc</sub>`, slide: 24, difficulty: 2,
+  question: `<p>Find the Thévenin voltage V<sub>Th</sub> at a, b.</p>${ENES205.ckt({"w": 4.4, "h": 2.2, "alt": "6 A source pointing up, in parallel with 12 Ω; then 4 Ω along the top to terminal a; 16 Ω from a to the bottom rail (terminal b)", "parts": [["I", 0, 2.2, 0, 0, "6 A", {"side": "l"}], ["w", 0, 0, 1.4, 0], ["R", 1.4, 0, 1.4, 2.2, "12 Ω", {"side": "l"}], ["dot", 1.4, 0], ["R", 1.4, 0, 3.4, 0, "4 Ω"], ["dot", 3.4, 0], ["R", 3.4, 0, 3.4, 2.2, "16 Ω", {"side": "l"}], ["w", 3.4, 0, 4.4, 0], ["term", 4.4, 0, "a", "r"], ["w", 0, 2.2, 4.4, 2.2], ["dot", 1.4, 2.2], ["dot", 3.4, 2.2], ["term", 4.4, 2.2, "b", "r"]]})}`,
+  input: {kind: "num", accept: [36.0], unit: "V", label: "V<sub>Th</sub>"},
+  steps: [
+   [`Open terminals`, `With a, b open, 4 Ω and 16 Ω form one branch in parallel with 12 Ω.`,
+    `<p>Branch resistance 20 Ω</p>`],
+   [`Current division`, `Other resistance on top.`,
+    `<p>i = 12/(12 + 20) × 6 = 2.25 A</p>`],
+   [`Open-circuit voltage`, `Across the 16 Ω.`,
+    `<p>V<sub>Th</sub> = 16 × 2.25 = <b>36 V</b></p>`]
+  ],
+  answer: `<b>V<sub>Th</sub> = 36 V</b>`
+ },
+ {
+  topic: `Norton current from a short circuit`, ref: `Lecture 4 §4.10–4.11 — Your turn 3(c), I<sub>N</sub> = i<sub>sc</sub>`, slide: 25, difficulty: 2,
+  question: `<p>Find the Norton current I<sub>N</sub> at a, b.</p>${ENES205.ckt({"w": 4.4, "h": 2.2, "alt": "9 A source pointing up, in parallel with 6 Ω; then 3 Ω along the top to terminal a; 18 Ω from a to the bottom rail (terminal b)", "parts": [["I", 0, 2.2, 0, 0, "9 A", {"side": "l"}], ["w", 0, 0, 1.4, 0], ["R", 1.4, 0, 1.4, 2.2, "6 Ω", {"side": "l"}], ["dot", 1.4, 0], ["R", 1.4, 0, 3.4, 0, "3 Ω"], ["dot", 3.4, 0], ["R", 3.4, 0, 3.4, 2.2, "18 Ω", {"side": "l"}], ["w", 3.4, 0, 4.4, 0], ["term", 4.4, 0, "a", "r"], ["w", 0, 2.2, 4.4, 2.2], ["dot", 1.4, 2.2], ["dot", 3.4, 2.2], ["term", 4.4, 2.2, "b", "r"]]})}`,
+  input: {kind: "num", accept: [6.0], unit: "A", label: "I<sub>N</sub>"},
+  steps: [
+   [`Short a to b`, `The short bypasses the 18 Ω.`,
+    `<p>The source current divides between 6 Ω and the 3 Ω path to the short.</p>`],
+   [`Current division`, `Other resistance on top.`,
+    `<p>I<sub>N</sub> = 6/(6 + 3) × 9 = <b>6 A</b></p>`],
+   [`Check`, `V<sub>Th</sub>/R<sub>Th</sub> must agree.`,
+    `<p>V<sub>Th</sub> = 36 V, R<sub>Th</sub> = 18 ∥ 9 = 6 Ω, ratio 6 A ✔</p>`]
+  ],
+  answer: `<b>I<sub>N</sub> = 6 A</b>`
+ },
+ {
+  topic: `Thévenin resistance with a dependent source`, ref: `Lecture 4 §4.10–4.11 — Example 7, R<sub>Th</sub> = v<sub>oc</sub>/i<sub>sc</sub>`, slide: 23, difficulty: 3,
+  question: `<p>Find R<sub>Th</sub> at a, b.</p>${ENES205.ckt({"w": 5, "h": 2.2, "alt": "12 V source in series with 2 Ω to terminal a; 4 Ω from a to the bottom rail; a dependent current source 0.25 v pointing down from a to the bottom rail; v is the voltage at a, terminal b is the bottom rail", "parts": [["V", 0, 0, 0, 2.2, "12 V", {"side": "l"}], ["R", 0, 0, 1.8, 0, "2 Ω"], ["dot", 1.8, 0], ["R", 1.8, 0, 1.8, 2.2, "4 Ω", {"side": "l"}], ["w", 1.8, 0, 3, 0], ["ID", 3, 0, 3, 2.2, "0.25 v", {"side": "r"}], ["w", 3, 0, 5, 0], ["term", 5, 0, "a", "r"], ["w", 0, 2.2, 5, 2.2], ["term", 5, 2.2, "b", "r"], ["dot", 3, 0], ["dot", 3, 2.2], ["dot", 1.8, 2.2], ["pm", 4.7, 0.6, 4.7, 1.6, "v"]]})}`,
+  input: {kind: "num", accept: [1.0], unit: "Ω", label: "R<sub>Th</sub>"},
+  steps: [
+   [`Open circuit`, `KCL at a, leaving = +.`,
+    `<p>(v − 12)/2 + v/4 + 0.25v = 0 ⇒ v<sub>oc</sub> = 6 V</p>`],
+   [`Short circuit`, `v = 0 turns the dependent source off.`,
+    `<p>i<sub>sc</sub> = 12/2 = 6 A</p>`],
+   [`Ratio`, `Dependent sources stay on: don't just combine resistors.`,
+    `<p>R<sub>Th</sub> = 6/6 = <b>1 Ω</b> (not 2 ∥ 4 = 1.33 Ω)</p>`]
+  ],
+  answer: `<b>R<sub>Th</sub> = 1 Ω</b>`
+ },
+ {
+  topic: `Maximum power to a load`, ref: `Lecture 4 §4.12 — maximum power transfer; concept check 4`, slide: 26, difficulty: 1,
+  question: `<p>Which load resistor R<sub>L</sub> receives the most power, and how much is it? Give the power.</p>${ENES205.ckt({"w": 3.6, "h": 2.2, "alt": "Thévenin equivalent: 20 V source in series with 5 Ω, connected to a load R_L", "parts": [["V", 0, 0, 0, 2.2, "20 V", {"side": "l"}], ["R", 0, 0, 2.2, 0, "5 Ω"], ["w", 2.2, 0, 3.4, 0], ["R", 3.4, 0, 3.4, 2.2, "R_L"], ["w", 0, 2.2, 3.4, 2.2], ["term", 2.2, 0, "a", "a"], ["term", 2.2, 2.2, "b", "b"]]})}`,
+  input: {kind: "num", accept: [20.0], unit: "W", label: "p<sub>max</sub>"},
+  steps: [
+   [`Matching condition`, `dp<sub>L</sub>/dR<sub>L</sub> = 0 gives R<sub>L</sub> = R<sub>Th</sub>.`,
+    `<p>R<sub>L</sub> = 5 Ω</p>`],
+   [`Maximum power`, `p<sub>max</sub> = V<sub>Th</sub>²/(4R<sub>Th</sub>).`,
+    `<p>p = 20²/(4 × 5) = <b>20 W</b></p>`]
+  ],
+  answer: `<b>R<sub>L</sub> = 5 Ω, p = 20 W</b>`
+ },
+ {
+  topic: `Power to a mismatched load`, ref: `Lecture 4 §4.12 — Example 8, the p<sub>L</sub>(R<sub>L</sub>) curve`, slide: 26, difficulty: 2,
+  question: `<p>How much power does R<sub>L</sub> = 12 Ω absorb?</p>${ENES205.ckt({"w": 3.6, "h": 2.2, "alt": "Thévenin equivalent: 8 V source in series with 4 Ω, connected to a load 12 Ω", "parts": [["V", 0, 0, 0, 2.2, "8 V", {"side": "l"}], ["R", 0, 0, 2.2, 0, "4 Ω"], ["w", 2.2, 0, 3.4, 0], ["R", 3.4, 0, 3.4, 2.2, "12 Ω"], ["w", 0, 2.2, 3.4, 2.2], ["term", 2.2, 0, "a", "a"], ["term", 2.2, 2.2, "b", "b"]]})}${ENES205.plot({"alt": "Load power versus R_L for V_Th = 8 V and R_Th = 4 Ω; maximum 4 W at R_L = 4 Ω", "x": [0, 20], "y": [0, 4.8], "lines": [[[0.0, 0.0], [0.4, 1.3223], [0.8, 2.2222], [1.2, 2.8402], [1.6, 3.2653], [2.0, 3.5556], [2.4, 3.75], [2.8, 3.8754], [3.2, 3.9506], [3.6, 3.9889], [4.0, 4.0], [4.4, 3.9909], [4.8, 3.9669], [5.2, 3.9319], [5.6, 3.8889], [6.0, 3.84], [6.4, 3.787], [6.8, 3.7311], [7.2, 3.6735], [7.6, 3.6147], [8.0, 3.5556], [8.4, 3.4964], [8.8, 3.4375], [9.2, 3.3792], [9.6, 3.3218], [10.0, 3.2653], [10.4, 3.2099], [10.8, 3.1556], [11.2, 3.1025], [11.6, 3.0506], [12.0, 3.0], [12.4, 2.9506], [12.8, 2.9025], [13.2, 2.8556], [13.6, 2.8099], [14.0, 2.7654], [14.4, 2.7221], [14.8, 2.6799], [15.2, 2.6389], [15.6, 2.5989], [16.0, 2.56], [16.4, 2.5221], [16.8, 2.4852], [17.2, 2.4493], [17.6, 2.4143], [18.0, 2.3802], [18.4, 2.3469], [18.8, 2.3146], [19.2, 2.283], [19.6, 2.2522], [20.0, 2.2222]]], "xt": [0, 4, 8, 12, 16, 20], "yt": [0, 4.0], "xl": "R_L [Ω]", "yl": "p_L [W]", "marks": [[4, 4.0, "max"]]})}`,
+  input: {kind: "num", accept: [3.0], unit: "W", label: "p<sub>L</sub>"},
+  steps: [
+   [`Load current`, `One series loop.`,
+    `<p>i = 8/(4 + 12) = 0.5 A</p>`],
+   [`Load power`, `p = i²R<sub>L</sub>.`,
+    `<p>p = 0.5² × 12 = <b>3 W</b></p>`],
+   [`Compare`, `Matched load: R<sub>L</sub> = R<sub>Th</sub>.`,
+    `<p>The best possible is 4 W, so this load gets 75% of it.</p>`]
+  ],
+  answer: `<b>3 W</b>`
+ },
+ {
+  topic: `Superposition: one source at a time`, ref: `Lecture 4 §4.13 — Example 9, the current source alone`, slide: 27, difficulty: 1,
+  question: `<p>Using superposition, find v″, the part of v produced by the 3 A source alone.</p>${ENES205.ckt({"w": 3.8, "h": 2.4, "alt": "30 V source in series with 6 Ω to the top node; 3 Ω from the top node to the bottom rail; a 3 A source pointing up into the top node; v across 3 Ω, + on top", "parts": [["V", 0, 0, 0, 2.4, "30 V", {"side": "l"}], ["R", 0, 0, 2, 0, "6 Ω"], ["dot", 2, 0], ["R", 2, 0, 2, 2.4, "3 Ω", {"side": "l"}], ["w", 2, 0, 3.6, 0], ["I", 3.6, 2.4, 3.6, 0, "3 A"], ["w", 0, 2.4, 3.6, 2.4], ["dot", 2, 2.4], ["pm", 2.4, 0.7, 2.4, 1.7, "v"]]})}`,
+  input: {kind: "num", accept: [6.0], unit: "V", label: "v″"},
+  steps: [
+   [`Turn the other source off`, `A voltage source off is a short circuit.`,
+    `<p>The 6 Ω now goes straight to the bottom rail, in parallel with 3 Ω.</p>`],
+   [`Response`, `v″ = I × (parallel resistance).`,
+    `<p>v″ = 3 × (6 ∥ 3) = 3 × 2 = <b>6 V</b></p>`]
+  ],
+  answer: `<b>v″ = 6 V</b>`
+ },
+ {
+  topic: `Superposition: the total response`, ref: `Lecture 4 §4.13 — Example 9, v = v′ + v″`, slide: 27, difficulty: 2,
+  question: `<p>Use superposition to find v.</p>${ENES205.ckt({"w": 3.8, "h": 2.4, "alt": "45 V source in series with 10 Ω to the top node; 5 Ω from the top node to the bottom rail; a 3 A source pointing up into the top node; v across 5 Ω, + on top", "parts": [["V", 0, 0, 0, 2.4, "45 V", {"side": "l"}], ["R", 0, 0, 2, 0, "10 Ω"], ["dot", 2, 0], ["R", 2, 0, 2, 2.4, "5 Ω", {"side": "l"}], ["w", 2, 0, 3.6, 0], ["I", 3.6, 2.4, 3.6, 0, "3 A"], ["w", 0, 2.4, 3.6, 2.4], ["dot", 2, 2.4], ["pm", 2.4, 0.7, 2.4, 1.7, "v"]]})}`,
+  input: {kind: "num", accept: [25.0], unit: "V", label: "v"},
+  steps: [
+   [`Voltage source alone`, `Current source off = open circuit: a divider.`,
+    `<p>v′ = 5/(10 + 5) × 45 = 15 V</p>`],
+   [`Current source alone`, `Voltage source off = short circuit.`,
+    `<p>v″ = 3 × (10 ∥ 5) = 10 V</p>`],
+   [`Add`, `Only voltages and currents superpose, not power.`,
+    `<p>v = 15 + 10 = <b>25 V</b>. Check: (v − 45)/10 + v/5 − 3 = 0 ✔</p>`]
+  ],
+  answer: `<b>v = 25 V</b>`
+ },
+ {
+  topic: `One node instead of two meshes`, ref: `Lecture 4 §4.8 — node voltages or mesh currents?`, slide: 18, difficulty: 2,
+  question: `<p>Find the current down through the 10 Ω resistor. (Hint: count the equations each method needs first.)</p>${ENES205.ckt({"w": 4.4, "h": 2.4, "alt": "Mesh 1: 50 V source and 5 Ω; 10 Ω shared; mesh 2: 5 Ω and a 25 V source on the right with + on top", "parts": [["V", 0, 0, 0, 2.4, "50 V", {"side": "l"}], ["R", 0, 0, 2.2, 0, "5 Ω"], ["R", 2.2, 0, 2.2, 2.4, "10 Ω", {"side": "l"}], ["R", 2.2, 0, 4.4, 0, "5 Ω"], ["V", 4.4, 0, 4.4, 2.4, "25 V"], ["w", 0, 2.4, 4.4, 2.4], ["dot", 2.2, 0], ["dot", 2.2, 2.4], ["mesh", 0.8, 1.2, "i_1"], ["mesh", 3.5, 1.2, "i_2"]]})}`,
+  input: {kind: "num", accept: [3.0], unit: "A", label: "Current in 10 Ω"},
+  steps: [
+   [`Choose the method`, `Two meshes, but only one essential node besides the reference.`,
+    `<p>Node-voltage needs one equation; mesh-current needs two.</p>`],
+   [`KCL at the top-middle node`, `Leaving = +.`,
+    `<p>(v − 50)/5 + v/10 + (v − 25)/5 = 0 ⇒ v = 30 V</p>`],
+   [`Current`, `Ohm's law.`,
+    `<p>i = 30/10 = <b>3 A</b></p>`]
+  ],
+  answer: `<b>3 A</b>`
  }
 ]);

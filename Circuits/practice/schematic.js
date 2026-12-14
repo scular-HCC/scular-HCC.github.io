@@ -172,6 +172,41 @@
            (spec.caption ? "<figcaption>" + spec.caption + "</figcaption>" : "") + "</figure>";
   };
 
+  /* A waveform graph.
+     ENES205.plot({ alt, x: [xmin, xmax], y: [ymin, ymax], xt: [ticks], yt: [ticks], xl: "t [ms]", yl: "i [mA]",
+                    lines: [[[x, y], ...], ...], fill: [[x, y], ...], marks: [[x, y, "label"], ...], w, h })
+     A tick is a number or [value, "label"]. fill is a polygon shaded under the first line (an area);
+     lines after the first are drawn dashed. w, h: plot area in px (default 400 × 170). */
+  window.ENES205.plot = function (s) {
+    var W = s.w || 400, H = s.h || 170, L = 62, T = 22, B = 44, R = 70;
+    var X = function (x) { return L + (x - s.x[0]) / (s.x[1] - s.x[0]) * W; };
+    var Y = function (y) { return T + (s.y[1] - y) / (s.y[1] - s.y[0]) * H; };
+    var lab = function (t) { return Array.isArray(t) ? [t[0], t[1]] : [t, String(t).replace(/-/g, "−")]; };
+    var g = "", y0 = s.y[0] <= 0 && s.y[1] >= 0 ? 0 : s.y[0], x0 = s.x[0] <= 0 && s.x[1] >= 0 ? 0 : s.x[0];
+    (s.yt || []).forEach(function (t) {
+      t = lab(t);
+      g += '<line x1="' + L + '" y1="' + Y(t[0]) + '" x2="' + (L + W) + '" y2="' + Y(t[0]) + '" stroke="#dde3ea" stroke-width="1"/>' +
+           text(X(x0) - 7, Y(t[0]), t[1], "e", ' font-size="14"');
+    });
+    (s.xt || []).forEach(function (t) {
+      t = lab(t);
+      g += '<line x1="' + X(t[0]) + '" y1="' + T + '" x2="' + X(t[0]) + '" y2="' + (T + H) + '" stroke="#dde3ea" stroke-width="1"/>' +
+           text(X(t[0]), Y(y0) + 15, t[1], "m", ' font-size="14"');
+    });
+    if (s.fill) g += '<polygon fill="#1e6091" fill-opacity="0.18" stroke="none" points="' + s.fill.map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" ") + '"/>';
+    g += '<g stroke="' + INK + '" stroke-width="1.5">' + line(X(s.x[0]), Y(y0), X(s.x[1]) + 12, Y(y0)) + line(X(x0), T + H, X(x0), T - 10) + "</g>";
+    (s.lines || []).forEach(function (pts, k) {
+      g += '<polyline fill="none" stroke="' + (k ? "#8a5a00" : ACC) + '" stroke-width="' + (k ? 2 : 2.6) + '"' + (k ? ' stroke-dasharray="6 4"' : "") +
+           ' points="' + pts.map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" ") + '"/>';
+    });
+    (s.marks || []).forEach(function (m) {
+      g += '<circle cx="' + X(m[0]) + '" cy="' + Y(m[1]) + '" r="3.5" fill="' + ACC + '"/>' + (m[2] ? text(X(m[0]) + 7, Y(m[1]) - 11, m[2], "s", ' font-size="14"') : "");
+    });
+    g += text(X(s.x[1]) + 16, Y(y0), s.xl || "t", "s") + text(X(x0) + 6, T - 12, s.yl || "", "s");
+    return '<figure class="ckt-fig"><svg viewBox="0 0 ' + (L + W + R) + " " + (T + H + B) + '" width="' + (L + W + R) + '" role="img" aria-label="' + esc(s.alt || "Graph") +
+           '" font-family="Segoe UI, Arial, sans-serif" font-size="' + FONT + '" fill="' + INK + '">' + g.replace(/<text /g, '<text stroke="none" ') + "</svg></figure>";
+  };
+
   /* A single two-terminal element with its voltage polarity and current arrow.
      o: { name, v, i, plusTop (default true), iDown (default true) } */
   window.ENES205.elem = function (o) {

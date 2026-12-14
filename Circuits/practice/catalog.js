@@ -34,15 +34,15 @@ window.ENES205 = {
     ]},
     { num: 2, title: "Analysis Techniques, Op Amps, Inductance and Capacitance", exam: "Exam 2", lectures: [
       { num: 4,  title: "Techniques of Circuit Analysis",          file: "ENES205_Lecture_04_TechniquesOfCircuitAnalysis.pdf" },
-      { num: 5,  title: "Operational Amplifiers",                  file: "ENES205_Lecture_05_OperationalAmplifiers.pdf" },
+      { num: 5,  title: "The Operational Amplifier",               file: "ENES205_Lecture_05_OperationalAmplifiers.pdf" },
       { num: 6,  title: "Inductance, Capacitance and Mutual Inductance", file: "ENES205_Lecture_06_InductanceCapacitance.pdf" }
     ]},
     { num: 3, title: "Transients, Sinusoidal Steady State and AC Power", exam: "Exam 3", lectures: [
       { num: 7,  title: "First-Order RL and RC Circuits",          file: "ENES205_Lecture_07_FirstOrderCircuits.pdf" },
       { num: 8,  title: "Natural and Step Responses of RLC Circuits", file: "ENES205_Lecture_08_RLCCircuits.pdf" },
       { num: 9,  title: "Sinusoidal Steady-State Analysis",        file: "ENES205_Lecture_09_SinusoidalSteadyState.pdf" },
-      { num: 10, title: "AC Power I: P, Q, rms and Complex Power", file: "ENES205_Lecture_10_ACPower1.pdf" },
-      { num: 11, title: "AC Power II: pf Correction and Maximum Power", file: "ENES205_Lecture_11_ACPower2.pdf" }
+      { num: 10, title: "Sinusoidal Steady-State Power",           file: "ENES205_Lecture_10_ACPower1.pdf" },
+      { num: 11, title: "Power Calculations in Practice",         file: "ENES205_Lecture_11_ACPower2.pdf" }
     ]}
   ],
 
