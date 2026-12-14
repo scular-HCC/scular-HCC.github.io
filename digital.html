@@ -11,6 +11,16 @@ footer: "Digital Circuits — Stefan"
     <!-- Link to shared stylesheet -->
   <link rel="stylesheet" href="styles.css" />
   
+  <!-- Page-specific styles -->
+  <style>
+    .pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 10px; }
+    .pagecard { border: 1px solid #d5dde8; border-radius: 8px; padding: 14px 16px; text-align: left; background: #f7f9fc; }
+    .pagecard h3 { margin: 0 0 6px 0; font-size: 1.1rem; }
+    .pagecard p { margin: 0; font-size: 0.93rem; }
+    .pagecard a { text-decoration: none; color: #0a3d62; }
+    .pagecard a:hover { text-decoration: underline; }
+  </style>
+
 </head>
 
 <body>
@@ -19,103 +29,19 @@ footer: "Digital Circuits — Stefan"
 
  <!-- PAGE CONTENT -->
   <div class="section">
-    <h3>ENES 246 &ndash; Digital Logic Design. The material on this page is based on the book "Digital Design with an Introduction to the Verilog HDL" (6th ed.) by M. Morris Mano and Michael D. Ciletti</h3>
-    <p></p>
-    <h2>Practice Problems</h2>
+    <h2>Digital Circuits</h2>
     <div class="card">
-      <p><a href="enes246_practice.html">ENES-246 Practice Problems</a>: interactive study tool with questions for every lecture, answer checking, and a hint before each step of the hand calculation.</p>
-    </div>
-    <h2>Lectures</h2>
-	<div class="card">
-      <p>Exam 1: Number Systems, Boolean Algebra and Minimization (Chapters 1&ndash;3)</p>
-
-      <ul>
-		<li><a href="Digital/Lectures/ENES246_Lecture_01_NumberSystems.pdf" target="_blank">Lecture 1 - Number Systems</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_02_BinaryCodesAndLogic.pdf" target="_blank">Lecture 2 - Binary Codes and Logic</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_03_BooleanAlgebra.pdf" target="_blank">Lecture 3 - Boolean Algebra</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_04_CanonicalForms.pdf" target="_blank">Lecture 4 - Canonical Forms</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_05_LogicFamilies.pdf" target="_blank">Lecture 5 - Logic Families</a></li>
-		<li><a href="Digital/Lectures/ENES_246_Logic_Gates_Transistor_Level.pdf" target="_blank">Supplement - Inside the Logic Gate (Transistor Level)</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_06_KarnaughMaps.pdf" target="_blank">Lecture 6 - Karnaugh Maps</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_07_NandNorXor.pdf" target="_blank">Lecture 7 - NAND, NOR and XOR Implementations</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_08_TabularMinimization.pdf" target="_blank">Lecture 8 - Tabular Minimization</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_09_Exam1Review.pdf" target="_blank">Lecture 9 - Review for Exam 1</a></li>
-	  </ul>
-    </div>
-
-	<div class="card">
-      <p>Exam 2: Combinational Logic (Chapter 4)</p>
-
-      <ul>
-		<li><a href="Digital/Lectures/ENES246_Lecture_10_CombinationalDesign.pdf" target="_blank">Lecture 10 - Combinational Analysis and Design</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_12_DecodersEncoders.pdf" target="_blank">Lecture 12 - Decoders and Encoders</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_13_Multiplexers.pdf" target="_blank">Lecture 13 - Multiplexers</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_14_AddersSubtractors.pdf" target="_blank">Lecture 14 - Adders and Subtractors</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_15_DecimalMultiplyCompare.pdf" target="_blank">Lecture 15 - Decimal Adders, Multipliers and Comparators</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_16_Exam2Review.pdf" target="_blank">Lecture 16 - Review for Exam 2</a></li>
-	  </ul>
-    </div>
-
-	<div class="card">
-      <p>Exam 3: Sequential Logic, Registers and Counters (Chapters 5&ndash;6)</p>
-
-      <ul>
-		<li><a href="Digital/Lectures/ENES246_Lecture_18_Latches.pdf" target="_blank">Lecture 18 - Latches</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_19_FlipFlops.pdf" target="_blank">Lecture 19 - Flip-Flops</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_20_StateReductionDesign.pdf" target="_blank">Lecture 20 - State Reduction and Design</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_21_RegistersRippleCounters.pdf" target="_blank">Lecture 21 - Registers and Ripple Counters</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_22_SynchronousCounters.pdf" target="_blank">Lecture 22 - Synchronous Counters</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_23_Exam3Review.pdf" target="_blank">Lecture 23 - Review for Exam 3</a></li>
-	  </ul>
-    </div>
-
-	<div class="card">
-      <p>Final Exam: Memory and Programmable Logic (Chapter 7) and Comprehensive Review</p>
-
-      <ul>
-		<li><a href="Digital/Lectures/ENES246_Lecture_25_RandomAccessMemory.pdf" target="_blank">Lecture 25 - Random-Access Memory</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_26_MemoryDecodingHamming.pdf" target="_blank">Lecture 26 - Memory Decoding and Hamming Codes</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_27_ProgrammableLogic.pdf" target="_blank">Lecture 27 - Programmable Logic</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_28_FinalPrepMemoryPLD.pdf" target="_blank">Lecture 28 - Final Exam Prep: Memory and PLDs</a></li>
-		<li><a href="Digital/Lectures/ENES246_Lecture_29_ComprehensiveReview.pdf" target="_blank">Lecture 29 - Comprehensive Review</a></li>
-	  </ul>
-    </div>
-
-    <h2>Lab Lectures</h2>
-    <p>ENES 247 &ndash; Digital Circuits and Systems Laboratory (Vivado and the Nexys4 DDR board)</p>
-	<div class="card">
-      <p>Combinational Building Blocks (Labs A&ndash;D)</p>
-
-      <ul>
-		<li><a href="Digital/LabLectures/ENES247_Lab_A_Vivado_Setup.pdf" target="_blank">Lab A - Vivado and Board Setup</a></li>
-		<li><a href="Digital/LabLectures/ENES247_Lab_B_7483_Adder.pdf" target="_blank">Lab B - 7483 4-Bit Adder</a></li>
-		<li><a href="Digital/LabLectures/ENES247_Lab_C_74153_Mux.pdf" target="_blank">Lab C - 74153 Multiplexor</a></li>
-		<li><a href="Digital/LabLectures/ENES247_Lab_D_7485_Comparator.pdf" target="_blank">Lab D - 7485 Magnitude Comparator</a></li>
-	  </ul>
-    </div>
-
-	<div class="card">
-      <p>ALU Design (Labs E&ndash;J)</p>
-
-      <ul>
-		<li><a href="Digital/LabLectures/ENES247_Lab_E_ALU_Week1.pdf" target="_blank">Lab E - ALU Add/Subtract, Week 1</a></li>
-		<li><a href="Digital/LabLectures/ENES247_Lab_F_ALU_Week2.pdf" target="_blank">Lab F - ALU Add/Subtract, Week 2</a></li>
-		<li><a href="Digital/LabLectures/ENES247_Lab_G_ALU_Week3.pdf" target="_blank">Lab G - ALU Add/Subtract, Week 3</a></li>
-		<li><a href="Digital/LabLectures/ENES247_Lab_H_Multiplier.pdf" target="_blank">Lab H - ALU Multiplier</a></li>
-		<li><a href="Digital/LabLectures/ENES247_Lab_I_Divider.pdf" target="_blank">Lab I - ALU Divider</a></li>
-		<li><a href="Digital/LabLectures/ENES247_Lab_J_Fractional_IO.pdf" target="_blank">Lab J - Fractional Input and Output</a></li>
-	  </ul>
-    </div>
-
-	<div class="card">
-      <p>Sequential Logic and the Team Calculator Project (Labs K&ndash;N)</p>
-
-      <ul>
-		<li><a href="Digital/LabLectures/ENES247_Lab_K_Flipflop.pdf" target="_blank">Lab K - D Flip-Flop, Register, Counter</a></li>
-		<li><a href="Digital/LabLectures/ENES247_Lab_L_Team_Input_ALU.pdf" target="_blank">Lab L - Team Project: Input and ALU</a></li>
-		<li><a href="Digital/LabLectures/ENES247_Lab_M_Team_Control_Output.pdf" target="_blank">Lab M - Team Project: Control and Output</a></li>
-		<li><a href="Digital/LabLectures/ENES247_Lab_N_Team_Integration.pdf" target="_blank">Lab N - Team Project: Integration and Test</a></li>
-	  </ul>
+      <p>Material for the two digital courses: the ENES 246 lecture course on digital logic design, and the ENES 247 laboratory, where the same ideas are built in Verilog on an FPGA board.</p>
+      <div class="pages">
+        <div class="pagecard">
+          <h3><a href="enes246.html">ENES 246 &ndash; Digital Logic Design</a></h3>
+          <p>Lectures from number systems and Boolean algebra through combinational and sequential logic to memory and programmable logic, plus the interactive practice problems.</p>
+        </div>
+        <div class="pagecard">
+          <h3><a href="enes247.html">ENES 247 &ndash; Digital Circuits and Systems Laboratory</a></h3>
+          <p>Lab lectures A&ndash;N: Vivado setup, adders, multiplexers and comparators, a full ALU, flip-flops and counters, and the team calculator project.</p>
+        </div>
+      </div>
     </div>
   </div>
   

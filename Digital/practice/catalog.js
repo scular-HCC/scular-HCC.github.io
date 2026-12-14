@@ -1,7 +1,7 @@
 /*
  * ENES-246 Practice Problems: course catalog
  * ------------------------------------------
- * Exam units and lectures, in the same order as digital.html.
+ * Exam units and lectures, in the same order as enes246.html.
  * Questions for each lecture live in Digital/practice/data/lectureNN.js
  * and are attached with ENES246.addQuestions(lectureNumber, [...]).
  *
